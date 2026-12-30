@@ -1,0 +1,42 @@
+/* RadioGroup — root / label / item（<label>） / item-control（<input type="radio">） / item-text / item-description
+
+   項目の配置と、丸の枠・背景・状態は choice.css が当てる。ここは並べ方と印だけ
+   印は item-control の ::before に描く */
+
+@layer ui.components {
+  [data-scope="radio-group"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 2);
+  }
+  /* 横並び。入りきらなければ折り返す。見出しは 1 行を占め、項目の上に置く */
+  [data-scope="radio-group"][data-part="root"]:where([aria-orientation="horizontal"]) {
+    flex-flow: row wrap;
+    column-gap: calc(var(--ui-spacing) * 4);
+  }
+  [data-scope="radio-group"][data-part="label"]:where([aria-orientation="horizontal"] > *) {
+    flex-basis: 100%;
+  }
+  /* Field のラベルと同じ見た目 */
+  [data-scope="radio-group"][data-part="label"] {
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    color: var(--ui-color-fg);
+  }
+
+  /* Checkbox と見分けられるように、角丸のないデザインでも丸くする */
+  [data-scope="radio-group"][data-part="item-control"] {
+    border-radius: 100%;
+  }
+  /* 印と枠の間を spacing 1 つ分空ける */
+  [data-scope="radio-group"][data-part="item-control"]::before {
+    content: "";
+    width: calc(100% - var(--ui-spacing) * 2);
+    height: calc(100% - var(--ui-spacing) * 2);
+    border-radius: 100%;
+  }
+  [data-scope="radio-group"][data-part="item-control"]:where(:checked)::before {
+    background-color: currentColor;
+  }
+}

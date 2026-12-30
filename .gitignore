@@ -1,0 +1,7 @@
+node_modules
+dist
+.claude/
+*.local
+.shots/
+packages/.tarballs
+examples/*/pnpm-lock.yaml

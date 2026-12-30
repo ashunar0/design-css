@@ -1,0 +1,142 @@
+/* popup — 基準の要素の近くに表示する部品（Popover と Tooltip）の content
+
+   data-placement : top / bottom（標準） / left / right。-start と -end を付けると、基準の端にそろえる
+   開閉は :popover-open で見る。面の見た目は popover.css と tooltip.css に書く */
+
+@layer ui.shared {
+  :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"] {
+    --_popup-gutter: calc(var(--ui-spacing) * 2);
+    /* 部品ごとの最大の幅 */
+    --_popup-width: 100%;
+
+    position: fixed;
+    inset: auto;
+    position-area: block-end;
+    /* 収まらなければ、反対側、逆の端ぞろえ、最後は真下か真上で画面の中に寄せ、高さも収めてスクロールさせる。
+       Chromium は 6 つ目から後ろを使わないことがあるので、増やさない */
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline,
+      --ui-popup-below,
+      --ui-popup-above;
+    margin: var(--_popup-gutter);
+    /* 中身の幅で表示する。fit-content だと、反対側に表示する前に、狭い側で折り返して縮む */
+    width: max-content;
+    /* check-css: allow ここの 100% は基準の要素から画面の端までを指すので、画面の幅は vw で書く */
+    max-width: min(var(--_popup-width), 100vw - var(--ui-spacing) * 4);
+    height: auto;
+    /* check-css: allow 同上 */
+    max-height: calc(100dvh - var(--ui-spacing) * 4);
+    overflow: auto;
+    outline: none;
+
+    /* 書いた場所に描画されるので、周りの文字の指定を継承しないようにする */
+    font-family: var(--ui-font-sans);
+    font-feature-settings: var(--ui-font-feature);
+    font-style: normal;
+    letter-spacing: var(--ui-tracking);
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: auto;
+
+    /* 開くときだけ動かす。閉じるときはすぐに消す（候補の一覧と同じ） */
+    transition-property: opacity, transform;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+  @starting-style {
+    :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"]:where(:popover-open) {
+      opacity: 0;
+      transform: translateY(calc(var(--ui-spacing) * -0.5));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"] {
+      transition: none;
+    }
+  }
+  /* className の flex などで、閉じているのに表示されないようにする */
+  :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"]:where(
+      :not(:popover-open)
+    ) {
+    display: none !important;
+  }
+
+  /* 画面のおよそ半分より狭い側では、縮めずに「収まらない」と判定させ、広い側に表示する */
+  @position-try --ui-popup-below {
+    position-area: block-end;
+    margin: var(--_popup-gutter);
+    /* check-css: allow 100% は基準の要素から画面の端まで。dvh は画面の高さ */
+    max-height: max(100% - var(--_popup-gutter) * 2, 50dvh - var(--ui-spacing) * 20);
+  }
+  @position-try --ui-popup-above {
+    position-area: block-start;
+    margin: var(--_popup-gutter);
+    /* check-css: allow 同上 */
+    max-height: max(100% - var(--_popup-gutter) * 2, 50dvh - var(--ui-spacing) * 20);
+  }
+
+  /* ---- placement --------------------------------------------------------- */
+  :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"] {
+    &:where([data-placement^="top"]) {
+      position-area: block-start;
+    }
+    &:where([data-placement^="left"]) {
+      position-area: left;
+    }
+    &:where([data-placement^="right"]) {
+      position-area: right;
+    }
+    &:where(
+      [data-placement="bottom-start"],
+      [data-placement="bottom-end"],
+      [data-placement="top-start"],
+      [data-placement="top-end"]
+    ) {
+      margin-inline: 0;
+    }
+    &:where(
+      [data-placement="left-start"],
+      [data-placement="left-end"],
+      [data-placement="right-start"],
+      [data-placement="right-end"]
+    ) {
+      margin-block: 0;
+    }
+    &:where([data-placement="bottom-start"]) {
+      position-area: block-end span-inline-end;
+    }
+    &:where([data-placement="bottom-end"]) {
+      position-area: block-end span-inline-start;
+    }
+    &:where([data-placement="top-start"]) {
+      position-area: block-start span-inline-end;
+    }
+    &:where([data-placement="top-end"]) {
+      position-area: block-start span-inline-start;
+    }
+    &:where([data-placement="left-start"]) {
+      position-area: left span-bottom;
+    }
+    &:where([data-placement="left-end"]) {
+      position-area: left span-top;
+    }
+    &:where([data-placement="right-start"]) {
+      position-area: right span-bottom;
+    }
+    &:where([data-placement="right-end"]) {
+      position-area: right span-top;
+    }
+  }
+
+  /* 位置の指定に対応していないブラウザ（Safari 25 以前など）では、画面の下の中央に表示する */
+  @supports not (position-area: block-end) {
+    :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"] {
+      inset: auto 0 0;
+      margin: var(--_popup-gutter) auto;
+    }
+  }
+}

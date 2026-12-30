@@ -1,0 +1,73 @@
+/* 部品の土台。利用側の reset がなくても部品が崩れないための最低限。
+   詳細度はすべて 0（:where）。hidden だけは !important にする */
+
+@layer ui.base {
+  :where([data-scope]),
+  :where([data-scope])::before,
+  :where([data-scope])::after {
+    box-sizing: border-box;
+  }
+
+  /* タッチ端末で、すばやく 2 回押したときの拡大と、押したときに一瞬出る灰色の面をなくす。
+     スクロールと、2 本の指での拡大はできる */
+  :where([data-scope]) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 部品や className の display の指定で、hidden の要素が表示されないようにする */
+  :where([data-scope][hidden]:not([hidden="until-found"])) {
+    display: none !important;
+  }
+
+  /* button や input は、ブラウザの標準の CSS で文字の指定が周りから切り離されている。周りから継承させる */
+  :where([data-scope]) {
+    font-family: inherit;
+    font-feature-settings: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* 一番外側の部品で文字組みを決める。ページの body の指定に頼らない。文字色はページから継承する。
+     文字を持つ部品を作ったら、一覧に data-scope を足す。足さないもの:
+     - Icon、Link、Spinner、VisuallyHidden: 文の中に置くか、文字を持たない
+     - Actions: 中身の文字は、Button などの部品が決める
+     - Dialog、Menu、Toast: content などの CSS に直接書く。Select の content も同じ
+     - Popover、Tooltip: popup.css に書く */
+  :where(
+    [data-scope="alert"],
+    [data-scope="app-shell"],
+    [data-scope="avatar"],
+    [data-scope="badge"],
+    [data-scope="breadcrumb"],
+    [data-scope="description-list"],
+    [data-scope="timeline"],
+    [data-scope="button"],
+    [data-scope="card"],
+    [data-scope="checkbox"],
+    [data-scope="combobox"],
+    [data-scope="date-picker"],
+    [data-scope="radio-group"],
+    [data-scope="switch"],
+    [data-scope="field"],
+    [data-scope="file-upload"],
+    [data-scope="input"],
+    [data-scope="number-input"],
+    [data-scope="pagination"],
+    [data-scope="password-input"],
+    [data-scope="progress"],
+    [data-scope="select"],
+    [data-scope="steps"],
+    [data-scope="table"],
+    [data-scope="tabs"],
+    [data-scope="tag"],
+    [data-scope="textarea"]
+  ) {
+    &:where(:not(& *)) {
+      font-family: var(--ui-font-sans);
+      font-feature-settings: var(--ui-font-feature);
+      font-size: var(--ui-text-body);
+      line-height: var(--ui-leading-body);
+      letter-spacing: var(--ui-tracking);
+    }
+  }
+}

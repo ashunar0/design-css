@@ -1,0 +1,184 @@
+/* 選択の部品 — Checkbox・RadioGroup の項目・Switch
+
+   囲み（<label>）、操作する要素（<input>）、ラベル、補足文の配置が同じなので、ここで一緒に当てる。
+   Checkbox と Radio は、枠・背景・状態も同じ。印と、部品ごとの違いは、それぞれの CSS に書く
+
+   状態は標準の疑似クラスと aria で見る
+     :checked / :indeterminate（Checkbox） / :disabled / :focus-visible / [aria-invalid="true"]（Radio は root に付く） */
+
+@layer ui.shared {
+  /* ---- 配置 -------------------------------------------------------------- */
+  :is(
+    [data-scope="checkbox"][data-part="root"],
+    [data-scope="radio-group"][data-part="item"],
+    [data-scope="switch"][data-part="root"]
+  ) {
+    --_choice-height: var(--ui-check-size);
+    /* 1 行目の高さ。操作する要素とラベルのうち、低いほうを下げて中央にそろえる */
+    --_choice-line: calc(var(--ui-text-sm) * var(--ui-leading-ui));
+
+    position: relative;
+    /* 押せる範囲（::before）を、中身の後ろ、囲みの背景より手前に置く */
+    isolation: isolate;
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: calc(var(--ui-spacing) * 2);
+    /* baseline のままだと、印の有無で基準の位置が変わり、切り替えるたびに箱と周りの行が上下に動く */
+    vertical-align: middle;
+    cursor: pointer;
+
+    /* ラベルがないとき（表のセルなど）は、操作する要素だけを置く */
+    &:where(:not(:has(> :is([data-part="label"], [data-part="item-text"])))) {
+      --_choice-line: 0px;
+      display: inline-flex;
+    }
+    &:where(:has(> :disabled)) {
+      cursor: not-allowed;
+    }
+    /* 押せる範囲を、縦横とも 24px 以上に広げる。見た目の大きさは変わらない */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: min(0px, (100% - var(--ui-spacing) * 6) / 2);
+      z-index: -1;
+    }
+  }
+
+  :is(
+    [data-scope="checkbox"][data-part="control"],
+    [data-scope="radio-group"][data-part="item-control"],
+    [data-scope="switch"][data-part="control"]
+  ) {
+    --_choice-ring: var(--ui-color-ring);
+
+    appearance: none;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--ui-check-size);
+    height: var(--ui-check-size);
+    margin: max(0px, (var(--_choice-line) - var(--_choice-height)) / 2) 0 0;
+    border: var(--ui-border-width) solid var(--ui-check-border);
+    background-color: var(--ui-color-surface);
+    color: var(--ui-checked-fg);
+    cursor: inherit;
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+
+    /* radio は、どれも選択していない間 :indeterminate になる */
+    &:where(:checked, :indeterminate:not([type="radio"])) {
+      border-color: var(--ui-checked-border);
+      background-color: var(--ui-checked-bg);
+    }
+  }
+
+  /* Root で囲まずに Control だけを置いたとき（表のセルなど）は、Control 自身の押せる範囲を広げる */
+  :is([data-scope="checkbox"], [data-scope="switch"])[data-part="control"]:where(
+      :not([data-part="root"] > *)
+    ) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: min(0px, (100% - var(--ui-spacing) * 6) / 2);
+    }
+  }
+
+  :is(
+    [data-scope="checkbox"][data-part="label"],
+    [data-scope="radio-group"][data-part="item-text"],
+    [data-scope="switch"][data-part="label"]
+  ) {
+    grid-area: 1 / 2;
+    /* 行の中の位置をラベルの文字で決める。印の有無に左右されない */
+    align-self: baseline;
+    padding-top: max(0px, (var(--_choice-height) - var(--_choice-line)) / 2);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg);
+  }
+
+  /* ラベルの左端にそろえる */
+  :is(
+    [data-scope="checkbox"][data-part="description"],
+    [data-scope="radio-group"][data-part="item-description"],
+    [data-scope="switch"][data-part="description"]
+  ) {
+    grid-area: 2 / 2;
+    margin-top: calc(var(--ui-spacing) / 2);
+    font-size: var(--ui-text-xs);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg-muted);
+  }
+
+  /* ---- state ------------------------------------------------------------- */
+  @media (hover: hover) {
+    :is(
+      [data-scope="checkbox"][data-part="control"],
+      [data-scope="radio-group"][data-part="item-control"]
+    ):where(:hover:not(:checked, :indeterminate:not([type="radio"]), :disabled)) {
+      background-color: var(--ui-check-bg-hover);
+    }
+  }
+  @media (hover: none) {
+    :is(
+      [data-scope="checkbox"][data-part="control"],
+      [data-scope="radio-group"][data-part="item-control"]
+    ):where(:active:not(:checked, :indeterminate:not([type="radio"]), :disabled)) {
+      background-color: var(--ui-check-bg-hover);
+    }
+  }
+
+  :is(
+    [data-scope="checkbox"][data-part="control"],
+    [data-scope="radio-group"][data-part="item-control"],
+    [data-scope="switch"][data-part="control"]
+  ) {
+    &:where([aria-invalid="true"], [data-scope="radio-group"][aria-invalid="true"] *) {
+      --_choice-ring: var(--ui-color-invalid);
+      border-color: var(--ui-color-invalid);
+    }
+    &:where(:focus-visible) {
+      outline: var(--ui-ring-width) solid var(--_choice-ring);
+      outline-offset: var(--ui-ring-offset);
+    }
+  }
+
+  /* 操作する要素と、その後ろに置いたラベルと補足文 */
+  :is([data-scope="checkbox"], [data-scope="radio-group"], [data-scope="switch"])[data-part]:where(
+      :disabled,
+      :disabled ~ *
+    ) {
+    cursor: not-allowed;
+    opacity: var(--ui-disabled-opacity);
+  }
+
+  @media (forced-colors: active) {
+    /* 背景色が置き換わって印が見えないので、ブラウザの標準の見た目に戻す。Switch は switch.css で描く */
+    :is(
+      [data-scope="checkbox"][data-part="control"],
+      [data-scope="radio-group"][data-part="item-control"]
+    ) {
+      appearance: auto;
+    }
+    :is(
+      [data-scope="checkbox"][data-part="control"],
+      [data-scope="radio-group"][data-part="item-control"]
+    )::before {
+      display: none;
+    }
+    :is(
+        [data-scope="checkbox"],
+        [data-scope="radio-group"],
+        [data-scope="switch"]
+      )[data-part]:where(:disabled, :disabled ~ *) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

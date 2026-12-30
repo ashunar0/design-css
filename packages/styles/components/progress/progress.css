@@ -1,0 +1,107 @@
+/* Progress — root / label / value-text / track（role="progressbar"） / range
+
+   data-state  root に付く。loading / complete / indeterminate（終わりがわからない処理）
+
+   label と value-text は棒の上に並べる。label がなければ、value-text は棒の右に置く（表の中など） */
+
+@layer ui.components {
+  [data-scope="progress"][data-part="root"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 3);
+    align-items: baseline;
+  }
+  [data-scope="progress"][data-part="label"] {
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+  }
+  [data-scope="progress"][data-part="value-text"] {
+    grid-column: 2;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    color: var(--ui-color-fg-muted);
+  }
+
+  [data-scope="progress"][data-part="track"] {
+    grid-column: 1 / -1;
+    height: calc(var(--ui-spacing) * 1.5);
+    overflow: hidden;
+    /* 棒の高さの半分より大きいので、両端が半円になる。角丸のないデザインでは四角 */
+    border-radius: var(--ui-radius-sm);
+    background-color: var(--ui-color-surface-sunken);
+  }
+  [data-scope="progress"][data-part="range"] {
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--ui-checked-bg);
+    transition: width var(--ui-duration-md) var(--ui-ease);
+  }
+
+  /* label がないときは 1 行にする。数字の幅を決めて、行ごとに棒の長さが変わらないようにする */
+  [data-scope="progress"][data-part="root"]:where(
+      :has(> [data-part="value-text"]):not(:has(> [data-part="label"]))
+    ) {
+    grid-template-columns: minmax(0, 1fr) calc(var(--ui-spacing) * 14);
+    align-items: center;
+  }
+  :where(
+      [data-scope="progress"][data-part="root"]:has(> [data-part="value-text"]):not(
+          :has(> [data-part="label"])
+        )
+    )
+    > [data-scope="progress"][data-part="track"] {
+    grid-area: 1 / 1;
+  }
+
+  /* ---- 終わりがわからない処理 -------------------------------------------- */
+  :where([data-scope="progress"][data-part="root"][data-state="indeterminate"])
+    [data-scope="progress"][data-part="range"] {
+    width: calc(100% * 0.4);
+    animation: ui-progress-slide calc(var(--ui-spinner-duration) * 1.2) var(--ui-ease) infinite;
+  }
+  @keyframes ui-progress-slide {
+    from {
+      transform: translateX(calc(100% * -1));
+    }
+    to {
+      transform: translateX(calc(100% * 2.5));
+    }
+  }
+
+  /* 横の動きをやめ、濃さだけをゆっくり変える。止めると、処理中だとわからなくなる */
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="progress"][data-part="range"] {
+      transition: none;
+    }
+    :where([data-scope="progress"][data-part="root"][data-state="indeterminate"])
+      [data-scope="progress"][data-part="range"] {
+      width: 100%;
+      animation: ui-progress-fade var(--ui-spinner-duration-reduced) var(--ui-ease) infinite
+        alternate;
+    }
+  }
+  @keyframes ui-progress-fade {
+    from {
+      /* check-css: allow 動きの途中の値で、デザインの値ではない */
+      opacity: 0.6;
+    }
+    to {
+      /* check-css: allow 同上 */
+      opacity: 0.2;
+    }
+  }
+
+  /* ハイコントラスト表示では背景色がなくなるので、棒の範囲を線で示し、進んだ分をシステムの色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="progress"][data-part="track"] {
+      outline: var(--ui-border-width) solid CanvasText;
+    }
+    [data-scope="progress"][data-part="range"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
+}

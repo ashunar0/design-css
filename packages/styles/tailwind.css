@@ -1,0 +1,88 @@
+/* 基盤の項目を Tailwind v4 のクラスで使えるようにする。クラスの名前は、項目の名前から --ui-color- などを除いたもの。
+   例: --ui-color-fg-muted は text-fg-muted、--ui-radius-md は rounded-md。
+   余白のクラス（p-4 など）は --ui-spacing の倍数になる。
+   文字の大きさのクラス（text-sm など）の行間は Tailwind の標準のまま。変える場合は leading-ui などを使う */
+
+@theme inline {
+  /* 色。--ui-color-* をすべて書く */
+  --color-bg: var(--ui-color-bg);
+  --color-surface: var(--ui-color-surface);
+  --color-surface-sunken: var(--ui-color-surface-sunken);
+  --color-hover: var(--ui-color-hover);
+  --color-fg: var(--ui-color-fg);
+  --color-fg-soft: var(--ui-color-fg-soft);
+  --color-fg-muted: var(--ui-color-fg-muted);
+  --color-fg-subtle: var(--ui-color-fg-subtle);
+  --color-border: var(--ui-color-border);
+  --color-border-strong: var(--ui-color-border-strong);
+  --color-accent-subtle: var(--ui-color-accent-subtle);
+  --color-accent-border: var(--ui-color-accent-border);
+  --color-accent-fg: var(--ui-color-accent-fg);
+  --color-accent-solid: var(--ui-color-accent-solid);
+  --color-accent-solid-fg: var(--ui-color-accent-solid-fg);
+  --color-success-subtle: var(--ui-color-success-subtle);
+  --color-success-border: var(--ui-color-success-border);
+  --color-success-fg: var(--ui-color-success-fg);
+  --color-success-solid: var(--ui-color-success-solid);
+  --color-success-solid-fg: var(--ui-color-success-solid-fg);
+  --color-danger-subtle: var(--ui-color-danger-subtle);
+  --color-danger-border: var(--ui-color-danger-border);
+  --color-danger-fg: var(--ui-color-danger-fg);
+  --color-danger-solid: var(--ui-color-danger-solid);
+  --color-danger-solid-fg: var(--ui-color-danger-solid-fg);
+  --color-warning-subtle: var(--ui-color-warning-subtle);
+  --color-warning-border: var(--ui-color-warning-border);
+  --color-warning-fg: var(--ui-color-warning-fg);
+  --color-warning-solid: var(--ui-color-warning-solid);
+  --color-warning-solid-fg: var(--ui-color-warning-solid-fg);
+  --color-info-subtle: var(--ui-color-info-subtle);
+  --color-info-border: var(--ui-color-info-border);
+  --color-info-fg: var(--ui-color-info-fg);
+  --color-info-solid: var(--ui-color-info-solid);
+  --color-info-solid-fg: var(--ui-color-info-solid-fg);
+  --color-ring: var(--ui-color-ring);
+  --color-surface-muted: var(--ui-color-surface-muted);
+  --color-surface-sunken-hover: var(--ui-color-surface-sunken-hover);
+  --color-active: var(--ui-color-active);
+  --color-border-muted: var(--ui-color-border-muted);
+  --color-invalid: var(--ui-color-invalid);
+  --color-overlay: var(--ui-color-overlay);
+  --color-selected: var(--ui-color-selected);
+  --color-selected-hover: var(--ui-color-selected-hover);
+  --color-accent-text: var(--ui-color-accent-text);
+  --color-success-text: var(--ui-color-success-text);
+  --color-danger-text: var(--ui-color-danger-text);
+  --color-warning-text: var(--ui-color-warning-text);
+  --color-info-text: var(--ui-color-info-text);
+  --color-link: var(--ui-color-link);
+  --color-link-hover: var(--ui-color-link-hover);
+  --color-accent-solid-hover: var(--ui-color-accent-solid-hover);
+  --color-success-solid-hover: var(--ui-color-success-solid-hover);
+  --color-danger-solid-hover: var(--ui-color-danger-solid-hover);
+  --color-warning-solid-hover: var(--ui-color-warning-solid-hover);
+  --color-info-solid-hover: var(--ui-color-info-solid-hover);
+
+  /* 文字 */
+  --font-sans: var(--ui-font-sans);
+  --font-mono: var(--ui-font-mono);
+  --text-xs: var(--ui-text-xs);
+  --text-sm: var(--ui-text-sm);
+  --text-base: var(--ui-text-base);
+  --text-lg: var(--ui-text-lg);
+  --text-xl: var(--ui-text-xl);
+  --text-2xl: var(--ui-text-2xl);
+  --leading-ui: var(--ui-leading-ui);
+  --leading-heading: var(--ui-leading-heading);
+  --leading-body: var(--ui-leading-body);
+  --font-weight-normal: var(--ui-font-normal);
+  --font-weight-medium: var(--ui-font-medium);
+  --font-weight-semibold: var(--ui-font-semibold);
+
+  /* 形 */
+  --spacing: var(--ui-spacing);
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+  --shadow-raised: var(--ui-shadow-raised);
+  --shadow-floating: var(--ui-shadow-floating);
+}

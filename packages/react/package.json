@@ -1,0 +1,66 @@
+{
+  "name": "@design-css/react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "design.css を 1 枚書くと、デザインが反映される React のコンポーネント",
+  "keywords": [
+    "accessibility",
+    "components",
+    "css-variables",
+    "design-system",
+    "design-tokens",
+    "react",
+    "ui"
+  ],
+  "homepage": "https://github.com/ashunar0/design-css/tree/main/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/ashunar0/design-css/issues"
+  },
+  "license": "MIT",
+  "author": "ashunar0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashunar0/design-css.git",
+    "directory": "packages/react"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./functions": "./src/functions/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./functions": {
+        "types": "./dist/functions/index.d.ts",
+        "default": "./dist/functions/index.js"
+      }
+    },
+    "access": "public"
+  },
+  "dependencies": {
+    "@design-css/core": "workspace:*",
+    "@internationalized/date": "^3.12.4",
+    "@zag-js/collection": "1.49.2",
+    "@zag-js/combobox": "1.49.2",
+    "@zag-js/core": "1.49.2",
+    "@zag-js/date-picker": "1.49.2",
+    "@zag-js/menu": "1.49.2",
+    "@zag-js/react": "1.49.2",
+    "@zag-js/select": "1.49.2",
+    "@zag-js/toast": "1.49.2",
+    "@zag-js/types": "1.49.2"
+  },
+  "peerDependencies": {
+    "@design-css/styles": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

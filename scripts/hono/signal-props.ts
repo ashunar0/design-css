@@ -1,0 +1,31 @@
+// signal をそのまま渡せる属性の型の確認。動かさず、pnpm typecheck で調べる。
+// 見本（parts/*.jsx）では、型の間違いが見つからない
+import { computed, signal } from "hono/jsx/signal";
+import type { ComponentProps } from "../../packages/hono/src/jsx";
+import type { Button, Dialog, Field, Input, Link, NumberInput, Textarea } from "@design-css/hono";
+
+const text = signal("");
+const on = signal(false);
+const maybeText = computed(() => text.value || undefined);
+
+export const accepted = [
+  { value: text, disabled: on, placeholder: maybeText } satisfies ComponentProps<typeof Input>,
+  { value: text, readonly: on } satisfies ComponentProps<typeof Textarea>,
+  { value: text, required: on } satisfies ComponentProps<typeof Field.Input>,
+  { value: text } satisfies ComponentProps<typeof Field.Textarea>,
+  { value: text, disabled: on } satisfies ComponentProps<typeof NumberInput>,
+  { loading: on, disabled: on, title: maybeText, class: text } satisfies ComponentProps<
+    typeof Button
+  >,
+  { href: text, class: maybeText } satisfies ComponentProps<typeof Link>,
+  { class: text } satisfies ComponentProps<typeof Dialog.Content>,
+];
+
+export const rejected = [
+  // @ts-expect-error 部品が中で値を読む
+  { id: text } satisfies ComponentProps<typeof Input>,
+  // @ts-expect-error イベントは関数で渡す
+  { onClick: signal(() => {}) } satisfies ComponentProps<typeof Button>,
+  // @ts-expect-error 値の型が違う
+  { disabled: text } satisfies ComponentProps<typeof Button>,
+];

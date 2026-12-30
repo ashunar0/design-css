@@ -1,0 +1,28 @@
+/* Icon — <svg data-scope="icon" data-part="root">
+
+   data-size  xs / sm / md / lg / xl。指定がなければ、置かれた部品が決めた大きさ（--_icon-size）、
+              それもなければ周りの文字の大きさ（1em） */
+
+@layer ui.components {
+  [data-scope="icon"][data-part="root"] {
+    flex-shrink: 0;
+    width: var(--_icon-size, 1em);
+    height: var(--_icon-size, 1em);
+  }
+
+  [data-scope="icon"][data-part="root"]:where([data-size="xs"]) {
+    --_icon-size: var(--ui-icon-size-xs);
+  }
+  [data-scope="icon"][data-part="root"]:where([data-size="sm"]) {
+    --_icon-size: var(--ui-icon-size-sm);
+  }
+  [data-scope="icon"][data-part="root"]:where([data-size="md"]) {
+    --_icon-size: var(--ui-icon-size-md);
+  }
+  [data-scope="icon"][data-part="root"]:where([data-size="lg"]) {
+    --_icon-size: var(--ui-icon-size-lg);
+  }
+  [data-scope="icon"][data-part="root"]:where([data-size="xl"]) {
+    --_icon-size: var(--ui-icon-size-xl);
+  }
+}

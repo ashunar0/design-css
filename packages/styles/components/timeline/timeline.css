@@ -1,0 +1,113 @@
+/* Timeline — root（<ol>） / item（<li>） / indicator / body
+
+   data-state  waiting（標準） / done / current / rejected。item に付く
+   色だけに頼らず、丸の中でも見分ける: done はチェック、current は点、rejected は ×、waiting は空。
+   次の段階までの線は item の ::after に描く */
+
+@layer ui.components {
+  [data-scope="timeline"][data-part="root"] {
+    margin: 0;
+    padding: 0;
+    /* none にすると、Safari がリストとして読み上げなくなる */
+    list-style-type: "";
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg);
+  }
+  [data-scope="timeline"][data-part="item"] {
+    --_timeline-size: calc(var(--ui-spacing) * 5);
+    /* 丸を 1 行目の文字の中央にそろえるための、上の余白 */
+    --_timeline-offset: calc(
+      (var(--ui-text-sm) * var(--ui-leading-ui) - var(--_timeline-size)) / 2
+    );
+    --_timeline-border: var(--ui-color-border-strong);
+    --_timeline-bg: transparent;
+    --_timeline-fg: var(--ui-checked-border);
+    --_timeline-line: var(--ui-color-border-strong);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_timeline-size) minmax(0, 1fr);
+    column-gap: calc(var(--ui-spacing) * 3);
+  }
+  [data-scope="timeline"][data-part="item"]:where(:not(:last-child)) {
+    padding-bottom: calc(var(--ui-spacing) * 4);
+  }
+  [data-scope="timeline"][data-part="body"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- state ------------------------------------------------------------- */
+  [data-scope="timeline"][data-part="item"]:where([data-state="done"]) {
+    --_timeline-border: var(--ui-checked-border);
+    --_timeline-bg: var(--ui-checked-bg);
+    --_timeline-fg: var(--ui-checked-fg);
+    --_timeline-line: var(--ui-checked-border);
+  }
+  [data-scope="timeline"][data-part="item"]:where([data-state="current"]) {
+    --_timeline-border: var(--ui-checked-border);
+  }
+  [data-scope="timeline"][data-part="item"]:where([data-state="rejected"]) {
+    /* 塗りの色は、暗い面の上で見えにくいことがある */
+    --_timeline-border: var(--ui-color-invalid);
+    --_timeline-bg: var(--ui-color-danger-solid);
+    --_timeline-fg: var(--ui-color-danger-solid-fg);
+  }
+
+  /* ---- 線 ---------------------------------------------------------------- */
+  [data-scope="timeline"][data-part="item"]:where(:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--_timeline-offset) + var(--_timeline-size));
+    bottom: calc(var(--_timeline-offset) * -1);
+    inset-inline-start: calc((var(--_timeline-size) - var(--ui-border-width)) / 2);
+    width: var(--ui-border-width);
+    background-color: var(--_timeline-line);
+  }
+
+  /* ---- 丸 ----------------------------------------------------------------
+     角丸のないデザインでも丸くする。Lucide の Check / X と同じ形 */
+  [data-scope="timeline"][data-part="indicator"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--_timeline-size);
+    height: var(--_timeline-size);
+    margin-top: var(--_timeline-offset);
+    border: var(--ui-border-width) solid var(--_timeline-border);
+    border-radius: 100%;
+    background-color: var(--_timeline-bg);
+  }
+  :where([data-scope="timeline"][data-part="item"]:not([data-state="waiting"]))
+    > [data-scope="timeline"][data-part="indicator"]::before {
+    content: "";
+    width: var(--ui-icon-size-xs);
+    height: var(--ui-icon-size-xs);
+    background-color: var(--_timeline-fg);
+    mask: var(--_timeline-glyph) center / contain no-repeat;
+  }
+  [data-scope="timeline"][data-part="item"]:where([data-state="done"]) {
+    --_timeline-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+  [data-scope="timeline"][data-part="item"]:where([data-state="current"]) {
+    --_timeline-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3C/svg%3E");
+  }
+  [data-scope="timeline"][data-part="item"]:where([data-state="rejected"]) {
+    --_timeline-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  }
+
+  /* ハイコントラスト表示では背景色が置き換わるので、線と印の色を自分で指定する */
+  @media (forced-colors: active) {
+    [data-scope="timeline"][data-part="item"]::after,
+    [data-scope="timeline"][data-part="indicator"]::before {
+      forced-color-adjust: none;
+    }
+    [data-scope="timeline"][data-part="item"]:where(:not(:last-child))::after,
+    :where([data-scope="timeline"][data-part="item"]:not([data-state="waiting"]))
+      > [data-scope="timeline"][data-part="indicator"]::before {
+      background-color: CanvasText;
+    }
+  }
+}

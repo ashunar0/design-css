@@ -1,0 +1,34 @@
+/* Totality Festival の Button。
+   - 文字を label-md（Space Grotesk、字間 0.1em）にする
+   - outline を button-secondary に合わせ、文字をシアンにする
+   - ホバーで、solid は金色、outline はシアンに光らせる */
+
+@layer ui.design {
+  [data-scope="button"][data-part="root"] {
+    font-family: "Space Grotesk", var(--ui-font-sans);
+    letter-spacing: 0.1em;
+    /* 光の変化にも動きを付ける。色の指定は基盤と同じ */
+    transition-property: color, background-color, border-color, text-decoration-color, box-shadow;
+  }
+
+  /* 処理中は、基盤が文字を透明にしてアイコンを重ねるので、文字の色を変えない */
+  [data-scope="button"][data-part="root"][data-emphasis="outline"]:not(
+      [data-tone],
+      [data-loading]
+    ) {
+    color: #bdf4ff; /* secondary */
+  }
+
+  /* タッチ端末では、タップしたあとにホバーが残るので、付けない */
+  @media (hover: hover) {
+    [data-scope="button"][data-part="root"][data-emphasis="solid"]:is(
+        [data-tone="accent"],
+        :not([data-tone])
+      ):hover {
+      box-shadow: 0 0 28px rgb(255 215 0 / 0.45); /* primary-container */
+    }
+    [data-scope="button"][data-part="root"][data-emphasis="outline"]:not([data-tone]):hover {
+      box-shadow: 0 0 24px rgb(0 227 253 / 0.35); /* secondary-container */
+    }
+  }
+}

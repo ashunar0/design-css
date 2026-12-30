@@ -1,0 +1,54 @@
+/* 基盤の CSS の入口。デザインの CSS（design.css）は、これとは別に、レイヤーの外で読み込む。
+
+   レイヤーの順番はここだけで宣言する。
+   - ui は、Tailwind の preflight（base）より強く、utilities より弱い
+   - ui の中は、標準値 → 部品の土台 → 複数の部品で共有する CSS → 部品の CSS → デザインが足す部品ごとの CSS の順に強くなる
+   - ui.design は、基盤では使わない。デザインごとに部品の見た目を変える CSS を、使う側が @layer ui.design { … } に書く
+   Tailwind と使う場合は、tailwindcss より先に読み込む。後に読み込むと、ui が utilities より強くなる。
+   properties は、Tailwind v4 が --tw-* の初期値を入れるレイヤー */
+@layer properties, theme, base, ui, components, utilities;
+@layer ui.defaults, ui.base, ui.shared, ui.components, ui.design;
+
+@import "./defaults.css";
+@import "./components/part.css";
+@import "./components/visually-hidden/visually-hidden.css";
+@import "./components/icon/icon.css";
+@import "./components/spinner/spinner.css";
+@import "./components/button/button.css";
+@import "./components/actions/actions.css";
+@import "./components/link/link.css";
+@import "./components/avatar/avatar.css";
+@import "./components/card/card.css";
+@import "./components/app-shell/app-shell.css";
+@import "./components/sidebar/sidebar.css";
+@import "./components/choice.css";
+@import "./components/checkbox/checkbox.css";
+@import "./components/radio-group/radio-group.css";
+@import "./components/switch/switch.css";
+@import "./components/dialog/dialog.css";
+@import "./components/input/input.css";
+@import "./components/number-input/number-input.css";
+@import "./components/password-input/password-input.css";
+@import "./components/textarea/textarea.css";
+@import "./components/field/field.css";
+@import "./components/file-upload/file-upload.css";
+@import "./components/options.css";
+@import "./components/select/select.css";
+@import "./components/combobox/combobox.css";
+@import "./components/date-picker/date-picker.css";
+@import "./components/menu/menu.css";
+@import "./components/tabs/tabs.css";
+@import "./components/alert/alert.css";
+@import "./components/badge/badge.css";
+@import "./components/tag/tag.css";
+@import "./components/pagination/pagination.css";
+@import "./components/progress/progress.css";
+@import "./components/steps/steps.css";
+@import "./components/breadcrumbs/breadcrumbs.css";
+@import "./components/description-list/description-list.css";
+@import "./components/timeline/timeline.css";
+@import "./components/table/table.css";
+@import "./components/popup/popup.css";
+@import "./components/popover/popover.css";
+@import "./components/tooltip/tooltip.css";
+@import "./components/toast/toast.css";

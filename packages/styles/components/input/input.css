@@ -1,0 +1,195 @@
+/* Input — root（<input>） / control（アイコンがあるときだけ、root を囲む） / icon（枠の内側の左）
+
+   Textarea、Select の trigger、Combobox の input（Tag を並べたときは control）、DatePicker・NumberInput・PasswordInput の control、Field の中の入力欄も同じ見た目なので、ここで一緒に当てる
+
+   data-size     md（標準） / xs / sm / lg。control には、root と同じ値を付ける
+
+   状態は標準の疑似クラスと属性で見る
+     :disabled / [readonly] / :focus-visible / [aria-invalid="true"]
+     Select の trigger は button で readonly を持てないので、Zag.js が付ける data-readonly を見る。
+     枠を付けた control では、Zag.js が付ける data-invalid・data-disabled と、中の input の状態を見る */
+
+@layer ui.shared {
+  :is(
+    [data-scope="input"][data-part="root"],
+    [data-scope="textarea"][data-part="root"],
+    [data-scope="select"][data-part="trigger"],
+    [data-scope="combobox"][data-part="input"],
+    [data-scope="combobox"][data-part="control"]:where(:has(> [data-scope="tag"])),
+    [data-scope="date-picker"][data-part="control"],
+    [data-scope="number-input"][data-part="control"],
+    [data-scope="password-input"][data-part="control"],
+    [data-scope="field"][data-part="input"],
+    [data-scope="field"][data-part="textarea"]
+  ) {
+    --_input-height: var(--ui-control-height-md);
+    --_input-padding-x: var(--ui-input-padding-x-md);
+    --_input-font-size: var(--ui-text-sm);
+    --_input-ring: var(--ui-color-ring);
+    --_input-ring-width: var(--ui-input-ring-width);
+
+    /* ブラウザの標準の見た目を消す。iOS は、角丸や内側の影を付ける */
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--_input-height);
+    margin: 0;
+    padding: 0 var(--_input-padding-x);
+    font-size: var(--_input-font-size);
+    line-height: var(--ui-leading-ui);
+    border: var(--ui-border-width) solid var(--ui-input-border);
+    border-radius: var(--ui-input-radius);
+    background-color: var(--ui-input-bg);
+    color: var(--ui-color-fg);
+    transition-property: background-color, border-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+
+    &::placeholder {
+      color: var(--ui-placeholder);
+      opacity: 1;
+    }
+
+    /* ---- size ------------------------------------------------------------ */
+    &:where([data-size="xs"]) {
+      --_input-height: var(--ui-control-height-xs);
+      --_input-padding-x: var(--ui-input-padding-x-xs);
+      --_input-font-size: var(--ui-text-xs);
+    }
+    &:where([data-size="sm"]) {
+      --_input-height: var(--ui-control-height-sm);
+      --_input-padding-x: var(--ui-input-padding-x-sm);
+    }
+    &:where([data-size="lg"]) {
+      --_input-height: var(--ui-control-height-lg);
+      --_input-padding-x: var(--ui-input-padding-x-lg);
+      --_input-font-size: var(--ui-text-base);
+    }
+
+    /* ---- state ----------------------------------------------------------- */
+    /* 値は読めるので文字は薄くせず、枠だけ点線にする。フォーカスでき、送信もされる */
+    &:where(
+      :is([readonly], [data-readonly]):not(:disabled),
+      [data-part="control"]:has(> [data-part="input"][readonly]:not(:disabled))
+    ) {
+      border-style: dashed;
+    }
+    &:where([aria-invalid="true"], [data-part="control"][data-invalid]) {
+      --_input-ring: var(--ui-color-invalid);
+      /* 輪と枠が同じ色になるので、輪が枠の外に、枠線 1 本分より多く出る太さにする。
+         枠に重ねるデザイン（輪の距離がマイナス）では、重なった分だけ見えなくなるため */
+      --_input-ring-width: max(
+        var(--ui-input-ring-width),
+        calc(var(--ui-border-width) - var(--ui-input-ring-offset))
+      );
+      border-color: var(--ui-color-invalid);
+    }
+    &:where(:focus-visible, [data-part="control"]:has(> [data-part="input"]:focus-visible)) {
+      outline: var(--_input-ring-width) solid var(--_input-ring);
+      outline-offset: var(--ui-input-ring-offset);
+    }
+    /* Safari は、無効な入力欄の文字を -webkit-text-fill-color で薄くする */
+    &:where(:disabled, [data-part="control"][data-disabled]) {
+      background-color: var(--ui-input-disabled-bg);
+      color: var(--ui-input-disabled-fg);
+      -webkit-text-fill-color: currentColor;
+      cursor: not-allowed;
+      opacity: var(--ui-input-disabled-opacity);
+    }
+    &:where(:disabled)::placeholder {
+      color: inherit;
+    }
+  }
+
+  /* iPhone の Safari は、文字が 16px 未満の入力欄にフォーカスすると、画面を拡大したまま戻さない。
+     Select は拡大されないが、同じフォームに並んだときに文字の大きさがそろうように、一緒に変える */
+  @media (pointer: coarse) {
+    :is(
+      [data-scope="input"][data-part="root"],
+      [data-scope="textarea"][data-part="root"],
+      [data-scope="select"][data-part="trigger"],
+      [data-scope="combobox"][data-part="input"],
+      [data-scope="date-picker"][data-part="control"],
+      [data-scope="number-input"][data-part="control"],
+      [data-scope="password-input"][data-part="control"],
+      [data-scope="field"][data-part="input"],
+      [data-scope="field"][data-part="textarea"]
+    ) {
+      /* check-css: allow Safari が拡大するかどうかの境目。デザインの値ではない */
+      font-size: max(var(--_input-font-size), 16px);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :is(
+      [data-scope="input"][data-part="root"],
+      [data-scope="textarea"][data-part="root"],
+      [data-scope="select"][data-part="trigger"],
+      [data-scope="combobox"][data-part="input"],
+      [data-scope="combobox"][data-part="control"]:where(:has(> [data-scope="tag"])),
+      [data-scope="date-picker"][data-part="control"],
+      [data-scope="number-input"][data-part="control"],
+      [data-scope="password-input"][data-part="control"],
+      [data-scope="field"][data-part="input"],
+      [data-scope="field"][data-part="textarea"]
+    ) {
+      /* エラーを枠の色で示せないので、太くする */
+      &:where([aria-invalid="true"], [data-part="control"][data-invalid]) {
+        border-width: calc(var(--ui-border-width) * 2);
+      }
+      &:where(:disabled, [data-part="control"][data-disabled]) {
+        border-color: GrayText;
+        color: GrayText;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@layer ui.components {
+  /* ---- 枠の内側のアイコン ------------------------------------------------ */
+  [data-scope="input"][data-part="control"] {
+    /* 入力欄の左右の余白と同じ。中の入力欄は data-size で同じ値になる */
+    --_input-icon-inset: var(--ui-input-padding-x-md);
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-md);
+
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  [data-scope="input"][data-part="control"]:where([data-size="xs"]) {
+    --_input-icon-inset: var(--ui-input-padding-x-xs);
+  }
+  [data-scope="input"][data-part="control"]:where([data-size="sm"]) {
+    --_input-icon-inset: var(--ui-input-padding-x-sm);
+  }
+  [data-scope="input"][data-part="control"]:where([data-size="lg"]) {
+    --_input-icon-inset: var(--ui-input-padding-x-lg);
+  }
+  [data-scope="input"][data-part="control"]
+    > :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"]) {
+    padding-inline-start: calc(
+      var(--_input-icon-inset) + var(--_icon-size) + var(--ui-spacing) * 2
+    );
+  }
+  [data-scope="input"][data-part="icon"] {
+    position: absolute;
+    inset-block: 0;
+    /* 入力欄の余白は枠線の内側から始まるので、枠線の分も空ける */
+    inset-inline-start: calc(var(--_input-icon-inset) + var(--ui-border-width));
+    display: flex;
+    align-items: center;
+    color: var(--ui-color-fg-muted);
+    pointer-events: none;
+  }
+  /* Icon で包んでいない svg も同じ大きさにする */
+  [data-scope="input"][data-part="icon"] > :where(svg) {
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+  }
+  [data-scope="input"][data-part="icon"]:where(:has(+ :disabled)) {
+    opacity: var(--ui-disabled-opacity);
+  }
+}

@@ -1,0 +1,112 @@
+/* Badge — <span data-scope="badge" data-part="root">
+
+   data-tone      neutral（標準） / accent / success / danger / warning / info
+   data-emphasis  subtle / solid / outline。部品は常に付ける。指定がなければ subtle
+   data-size      md（標準） / sm / lg
+
+   tone が決める色を --_badge-* に入れ、emphasis がどの色で塗るかを決める */
+
+@layer ui.components {
+  [data-scope="badge"][data-part="root"] {
+    /* tone が決める色 */
+    --_badge-solid-bg: var(--ui-color-fg);
+    --_badge-solid-fg: var(--ui-color-bg);
+    --_badge-subtle-bg: var(--ui-color-surface-sunken);
+    --_badge-subtle-fg: var(--ui-color-fg-soft);
+    --_badge-text: var(--ui-color-fg-soft);
+    --_badge-tone-border: var(--ui-color-border);
+
+    /* emphasis が決める塗り */
+    --_badge-bg: var(--_badge-subtle-bg);
+    --_badge-fg: var(--_badge-subtle-fg);
+    --_badge-border: transparent;
+
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: 1em;
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-spacing);
+    padding: calc(var(--ui-spacing) * 0.5) calc(var(--ui-spacing) * 1.5);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--_badge-bg);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    white-space: nowrap;
+    color: var(--_badge-fg);
+    /* 枠は内側に描く。種類が違っても、同じ大きさになる */
+    outline: var(--ui-border-width) solid var(--_badge-border);
+    outline-offset: calc(var(--ui-border-width) * -1);
+  }
+
+  /* ---- tone -------------------------------------------------------------- */
+  [data-scope="badge"][data-part="root"]:where([data-tone="accent"]) {
+    --_badge-solid-bg: var(--ui-color-accent-solid);
+    --_badge-solid-fg: var(--ui-color-accent-solid-fg);
+    --_badge-subtle-bg: var(--ui-color-accent-subtle);
+    --_badge-subtle-fg: var(--ui-color-accent-fg);
+    --_badge-text: var(--ui-color-accent-text);
+    --_badge-tone-border: var(--ui-color-accent-border);
+  }
+  [data-scope="badge"][data-part="root"]:where([data-tone="success"]) {
+    --_badge-solid-bg: var(--ui-color-success-solid);
+    --_badge-solid-fg: var(--ui-color-success-solid-fg);
+    --_badge-subtle-bg: var(--ui-color-success-subtle);
+    --_badge-subtle-fg: var(--ui-color-success-fg);
+    --_badge-text: var(--ui-color-success-text);
+    --_badge-tone-border: var(--ui-color-success-border);
+  }
+  [data-scope="badge"][data-part="root"]:where([data-tone="danger"]) {
+    --_badge-solid-bg: var(--ui-color-danger-solid);
+    --_badge-solid-fg: var(--ui-color-danger-solid-fg);
+    --_badge-subtle-bg: var(--ui-color-danger-subtle);
+    --_badge-subtle-fg: var(--ui-color-danger-fg);
+    --_badge-text: var(--ui-color-danger-text);
+    --_badge-tone-border: var(--ui-color-danger-border);
+  }
+  [data-scope="badge"][data-part="root"]:where([data-tone="warning"]) {
+    --_badge-solid-bg: var(--ui-color-warning-solid);
+    --_badge-solid-fg: var(--ui-color-warning-solid-fg);
+    --_badge-subtle-bg: var(--ui-color-warning-subtle);
+    --_badge-subtle-fg: var(--ui-color-warning-fg);
+    --_badge-text: var(--ui-color-warning-text);
+    --_badge-tone-border: var(--ui-color-warning-border);
+  }
+  [data-scope="badge"][data-part="root"]:where([data-tone="info"]) {
+    --_badge-solid-bg: var(--ui-color-info-solid);
+    --_badge-solid-fg: var(--ui-color-info-solid-fg);
+    --_badge-subtle-bg: var(--ui-color-info-subtle);
+    --_badge-subtle-fg: var(--ui-color-info-fg);
+    --_badge-text: var(--ui-color-info-text);
+    --_badge-tone-border: var(--ui-color-info-border);
+  }
+
+  /* ---- emphasis ---------------------------------------------------------- */
+  [data-scope="badge"][data-part="root"]:where([data-emphasis="solid"]) {
+    --_badge-bg: var(--_badge-solid-bg);
+    --_badge-fg: var(--_badge-solid-fg);
+  }
+  [data-scope="badge"][data-part="root"]:where([data-emphasis="outline"]) {
+    --_badge-bg: transparent;
+    --_badge-fg: var(--_badge-text);
+    --_badge-border: var(--_badge-tone-border);
+  }
+
+  /* ---- size -------------------------------------------------------------- */
+  [data-scope="badge"][data-part="root"]:where([data-size="sm"]) {
+    padding-block: 0;
+    font-size: var(--ui-text-xs);
+  }
+  [data-scope="badge"][data-part="root"]:where([data-size="lg"]) {
+    padding: var(--ui-spacing) calc(var(--ui-spacing) * 2);
+    font-size: var(--ui-text-base);
+  }
+
+  /* 背景色がなくなるので、枠で形を示す */
+  @media (forced-colors: active) {
+    [data-scope="badge"][data-part="root"] {
+      outline-color: CanvasText;
+    }
+  }
+}

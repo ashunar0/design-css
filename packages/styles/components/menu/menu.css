@@ -1,0 +1,69 @@
+/* Menu — trigger / positioner / content / item / trigger-item / item-text / item-indicator /
+          item-group / item-group-label / separator
+
+   候補の一覧の見た目は options.css が当てる
+     item  data-type = checkbox / radio（普通の項目にはない） / data-tone="danger"（削除など） */
+
+@layer ui.components {
+  [data-scope="menu"][data-part="content"] {
+    min-width: calc(var(--ui-spacing) * 40);
+  }
+
+  /* 削除など、危険な操作。文字だけを赤くする */
+  [data-scope="menu"][data-part="item"]:where([data-tone="danger"]) {
+    color: var(--ui-color-danger-text);
+  }
+  [data-scope="menu"][data-part="item"]:where([data-tone="danger"][data-highlighted]) {
+    color: var(--ui-color-danger-fg);
+  }
+
+  /* ---- チェックボックスとラジオの項目 ------------------------------------ */
+  /* 印がないときも文字の位置を変えないよう、左に場所を空けておく */
+  [data-scope="menu"][data-part="item"]:where([data-type]) {
+    padding-inline-start: calc(var(--_item-padding-x) + var(--_icon-size) + var(--ui-spacing) * 2);
+  }
+  [data-scope="menu"][data-part="item-indicator"] {
+    position: absolute;
+    inset-inline-start: var(--_item-padding-x);
+  }
+  [data-scope="menu"][data-part="item"]:where([data-type="radio"])
+    > [data-scope="menu"][data-part="item-indicator"]:where(:empty)::before {
+    width: calc(var(--ui-spacing) * 2);
+    height: calc(var(--ui-spacing) * 2);
+    border-radius: 100%;
+    mask: none;
+  }
+
+  /* ---- 入れ子のメニューを開く項目 ---------------------------------------- */
+  /* Lucide の ChevronRight と同じ形 */
+  [data-scope="menu"][data-part="trigger-item"]::after {
+    content: "";
+    flex-shrink: 0;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+    margin-inline-start: auto;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  [data-scope="menu"][data-part="trigger-item"]:where(:dir(rtl))::after {
+    rotate: 180deg;
+  }
+
+  [data-scope="menu"][data-part="separator"] {
+    height: 0;
+    /* 面の左右の端まで引く */
+    margin: var(--ui-spacing) calc(var(--ui-spacing) * -1);
+    border: 0;
+    border-top: var(--ui-border-width) solid var(--ui-color-border-muted);
+  }
+
+  @media (forced-colors: active) {
+    [data-scope="menu"][data-part="item"]:where([data-tone="danger"][data-highlighted]) {
+      color: HighlightText;
+    }
+    [data-scope="menu"][data-part="trigger-item"]::after {
+      forced-color-adjust: none;
+    }
+  }
+}

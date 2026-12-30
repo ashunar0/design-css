@@ -1,0 +1,15 @@
+@import "@design-css/styles/styles.css";
+@import "tailwindcss";
+/* デザインが 1 つのプロダクトでは、ここで design.css と、部品ごとの CSS を読み込む（書き方は README.md）。
+   このアプリは 2 つを切り替えるので、design.ts で読み込む */
+@import "@design-css/styles/page.css";
+@import "@design-css/styles/tailwind.css";
+
+/* 書体のファイル。design.css に書くのは書体の名前だけなので、アプリで読み込む */
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-600.css";

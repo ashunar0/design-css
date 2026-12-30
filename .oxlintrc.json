@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "import"],
+  "categories": { "correctness": "error" },
+  // 生成したファイルは、元の React 版を調べれば足りる
+  "ignorePatterns": ["packages/hono/src/generated/**", "**/dist/**"],
+  "rules": {
+    // role の代わりに勧める要素では、部品を作れない。<progress> は中に要素を置けず、
+    // <fieldset> と <output> は、ブラウザの標準の見た目や、フォームの部品としての役割が付く
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // Safari は、印を消した一覧を、role="list" がないと一覧として読み上げない
+    "jsx-a11y/no-redundant-roles": ["error", { "ul": ["list"], "ol": ["list"] }],
+    // <label> で囲める、入力欄の部品
+    "jsx-a11y/label-has-associated-control": [
+      "error",
+      {
+        "controlComponents": [
+          "Input",
+          "Textarea",
+          "PasswordInput",
+          "NumberInput",
+          "Select",
+          "Combobox"
+        ]
+      }
+    ],
+    // 使わない props を除くときは、_ に受け取る
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }]
+  },
+  "overrides": [
+    {
+      // Hono の signal は、value に代入して変える。この規則は、React の state の代入だけを想定している
+      "files": [
+        "packages/hono/src/**",
+        "packages/zag-hono-jsx/**",
+        "demo/hono/**",
+        "scripts/hono/**",
+        "scripts/functions/hono.tsx",
+        "examples/design-css-hono/**"
+      ],
+      "rules": { "react/immutability": "off" }
+    },
+    {
+      // 型の確認だけに使う。要素を配列に並べているが、描画しない
+      "files": ["demo/short-form-types.tsx", "scripts/hono/types.tsx"],
+      "rules": { "react/jsx-key": "off" }
+    }
+  ]
+}

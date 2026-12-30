@@ -1,0 +1,47 @@
+/* Popover — content（<dialog popover>） / title / description / trigger / anchor / close-trigger
+
+   表示する位置、開閉、文字の指定の初期化は popup.css。
+   開閉は content の :popover-open と trigger の aria-expanded で見る */
+
+@layer ui.components {
+  [data-scope="popover"][data-part="content"] {
+    --_popup-width: var(--ui-popover-width);
+
+    /* 標準の anchors-visible だと、基準がスクロールなどで隠れたときに、フォーカスが中にあっても見えなくなる */
+    position-visibility: always;
+    padding: calc(var(--ui-spacing) * 4);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+    box-shadow: var(--ui-shadow-floating);
+    font-size: var(--ui-text-body);
+    font-weight: var(--ui-font-normal);
+    line-height: var(--ui-leading-body);
+    color: var(--ui-color-fg);
+  }
+  /* 中で候補の一覧などを開いている間は、透明な面を画面全体に敷き、外側のクリックを Popover の中のクリックにする。
+     敷かないと、ブラウザが一覧と一緒に Popover も閉じる。一覧は最前面にあり、中の欄は面より手前なので、どちらも操作できる。
+     数えるものは top-layer/passive.ts と同じ印で決める。中の Popover（auto）は、ブラウザが順に閉じるので数えない */
+  [data-scope="popover"][data-part="content"]:where(
+      :has(:popover-open[popover="manual"]:not([data-top-layer="passive"]))
+    )::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+
+  [data-scope="popover"][data-part="title"] {
+    margin: 0;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-semibold);
+    color: var(--ui-color-fg);
+  }
+  [data-scope="popover"][data-part="description"] {
+    margin: var(--ui-spacing) 0 0;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg-muted);
+  }
+}

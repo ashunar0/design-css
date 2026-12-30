@@ -1,0 +1,61 @@
+{
+  "name": "zag-hono-jsx",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Zag.js を Hono JSX で使うためのアダプター",
+  "keywords": [
+    "adapter",
+    "hono",
+    "jsx",
+    "ui",
+    "zag-js"
+  ],
+  "homepage": "https://github.com/ashunar0/design-css/tree/main/packages/zag-hono-jsx#readme",
+  "bugs": {
+    "url": "https://github.com/ashunar0/design-css/issues"
+  },
+  "license": "MIT",
+  "author": "ashunar0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashunar0/design-css.git",
+    "directory": "packages/zag-hono-jsx"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./signal": "./src/signal.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./signal": {
+        "types": "./dist/signal.d.ts",
+        "default": "./dist/signal.js"
+      }
+    },
+    "access": "public"
+  },
+  "dependencies": {
+    "@zag-js/core": "1.49.2",
+    "@zag-js/types": "1.49.2",
+    "@zag-js/utils": "1.49.2",
+    "@zag-js/vanilla": "1.49.2"
+  },
+  "devDependencies": {
+    "@zag-js/select": "1.49.2",
+    "hono": "^5.0.6",
+    "playwright": "1.64.0",
+    "vite": "^8.4.6"
+  },
+  "peerDependencies": {
+    "hono": "^5.0.6"
+  }
+}

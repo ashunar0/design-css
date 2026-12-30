@@ -1,0 +1,105 @@
+// マウスを乗せるか、キーボードでフォーカスすると表示する動き（Tooltip）。React には依存しない。
+// 「開いているか」の値は持たず、setOpen で頼む。要素の開閉は popup-behavior.ts が行う
+import { isComposing } from "../functions/is-composing";
+import type { PopupConfig } from "./popup-behavior";
+
+export type HoverConfig = Pick<PopupConfig, "setOpen"> & {
+  open: boolean;
+  /** 表示するまでの時間（ミリ秒） */
+  openDelay: number;
+  /** 離れてから閉じるまでの時間（ミリ秒） */
+  closeDelay: number;
+  disabled: boolean;
+};
+
+// いま表示しているものを閉じる関数。一度に 1 つだけ表示するため、ほかのものを表示するときに呼ぶ
+let closeShown: (() => void) | null = null;
+
+// 最後の操作がキーボードか。:focus-visible は使わない。Safari では、Popover などを押して閉じて
+// ボタンにフォーカスが戻ったときも真になり、表示されてしまう
+let usingKeyboard: boolean | null = null;
+function watchInput() {
+  if (usingKeyboard !== null) return;
+  usingKeyboard = false;
+  window.addEventListener("pointerdown", () => (usingKeyboard = false), true);
+  window.addEventListener(
+    "keydown",
+    (event) => {
+      // 別のウィンドウに切り替えるキーは、操作に数えない
+      if (!event.metaKey && !event.ctrlKey && event.key !== "Alt") usingKeyboard = true;
+    },
+    true,
+  );
+}
+
+/** 部品 1 つにつき 1 回だけ呼び、描き直しても同じものを使う */
+export function createHoverBehavior() {
+  // 待っている間に描き直されるので、引数で受け取らず、update で最新のものに替える
+  let config: HoverConfig | null = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  // 待っている開閉は取り消す。同じ値を頼むと、取り消すだけになる
+  const request = (open: boolean, delay = 0) => {
+    clearTimeout(timer);
+    if (!config || config.open === open) return;
+    // 開くときは、0 でもイベントの外で開く。Popover が閉じる途中でボタンにフォーカスが戻り、
+    // そこで showPopover() を呼ぶと例外になる
+    if (open || delay > 0) timer = setTimeout(() => config?.setOpen(open), delay);
+    else config.setOpen(open);
+  };
+  const close = () => request(false);
+
+  // 外側の Dialog や Popover も一緒に閉じる。フォーカスで表示されただけのもののために、Esc を 2 回押させない
+  const onEscape = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && !isComposing(event)) close();
+  };
+  const watch = () => {
+    if (closeShown !== close) closeShown?.();
+    closeShown = close;
+    document.addEventListener("keydown", onEscape, true);
+  };
+  const unwatch = () => {
+    document.removeEventListener("keydown", onEscape, true);
+    if (closeShown === close) closeShown = null;
+  };
+
+  const ignores = (event: Event) => !config || config.disabled || event.defaultPrevented;
+
+  return {
+    /** 値が変わるたびに呼ぶ。React では、描き直すたびに呼ぶ */
+    update(next: HoverConfig) {
+      watchInput();
+      const wasOpen = config?.open ?? false;
+      config = next;
+      if (next.open && !wasOpen) watch();
+      if (!next.open && wasOpen) unwatch();
+      if (next.disabled) close();
+    },
+    /** 外されるときに呼ぶ */
+    dispose() {
+      clearTimeout(timer);
+      unwatch();
+      config = null;
+    },
+
+    // ここから下は、基準の要素から呼ぶ。enter と leave は content からも呼ぶ。
+    // 出た内容の上にマウスを移せるようにするため（WCAG 1.4.13）。タッチでは表示しない
+    onPointerEnter(event: PointerEvent) {
+      if (!config || ignores(event) || event.pointerType === "touch") return;
+      // ほかのものを表示中なら、待たずに切り替える
+      request(true, closeShown ? 0 : config.openDelay);
+    },
+    onPointerLeave(event: PointerEvent) {
+      if (config && event.pointerType !== "touch") request(false, config.closeDelay);
+    },
+    // onClick は、キーボードで押したとき
+    onPointerDown: close,
+    onClick: close,
+    onFocus(event: FocusEvent) {
+      if (!ignores(event) && usingKeyboard) request(true);
+    },
+    onBlur: close,
+  };
+}
+
+export type HoverBehavior = ReturnType<typeof createHoverBehavior>;

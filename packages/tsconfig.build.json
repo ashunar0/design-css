@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "types": [],
+    "paths": {
+      "@design-css/core/functions": ["./core/dist/functions/index.d.ts"],
+      "@design-css/core/internal": ["./core/dist/internal.d.ts"],
+      "zag-hono-jsx": ["./zag-hono-jsx/dist/index.d.ts"],
+      "zag-hono-jsx/signal": ["./zag-hono-jsx/dist/signal.d.ts"]
+    }
+  }
+}

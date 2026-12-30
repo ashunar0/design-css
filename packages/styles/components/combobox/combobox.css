@@ -1,0 +1,133 @@
+/* Combobox — root / label / control / input / trigger / clear-trigger /
+              positioner / content / empty / item / item-text / item-indicator / item-group / item-group-label
+
+   input の枠と大きさは input.css、ラベル・× ・矢印・候補の一覧の幅は select.css、候補の項目は options.css が当てる
+     trigger  data-state = open / closed
+     control  中に Tag を並べると、枠を input から control に移す。枠と大きさは input.css が当てる */
+
+@layer ui.components {
+  /* 右端に重ねた矢印と × の分を空ける */
+  [data-scope="combobox"][data-part="input"] {
+    padding-inline-end: calc(var(--_select-padding-x) + var(--_icon-size) + var(--ui-spacing) * 2);
+    text-overflow: ellipsis;
+  }
+  [data-scope="combobox"][data-part="input"]:where(
+      :has(~ [data-part="clear-trigger"]:not([hidden]))
+    ) {
+    padding-inline-end: calc(
+      var(--_select-padding-x) + var(--_icon-size) * 2 + var(--ui-spacing) * 4
+    );
+  }
+  /* 読み取り専用では解除できない */
+  [data-scope="combobox"][data-part="clear-trigger"]:where([readonly] ~ *) {
+    visibility: hidden;
+  }
+
+  /* 押せる範囲は、枠の右端まで広げる */
+  [data-scope="combobox"][data-part="trigger"] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--ui-spacing) calc(var(--_select-padding-x) + var(--ui-border-width));
+    border: 0;
+    background-color: transparent;
+    color: var(--ui-color-fg-muted);
+    cursor: pointer;
+  }
+  [data-scope="combobox"][data-part="trigger"]:where([data-readonly]) {
+    cursor: default;
+  }
+  /* 枠の外にあるので、入力欄と同じ薄さにする */
+  [data-scope="combobox"][data-part="trigger"]:where(:disabled) {
+    cursor: not-allowed;
+    opacity: var(--ui-input-disabled-opacity);
+  }
+  [data-scope="combobox"][data-part="trigger"]:where(:empty)::before {
+    transition: rotate var(--ui-duration-fast) var(--ui-ease);
+  }
+  [data-scope="combobox"][data-part="trigger"]:where([data-state="open"]:empty)::before {
+    rotate: 180deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="combobox"][data-part="trigger"]:where(:empty)::before {
+      transition: none;
+    }
+  }
+
+  /* 候補がないときの文。文字の位置を項目とそろえる */
+  [data-scope="combobox"][data-part="empty"] {
+    padding: calc(var(--ui-spacing) * 2) var(--_item-padding-x);
+    color: var(--ui-color-fg-muted);
+  }
+
+  /* ---- 複数選択の Tag ------------------------------------------------------
+     1 行のときの高さは、Tag のない欄と同じ */
+  [data-scope="combobox"][data-part="control"]:where(:has(> [data-scope="tag"])) {
+    --_combobox-tag-height: calc(var(--ui-spacing) * 6);
+    --_combobox-inner-height: calc(var(--_input-height) - var(--ui-border-width) * 2);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-spacing);
+    height: auto;
+    padding-block: max(
+      0px,
+      calc((var(--_combobox-inner-height) - var(--_combobox-tag-height)) / 2)
+    );
+    padding-inline: calc(var(--ui-spacing) * 2)
+      calc(var(--_select-padding-x) + var(--_icon-size) + var(--ui-spacing) * 2);
+    cursor: text;
+  }
+  [data-scope="combobox"][data-part="control"]:where(
+      :has(> [data-scope="tag"]):has(> [data-part="clear-trigger"]:not([hidden]))
+    ) {
+    padding-inline-end: calc(
+      var(--_select-padding-x) + var(--_icon-size) * 2 + var(--ui-spacing) * 4
+    );
+  }
+  /* 入力するまでは最後の Tag と同じ行に置き、入力すると広がる。入らなければ次の行に移る */
+  :where([data-scope="combobox"][data-part="control"]:has(> [data-scope="tag"]))
+    > [data-scope="combobox"][data-part="input"] {
+    field-sizing: content;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: calc(var(--ui-spacing) * 6);
+    max-width: 100%;
+    height: var(--_combobox-tag-height);
+    padding: 0 var(--ui-spacing);
+    border: 0;
+    background-color: transparent;
+    outline: 0;
+    opacity: 1;
+  }
+  /* 何行になっても、矢印と × は 1 行目にそろえる */
+  :where([data-scope="combobox"][data-part="control"]:has(> [data-scope="tag"]))
+    > [data-scope="combobox"][data-part="trigger"] {
+    inset-block-end: auto;
+    height: var(--_combobox-inner-height);
+    padding-inline-end: var(--_select-padding-x);
+    opacity: 1;
+  }
+  :where([data-scope="combobox"][data-part="control"]:has(> [data-scope="tag"]))
+    > [data-scope="combobox"][data-part="clear-trigger"] {
+    inset-block-end: auto;
+    inset-inline-end: calc(var(--_select-padding-x) + var(--_icon-size) + var(--ui-spacing));
+    margin-block: calc(
+      (var(--_combobox-inner-height) - var(--_icon-size) - var(--ui-spacing) * 2) / 2
+    );
+  }
+  @media (forced-colors: active) {
+    [data-scope="combobox"][data-part="control"]:where(:has(> [data-scope="tag"])[data-invalid]) {
+      border-width: calc(var(--ui-border-width) * 2);
+    }
+    [data-scope="combobox"][data-part="control"]:where(:has(> [data-scope="tag"])[data-disabled]) {
+      border-color: GrayText;
+      opacity: 1;
+    }
+  }
+}

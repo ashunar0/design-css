@@ -1,0 +1,215 @@
+/* Tabs — root / list / indicator / trigger（<button role="tab">） / content
+
+   data-emphasis  root に付ける。指定がなければ、デザインの --ui-tabs-emphasis
+     subtle  沈んだ面の上で、選択中のタブを四角い面で示す
+     plain   選択中のタブに下線を引く（縦に並べるときは、右側に線を引く）
+
+   状態は標準の属性で見る
+     trigger の [aria-selected="true"] :disabled / list の [aria-orientation="vertical"] / content の [hidden]
+
+   indicator は、選択中の trigger に anchor positioning で重ねる。
+   未対応のブラウザでは indicator を使わず、選択中の trigger に直接付ける */
+
+@layer ui.components {
+  /* 種類の名前を root に入れ、中の部品がスタイルクエリで読む。入れ子の Tabs は自分の root の値を読む */
+  [data-scope="tabs"][data-part="root"] {
+    --_tabs-emphasis: var(--ui-tabs-emphasis);
+  }
+  [data-scope="tabs"][data-part="root"]:where([data-emphasis="subtle"]) {
+    --_tabs-emphasis: subtle;
+  }
+  [data-scope="tabs"][data-part="root"]:where([data-emphasis="plain"]) {
+    --_tabs-emphasis: plain;
+  }
+
+  [data-scope="tabs"][data-part="list"] {
+    /* 同じページのほかの Tabs と混ざらないよう、名前の範囲を list の中に限る */
+    anchor-scope: --_tabs-selected;
+    position: relative;
+    /* trigger の z-index を、ページの固定ヘッダーなどと比べさせない */
+    isolation: isolate;
+    display: flex;
+    gap: var(--ui-spacing);
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--ui-spacing);
+    /* 収まらないときは横にスクロールする */
+    overflow: auto hidden;
+    scrollbar-width: none;
+    border-radius: var(--ui-radius-lg);
+    background-color: var(--ui-color-surface-sunken);
+  }
+  [data-scope="tabs"][data-part="list"]:where([aria-orientation="vertical"]) {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  [data-scope="tabs"][data-part="indicator"] {
+    position: absolute;
+    top: anchor(--_tabs-selected top);
+    left: anchor(--_tabs-selected left);
+    width: anchor-size(--_tabs-selected width);
+    height: anchor-size(--_tabs-selected height);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-tab-selected-bg);
+    box-shadow: var(--ui-shadow-thumb);
+    transition-property: left, top, width, height;
+    transition-duration: var(--ui-duration-md);
+    transition-timing-function: var(--ui-ease);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="tabs"][data-part="indicator"] {
+      transition: none;
+    }
+  }
+  [data-scope="tabs"][data-part="list"]:where(
+      :not(:has(> [data-scope="tabs"][data-part="trigger"][aria-selected="true"]))
+    )
+    > [data-scope="tabs"][data-part="indicator"] {
+    display: none;
+  }
+
+  [data-scope="tabs"][data-part="trigger"] {
+    --_tabs-selected-fg: var(--ui-tab-selected-fg);
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-md);
+
+    /* indicator より手前に置く */
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-spacing) * 2);
+    height: var(--ui-control-height-sm);
+    margin: 0;
+    padding: 0 calc(var(--ui-spacing) * 3);
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background: none;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    white-space: nowrap;
+    color: var(--ui-color-fg-muted);
+    cursor: pointer;
+    transition-property: color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+  [data-scope="tabs"][data-part="list"]:where([aria-orientation="vertical"])
+    > [data-scope="tabs"][data-part="trigger"] {
+    justify-content: flex-start;
+  }
+
+  /* ---- plain ------------------------------------------------------------- */
+  @container style(--_tabs-emphasis: plain) {
+    [data-scope="tabs"][data-part="list"] {
+      width: auto;
+      padding: 0;
+      border-radius: 0;
+      /* スクロールする要素は枠線の手前で中身を切り取り、選択中の線を枠線に重ねられない。
+         区切り線は背景で内側に描く */
+      background: linear-gradient(var(--ui-color-border), var(--ui-color-border)) bottom / 100%
+        var(--ui-border-width) no-repeat;
+    }
+    [data-scope="tabs"][data-part="list"]:where([aria-orientation="vertical"]) {
+      width: fit-content;
+      background-position: right;
+      background-size: var(--ui-border-width) 100%;
+    }
+    [data-scope="tabs"][data-part="trigger"] {
+      --_tabs-selected-fg: var(--ui-color-fg);
+      height: var(--ui-control-height-md);
+      border-radius: 0;
+    }
+    [data-scope="tabs"][data-part="indicator"] {
+      top: auto;
+      bottom: 0;
+      height: var(--ui-tab-indicator-width);
+      border-radius: 0;
+      background-color: var(--ui-tab-indicator);
+      box-shadow: none;
+    }
+    :where([data-scope="tabs"][data-part="list"][aria-orientation="vertical"])
+      > [data-scope="tabs"][data-part="indicator"] {
+      top: anchor(--_tabs-selected top);
+      right: 0;
+      bottom: auto;
+      left: auto;
+      width: var(--ui-tab-indicator-width);
+      height: anchor-size(--_tabs-selected height);
+    }
+  }
+
+  /* ---- state ------------------------------------------------------------- */
+  @media (hover: hover) {
+    [data-scope="tabs"][data-part="trigger"]:where(:hover) {
+      color: var(--ui-color-fg-soft);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="tabs"][data-part="trigger"]:where(:active) {
+      color: var(--ui-color-fg-soft);
+    }
+  }
+  [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
+    anchor-name: --_tabs-selected;
+    color: var(--_tabs-selected-fg);
+  }
+  [data-scope="tabs"][data-part="trigger"]:where(:disabled) {
+    color: var(--ui-color-fg-muted);
+    cursor: not-allowed;
+    opacity: var(--ui-disabled-opacity);
+  }
+  /* list はスクロールするので、輪が外側で切れないよう内側に描く */
+  [data-scope="tabs"][data-part="trigger"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
+  /* 中に操作できる要素がなくても、キーボードでスクロールできるように、content にもフォーカスが当たる */
+  [data-scope="tabs"][data-part="content"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  /* ---- anchor positioning に未対応のブラウザ ------------------------------- */
+  @supports not (anchor-scope: --_tabs-selected) {
+    [data-scope="tabs"][data-part="indicator"] {
+      display: none;
+    }
+    [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
+      background-color: var(--ui-tab-selected-bg);
+      box-shadow: var(--ui-shadow-thumb);
+    }
+    @container style(--_tabs-emphasis: plain) {
+      [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
+        background: linear-gradient(var(--ui-tab-indicator), var(--ui-tab-indicator)) bottom / 100%
+          var(--ui-tab-indicator-width) no-repeat;
+        box-shadow: none;
+      }
+      :where([data-scope="tabs"][data-part="list"][aria-orientation="vertical"])
+        > [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
+        background-position: right;
+        background-size: var(--ui-tab-indicator-width) 100%;
+      }
+    }
+  }
+
+  /* ハイコントラスト表示では背景色がなくなって選択中のタブがわからないので、システムの選択色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]:focus-visible) {
+      outline-color: HighlightText;
+    }
+    [data-scope="tabs"][data-part="trigger"]:where(:disabled) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@design-css/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "design-css の、React にも Hono にも依存しない処理",
+  "keywords": [
+    "accessibility",
+    "design-system",
+    "hooks",
+    "ui"
+  ],
+  "homepage": "https://github.com/ashunar0/design-css/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/ashunar0/design-css/issues"
+  },
+  "license": "MIT",
+  "author": "ashunar0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashunar0/design-css.git",
+    "directory": "packages/core"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./functions": "./src/functions/index.ts",
+    "./internal": "./src/internal.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./functions": {
+        "types": "./dist/functions/index.d.ts",
+        "default": "./dist/functions/index.js"
+      },
+      "./internal": {
+        "types": "./dist/internal.d.ts",
+        "default": "./dist/internal.js"
+      }
+    },
+    "access": "public"
+  },
+  "dependencies": {
+    "@zag-js/store": "1.49.2",
+    "@zag-js/toast": "1.49.2"
+  }
+}

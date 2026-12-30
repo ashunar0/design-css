@@ -1,0 +1,26 @@
+/* 関数の確認用のページ。見出しと一覧の位置だけを決める */
+body {
+  margin: 0;
+}
+section {
+  padding: 8px;
+}
+.scroll {
+  position: relative;
+  height: 300px;
+  overflow: auto;
+}
+.scroll h3 {
+  margin: 0;
+  height: 30px;
+}
+.scroll p {
+  margin: 0;
+  height: 400px;
+}
+.scroll p:last-child {
+  height: 40px;
+}
+.list li {
+  height: 50px;
+}

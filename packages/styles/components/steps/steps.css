@@ -1,0 +1,164 @@
+/* Steps — root / list（<ol>） / item（<li>） / trigger（<span>。押せる場合は <button>） / indicator / content
+
+   data-complete / data-current  item に付く
+   段階は同じ幅に分け、番号の丸の下に名前を置く。次の丸までの線は、item の ::after に描く */
+
+@layer ui.components {
+  [data-scope="steps"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 6);
+  }
+  [data-scope="steps"][data-part="list"] {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    scroll-margin-block: calc(var(--ui-spacing) * 4);
+  }
+
+  [data-scope="steps"][data-part="item"] {
+    --_steps-size: calc(var(--ui-spacing) * 6);
+    --_steps-gap: calc(var(--ui-spacing) * 2);
+
+    position: relative;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+  }
+  /* 段階の幅が同じなので、自分の丸の右から、次の丸の左まで引ける */
+  [data-scope="steps"][data-part="item"]:where(:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    top: calc((var(--_steps-size) - var(--ui-border-width)) / 2);
+    inset-inline-start: calc((100% + var(--_steps-size)) / 2 + var(--_steps-gap));
+    width: calc(100% - var(--_steps-size) - var(--_steps-gap) * 2);
+    height: var(--ui-border-width);
+    background-color: var(--ui-input-border);
+  }
+  [data-scope="steps"][data-part="item"]:where([data-complete]:not(:last-child))::after {
+    background-color: var(--ui-checked-border);
+  }
+
+  [data-scope="steps"][data-part="trigger"] {
+    /* 中の読み上げ用の文（position: absolute）の基準にする */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ui-spacing);
+    max-width: 100%;
+    margin: 0;
+    padding: 0 var(--ui-spacing);
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background: none;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    text-align: center;
+    /* 「申請内容の入」「力」のように、1 文字だけが次の行に残るのを防ぐ */
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    color: var(--ui-color-fg-muted);
+  }
+  [data-scope="steps"][data-part="trigger"]:where(button) {
+    cursor: pointer;
+  }
+  :where([data-scope="steps"][data-part="item"]:is([data-complete], [data-current]))
+    > [data-scope="steps"][data-part="trigger"] {
+    color: var(--ui-color-fg);
+  }
+  :where([data-scope="steps"][data-part="item"][data-current])
+    > [data-scope="steps"][data-part="trigger"] {
+    font-weight: var(--ui-font-semibold);
+  }
+
+  [data-scope="steps"][data-part="indicator"] {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--_steps-size);
+    height: var(--_steps-size);
+    border: var(--ui-border-width) solid var(--ui-input-border);
+    border-radius: 100%;
+    font-size: var(--ui-text-xs);
+    font-weight: var(--ui-font-semibold);
+    font-variant-numeric: tabular-nums;
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+  :where([data-scope="steps"][data-part="item"]:is([data-complete], [data-current]))
+    > *
+    > [data-scope="steps"][data-part="indicator"] {
+    border-color: var(--ui-checked-border);
+    background-color: var(--ui-checked-bg);
+    color: var(--ui-checked-fg);
+  }
+  /* 完了した段階は、番号をチェックに替える。Lucide の Check と同じ形 */
+  :where([data-scope="steps"][data-part="item"][data-complete])
+    > *
+    > [data-scope="steps"][data-part="indicator"] {
+    font-size: 0;
+  }
+  :where([data-scope="steps"][data-part="item"][data-complete])
+    > *
+    > [data-scope="steps"][data-part="indicator"]::before {
+    content: "";
+    width: var(--ui-icon-size-sm);
+    height: var(--ui-icon-size-sm);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  /* ---- state ------------------------------------------------------------- */
+  @media (hover: hover) {
+    [data-scope="steps"][data-part="trigger"]:where(button:hover:not(:disabled)) {
+      color: var(--ui-color-fg);
+      text-decoration: underline;
+    }
+  }
+  @media (hover: none) {
+    [data-scope="steps"][data-part="trigger"]:where(button:active:not(:disabled)) {
+      text-decoration: underline;
+    }
+  }
+  [data-scope="steps"][data-part="trigger"]:where(:disabled) {
+    cursor: not-allowed;
+    opacity: var(--ui-disabled-opacity);
+  }
+  [data-scope="steps"]:is([data-part="trigger"], [data-part="content"]):where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+  /* マウスで中を押したときや、Safari で「次へ」を押したときに、中身全体を囲む線を出さない */
+  [data-scope="steps"][data-part="content"]:where(:focus:not(:focus-visible)) {
+    outline: none;
+  }
+
+  /* ハイコントラスト表示では背景色がなくなるので、今の段階をシステムの選択色で塗り、線とチェックも描く */
+  @media (forced-colors: active) {
+    [data-scope="steps"][data-part="item"]:where(:not(:last-child))::after,
+    :where([data-scope="steps"][data-part="item"][data-complete])
+      > *
+      > [data-scope="steps"][data-part="indicator"]::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    :where([data-scope="steps"][data-part="item"][data-current])
+      > *
+      > [data-scope="steps"][data-part="indicator"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="steps"][data-part="trigger"]:where(:disabled) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

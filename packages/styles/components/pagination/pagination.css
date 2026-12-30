@@ -1,0 +1,127 @@
+/* Pagination — root（<nav>） / item / first-trigger / prev-trigger / next-trigger / last-trigger / ellipsis
+
+   item と trigger は <button> か <a>。現在のページは aria-current="page"、
+   押せない状態は :disabled か aria-disabled="true" で見る。
+   trigger は、中身がないとき（:empty）だけ矢印を描く */
+
+@layer ui.components {
+  [data-scope="pagination"][data-part="root"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-spacing);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+  }
+
+  [data-scope="pagination"]:is(
+    [data-part="item"],
+    [data-part="ellipsis"],
+    [data-part$="-trigger"]
+  ) {
+    --_pagination-border: var(--ui-pagination-border);
+    --_pagination-bg: transparent;
+    --_pagination-fg: var(--ui-color-fg-soft);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* 桁が増えたら横に広がる */
+    min-width: calc(var(--ui-spacing) * 9);
+    height: calc(var(--ui-spacing) * 9);
+    font-variant-numeric: tabular-nums;
+  }
+  [data-scope="pagination"][data-part="ellipsis"] {
+    color: var(--ui-color-fg-muted);
+  }
+
+  [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]) {
+    margin: 0;
+    padding: 0 var(--ui-spacing);
+    border: var(--ui-border-width) solid var(--_pagination-border);
+    border-radius: var(--ui-button-radius);
+    background-color: var(--_pagination-bg);
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: var(--ui-font-medium);
+    color: var(--_pagination-fg);
+    text-decoration: none;
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+
+  /* ---- state ------------------------------------------------------------- */
+  @media (hover: hover) {
+    [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]):where(
+        :hover:not(:disabled, [aria-disabled="true"], [aria-current])
+      ) {
+      --_pagination-bg: var(--ui-color-hover);
+      --_pagination-fg: var(--ui-color-fg);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]):where(
+        :active:not(:disabled, [aria-disabled="true"], [aria-current])
+      ) {
+      --_pagination-bg: var(--ui-color-hover);
+      --_pagination-fg: var(--ui-color-fg);
+    }
+  }
+  /* 標準の Button と同じ塗り */
+  [data-scope="pagination"][data-part="item"]:where([aria-current="page"]) {
+    --_pagination-border: var(--ui-button-bg);
+    --_pagination-bg: var(--ui-button-bg);
+    --_pagination-fg: var(--ui-button-fg);
+
+    cursor: default;
+  }
+  [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]):where(
+      :disabled,
+      [aria-disabled="true"]
+    ) {
+    cursor: not-allowed;
+    opacity: var(--ui-disabled-opacity);
+  }
+  [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]):where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  /* ---- 矢印 ---------------------------------------------------------------
+     Lucide の ChevronsLeft / ChevronLeft / ChevronRight / ChevronsRight と同じ形 */
+  [data-scope="pagination"][data-part$="-trigger"]:where(:empty)::before {
+    content: "";
+    width: var(--ui-icon-size-md);
+    height: var(--ui-icon-size-md);
+    background-color: currentColor;
+    mask: var(--_pagination-glyph) center / contain no-repeat;
+  }
+  [data-scope="pagination"][data-part="first-trigger"] {
+    --_pagination-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m11 17-5-5 5-5M18 17l-5-5 5-5'/%3E%3C/svg%3E");
+  }
+  [data-scope="pagination"][data-part="prev-trigger"] {
+    --_pagination-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+  }
+  [data-scope="pagination"][data-part="next-trigger"] {
+    --_pagination-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  }
+  [data-scope="pagination"][data-part="last-trigger"] {
+    --_pagination-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 17 5-5-5-5M13 17l5-5-5-5'/%3E%3C/svg%3E");
+  }
+
+  @media (forced-colors: active) {
+    [data-scope="pagination"][data-part$="-trigger"]:where(:empty)::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+    /* 背景色がボタンの色に置き換わるので、現在のページを選択中の色で塗る */
+    [data-scope="pagination"][data-part="item"]:where([aria-current="page"]) {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

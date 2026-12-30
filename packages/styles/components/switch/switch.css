@@ -1,0 +1,80 @@
+/* Switch — root（<label>） / control（<input type="checkbox" role="switch">） / label / description
+
+   配置と状態は choice.css が当てる。ここは溝とつまみだけ
+   つまみは control の ::before に描く */
+
+@layer ui.components {
+  [data-scope="switch"][data-part="root"] {
+    --_choice-height: var(--ui-switch-height);
+  }
+
+  [data-scope="switch"][data-part="control"] {
+    /* つまみと枠線の間 */
+    --_switch-gap: calc(var(--ui-spacing) / 4);
+
+    justify-content: flex-start;
+    width: var(--ui-switch-width);
+    height: var(--ui-switch-height);
+    padding: var(--_switch-gap);
+    /* 枠線はエラーのときだけ色を付ける */
+    border-color: transparent;
+    border-radius: var(--ui-switch-height);
+    background-color: var(--ui-switch-off-bg);
+  }
+  [data-scope="switch"][data-part="control"]:where(:checked) {
+    background-color: var(--ui-checked-bg);
+  }
+  [data-scope="switch"][data-part="control"]:where([aria-invalid="true"]) {
+    border-color: var(--ui-color-invalid);
+  }
+
+  [data-scope="switch"][data-part="control"]::before {
+    content: "";
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 100%;
+    background-color: var(--ui-switch-thumb);
+    box-shadow: var(--ui-shadow-thumb);
+    transition-property: translate, background-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+  /* 幅と高さの差だけ動かすと、反対側の端に同じ間隔で収まる */
+  [data-scope="switch"][data-part="control"]:where(:checked)::before {
+    background-color: var(--ui-checked-fg);
+    translate: calc(var(--ui-switch-width) - var(--ui-switch-height));
+  }
+  [data-scope="switch"][data-part="control"]:where(:checked:dir(rtl))::before {
+    translate: calc(var(--ui-switch-height) - var(--ui-switch-width));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="switch"][data-part="control"]::before {
+      transition-property: background-color;
+    }
+  }
+
+  /* 標準の見た目に戻すと Checkbox と同じになるので、システムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="switch"][data-part="control"] {
+      border-color: ButtonText;
+      background-color: ButtonFace;
+    }
+    [data-scope="switch"][data-part="control"]::before {
+      background-color: ButtonText;
+    }
+    [data-scope="switch"][data-part="control"]:where(:checked) {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+    [data-scope="switch"][data-part="control"]:where(:checked)::before {
+      background-color: HighlightText;
+    }
+    [data-scope="switch"][data-part="control"]:where(:disabled) {
+      border-color: GrayText;
+      background-color: ButtonFace;
+    }
+    [data-scope="switch"][data-part="control"]:where(:disabled)::before {
+      background-color: GrayText;
+    }
+  }
+}

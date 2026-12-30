@@ -1,0 +1,30 @@
+/* ページ全体の文字と背景。部品だけを使う場合は読み込まなくてよい。
+   Tailwind の preflight と同じ base レイヤーに書くので、クラスで上書きできる */
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--ui-color-bg);
+    font-family: var(--ui-font-sans);
+    font-feature-settings: var(--ui-font-feature);
+    font-size: var(--ui-text-body);
+    line-height: var(--ui-leading-body);
+    letter-spacing: var(--ui-tracking);
+    color: var(--ui-color-fg);
+    /* macOS で、文字が太く描かれるのを防ぐ */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* iPhone を横に向けたときに、一部の文字だけが大きくなるのを防ぐ */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* 長い URL や英単語が、画面の外にはみ出さないようにする */
+    overflow-wrap: anywhere;
+    line-break: strict;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: var(--ui-leading-heading);
+  }
+}

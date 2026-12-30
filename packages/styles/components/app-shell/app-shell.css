@@ -1,0 +1,90 @@
+/* AppShell — root > sidebar / main / panel。それぞれの中に header / body
+
+   画面の高さに固定し、body がそれぞれの中でスクロールする。header の高さは共通なので、下の線がそろう。
+   body は余白を持たない。一覧を端まで表示する画面と、余白を空ける画面の両方があるため */
+
+@layer ui.components {
+  [data-scope="app-shell"][data-part="root"] {
+    display: grid;
+    /* sidebar と panel は、置いたときだけ列ができる */
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    /* check-css: allow 画面の高さ */
+    height: 100dvh;
+    background-color: var(--ui-color-bg);
+  }
+
+  [data-scope="app-shell"]:is([data-part="sidebar"], [data-part="main"], [data-part="panel"]) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  [data-scope="app-shell"][data-part="sidebar"] {
+    grid-column: 1;
+    width: calc(var(--ui-spacing) * 64);
+    border-inline-end: var(--ui-border-width) solid var(--ui-color-border);
+    background-color: var(--ui-color-surface);
+  }
+  [data-scope="app-shell"][data-part="main"] {
+    grid-column: 2;
+  }
+  [data-scope="app-shell"][data-part="panel"] {
+    grid-column: 3;
+    width: calc(var(--ui-spacing) * 96);
+    border-inline-start: var(--ui-border-width) solid var(--ui-color-border);
+  }
+
+  [data-scope="app-shell"][data-part="header"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 3);
+    /* 線を高さに含めない。含めると、中身の中央が線の分だけ上にずれる */
+    box-sizing: content-box;
+    height: calc(var(--ui-spacing) * 14);
+    padding-inline: calc(var(--ui-spacing) * 4);
+    border-bottom: var(--ui-border-width) solid var(--ui-color-border);
+  }
+
+  [data-scope="app-shell"][data-part="body"] {
+    /* 中の position: absolute（VisuallyHidden など）の基準にする。
+       ないと、枠の外を基準に置かれ、ページ全体にもスクロールが出る */
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  /* 端まで広がっているので、輪は内側に描く */
+  [data-scope="app-shell"][data-part="body"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
+
+  /* 3 列が収まらない幅では、panel を main の場所に表示する */
+  @media (width <= 64rem) {
+    :where(
+        [data-scope="app-shell"][data-part="root"]:has(
+            > [data-scope="app-shell"][data-part="panel"]
+          )
+      )
+      > [data-scope="app-shell"][data-part="main"] {
+      display: none;
+    }
+    [data-scope="app-shell"][data-part="panel"] {
+      grid-column: 2;
+      width: auto;
+      border-inline-start: 0;
+    }
+  }
+
+  /* 高さを固定したままだと、画面に見えている分しか印刷されない */
+  @media print {
+    [data-scope="app-shell"][data-part="root"] {
+      height: auto;
+    }
+    [data-scope="app-shell"][data-part="body"] {
+      overflow: visible;
+    }
+  }
+}

@@ -1,0 +1,42 @@
+/* Link — <a data-scope="link" data-part="root">。button にも付けられる
+
+   色だけでは文の中のリンクを見分けられないので、下線をいつも表示する */
+
+@layer ui.components {
+  [data-scope="link"][data-part="root"] {
+    /* button に付けたときに、ブラウザの標準の見た目を消す */
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-align: inherit;
+
+    border-radius: var(--ui-radius-sm);
+    color: var(--ui-color-link);
+    text-decoration-line: underline;
+    /* check-css: allow 文字の大きさに合わせた、下線までの距離 */
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    [data-scope="link"][data-part="root"]:where(:hover) {
+      color: var(--ui-color-link-hover);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="link"][data-part="root"]:where(:active) {
+      color: var(--ui-color-link-hover);
+    }
+  }
+  [data-scope="link"][data-part="root"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+  [data-scope="link"][data-part="root"]:where(:disabled) {
+    cursor: not-allowed;
+    opacity: var(--ui-disabled-opacity);
+  }
+}

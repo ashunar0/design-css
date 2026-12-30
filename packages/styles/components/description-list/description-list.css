@@ -1,0 +1,39 @@
+/* DescriptionList — root（<dl>） / item（<div>） / term（<dt>） / details（<dd>）
+
+   data-align  baseline（標準。項目名を、値の 1 行目の文字とそろえる） / center。item に付く
+   項目名の列の幅は --ui-description-list-term-width（標準は 128px）。一覧ごとに変えられる */
+
+@layer ui.components {
+  [data-scope="description-list"][data-part="root"] {
+    display: grid;
+    grid-template-columns: var(
+        --ui-description-list-term-width,
+        calc(var(--ui-spacing) * 32)
+      ) minmax(0, 1fr);
+    gap: calc(var(--ui-spacing) * 3) calc(var(--ui-spacing) * 4);
+    margin: 0;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg);
+  }
+  [data-scope="description-list"][data-part="item"] {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+  [data-scope="description-list"][data-part="item"]:where([data-align="center"]) {
+    align-items: center;
+  }
+  /* メールアドレスなど、切れ目のない長い文字がはみ出さないようにする */
+  [data-scope="description-list"]:is([data-part="term"], [data-part="details"]) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-scope="description-list"][data-part="term"] {
+    color: var(--ui-color-fg-muted);
+  }
+  [data-scope="description-list"][data-part="details"] {
+    margin: 0;
+  }
+}

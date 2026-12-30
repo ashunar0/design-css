@@ -1,0 +1,86 @@
+# npm への公開手順
+
+公開するのは `packages/` の 5 つ。まだ公開していない。公開の前に外す `private: true` は、誤って公開しないために残してある。
+
+## バージョン
+
+最初は **0.1.0** にする。0.x は、使い方を変える可能性があることを示す番号。実際のアプリでの利用と実機での確認が終わっておらず、Hono 版が使う `hono/jsx/signal` も実験的な機能なので、1.0.0 にはしない。
+
+| 変更 | 上げる桁 | 例 |
+|---|---|---|
+| 使う側の修正が必要な変更（props・`data-*`・必須の `--ui-*` の変更など） | 2 番目 | 0.1.0 → 0.2.0 |
+| それ以外（修正、追加） | 3 番目 | 0.1.0 → 0.1.1 |
+
+5 つを同じバージョンにする。1 つだけを修正した場合も、5 つとも上げて公開する。パッケージ同士は同じバージョンだけを使う指定なので、一部だけを公開すると組み合わせが合わなくなる。
+
+`pnpm set-version 0.1.0` で、5 つの `package.json` と `examples/` をまとめて変える。そろっていないと `pnpm check:deps` が失敗する。公開用の道具（changesets など）は入れない。5 つが常に同じバージョンなので、置き換えだけで足りる。
+
+## 公開前の準備
+
+最初の 1 回だけ必要。
+
+- npm の `@design-css` に公開できるアカウントで、2 段階認証を設定しておく
+- GitHub の `ashunar0/design-css` を公開しておく。`package.json` の `repository`・`homepage`・`bugs` が指しているので、ないと npm のページからのリンクが開けない
+- `npm view zag-hono-jsx` で、名前がまだ使われていないことを確認する
+
+## 手順
+
+main で、コミットしていない変更がない状態から始める。
+
+1. バージョンを変え、5 つの `private` を外す。ルートの `package.json` の `private` は外さない
+
+   ```bash
+   pnpm set-version 0.1.0
+   for name in core styles zag-hono-jsx react hono; do (cd packages/$name && npm pkg delete private); done
+   pnpm install
+   ```
+
+2. チェックをして、公開するファイルを作る
+
+   ```bash
+   pnpm check && pnpm build
+   pnpm build:packages --pack
+   pnpm check:install
+   ```
+
+   前回の公開からコンポーネントのコードを変えた場合は、3 つのブラウザのチェックも行う。
+
+3. 中身を確認する。`dist`・CSS・`package.json`・`README.md`・`LICENSE` 以外があれば、公開しない
+
+   ```bash
+   for file in packages/.tarballs/*.tgz; do echo "$file"; tar tzf "$file"; done
+   ```
+
+4. コミットし、タグを付ける
+
+   ```bash
+   git commit -am "chore: 0.1.0 を公開する"
+   git tag v0.1.0
+   ```
+
+5. ログインし、依存される側から順に公開する。チェックしたファイルと同じものを公開するため、フォルダではなく `.tgz` を指定する
+
+   ```bash
+   npm login
+   npm publish packages/.tarballs/design-css-core-0.1.0.tgz --access public
+   npm publish packages/.tarballs/design-css-styles-0.1.0.tgz --access public
+   npm publish packages/.tarballs/zag-hono-jsx-0.1.0.tgz --access public
+   npm publish packages/.tarballs/design-css-react-0.1.0.tgz --access public
+   npm publish packages/.tarballs/design-css-hono-0.1.0.tgz --access public
+   ```
+
+   `@design-css/*` は、`--access public` がないと非公開のパッケージとして扱われ、公開に失敗する。
+
+6. リポジトリの外の空のフォルダに `npm install @design-css/react @design-css/styles react react-dom` で入れ、README の例が動くことを確認する
+
+最初の公開のあとは、`examples/` の `pnpm-workspace.yaml` を消し、npm から入れる形にできる。
+
+## 途中で失敗した場合
+
+公開できたものはそのままにし、残りを続けて公開する。同じバージョンは上書きできない。中身に問題が見つかった場合は、修正して次のバージョン（0.1.1）を 5 つとも公開し、問題のあるバージョンは `npm deprecate` で非推奨にする。
+
+## 動作確認の範囲
+
+`pnpm check:install` は、手元だけで動くレジストリを立て、`.tgz` を npm・yarn・bun・pnpm で空のフォルダに入れる。公開後と同じく、バージョンの指定だけで入れるので、パッケージ同士の依存の書き間違いも見つかる。それぞれの README の例を取り出して、型の確認とビルドもする。npm には何も送信しない。
+
+yarn は `nodeLinker: node-modules` で確認している。Plug'n'Play は確認していない。

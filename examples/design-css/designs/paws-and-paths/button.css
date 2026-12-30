@@ -1,0 +1,41 @@
+/* Paws & Paths の Button。
+   - solid のホバーを、button-primary-hover の背景と文字の組にする
+   - 背景か枠のあるボタンは、ホバーで少し浮かせて影を広げる */
+
+@layer ui.design {
+  /* 影と位置の変化にも動きを付ける。色の指定は基盤と同じ */
+  [data-scope="button"][data-part="root"] {
+    transition-property:
+      color, background-color, border-color, text-decoration-color, box-shadow, translate;
+  }
+
+  /* タッチ端末では、タップしたあとにホバーが残るので、押している間だけにする */
+  @media (hover: hover) {
+    [data-scope="button"][data-part="root"]:is(
+        [data-emphasis="solid"],
+        [data-emphasis="outline"]
+      ):hover {
+      box-shadow: 0 8px 24px rgb(133 83 0 / 0.16);
+
+      @media (prefers-reduced-motion: no-preference) {
+        translate: 0 -2px;
+      }
+    }
+    [data-scope="button"][data-part="root"][data-emphasis="solid"]:is(
+        [data-tone="accent"],
+        :not([data-tone])
+      ):hover {
+      background-color: #f59e0b; /* primary-container */
+      color: #613b00; /* on-primary-container */
+    }
+  }
+  @media (hover: none) {
+    [data-scope="button"][data-part="root"][data-emphasis="solid"]:is(
+        [data-tone="accent"],
+        :not([data-tone])
+      ):active {
+      background-color: #f59e0b;
+      color: #613b00;
+    }
+  }
+}

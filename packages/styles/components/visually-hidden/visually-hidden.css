@@ -1,0 +1,20 @@
+/* VisuallyHidden — <span data-scope="visually-hidden" data-part="root">
+   画面には出さず、読み上げにだけ使う。display: none と visibility: hidden は、読み上げられなくなるので使わない */
+
+@layer ui.components {
+  [data-scope="visually-hidden"][data-part="root"] {
+    position: absolute;
+    /* check-css: allow 要素を隠すための決まった書き方で、デザインの値ではない */
+    width: 1px;
+    /* check-css: allow 同上 */
+    height: 1px;
+    /* check-css: allow 同上 */
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    /* check-css: allow 同上 */
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

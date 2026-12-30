@@ -1,0 +1,101 @@
+/* Tag — group / root / type / remove（<button>）
+
+   状態を示すだけの Badge と見分けられるように、面の色の背景に枠を付け、両端を丸くする。
+   remove は、中身がないとき（:empty）だけ × を描く */
+
+@layer ui.components {
+  [data-scope="tag"][data-part="group"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 2);
+  }
+  [data-scope="tag"][data-part="group"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  [data-scope="tag"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-spacing);
+    max-width: 100%;
+    /* 長い名前は折り返す。1 行のときだけ、両端が半円になる */
+    min-height: calc(var(--ui-spacing) * 6);
+    padding-inline: calc(var(--ui-spacing) * 2.5);
+    border: var(--ui-border-width) solid var(--ui-input-border);
+    border-radius: calc(var(--ui-spacing) * 3);
+    background-color: var(--ui-color-surface);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    overflow-wrap: anywhere;
+    color: var(--ui-color-fg);
+  }
+  [data-scope="tag"][data-part="root"]:where(:has(> [data-scope="tag"][data-part="remove"])) {
+    padding-inline-end: calc(var(--ui-spacing) * 0.25);
+  }
+
+  [data-scope="tag"][data-part="type"] {
+    flex-shrink: 0;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-color-fg-muted);
+  }
+
+  [data-scope="tag"][data-part="remove"] {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--ui-spacing) * 5);
+    height: calc(var(--ui-spacing) * 5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ui-spacing) * 2.5);
+    background-color: transparent;
+    color: var(--ui-color-fg-muted);
+    cursor: pointer;
+  }
+  /* 押せる範囲を、Tag の高さまで広げる */
+  [data-scope="tag"][data-part="remove"]::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--ui-spacing) * -0.5);
+  }
+  @media (hover: hover) {
+    [data-scope="tag"][data-part="remove"]:where(:hover:not(:disabled)) {
+      background-color: var(--ui-color-active);
+      color: var(--ui-color-fg);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="tag"][data-part="remove"]:where(:active:not(:disabled)) {
+      background-color: var(--ui-color-active);
+      color: var(--ui-color-fg);
+    }
+  }
+  [data-scope="tag"][data-part="remove"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+  }
+  [data-scope="tag"][data-part="remove"]:where(:disabled) {
+    cursor: not-allowed;
+    opacity: var(--ui-disabled-opacity);
+  }
+  /* Lucide の X と同じ形 */
+  [data-scope="tag"][data-part="remove"]:where(:empty)::before {
+    content: "";
+    width: var(--ui-icon-size-xs);
+    height: var(--ui-icon-size-xs);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    [data-scope="tag"][data-part="remove"]:where(:empty)::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}

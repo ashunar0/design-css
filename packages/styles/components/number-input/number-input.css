@@ -1,0 +1,48 @@
+/* NumberInput — control（枠） / input / unit（枠の内側の右）
+
+   control の枠と大きさ、状態は input.css が当てる */
+
+@layer ui.components {
+  [data-scope="number-input"][data-part="control"] {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-spacing);
+    cursor: text;
+  }
+  [data-scope="number-input"][data-part="input"] {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: inherit;
+    cursor: inherit;
+  }
+  [data-scope="number-input"][data-part="input"]:where(:disabled) {
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+  }
+  [data-scope="number-input"][data-part="input"]::placeholder {
+    color: var(--ui-placeholder);
+    opacity: 1;
+  }
+  [data-scope="number-input"][data-part="input"]:where(:disabled)::placeholder {
+    color: inherit;
+  }
+  [data-scope="number-input"][data-part="unit"] {
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: var(--ui-color-fg-muted);
+  }
+  [data-scope="number-input"][data-part="unit"]:where([data-disabled] > *) {
+    color: inherit;
+  }
+}

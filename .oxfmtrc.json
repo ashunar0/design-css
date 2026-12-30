@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  // 生成したファイル（build:hono・build:packages）と、日本語の表が大きく変わる Markdown は整形しない
+  "ignorePatterns": ["packages/hono/src/generated/**", "**/dist/**", "**/*.md", "pnpm-lock.yaml"]
+}

@@ -1,0 +1,168 @@
+/* 確認画面の配置。色や文字は、選択中のデザインの変数を使う */
+body {
+  margin: 0;
+  background: var(--ui-color-bg);
+  color: var(--ui-color-fg);
+  font-family: var(--ui-font-sans);
+  font-feature-settings: var(--ui-font-feature);
+  font-size: var(--ui-text-sm);
+  line-height: var(--ui-leading-body);
+  letter-spacing: var(--ui-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* フォーカスやリンクで移動した先が、上に固定したヘッダーに隠れないようにする */
+html {
+  scroll-padding-top: 4rem;
+}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: var(--ui-border-width) solid var(--ui-color-border);
+  background: var(--ui-color-bg);
+}
+
+.switcher,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.switcher > span {
+  color: var(--ui-color-fg-muted);
+  font-size: var(--ui-text-xs);
+}
+
+#root > main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+#root > main > section > h2 {
+  margin: 2.5rem 0 1rem;
+  font-size: var(--ui-text-xl);
+  font-weight: var(--ui-font-semibold);
+  line-height: var(--ui-leading-heading);
+}
+#root > main > section:first-child > h2 {
+  margin-top: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ui-color-border-muted);
+}
+.item > h3 {
+  margin: 0;
+  color: var(--ui-color-fg-muted);
+  font-size: var(--ui-text-xs);
+  font-weight: var(--ui-font-normal);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.pairs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+}
+
+.narrow {
+  max-width: 16rem;
+}
+.note {
+  color: var(--ui-color-fg-muted);
+  font-size: var(--ui-text-xs);
+}
+
+.fields,
+.alerts,
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.alerts,
+.themes {
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+}
+.stretch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.theme {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--ui-color-bg);
+  color: var(--ui-color-fg);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+}
+.tabs:has(> [aria-orientation="vertical"]) {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.dialog-body {
+  margin: 1rem 0 0;
+}
+/* 表を横にスクロールさせる */
+.narrow-table {
+  width: 24rem;
+  max-width: 100%;
+}
+.popover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 40rem) {
+  html {
+    scroll-padding-top: 9rem;
+  }
+  .header {
+    padding: 0.75rem 1rem;
+  }
+  #root > main {
+    padding: 1rem 1rem 3rem;
+  }
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.flush {
+  margin: 0;
+}

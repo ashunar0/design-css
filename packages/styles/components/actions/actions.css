@@ -1,0 +1,20 @@
+/* Actions — <div data-scope="actions" data-part="root">
+
+   data-align  end（標準。右寄せ） / start / between */
+
+@layer ui.components {
+  /* 収まらないときは折り返す。Dialog の footer と同じ */
+  [data-scope="actions"][data-part="root"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(var(--ui-spacing) * 2);
+  }
+  [data-scope="actions"][data-part="root"]:where([data-align="start"]) {
+    justify-content: flex-start;
+  }
+  [data-scope="actions"][data-part="root"]:where([data-align="between"]) {
+    justify-content: space-between;
+  }
+}

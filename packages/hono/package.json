@@ -1,0 +1,66 @@
+{
+  "name": "@design-css/hono",
+  "version": "0.0.0",
+  "private": true,
+  "description": "design.css を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント",
+  "keywords": [
+    "accessibility",
+    "components",
+    "css-variables",
+    "design-system",
+    "design-tokens",
+    "hono",
+    "jsx",
+    "ui"
+  ],
+  "homepage": "https://github.com/ashunar0/design-css/tree/main/packages/hono#readme",
+  "bugs": {
+    "url": "https://github.com/ashunar0/design-css/issues"
+  },
+  "license": "MIT",
+  "author": "ashunar0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashunar0/design-css.git",
+    "directory": "packages/hono"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./functions": "./src/functions/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./functions": {
+        "types": "./dist/functions/index.d.ts",
+        "default": "./dist/functions/index.js"
+      }
+    },
+    "access": "public"
+  },
+  "dependencies": {
+    "@design-css/core": "workspace:*",
+    "@internationalized/date": "^3.12.4",
+    "@zag-js/collection": "1.49.2",
+    "@zag-js/combobox": "1.49.2",
+    "@zag-js/core": "1.49.2",
+    "@zag-js/date-picker": "1.49.2",
+    "@zag-js/menu": "1.49.2",
+    "@zag-js/select": "1.49.2",
+    "@zag-js/toast": "1.49.2",
+    "@zag-js/types": "1.49.2",
+    "zag-hono-jsx": "workspace:*"
+  },
+  "peerDependencies": {
+    "@design-css/styles": "workspace:*",
+    "hono": "^5.0.6"
+  }
+}

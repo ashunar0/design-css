@@ -1,0 +1,25 @@
+/* Textarea — <textarea data-scope="textarea" data-part="root">
+
+   枠・色・文字・状態は、Input と一緒に input.css が当てる。ここに書くのは Textarea だけの違い。
+   Field の中の textarea にも当てる */
+
+@layer ui.components {
+  :is([data-scope="textarea"][data-part="root"], [data-scope="field"][data-part="textarea"]) {
+    --_textarea-min-height: calc(var(--ui-spacing) * 20);
+
+    height: auto;
+    min-height: var(--_textarea-min-height);
+    padding-block: calc(var(--ui-spacing) * 2);
+    resize: vertical;
+  }
+  :is([data-scope="textarea"][data-part="root"], [data-scope="field"][data-part="textarea"]):where(
+    [data-size="xs"]
+  ) {
+    --_textarea-min-height: calc(var(--ui-spacing) * 16);
+  }
+  :is([data-scope="textarea"][data-part="root"], [data-scope="field"][data-part="textarea"]):where(
+    [data-size="lg"]
+  ) {
+    --_textarea-min-height: calc(var(--ui-spacing) * 32);
+  }
+}

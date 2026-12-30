@@ -1,0 +1,41 @@
+{
+  "name": "@design-css/styles",
+  "version": "0.0.0",
+  "private": true,
+  "description": "design-css のコンポーネントの CSS と、design.css の雛形",
+  "keywords": [
+    "css",
+    "css-variables",
+    "design-system",
+    "design-tokens",
+    "tailwindcss"
+  ],
+  "homepage": "https://github.com/ashunar0/design-css/tree/main/packages/styles#readme",
+  "bugs": {
+    "url": "https://github.com/ashunar0/design-css/issues"
+  },
+  "license": "MIT",
+  "author": "ashunar0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashunar0/design-css.git",
+    "directory": "packages/styles"
+  },
+  "files": [
+    "*.css",
+    "components"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./styles.css": "./styles.css",
+    "./page.css": "./page.css",
+    "./tailwind.css": "./tailwind.css",
+    "./design.template.css": "./design.template.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

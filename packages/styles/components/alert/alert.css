@@ -1,0 +1,180 @@
+/* Alert — root / icon / title / description / list（<ul> / <ol>） / actions
+
+   data-tone      neutral（標準） / accent / success / danger / warning / info
+   data-emphasis  指定がなければ、デザインの --ui-alert-emphasis
+     surface  背景と枠に tone の色を付ける
+     outline  背景は面の色のまま、アイコンだけに tone の色を付ける
+
+   tone が決める色と絵柄を root の変数に入れ、種類がどの色を使うかを決める。
+   icon は、中身がないとき（:empty）だけ絵柄を描く。role は見ない */
+
+@layer ui.components {
+  [data-scope="alert"][data-part="root"] {
+    /* tone が決める色。neutral は、どちらの種類でも同じ見た目になる */
+    /* tone-icon は、outline のアイコンの色。塗りの色（solid）は上に文字を載せる色なので、面の上では見えにくいことがある */
+    --_alert-tone-bg: var(--ui-color-surface);
+    --_alert-tone-border: var(--ui-color-border);
+    --_alert-tone-fg: var(--ui-color-fg);
+    --_alert-tone-icon: var(--ui-color-fg-muted);
+    --_alert-glyph: none;
+
+    /* 種類が決める塗り。ここに書くのは surface */
+    --_alert-bg: var(--_alert-tone-bg);
+    --_alert-border: var(--_alert-tone-border);
+    --_alert-fg: var(--_alert-tone-fg);
+    --_alert-icon: var(--_alert-tone-fg);
+    --_alert-description: var(--_alert-tone-fg);
+
+    display: grid;
+    /* アイコンがないときは 1 列目の幅が 0 になる。列の間の余白は、icon の margin で空ける */
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--ui-spacing);
+    padding: calc(var(--ui-spacing) * 4);
+    border: var(--ui-border-width) solid var(--_alert-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--_alert-bg);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--_alert-fg);
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- tone -------------------------------------------------------------- */
+  [data-scope="alert"][data-part="root"]:where([data-tone="accent"]) {
+    --_alert-tone-bg: var(--ui-color-accent-subtle);
+    --_alert-tone-border: var(--ui-color-accent-border);
+    --_alert-tone-fg: var(--ui-color-accent-fg);
+    --_alert-tone-icon: var(--ui-color-accent-text);
+    --_alert-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/svg%3E");
+  }
+  [data-scope="alert"][data-part="root"]:where([data-tone="success"]) {
+    --_alert-tone-bg: var(--ui-color-success-subtle);
+    --_alert-tone-border: var(--ui-color-success-border);
+    --_alert-tone-fg: var(--ui-color-success-fg);
+    --_alert-tone-icon: var(--ui-color-success-text);
+    --_alert-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  }
+  [data-scope="alert"][data-part="root"]:where([data-tone="danger"]) {
+    --_alert-tone-bg: var(--ui-color-danger-subtle);
+    --_alert-tone-border: var(--ui-color-danger-border);
+    --_alert-tone-fg: var(--ui-color-danger-fg);
+    --_alert-tone-icon: var(--ui-color-danger-text);
+    --_alert-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+  }
+  [data-scope="alert"][data-part="root"]:where([data-tone="warning"]) {
+    --_alert-tone-bg: var(--ui-color-warning-subtle);
+    --_alert-tone-border: var(--ui-color-warning-border);
+    --_alert-tone-fg: var(--ui-color-warning-fg);
+    --_alert-tone-icon: var(--ui-color-warning-text);
+    --_alert-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01'/%3E%3C/svg%3E");
+  }
+  [data-scope="alert"][data-part="root"]:where([data-tone="info"]) {
+    --_alert-tone-bg: var(--ui-color-info-subtle);
+    --_alert-tone-border: var(--ui-color-info-border);
+    --_alert-tone-fg: var(--ui-color-info-fg);
+    --_alert-tone-icon: var(--ui-color-info-text);
+    --_alert-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+  }
+
+  /* ---- outline -------------------------------------------------------------
+     スタイルクエリは親の値を見るので、root 自身の色は、標準と明示の 2 か所に書く */
+  @container style(--ui-alert-emphasis: outline) {
+    [data-scope="alert"][data-part="root"]:where(:not([data-emphasis])) {
+      --_alert-bg: var(--ui-color-surface);
+      --_alert-border: var(--ui-color-border);
+      --_alert-fg: var(--ui-color-fg);
+      --_alert-icon: var(--_alert-tone-icon);
+      --_alert-description: var(--ui-color-fg-muted);
+    }
+  }
+  [data-scope="alert"][data-part="root"]:where([data-emphasis="outline"]) {
+    --_alert-bg: var(--ui-color-surface);
+    --_alert-border: var(--ui-color-border);
+    --_alert-fg: var(--ui-color-fg);
+    --_alert-icon: var(--_alert-tone-icon);
+    --_alert-description: var(--ui-color-fg-muted);
+  }
+
+  /* 入力エラーの一覧のように、スクリプトでフォーカスを移すことがある（tabIndex={-1}） */
+  [data-scope="alert"][data-part="root"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  /* ---- part -------------------------------------------------------------- */
+  [data-scope="alert"][data-part="icon"] {
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-lg);
+
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_icon-size);
+    /* 1 行目の高さ。アイコンを 1 行目の中央にそろえる */
+    height: calc(var(--ui-text-sm) * var(--ui-leading-ui));
+    margin-inline-end: calc(var(--ui-spacing) * 3);
+    color: var(--_alert-icon);
+  }
+  /* 絵柄は Lucide の Sparkles / CircleCheck / CircleAlert / TriangleAlert / Info と同じ形 */
+  [data-scope="alert"][data-part="icon"]:where(:empty)::before {
+    content: "";
+    flex: none;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+    background-color: currentColor;
+    mask: var(--_alert-glyph) center / contain no-repeat;
+  }
+  /* neutral には絵柄がないので、幅も空けない */
+  :where([data-scope="alert"][data-part="root"]:is(:not([data-tone]), [data-tone="neutral"]))
+    > [data-scope="alert"][data-part="icon"]:where(:empty) {
+    display: none;
+  }
+  /* Icon で包んでいない svg も同じ大きさにする */
+  [data-scope="alert"][data-part="icon"] > :where(svg) {
+    flex: none;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+  }
+
+  /* p や h2 に替えても、ブラウザの標準の余白と文字の大きさが出ないようにする */
+  [data-scope="alert"][data-part="title"] {
+    grid-column: 2;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: var(--ui-font-semibold);
+  }
+  [data-scope="alert"][data-part="description"] {
+    grid-column: 2;
+    margin: 0;
+    color: var(--_alert-description);
+  }
+
+  /* 点は付けず、見出しと同じ左端に並べる */
+  [data-scope="alert"][data-part="list"] {
+    display: grid;
+    gap: var(--ui-spacing);
+    margin: var(--ui-spacing) 0 0;
+    padding: 0;
+    /* none にすると、Safari がリストとして読み上げなくなる */
+    list-style-type: "";
+  }
+
+  [data-scope="alert"][data-part="actions"] {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 2);
+    margin-top: calc(var(--ui-spacing) * 2);
+  }
+
+  /* ハイコントラスト表示では背景色が置き換わるので、絵柄の色を自分で指定する */
+  @media (forced-colors: active) {
+    [data-scope="alert"][data-part="icon"]:where(:empty)::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

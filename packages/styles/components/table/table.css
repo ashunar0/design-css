@@ -1,0 +1,377 @@
+/* Table — root（スクロールする div） / table / header / body / footer / row / head / cell / sort-trigger /
+           empty（該当なしの行） / empty-text
+
+   data-emphasis       指定がなければ、デザインの --ui-table-emphasis
+     plain    行の間の線だけ
+     outline  全体を枠で囲み、面の色を付ける。見出しに淡い背景を付ける
+   data-sticky-header  見出しの行を固定する。高さは maxHeight で指定する
+   data-pinned         固定する列の数（1〜3）。左端から数える。2 列目からの位置は table.tsx が測って入れる
+   data-scrolled       横にスクロールしている
+
+   head / cell   data-numeric（右に寄せ、数字の幅をそろえる） / data-align = start（標準）・center・end /
+                 data-fit（中身の幅まで縮め、折り返さない）
+   body の row   data-selected（選択中）
+
+   種類が決める値は root の変数に入れ、中の部品が読む。並べ替えの向きは head の aria-sort で見る。
+   線はセルに引く。border-collapse: collapse では、固定した見出しに線が付いてこない */
+
+@layer ui.components {
+  [data-scope="table"][data-part="root"] {
+    /* 種類が決める値。ここに書くのは plain */
+    --_table-border-width: 0;
+    --_table-radius: 0;
+    --_table-bg: transparent;
+    --_table-head-bg: transparent;
+    --_table-line: var(--ui-color-border-muted);
+
+    overflow: auto;
+    border: var(--_table-border-width) solid var(--ui-color-border);
+    border-radius: var(--_table-radius);
+    background-color: var(--_table-bg);
+  }
+  /* 固定した見出しの下を行が通るので、背景を付ける */
+  [data-scope="table"][data-part="root"]:where([data-sticky-header]) {
+    --_table-head-bg: var(--ui-color-surface);
+  }
+  [data-scope="table"][data-part="root"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  /* ---- outline -------------------------------------------------------------
+     スタイルクエリは親の値を見るので、root 自身の値は、標準と明示の 2 か所に書く */
+  @container style(--ui-table-emphasis: outline) {
+    [data-scope="table"][data-part="root"]:where(:not([data-emphasis])) {
+      --_table-border-width: var(--ui-border-width);
+      --_table-radius: var(--ui-radius-lg);
+      --_table-bg: var(--ui-color-surface);
+      --_table-head-bg: var(--ui-color-surface-muted);
+      --_table-line: var(--ui-color-border);
+    }
+  }
+  [data-scope="table"][data-part="root"]:where([data-emphasis="outline"]) {
+    --_table-border-width: var(--ui-border-width);
+    --_table-radius: var(--ui-radius-lg);
+    --_table-bg: var(--ui-color-surface);
+    --_table-head-bg: var(--ui-color-surface-muted);
+    --_table-line: var(--ui-color-border);
+  }
+
+  /* ---- part -------------------------------------------------------------- */
+  [data-scope="table"][data-part="table"] {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg);
+  }
+
+  /* 表のセルでは、height は最小の高さになる。ボタンや 2 行の文字が入っても、行の高さがそろう */
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]) {
+    height: calc(var(--ui-spacing) * 12);
+    padding: var(--ui-spacing) calc(var(--ui-spacing) * 3);
+    border: 0 solid var(--_table-line);
+    /* 行の見出しの <th> の、ブラウザの標準の太字と中央寄せを消す */
+    font-weight: inherit;
+    text-align: start;
+    vertical-align: middle;
+  }
+  [data-scope="table"][data-part="head"] {
+    height: calc(var(--ui-spacing) * 10);
+    padding-block: 0;
+    border-color: var(--ui-color-border);
+    border-bottom-width: var(--ui-border-width);
+    background-color: var(--_table-head-bg);
+    font-size: var(--ui-text-xs);
+    font-weight: var(--ui-font-medium);
+    white-space: nowrap;
+    color: var(--ui-color-fg-muted);
+  }
+  :where([data-scope="table"][data-part="root"][data-sticky-header])
+    > [data-scope="table"][data-part="table"]
+    > [data-scope="table"][data-part="header"] {
+    position: sticky;
+    inset-block-start: 0;
+    /* 行の中の position: relative の部品と、固定した列より手前に表示する */
+    z-index: 2;
+  }
+
+  :where([data-scope="table"][data-part="body"])
+    > :where([data-scope="table"][data-part="row"]:not(:last-child))
+    > [data-scope="table"][data-part="cell"] {
+    border-bottom-width: var(--ui-border-width);
+  }
+  :where([data-scope="table"][data-part="footer"])
+    > :where([data-scope="table"][data-part="row"])
+    > [data-scope="table"][data-part="cell"] {
+    border-color: var(--ui-color-border);
+    border-top-width: var(--ui-border-width);
+    background-color: var(--ui-color-surface-muted);
+    font-weight: var(--ui-font-medium);
+  }
+
+  /* ---- 列の固定 -----------------------------------------------------------
+     対象は、左端から data-pinned 番目までのセル。colSpan を指定したセルは、固定する列の数と
+     同じときだけ固定する。違う数だと、固定した列の端とそろわない。
+     下を通る列が透けないように、ページの背景の上に行の色を重ねて塗る */
+  [data-scope="table"][data-part="root"]:where([data-pinned]) {
+    /* ページの背景。Dialog と Popover の中と outline では、面の色 */
+    --_table-pin-bg: var(--ui-color-bg);
+
+    /* 固定した列と見出しの重なりの順を、この中だけのものにする */
+    isolation: isolate;
+  }
+  [data-scope="table"][data-part="root"]:where([data-pinned]):where(
+      [data-emphasis="outline"],
+      :is([data-scope="dialog"], [data-scope="popover"])[data-part="content"] *
+    ) {
+    --_table-pin-bg: var(--ui-color-surface);
+  }
+  @container style(--ui-table-emphasis: outline) {
+    [data-scope="table"][data-part="root"]:where([data-pinned]:not([data-emphasis])) {
+      --_table-pin-bg: var(--ui-color-surface);
+    }
+  }
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]):where(
+      [data-pinned] > * > * > [data-part="row"] > :first-child:not([colspan]),
+      [data-pinned="2"] > * > * > [data-part="row"] > :first-child[colspan="2"],
+      [data-pinned="3"] > * > * > [data-part="row"] > :first-child[colspan="3"],
+      :is([data-pinned="2"], [data-pinned="3"])
+        > *
+        > *
+        > [data-part="row"]
+        > :nth-child(2):not([colspan], [colspan] ~ *),
+      [data-pinned="3"] > * > * > [data-part="row"] > :nth-child(3):not([colspan], [colspan] ~ *)
+    ) {
+    position: sticky;
+    inset-inline-start: 0;
+    /* 行の中の position: relative の部品より手前に表示する */
+    z-index: 1;
+    background-color: var(--_table-pin-bg);
+
+    &:where(:nth-child(2)) {
+      inset-inline-start: var(--ui-table-pin-2, 0);
+    }
+    &:where(:nth-child(3)) {
+      inset-inline-start: var(--ui-table-pin-3, 0);
+    }
+    /* 行の色。行と同じ速さで変わる */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--_table-row-bg);
+      transition: background-color var(--ui-duration-fast) var(--ui-ease);
+    }
+  }
+  /* スクロールしているときだけ、固定した列の端に線を引く */
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]):where(
+      [data-scrolled][data-pinned="1"] > * > * > [data-part="row"] > :first-child:not([colspan]),
+      [data-scrolled][data-pinned="2"]
+        > *
+        > *
+        > [data-part="row"]
+        > :is(:first-child[colspan="2"], :nth-child(2):not([colspan], [colspan] ~ *)),
+      [data-scrolled][data-pinned="3"]
+        > *
+        > *
+        > [data-part="row"]
+        > :is(:first-child[colspan="3"], :nth-child(3):not([colspan], [colspan] ~ *))
+    )::after {
+    content: "";
+    position: absolute;
+    /* 行の間の線の高さまで伸ばす */
+    inset-block: 0 calc(var(--ui-border-width) * -1);
+    inset-inline-end: 0;
+    border-inline-end: var(--ui-border-width) solid var(--ui-color-border-strong);
+    pointer-events: none;
+  }
+
+  /* ---- 揃えと幅 ----------------------------------------------------------- */
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]):where([data-align="center"]) {
+    text-align: center;
+  }
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]):where([data-align="end"]) {
+    text-align: end;
+  }
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]):where([data-numeric]) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 中身より狭い幅を指定すると、中身の幅になる。0 は指定なしと同じ扱いになる */
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]):where([data-fit]) {
+    width: var(--ui-spacing);
+    white-space: nowrap;
+  }
+  /* 選択用の Checkbox だけのセルは、隣の列に寄せる */
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]):where(
+      :has(> [data-scope="checkbox"]:only-child):not(:has([data-part="label"]))
+    ) {
+    width: var(--ui-spacing);
+    padding-inline-end: 0;
+    /* 文字の行の高さが残っていると、行の中央からずれる */
+    line-height: 0;
+  }
+  /* 右は隣のセルに隠れるので、押せる範囲を左に広げる */
+  :where(
+      [data-scope="table"]:is([data-part="head"], [data-part="cell"]):has(
+          > [data-scope="checkbox"]:only-child
+        ):not(:has([data-part="label"]))
+    )
+    > [data-scope="checkbox"][data-part="root"]::before,
+  :where(
+      [data-scope="table"]:is([data-part="head"], [data-part="cell"]):has(
+          > [data-scope="checkbox"]:only-child
+        ):not(:has([data-part="label"]))
+    )
+    > [data-scope="checkbox"][data-part="control"]::after {
+    inset-inline: min(0px, 100% - var(--ui-spacing) * 6) 0;
+  }
+
+  /* ---- 行の状態 ----------------------------------------------------------- */
+  [data-scope="table"][data-part="row"] {
+    /* 固定した列も同じ色で塗る */
+    --_table-row-bg: transparent;
+
+    background-color: var(--_table-row-bg);
+    transition: background-color var(--ui-duration-fast) var(--ui-ease);
+  }
+  @media (hover: hover) {
+    :where([data-scope="table"][data-part="body"])
+      > [data-scope="table"][data-part="row"]:where(:hover) {
+      --_table-row-bg: var(--ui-color-hover);
+    }
+  }
+  :where([data-scope="table"][data-part="body"])
+    > [data-scope="table"][data-part="row"]:where([data-selected]) {
+    /* 選択中の背景の上では、補助の文字が読みにくくなるデザインがある */
+    --ui-color-fg-muted: var(--ui-color-fg-soft);
+
+    --_table-row-bg: var(--ui-color-selected);
+  }
+  @media (hover: hover) {
+    :where([data-scope="table"][data-part="body"])
+      > [data-scope="table"][data-part="row"]:where([data-selected]:hover) {
+      --_table-row-bg: var(--ui-color-selected-hover);
+    }
+  }
+  /* 見出しと合計の行の背景はセルに塗るので、行には塗らない。固定した列にだけ使う */
+  :where([data-scope="table"][data-part="header"]) > [data-scope="table"][data-part="row"] {
+    --_table-row-bg: var(--_table-head-bg);
+
+    background-color: transparent;
+  }
+  :where([data-scope="table"][data-part="footer"]) > [data-scope="table"][data-part="row"] {
+    --_table-row-bg: var(--ui-color-surface-muted);
+
+    background-color: transparent;
+  }
+  [data-scope="table"][data-part="empty"] > [data-scope="table"][data-part="cell"] {
+    height: calc(var(--ui-spacing) * 32);
+    padding-inline: 0;
+  }
+  /* 幅は、見えている範囲の幅（table.tsx が入れる） */
+  [data-scope="table"][data-part="empty-text"] {
+    position: sticky;
+    inset-inline-start: 0;
+    width: var(--ui-table-viewport-width, 100%);
+    padding-inline: calc(var(--ui-spacing) * 3);
+    text-align: center;
+    color: var(--ui-color-fg-muted);
+  }
+
+  /* ---- 並べ替えのボタン ---------------------------------------------------- */
+  [data-scope="table"][data-part="sort-trigger"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-spacing);
+    margin: 0 calc(var(--ui-spacing) * -2);
+    padding: var(--ui-spacing) calc(var(--ui-spacing) * 2);
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+    white-space: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition-property: color, background-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+  /* 数字の列では矢印を左に置き、見出しの右端を数字の右端にそろえる */
+  :where([data-scope="table"][data-part="head"][data-numeric])
+    > [data-scope="table"][data-part="sort-trigger"] {
+    flex-direction: row-reverse;
+  }
+  :where([data-scope="table"][data-part="head"][aria-sort])
+    > [data-scope="table"][data-part="sort-trigger"] {
+    color: var(--ui-color-fg);
+  }
+  @media (hover: hover) {
+    [data-scope="table"][data-part="sort-trigger"]:where(:hover) {
+      background-color: var(--ui-color-active);
+      color: var(--ui-color-fg);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="table"][data-part="sort-trigger"]:where(:active) {
+      background-color: var(--ui-color-active);
+      color: var(--ui-color-fg);
+    }
+  }
+  /* スクロールする div の端で切れないように、輪は内側に描く */
+  [data-scope="table"][data-part="sort-trigger"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
+
+  /* 矢印。Lucide の ChevronsUpDown / ChevronUp / ChevronDown と同じ形 */
+  [data-scope="table"][data-part="sort-trigger"]::after {
+    content: "";
+    flex-shrink: 0;
+    width: var(--ui-icon-size-xs);
+    height: var(--ui-icon-size-xs);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  :where([data-scope="table"][data-part="head"][aria-sort="ascending"])
+    > [data-scope="table"][data-part="sort-trigger"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E");
+  }
+  :where([data-scope="table"][data-part="head"][aria-sort="descending"])
+    > [data-scope="table"][data-part="sort-trigger"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  @media (forced-colors: active) {
+    [data-scope="table"][data-part="sort-trigger"]::after {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+    /* 選択中の背景がなくなるので、枠で囲む */
+    :where([data-scope="table"][data-part="body"])
+      > [data-scope="table"][data-part="row"]:where([data-selected]) {
+      outline: calc(var(--ui-border-width) * 2) solid Highlight;
+      outline-offset: calc(var(--ui-border-width) * -2);
+    }
+    /* 固定した列は行の枠の手前に重なるので、同じ線をセルにも引く */
+    [data-scope="table"][data-part="cell"]:where(
+        [data-pinned] > * > [data-part="body"] > [data-selected] > *
+      )::before {
+      border: 0 solid Highlight;
+      border-block-width: calc(var(--ui-border-width) * 2);
+      /* 行の枠は、セルの間の線も囲む */
+      inset-block-end: calc(var(--ui-border-width) * -1);
+    }
+    [data-scope="table"][data-part="cell"]:where(
+        [data-pinned] > * > [data-part="body"] > [data-selected] > :first-child
+      )::before {
+      border-inline-start-width: calc(var(--ui-border-width) * 2);
+    }
+  }
+}

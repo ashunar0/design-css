@@ -1,0 +1,47 @@
+/* Card — root / header / title / description / body / footer
+
+   data-elevated  影を付ける
+
+   余白は root に付け、中身の間隔は gap で空ける。header や footer を省いても、外側の余白は変わらない */
+
+@layer ui.components {
+  [data-scope="card"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 4);
+    min-width: 0;
+    padding: calc(var(--ui-spacing) * 6);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-lg);
+    background-color: var(--ui-color-surface);
+  }
+  [data-scope="card"][data-part="root"]:where([data-elevated]) {
+    box-shadow: var(--ui-shadow-raised);
+  }
+
+  [data-scope="card"][data-part="header"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-spacing);
+  }
+  [data-scope="card"][data-part="title"] {
+    margin: 0;
+    font-size: var(--ui-text-base);
+    line-height: var(--ui-leading-heading);
+    font-weight: var(--ui-font-semibold);
+    color: var(--ui-color-fg);
+  }
+  [data-scope="card"][data-part="description"] {
+    margin: 0;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg-muted);
+  }
+  /* 収まらないときは折り返す。Dialog の footer と同じ */
+  [data-scope="card"][data-part="footer"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: calc(var(--ui-spacing) * 2);
+  }
+}

@@ -1,0 +1,58 @@
+/* Avatar — root / fallback（名前の先頭の 1 文字） / image
+
+   data-size  md（標準。40px） / xs（24px） / sm（32px） / lg（48px） / xl（64px） / 2xl（96px） */
+
+@layer ui.components {
+  [data-scope="avatar"][data-part="root"] {
+    --_avatar-size: calc(var(--ui-spacing) * 10);
+
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--_avatar-size);
+    height: var(--_avatar-size);
+    overflow: hidden;
+    border-radius: var(--_avatar-size);
+    background-color: var(--ui-color-surface-sunken);
+    /* 40px で 15px。大きさに比例させる */
+    font-size: calc(var(--_avatar-size) * 0.375);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    vertical-align: middle;
+    color: var(--ui-color-fg-soft);
+    user-select: none;
+  }
+  [data-scope="avatar"][data-part="root"]:where([data-size="xs"]) {
+    --_avatar-size: calc(var(--ui-spacing) * 6);
+  }
+  [data-scope="avatar"][data-part="root"]:where([data-size="sm"]) {
+    --_avatar-size: calc(var(--ui-spacing) * 8);
+  }
+  [data-scope="avatar"][data-part="root"]:where([data-size="lg"]) {
+    --_avatar-size: calc(var(--ui-spacing) * 12);
+  }
+  [data-scope="avatar"][data-part="root"]:where([data-size="xl"]) {
+    --_avatar-size: calc(var(--ui-spacing) * 16);
+  }
+  [data-scope="avatar"][data-part="root"]:where([data-size="2xl"]) {
+    --_avatar-size: calc(var(--ui-spacing) * 24);
+  }
+
+  [data-scope="avatar"][data-part="image"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  @media (forced-colors: active) {
+    /* 背景色が消えるので、線で範囲を示す */
+    [data-scope="avatar"][data-part="root"] {
+      border: var(--ui-border-width) solid CanvasText;
+    }
+  }
+}

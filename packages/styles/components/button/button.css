@@ -1,0 +1,306 @@
+/* Button — <button data-scope="button" data-part="root">（ページを移動する場合は <a>）
+
+   data-tone      指定なし（デザインが決める標準の色） / neutral / accent / success / danger / warning / info
+   data-emphasis  solid / subtle / outline / surface / ghost / plain。
+                  部品は常に付ける。指定がなければ、Button は solid、IconButton は ghost
+   data-size      md（標準） / xs / sm / lg / xl
+   data-icon      アイコンだけの正方形のボタン。IconButton が付ける
+   data-round     丸いボタン。同上
+   data-loading   処理中。中身を透明にして幅を保ち、中央にアイコンを重ねる（::before）。
+                  aria-disabled="true" も付くが、薄くしない
+
+   tone が色を --_button-* に入れ、emphasis がどの色で塗るかを決める。組み合わせは書き並べない。
+   --_ で始まる変数は、この CSS の中だけで使う */
+
+@layer ui.components {
+  [data-scope="button"][data-part="root"] {
+    /* tone が決める色 */
+    --_button-solid-bg: var(--ui-button-bg);
+    --_button-solid-bg-hover: var(--ui-button-bg-hover);
+    --_button-solid-fg: var(--ui-button-fg);
+    --_button-subtle-fg: var(--ui-color-fg);
+    /* 背景のないボタンの文字。tone がなければ emphasis ごとの色にするので、未設定にしておく */
+    --_button-text: initial;
+    --_button-subtle-bg: var(--ui-color-surface-sunken);
+    --_button-subtle-bg-hover: var(--ui-color-surface-sunken-hover);
+    --_button-tone-border: var(--ui-color-border);
+    --_button-outline-bg: var(--ui-button-outline-bg);
+    --_button-tint-hover: var(--ui-color-hover);
+
+    /* emphasis が決める塗り */
+    --_button-bg: var(--_button-solid-bg);
+    --_button-bg-hover: var(--_button-solid-bg-hover);
+    --_button-fg: var(--_button-solid-fg);
+    --_button-fg-hover: var(--_button-fg);
+    --_button-border-width: var(--ui-button-border-width);
+    --_button-border: var(--ui-button-border);
+
+    /* size が決める大きさ */
+    --_button-height: var(--ui-control-height-md);
+    --_button-padding-x: var(--ui-button-padding-x-md);
+    --_button-gap: calc(var(--ui-spacing) * 2);
+    --_button-font-size: var(--ui-text-sm);
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-md);
+
+    display: inline-flex;
+    /* 狭い行でも縮めず、折り返さない。高さが決まっているので、折り返すと文字がはみ出す */
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_button-gap);
+    height: var(--_button-height);
+    padding: 0 var(--_button-padding-x);
+    font-size: var(--_button-font-size);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    white-space: nowrap;
+    border: var(--_button-border-width) solid var(--_button-border);
+    border-radius: var(--ui-button-radius);
+    background-color: var(--_button-bg);
+    color: var(--_button-fg);
+    /* <a> にしたときの下線を消す */
+    text-decoration: none;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, text-decoration-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+
+  /* ---- tone ------------------------------------------------------------ */
+  [data-scope="button"][data-part="root"]:where([data-tone="neutral"]) {
+    --_button-solid-bg: var(--ui-color-fg);
+    --_button-solid-bg-hover: var(--ui-color-fg-soft);
+    --_button-solid-fg: var(--ui-color-bg);
+  }
+  [data-scope="button"][data-part="root"]:where([data-tone="accent"]) {
+    --_button-solid-bg: var(--ui-color-accent-solid);
+    --_button-solid-bg-hover: var(--ui-color-accent-solid-hover);
+    --_button-solid-fg: var(--ui-color-accent-solid-fg);
+    --_button-subtle-fg: var(--ui-color-accent-fg);
+    --_button-text: var(--ui-color-accent-text);
+    --_button-subtle-bg: var(--ui-color-accent-subtle);
+    --_button-subtle-bg-hover: var(--ui-color-accent-border);
+    --_button-tone-border: var(--ui-color-accent-border);
+    --_button-outline-bg: transparent;
+    --_button-tint-hover: var(--ui-color-accent-subtle);
+  }
+  [data-scope="button"][data-part="root"]:where([data-tone="success"]) {
+    --_button-solid-bg: var(--ui-color-success-solid);
+    --_button-solid-bg-hover: var(--ui-color-success-solid-hover);
+    --_button-solid-fg: var(--ui-color-success-solid-fg);
+    --_button-subtle-fg: var(--ui-color-success-fg);
+    --_button-text: var(--ui-color-success-text);
+    --_button-subtle-bg: var(--ui-color-success-subtle);
+    --_button-subtle-bg-hover: var(--ui-color-success-border);
+    --_button-tone-border: var(--ui-color-success-border);
+    --_button-outline-bg: transparent;
+    --_button-tint-hover: var(--ui-color-success-subtle);
+  }
+  [data-scope="button"][data-part="root"]:where([data-tone="danger"]) {
+    --_button-solid-bg: var(--ui-color-danger-solid);
+    --_button-solid-bg-hover: var(--ui-color-danger-solid-hover);
+    --_button-solid-fg: var(--ui-color-danger-solid-fg);
+    --_button-subtle-fg: var(--ui-color-danger-fg);
+    --_button-text: var(--ui-color-danger-text);
+    --_button-subtle-bg: var(--ui-color-danger-subtle);
+    --_button-subtle-bg-hover: var(--ui-color-danger-border);
+    --_button-tone-border: var(--ui-color-danger-border);
+    --_button-outline-bg: transparent;
+    --_button-tint-hover: var(--ui-color-danger-subtle);
+  }
+  [data-scope="button"][data-part="root"]:where([data-tone="warning"]) {
+    --_button-solid-bg: var(--ui-color-warning-solid);
+    --_button-solid-bg-hover: var(--ui-color-warning-solid-hover);
+    --_button-solid-fg: var(--ui-color-warning-solid-fg);
+    --_button-subtle-fg: var(--ui-color-warning-fg);
+    --_button-text: var(--ui-color-warning-text);
+    --_button-subtle-bg: var(--ui-color-warning-subtle);
+    --_button-subtle-bg-hover: var(--ui-color-warning-border);
+    --_button-tone-border: var(--ui-color-warning-border);
+    --_button-outline-bg: transparent;
+    --_button-tint-hover: var(--ui-color-warning-subtle);
+  }
+  [data-scope="button"][data-part="root"]:where([data-tone="info"]) {
+    --_button-solid-bg: var(--ui-color-info-solid);
+    --_button-solid-bg-hover: var(--ui-color-info-solid-hover);
+    --_button-solid-fg: var(--ui-color-info-solid-fg);
+    --_button-subtle-fg: var(--ui-color-info-fg);
+    --_button-text: var(--ui-color-info-text);
+    --_button-subtle-bg: var(--ui-color-info-subtle);
+    --_button-subtle-bg-hover: var(--ui-color-info-border);
+    --_button-tone-border: var(--ui-color-info-border);
+    --_button-outline-bg: transparent;
+    --_button-tint-hover: var(--ui-color-info-subtle);
+  }
+
+  /* ---- emphasis -------------------------------------------------------- */
+  [data-scope="button"][data-part="root"]:where([data-emphasis="subtle"]) {
+    --_button-bg: var(--_button-subtle-bg);
+    --_button-bg-hover: var(--_button-subtle-bg-hover);
+    --_button-fg: var(--_button-subtle-fg);
+  }
+  [data-scope="button"][data-part="root"]:where([data-emphasis="outline"]) {
+    --_button-bg: var(--_button-outline-bg);
+    --_button-bg-hover: var(--ui-button-tint-hover, var(--_button-tint-hover));
+    --_button-fg: var(--_button-text, var(--ui-color-fg));
+    --_button-border-width: var(--ui-border-width);
+    --_button-border: var(--ui-button-outline-border, var(--_button-tone-border));
+  }
+  [data-scope="button"][data-part="root"]:where([data-emphasis="surface"]) {
+    --_button-bg: var(--_button-subtle-bg);
+    --_button-bg-hover: var(--_button-subtle-bg-hover);
+    --_button-fg: var(--_button-subtle-fg);
+    --_button-border-width: var(--ui-border-width);
+    --_button-border: var(--_button-tone-border);
+  }
+  [data-scope="button"][data-part="root"]:where([data-emphasis="ghost"]) {
+    --_button-bg: transparent;
+    --_button-bg-hover: var(--ui-button-tint-hover, var(--_button-tint-hover));
+    --_button-fg: var(--_button-text, var(--ui-button-ghost-fg));
+    --_button-fg-hover: var(--_button-text, var(--ui-color-fg));
+    --_button-border: transparent;
+  }
+  /* plain は背景を塗らず、ホバーで下線を引く */
+  [data-scope="button"][data-part="root"]:where([data-emphasis="plain"]) {
+    --_button-bg: transparent;
+    --_button-bg-hover: transparent;
+    --_button-fg: var(--_button-text, var(--ui-color-fg));
+    --_button-border: transparent;
+    text-underline-offset: var(--ui-spacing);
+  }
+
+  /* ---- size ------------------------------------------------------------ */
+  [data-scope="button"][data-part="root"]:where([data-size="xs"]) {
+    --_button-height: var(--ui-control-height-xs);
+    --_button-padding-x: var(--ui-button-padding-x-xs);
+    --_button-gap: calc(var(--ui-spacing) * 1.5);
+    --_button-font-size: var(--ui-text-xs);
+  }
+  [data-scope="button"][data-part="root"]:where([data-size="sm"]) {
+    --_button-height: var(--ui-control-height-sm);
+    --_button-padding-x: var(--ui-button-padding-x-sm);
+    --_button-font-size: var(--ui-text-sm);
+  }
+  [data-scope="button"][data-part="root"]:where([data-size="lg"]) {
+    --_button-height: var(--ui-control-height-lg);
+    --_button-padding-x: var(--ui-button-padding-x-lg);
+    --_button-font-size: var(--ui-text-base);
+  }
+  [data-scope="button"][data-part="root"]:where([data-size="xl"]) {
+    --_button-height: var(--ui-control-height-xl);
+    --_button-padding-x: var(--ui-button-padding-x-xl);
+    --_button-font-size: var(--ui-text-lg);
+    --_icon-size: var(--ui-icon-size-lg);
+  }
+
+  /* アイコンだけのボタン */
+  [data-scope="button"][data-part="root"]:where([data-icon]) {
+    --_button-height: var(--ui-icon-button-size-md);
+    --_icon-size: var(--ui-icon-button-icon-size-md);
+
+    flex-shrink: 0;
+    width: var(--_button-height);
+    padding: 0;
+  }
+  [data-scope="button"][data-part="root"]:where([data-round]) {
+    border-radius: var(--_button-height);
+  }
+  [data-scope="button"][data-part="root"]:where([data-icon][data-size="xs"]) {
+    --_button-height: var(--ui-icon-button-size-xs);
+    --_icon-size: var(--ui-icon-button-icon-size-xs);
+  }
+  [data-scope="button"][data-part="root"]:where([data-icon][data-size="sm"]) {
+    --_button-height: var(--ui-icon-button-size-sm);
+    --_icon-size: var(--ui-icon-button-icon-size-sm);
+  }
+  [data-scope="button"][data-part="root"]:where([data-icon][data-size="lg"]) {
+    --_button-height: var(--ui-icon-button-size-lg);
+    --_icon-size: var(--ui-icon-button-icon-size-lg);
+  }
+  [data-scope="button"][data-part="root"]:where([data-icon][data-size="xl"]) {
+    --_button-height: var(--ui-icon-button-size-xl);
+    --_icon-size: var(--ui-icon-button-icon-size-xl);
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  @media (hover: hover) {
+    [data-scope="button"][data-part="root"]:where(:hover) {
+      background-color: var(--_button-bg-hover);
+      color: var(--_button-fg-hover);
+    }
+    [data-scope="button"][data-part="root"]:where([data-emphasis="plain"]:hover) {
+      text-decoration-line: underline;
+    }
+  }
+  /* タッチ端末では、タップしたあとに :hover が残るので、押している間だけ同じ見た目にする */
+  @media (hover: none) {
+    [data-scope="button"][data-part="root"]:where(:active) {
+      background-color: var(--_button-bg-hover);
+      color: var(--_button-fg-hover);
+    }
+    [data-scope="button"][data-part="root"]:where([data-emphasis="plain"]:active) {
+      text-decoration-line: underline;
+    }
+  }
+
+  [data-scope="button"][data-part="root"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  [data-scope="button"][data-part="root"]:where(
+      :disabled,
+      [aria-disabled="true"]:not([data-loading])
+    ) {
+    pointer-events: none;
+    opacity: var(--ui-disabled-opacity);
+  }
+
+  /* 処理中。中身は透明にするだけで残すので、幅も読み上げの名前も変わらない */
+  [data-scope="button"][data-part="root"]:where([data-loading]) {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+  }
+  /* 文字と違う色を指定したアイコンや画像も隠す */
+  [data-scope="button"][data-part="root"]:where([data-loading]) > * {
+    opacity: 0;
+  }
+  /* 形と動きは spinner.css が指定する */
+  [data-scope="button"][data-part="root"]:where([data-loading])::before {
+    position: absolute;
+    inset: 0;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+    margin: auto;
+    background-color: var(--_button-fg);
+  }
+
+  /* ---- ハイコントラスト表示 ----------------------------------------------
+     背景色が置き換わるので、塗りのボタンにも枠線を付けて範囲を示す */
+  @media (forced-colors: active) {
+    [data-scope="button"][data-part="root"] {
+      border-width: max(var(--_button-border-width), var(--ui-border-width));
+      border-color: ButtonText;
+    }
+    /* 文字の色も置き換わり、透明にした文字が処理中のアイコンに重なって見える。
+       置き換えを止めて、ほかのボタンと同じシステムの色を指定する */
+    [data-scope="button"][data-part="root"]:where([data-loading]) {
+      forced-color-adjust: none;
+      background-color: ButtonFace;
+      outline-color: Highlight;
+    }
+    [data-scope="button"][data-part="root"]:where([data-loading])::before {
+      background-color: ButtonText;
+    }
+    [data-scope="button"][data-part="root"]:where(
+        :disabled,
+        [aria-disabled="true"]:not([data-loading])
+      ) {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,314 @@
+# 使い方の詳細
+
+インストールと基本の使い方は、[`@design-css/react`](../packages/react/README.md) と [`@design-css/hono`](../packages/hono/README.md) の README にある。`design.css` の書き方は [`@design-css/styles`](../packages/styles/README.md) の README を参照。
+
+例は React で書いている。Hono では `@design-css/react` を `@design-css/hono` に替え、状態は signal で持つ。
+
+## CSS の読み込み
+
+CSS は次の順に書く。
+
+```css
+@import "@design-css/styles/styles.css"; /* コンポーネント。必ず最初に書く */
+@import "tailwindcss";
+@import "./design.css"; /* デザイン。@design-css/styles/design.template.css をコピーして作る */
+@import "@design-css/styles/page.css"; /* 省略可。ページ全体の文字と背景 */
+@import "@design-css/styles/tailwind.css"; /* 省略可。design.css の値を Tailwind のクラスで使う */
+```
+
+- `styles.css` を Tailwind より後に読み込むと、コンポーネントの CSS が utilities より優先され、クラスで上書きできなくなる
+- `page.css` は、`body` の背景・文字の色・書体・大きさ・行間を決める。コンポーネントだけを使う場合は読み込まない。その場合も、コンポーネントの文字の色はページから継承する
+- `tailwind.css` は、変数の名前から `--ui-color-` などを除いた名前のクラスを足す。`text-fg-muted`、`bg-surface-muted`、`rounded-md`、`shadow-floating` など。Tailwind の `text-sm` などの大きさと、`p-4` などの余白も、`design.css` の値になる
+
+## 注意点
+
+- Dialog は、書いた場所に描画する。`<form>` の中に置くと、Dialog の中の入力欄で Enter を押したときに、外側のフォームが送信される。Dialog は `<form>` の外に置く
+- Dialog の幅は、`Dialog.Content` の `className` で変える（`max-w-96` など）
+- Breadcrumbs の中に TanStack Router の `Link` を置く場合は、`activeOptions={{ exact: true }}` を指定する。指定しないと、上の階層のリンクにも `aria-current="page"` が付き、読み上げで現在のページと区別できない
+- Popover の余白と最大の幅は、`Popover.Content` の `className` で変える（`p-2`、`max-w-96` など）。標準は 16px と 20rem
+- 1 つの Popover を複数のボタンで共用する場合は、`Popover.Trigger` を置かず、`Popover.Root` の `anchor` に押したボタンを渡す。開いている間だけ描画すればよい
+- ほかのライブラリが描画する入力欄には、`data-scope="input" data-part="root"` を付けると、Input と同じ見た目になる
+- Dialog の中でも使うフォームでは、ボタンを `Dialog.Footer` ではなく `Actions` に置ける。見た目は同じ
+- 下部にメニューを固定する画面では、`:root` に `--ui-toast-offset-bottom` を書き、Toast の下端からの距離を変える。標準は `1rem`
+- ページの上端や右端に固定した要素は、Dialog を開いたときにスクロールバーの幅だけずれることがある（Windows など）。防ぐには `html { scrollbar-gutter: stable }` を書く。スクロールしない画面にも、スクロールバーの幅の余白が付く
+- `page.css` を読み込まない場合は、`html { -webkit-text-size-adjust: 100% }` を書く。書かないと、iPhone を横に向けたときに、一部の文字だけが大きくなることがある。Tailwind の preflight を使っていれば、書かなくてよい
+- `Field.ErrorText` は、`{error && <Field.ErrorText>…}` のように条件を付けず、いつも置く。エラーがない間は表示しない
+- `<form action>` の送信が成功したあとに、NumberInput・DatePicker・Combobox・Select・FileUpload を空に戻す場合は、フォームの `key` を変える
+- リセットボタンを置くフォームで、Checkbox・Switch・RadioGroup の値を使う側が持つ場合は、値も戻す。戻さないと、表示は変わらない。短い書き方の Select で、`clearable` を付けずに未選択から始める場合も同じ。`<form action>` を使わないフォームでは `onReset`、使うフォームではリセットボタンの `onClick` で戻す。`<form action>` では、送信が終わるたびに `onReset` も呼ばれるため
+- Combobox の `open` を使う側が持つ場合は、`onOpenChange` を受け取ったら、すぐに `open` に反映する。通信のあとなど、遅らせて `false` にすると、外側の入力欄をクリックして離れたときに、フォーカスが元の欄に戻る（Tab で離れたときは戻らない）。通信の結果は、`open` とは別の状態で持つ
+- `Icon` は `className` を受け取らない。中に置く svg に書く
+- jsdom を使うテストでは、コンポーネントを表示することはできるが、Dialog・Popover・Tooltip・Menu・Select・Combobox・DatePicker は開けない。`showModal`・`showPopover`・`ResizeObserver` がないため。開く操作のテストは、ブラウザで行う
+
+## Hono 版で並べる同じコンポーネントの `key`
+
+条件で消えるコンポーネントと同じ種類のコンポーネントを並べる場合は、**そのすべてに `key` を付ける。**
+
+```tsx
+{isRange.value && <DatePicker.Root key="period">…</DatePicker.Root>}
+<DatePicker.Root key="issued">…</DatePicker.Root>
+```
+
+付けないと、上のコンポーネントを消したときに、下のコンポーネントが上のコンポーネントの状態を引き継ぐ。たとえば、上で開いていたカレンダーが下の欄に残る。消えるコンポーネントだけに `key` を付けても直らない。Hono の動作で、React では起きない。入力の途中の文字や開閉など、状態を持つコンポーネントすべてに当てはまる。
+
+## 短い書き方
+
+Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・FileUpload は、`Select.Root` などを組み立てずに、1 つのタグで書ける。
+
+```tsx
+<Select
+  items={[
+    { label: "管理者", value: "admin" },
+    { label: "編集者", value: "editor" },
+  ]}
+  value={role}
+  onValueChange={({ value }) => setRole(value)}
+  placeholder="選択してください"
+/>
+
+<Combobox
+  items={users}
+  keywords={(user) => user.kana}
+  value={userId}
+  onValueChange={({ value }) => setUserId(value)}
+  placeholder="担当者を検索"
+  clearable
+/>
+
+<RadioGroup
+  label="参加方法"
+  items={[
+    { label: "自由に参加", value: "open" },
+    { label: "承認制", value: "approval", description: "管理者が承認すると参加できます。" },
+  ]}
+  value={policy}
+  onChange={(event) => setPolicy(event.target.value)}
+/>
+
+<Checkbox checked={agreed} onChange={(event) => setAgreed(event.target.checked)}>同意する</Checkbox>
+<Switch name="private" description="フォロワーだけに表示されます。">投稿を非公開にする</Switch>
+
+<Alert tone="danger" role="alert">保存に失敗しました。</Alert>
+<Alert tone="warning" title="期限切れ" actions={<Button size="sm">確認</Button>}>3 件あります。</Alert>
+
+<Progress label="明細を読み込み中" showValue value={loaded} />
+
+<Steps steps={["ファイル選択", "内容確認", "完了"]} step={step}>
+  <Steps.Content index={0}>…</Steps.Content>
+  <Steps.Content index={1}>…</Steps.Content>
+  <Steps.Content index={2}>…</Steps.Content>
+</Steps>
+```
+
+- Select の値は文字列で、未選択は `null`。`items` は文字列の配列でもよい。`items` にない値を渡すと、型エラーになる
+- Combobox の `items`・値・`clearable` は、Select と同じ書き方。入力した文字での絞り込みは、コンポーネントの中で行う。`keywords` を指定すると、よみがななど、画面に表示しない文字でも検索できる
+- Combobox は、入力した文字をすべて消すと選択が解除される。そのため、`clearable` を付けなくても、`onValueChange` の値が `null` になることがある
+- Select の選択を解除するボタンは、`clearable` で付ける。付けた場合だけ、`onValueChange` の値が `null` になることがある
+- `name` を指定すると、フォームで送信する。未選択の Select と Combobox は、送信する内容に含まれない
+- 名前は、`Field.Root` の中では `Field.Label` で付ける。Field の外では、Select と Combobox は `aria-label`、RadioGroup は `label` か `aria-label` で付ける。ラベルを表示しない Checkbox と Switch も `aria-label` で付ける
+- Checkbox と Switch の `className` と `style` は、ラベルを含む全体に付く。ほかの属性は、操作する要素に付く
+- Progress の `value` は、終わりがわからない処理では `null` にする。名前は `label` か `aria-label` で必ず付ける。割合以外の値は、`min`・`max` を指定する
+- Steps の `step` は 0 から数える。段階の数と同じ値にすると、すべて完了になる。`linear={false}` を付けると、段階を押して移動できる
+- Alert のアイコンは `icon={false}` で消す。箇条書きは、中に `Alert.List` を書く
+
+次の場合は、`Select.Root` や `Alert.Root` などを組み立てる。短い書き方の中身も同じコンポーネントなので、見た目と動きは変わらない。
+
+| コンポーネント | 組み立てる場合 |
+|---|---|
+| Select | 複数選択、候補のグループ分け、候補の中のアイコン。組み立てる場合の値は、文字列の配列 |
+| Combobox | 複数選択、候補のグループ分け、サーバーでの検索、候補にない文字の入力（`allowCustomValue`）、候補の中のアイコン |
+| RadioGroup | 項目の中や間に、ほかのコンポーネントを置く |
+| Checkbox・Switch | ラベルや補足文の要素に属性を付ける。`Checkbox.Group` は、短い書き方の Checkbox も囲める |
+| Alert | 標準以外のアイコン、見出しや本文の要素への属性の指定 |
+| Progress | 「3 / 10 件」のような、数字以外を含む文 |
+| FileUpload | ドロップする場所を置かずにボタンだけにする、選択した画像を並べて表示する。`FileUpload.Context` で選択中のファイルを読む |
+| Steps | 一部の段階だけを押せなくする、一覧に `aria-label` を付ける |
+
+## 日付の入力
+
+```tsx
+<DatePicker.Root value={value} onValueChange={(details) => setValue(details.value)}>
+  <DatePicker.Control>
+    <DatePicker.Input />
+    <DatePicker.Trigger />
+  </DatePicker.Control>
+  <DatePicker.Content />
+</DatePicker.Root>
+```
+
+値は `["2026-12-28"]` の形の配列。期間は `selectionMode="range"` を指定し、`<DatePicker.Input />` の後ろに `<DatePicker.RangeSeparator />` と `<DatePicker.Input index={1} />` を置く。値は `[開始日, 終了日]` で、未入力の側は空の文字列になる。
+
+| 入力 | 扱い |
+|---|---|
+| `2026/12/28`、`2026-12-28`、`2026.12.28`、`2026年12月28日`、`20261228` | その日付になる。全角でもよい |
+| `12/28` | 今年の 12 月 28 日になる。欄を離れると年まで表示する |
+| `1228`、`26/12/28`、`2026/2/30` | 日付として扱わず、元の値に戻す |
+
+- 年を省いた場合は、過去の日付でも今年にする。いちばん近い日付を選ぶ方法は、時期によって結果が変わり、年の間違いに気づきにくいため
+- Enter は、1 回目で日付を確定し、2 回目でフォームを送信する
+- 文字をすべて消すと、選択を解除する
+- `name` を指定すると送信する。期間は同じ名前で 2 つ送信し、未入力の場合は空の文字列を送信する
+
+## 金額と数量の入力
+
+```tsx
+<Field.Root>
+  <Field.Label>金額</Field.Label>
+  <NumberInput unit="円" min={1} value={amount} onValueChange={({ value }) => setAmount(value)} />
+</Field.Root>
+```
+
+値は、桁区切りのない文字列（`"1234567"`）。未入力は `""`。標準では 0 以上の整数だけを入力でき、小数は `fractionDigits`、マイナスは `allowNegative` で指定する。`name` を指定すると、同じ形の値を送信する。
+
+| 入力 | 扱い |
+|---|---|
+| `1,234`、`１２３４`、`¥1,234`、`1,234円`（`unit="円"` の場合） | `"1234"` になる |
+| `007`、`1234.00` | `"7"`、`"1234"` になる |
+| `△1,234`、`▲1,234`、`(1,234)` | `allowNegative` を指定した欄では `"-1234"` になる。指定していない欄では、数字として扱わない |
+| `12a`、`1e5`、`1 2` | 数字として扱わない |
+| `min`・`max` の外の値、`allowNegative` のない欄の `-5`、桁数を超えた小数 | 値として渡し、エラーにする |
+
+- 数字として読める間は、入力のたびに `onValueChange` を呼ぶ。条件に合わない値も渡すので、`noValidate` のフォームでは使う側で検証する
+- 日本語入力の変換中は呼ばず、確定したときに呼ぶ
+- 数字として扱わない文字が残っている間は、欄をエラーにする。欄を離れるか Enter を押すと、フォーカスしたとき（Enter を押したあとは、そのとき）の値に戻す
+- Enter は、読める値なら確定と同時にフォームを送信する。読めない文字なら、元の値に戻すだけで送信しない
+- 増減のボタンはない。ホイールと上下の矢印キーでも値は変わらない
+- JavaScript で正確に扱える整数（約 9,007 兆）より大きい値も、桁を変えずに扱う。`min`・`max` にそれより大きい値を指定する場合は、`max="99999999999999999999"` のように文字列で書く
+
+`noValidate` のフォームでは、欄のエラーがあっても送信される。数字として扱わない文字が残っている場合、送信される値は次のとおり。
+
+| 送信の方法 | 送信される値 |
+|---|---|
+| 送信ボタン | 欄を離れるので、フォーカスしたときの値に戻してから送信する |
+| Enter | 送信しない。もう一度押すと、元に戻した値を送信する |
+| ショートカットなどから `requestSubmit()` を呼ぶ | 最後に読めた値を送信する。防ぐには、送信の処理で `form.checkValidity()` を確認する |
+
+## ファイルの選択
+
+```tsx
+<Field.Root required invalid={!!error}>
+  <Field.Label>領収書</Field.Label>
+  <FileUpload
+    name="receipt"
+    accept="image/*,.pdf"
+    maxFiles={3}
+    maxFileSize={10 * 1024 * 1024}
+    acceptedFiles={files}
+    onFileChange={({ acceptedFiles }) => setFiles(acceptedFiles)}
+  />
+  <Field.HelperText>画像か PDF を 3 件まで。1 件 10 MB まで。</Field.HelperText>
+  <Field.ErrorText>{error}</Field.ErrorText>
+</Field.Root>
+```
+
+- 名前は `Field.Label` で付ける。Field の外では `aria-label` で付ける
+- `maxFiles` の標準は 1 件。1 件のときに選択し直すと、入れ替わる。2 件以上では、前に選択した分に足す
+- `accept` には、拡張子も書く（`.csv,text/csv` など）。Windows では、CSV の形式が Excel のものになることがある
+- 形式・大きさ・件数に合わないファイルは、理由と一緒に一覧に表示し、送信しない。条件は `Field.HelperText` に書いておく
+- 形式と大きさは、サーバーでも検証する。形式は、ファイルの名前とブラウザの判定だけで決めている
+- 送信するファイル名は変えない。Mac で付けた名前は、濁点が分かれた文字のことがある。サーバーで検索や比較に使う場合は、`name.normalize("NFC")` でそろえる
+- フォルダのドロップには対応していない。中のファイルは追加されない
+
+## Table の列の固定
+
+```tsx
+<Table.Root pinnedColumns={2}>
+```
+
+左端から 3 列まで固定できる。2 列目からの位置は、コンポーネントが見出しの幅を測って決める。
+
+- 固定した列が、表の見えている幅の半分を超える場合は固定しない。残りの列がほとんど見えなくなるため。幅が広がると固定する
+- キーボードでフォーカスしたコンポーネントが固定した列の下に隠れる場合は、見える位置までスクロールする
+- 合計の行のように `colSpan` を使う場合は、固定する列の数と同じ数にする。2 列を固定するなら `<Table.Cell colSpan={2}>合計</Table.Cell>` と書き、残りは別のセルにする。数が違うセルは固定しない
+- 固定した列には、下を通る列が透けないように背景を塗る。`plain` ではページの背景の色、`outline` と、Dialog・Popover の中では面の色になる。ほかの色の上に `plain` の表を置く場合は、`outline` を使う
+
+## 入力エラーのある欄へのフォーカスの移動
+
+エラーがあったときに、`focusFirstInvalid` にフォームを渡す。`aria-invalid="true"` の付いた最初の欄にフォーカスを移し、ラベルも見える位置までスクロールする。どの方法で検証していても使える。
+
+```tsx
+const submit = async (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const errors = await save(new FormData(form));
+  setErrors(errors);
+  if (Object.keys(errors).length > 0) focusFirstInvalid(form);
+};
+```
+
+- `await` のあとでは `event.currentTarget` が `null` になる。先に変数に入れる
+- `@design-css/react/functions` か `@design-css/hono/functions` から読み込む。React も Hono も使わないアプリでは `@design-css/core/functions`
+- `form` のほか、欄を囲む要素なら何でも渡せる。エラーの欄がなければ何もしない
+- 画面の上部にヘッダーを固定している場合は、CSS で `html { scroll-padding-top: 4rem }` のように、ヘッダーの高さを指定する
+- スクロールは動きを付けずに行う
+
+`useActionState` や `startTransition` のように、エラーが画面に出るまでの時間が決まらない場合は、`useEffect` の中で呼ぶ。
+
+```tsx
+const form = useRef<HTMLFormElement>(null);
+const [errors, action] = useActionState(save, {});
+useEffect(() => focusFirstInvalid(form.current), [errors]);
+```
+
+React Hook Form は、標準で、登録した順の最初のエラーの欄にフォーカスを移す。両方が動くとフォーカスが 2 回移ることがあるので、`shouldFocusError` を `false` にする。
+
+```tsx
+const { handleSubmit } = useForm({ shouldFocusError: false });
+<form onSubmit={handleSubmit(save, (_, event) => focusFirstInvalid(event?.target))}>
+```
+
+## 候補の一覧の表示
+
+Select・Menu・Combobox の候補の一覧と、DatePicker のカレンダーは、`body` の直下に移さず、書いた場所に描く。開いている間だけ、ブラウザの popover の機能（`popover="manual"`）で最前面に表示する。処理は `packages/core/src/top-layer/` と `packages/react/src/components/top-layer/` にある。
+
+- `data-theme` やデザインの変数を一部の要素に書いた場合も、その中の候補の一覧に反映される。使う側の指定は不要
+- 親の `overflow: hidden` で切れない。Dialog の中では、Dialog の上に表示される
+- 文字の大きさや太さなどは、周りの指定を継承しない
+- Dialog は、背面を押したときに、中で popover が開いているかを調べる（`:popover-open`）。開いていれば Dialog を閉じない。コンポーネントの種類は見ないので、あとからコンポーネントを足しても同じ動作になる。Tooltip と Toast のように、外側のクリックで閉じるものではない場合は、`data-top-layer="passive"` を付けて対象から外す
+- Popover も、同じ印を見て、中の一覧だけを閉じる。一覧を開いている間は、透明な面を画面全体に敷く。このため、1 回目のクリックでは、外側のボタンやリンクは反応しない
+
+書いた場所に描くため、次の点に注意する。
+
+- `Menu.Root` は要素を描画しないので、一覧がボタンの隣の要素になる。閉じている間も HTML に残る。`:last-child` や、隣の要素との間に余白を付ける CSS を使う場合は、`div` で囲む
+- `p` や `button` の中には置けない
+
+対応しているブラウザは、[制限と未確認の内容](limitations.md#対応ブラウザ)にある。
+
+## 見た目の種類
+
+Alert・Tabs・Table は、デザインによって標準の見た目が根本から違う。種類を 2 つずつ用意し、どちらを標準にするかを `design.css` で選ぶ。対応していないブラウザでは、標準の種類で表示する（[対応ブラウザ](limitations.md#対応ブラウザ)）。
+
+| コンポーネント | 変数 | 種類 | 見た目 |
+|---|---|---|---|
+| Alert | `--ui-alert-emphasis` | `surface`（標準） | 背景と枠に tone の色を付ける |
+| | | `outline` | 背景は面の色のまま、アイコンだけに tone の色を付ける |
+| Tabs | `--ui-tabs-emphasis` | `subtle`（標準） | 選択中のタブを四角い面で示す |
+| | | `plain` | 選択中のタブに線を引く |
+| Table | `--ui-table-emphasis` | `plain`（標準） | 行の間の線だけを引く |
+| | | `outline` | 外枠と角丸で囲み、見出しに淡い背景を付ける |
+
+`design.css` には種類の名前を書く。
+
+```css
+:root {
+  --ui-alert-emphasis: outline;
+  --ui-tabs-emphasis: plain;
+  --ui-table-emphasis: outline;
+}
+```
+
+使う側は `<Alert.Root emphasis="surface">`、`<Tabs.Root emphasis="subtle">` のように、コンポーネントごとに別の種類を指定できる。
+
+### 変数を書く場所
+
+`@container style()` は、親の要素の値を調べる。
+
+- `:root` のほか、画面の一部を囲む要素に書くと、その中の Alert・Tabs・Table の標準が変わる
+- Alert と Table は、コンポーネント自身の `style` に変数を書いても変わらない。1 つだけ変える場合は `emphasis` を使う
+- Tabs は `Tabs.Root` の `style` に書いても変わる。種類を使うのが `Tabs.Root` の中のコンポーネントのため
+
+## 色の名前
+
+- `-solid` は塗りの色、`-solid-fg` はその上の文字の色
+- `-subtle` は淡い背景の色、`-fg` はその上の文字の色
+- `-text` は、背景のない面に置く文字とアイコンの色。省略すると `-fg` と同じ色になる
+- `-solid` は上に文字を載せる色なので、面の上のアイコンには使わない

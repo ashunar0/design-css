@@ -1,0 +1,27 @@
+/* Tooltip — content（<span popover>） / trigger
+
+   表示する位置、開閉、文字の指定の初期化は popup.css。開閉は content の :popover-open で見る */
+
+@layer ui.components {
+  [data-scope="tooltip"][data-part="content"] {
+    --_popup-width: var(--ui-tooltip-width);
+
+    padding: var(--ui-spacing) calc(var(--ui-spacing) * 2);
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background-color: var(--ui-tooltip-bg);
+    font-size: var(--ui-text-xs);
+    font-weight: var(--ui-font-medium);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-tooltip-fg);
+  }
+
+  /* ハイコントラスト表示では背景色がなくなり、下の画面と見分けられなくなる。文字の色と背景を入れ替えて塗る */
+  @media (forced-colors: active) {
+    [data-scope="tooltip"][data-part="content"] {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+      color: Canvas;
+    }
+  }
+}

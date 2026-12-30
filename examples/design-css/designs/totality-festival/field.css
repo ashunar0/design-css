@@ -1,0 +1,8 @@
+/* Totality Festival の Field。ラベルを label-md にする */
+
+@layer ui.design {
+  [data-scope="field"][data-part="label"] {
+    font-family: "Space Grotesk", var(--ui-font-sans);
+    letter-spacing: 0.1em;
+  }
+}

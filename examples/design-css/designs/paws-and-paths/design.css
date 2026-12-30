@@ -1,0 +1,107 @@
+/* Paws & Paths。元は同じフォルダの DESIGN.md（出典は README.md）。
+   「推測」は、DESIGN.md に対応する記述がなく、値か割り当てを決めたもの */
+
+:root,
+[data-theme] {
+  color-scheme: light;
+
+  /* ==== 必須 ==== */
+
+  /* 面 */
+  --ui-color-bg: #f9f9ff; /* background */
+  --ui-color-surface: #ffffff; /* surface-container-lowest（card-profile） */
+  --ui-color-surface-sunken: #e7eefe; /* surface-container */
+  --ui-color-hover: #e2e8f8; /* surface-container-high（list-item-walker-hover） */
+
+  /* 文字 */
+  --ui-color-fg: #151c27; /* on-surface */
+  --ui-color-fg-soft: #151c27; /* on-surface。主要な文字はすべて Deep Charcoal */
+  --ui-color-fg-muted: #534434; /* on-surface-variant */
+  --ui-color-fg-subtle: #867461; /* outline。推測 */
+
+  /* 線 */
+  --ui-color-border: #d8c3ad; /* outline-variant */
+  --ui-color-border-strong: #867461; /* outline */
+
+  /* アクセント（accent）。primary */
+  --ui-color-accent-subtle: #ffddb8; /* primary-fixed */
+  --ui-color-accent-border: #ffb95f; /* primary-fixed-dim */
+  --ui-color-accent-fg: #653e00; /* on-primary-fixed-variant */
+  --ui-color-accent-solid: #855300; /* primary */
+  --ui-color-accent-solid-fg: #ffffff; /* on-primary */
+
+  /* 成功（success）。DESIGN.md に緑がないため、すべて推測 */
+  --ui-color-success-subtle: #c4eed0;
+  --ui-color-success-border: #6dd58c;
+  --ui-color-success-fg: #0f5223;
+  --ui-color-success-solid: #146c2e;
+  --ui-color-success-solid-fg: #ffffff;
+
+  /* エラー・削除（danger）。error */
+  --ui-color-danger-subtle: #ffdad6; /* error-container */
+  --ui-color-danger-border: #ffb4ab; /* 推測 */
+  --ui-color-danger-fg: #93000a; /* on-error-container */
+  --ui-color-danger-solid: #ba1a1a; /* error */
+  --ui-color-danger-solid-fg: #ffffff; /* on-error */
+
+  /* 注意（warning）。DESIGN.md にないため推測。アクセントがオレンジなので、淡い背景は黄色に寄せる */
+  --ui-color-warning-subtle: #fff0c2;
+  --ui-color-warning-border: #ecd06f;
+  --ui-color-warning-fg: #5c4300;
+  --ui-color-warning-solid: #f59e0b; /* primary-container */
+  --ui-color-warning-solid-fg: #2a1700; /* on-primary-fixed */
+
+  /* お知らせ（info）。secondary */
+  --ui-color-info-subtle: #d8e2ff; /* secondary-fixed */
+  --ui-color-info-border: #adc6ff; /* secondary-fixed-dim */
+  --ui-color-info-fg: #004395; /* on-secondary-fixed-variant */
+  --ui-color-info-solid: #0058be; /* secondary */
+  --ui-color-info-solid-fg: #ffffff; /* on-secondary */
+
+  /* フォーカスの輪 */
+  --ui-color-ring: #855300; /* primary。推測 */
+
+  /* 書体 */
+  --ui-font-sans: "Plus Jakarta Sans", "Hiragino Sans", "Noto Sans JP", sans-serif;
+
+  /* 角丸 */
+  --ui-radius-sm: 0.25rem; /* rounded.sm */
+  --ui-radius-md: 0.5rem; /* rounded.DEFAULT（input-field） */
+  --ui-radius-lg: 1.5rem; /* rounded.xl（card-profile） */
+
+  /* 影。ぼかし 20〜40px、不透明度 4〜8%、primary を混ぜる */
+  --ui-shadow-raised: 0 4px 20px rgb(133 83 0 / 0.08);
+  --ui-shadow-floating: 0 12px 40px rgb(133 83 0 / 0.08);
+
+  /* ==== 省略可 ==== */
+
+  /* 色 */
+  --ui-color-surface-muted: #f0f3ff; /* surface-container-low */
+  --ui-color-active: #dce2f3; /* surface-container-highest。ホバーより一段濃くする */
+  --ui-color-accent-text: #855300; /* primary */
+  --ui-color-danger-text: #ba1a1a; /* error */
+  --ui-color-link: #0058be; /* secondary。ナビゲーションに使う色 */
+  --ui-color-accent-solid-hover: #653e00; /* 推測。指定の #f59e0b は、文字の色を同時に変えられないので使えない */
+  --ui-color-danger-solid-hover: #93000a; /* 推測。アクセントのホバーと同じく濃くする */
+  --ui-color-info-solid-hover: #2170e4; /* secondary-container（button-secondary-hover） */
+  --ui-input-bg: #f0f3ff; /* surface-container-low */
+  --ui-input-border: #867461; /* outline。推測。標準の枠線の色では、白いカードの上で欄の範囲が見えにくい */
+
+  /* 文字組み */
+  --ui-leading-ui: 1.43; /* label-md（14px / 20px） */
+  --ui-leading-heading: 1.4; /* title-lg（20px / 28px） */
+  --ui-leading-body: 1.5; /* body-md（16px / 24px） */
+  --ui-font-medium: 600; /* label-md */
+
+  /* 形と大きさ */
+  --ui-button-radius: 1rem; /* rounded.lg。本文には 12px とあるが、トークンの値を優先 */
+  --ui-button-padding-x-sm: 1rem; /* 推測 */
+  --ui-button-padding-x-md: 1.5rem; /* button-primary の padding（24px）を左右の余白とみなす */
+  --ui-button-padding-x-lg: 2rem; /* 推測 */
+
+  /* 動き */
+  --ui-ease: ease-in-out;
+
+  /* Dialog */
+  --ui-dialog-title-size: var(--ui-text-xl); /* title-lg */
+}

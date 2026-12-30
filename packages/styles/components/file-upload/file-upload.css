@@ -1,0 +1,147 @@
+/* FileUpload — root / dropzone / dropzone-text / trigger / hidden-input（<input type="file">） /
+                file-list / rejected / item-group（<ul>） / item（<li>） / item-preview-image / item-text /
+                item-name / item-size-text
+
+   data-dragging / data-invalid / data-disabled  dropzone に付く
+   data-empty                                    ファイルが 1 件もない file-list に付く
+   data-type="rejected"                          受け付けなかったファイルの item に付く
+
+   trigger の中のボタンは Button、削除のボタンは IconButton の見た目 */
+
+@layer ui.components {
+  [data-scope="file-upload"]:is(
+    [data-part="root"],
+    [data-part="file-list"],
+    [data-part="item-group"]
+  ) {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 2);
+    min-width: 0;
+  }
+  [data-scope="file-upload"][data-part="item-group"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* 一覧が空のときに、余白を残さない。display: none にすると、理由を表示したときに読み上げられないことがある。
+     :has([data-part="item"]) で判定すると、Firefox 157 では、ファイルを足しても判定が変わらない */
+  [data-scope="file-upload"][data-part="file-list"]:where([data-empty]) {
+    position: absolute;
+  }
+  [data-scope="file-upload"][data-part="rejected"]:where(:empty) {
+    position: absolute;
+  }
+
+  /* ---- ドロップする場所 --------------------------------------------------- */
+  [data-scope="file-upload"][data-part="dropzone"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-spacing) * 3);
+    min-height: calc(var(--ui-spacing) * 32);
+    padding: calc(var(--ui-spacing) * 6) calc(var(--ui-spacing) * 4);
+    border: var(--ui-border-width) dashed var(--ui-input-border);
+    border-radius: var(--ui-input-radius);
+    background-color: var(--ui-color-surface);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    text-align: center;
+    color: var(--ui-color-fg-muted);
+    transition-property: background-color, border-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+  /* 指で操作する端末では、ドロップを使わない */
+  @media (hover: none) {
+    [data-scope="file-upload"][data-part="dropzone-text"] {
+      display: none;
+    }
+  }
+  [data-scope="file-upload"][data-part="dropzone"]:where([data-invalid]) {
+    border-color: var(--ui-color-invalid);
+  }
+  [data-scope="file-upload"][data-part="dropzone"]:where([data-dragging]) {
+    border-style: solid;
+    border-color: var(--ui-color-fg);
+    background-color: var(--ui-color-surface-muted);
+  }
+  [data-scope="file-upload"][data-part="dropzone"]:where([data-disabled]) {
+    background-color: var(--ui-input-disabled-bg);
+    cursor: not-allowed;
+  }
+
+  /* 入力欄をボタンに重ねる。必須のエラーの吹き出しが、ボタンの位置に表示される */
+  [data-scope="file-upload"][data-part="trigger"] {
+    position: relative;
+    display: inline-flex;
+  }
+  [data-scope="file-upload"][data-part="hidden-input"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    /* クリックは、下の <label> が受け取る */
+    pointer-events: none;
+  }
+  [data-scope="file-upload"][data-part="hidden-input"]:where(:focus-visible)
+    + [data-scope="button"] {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  /* ---- ファイルの一覧 ----------------------------------------------------- */
+  [data-scope="file-upload"][data-part="item"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 3);
+    padding: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 3);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg);
+  }
+  [data-scope="file-upload"][data-part="item-preview-image"] {
+    flex-shrink: 0;
+    width: calc(var(--ui-spacing) * 10);
+    height: calc(var(--ui-spacing) * 10);
+    border-radius: var(--ui-radius-sm);
+    object-fit: cover;
+  }
+  [data-scope="file-upload"][data-part="item-text"] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    /* 長い名前は、省略せずに折り返す。拡張子まで見えないと、ファイルを見分けられない */
+    overflow-wrap: anywhere;
+  }
+  [data-scope="file-upload"][data-part="item-size-text"] {
+    font-size: var(--ui-text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--ui-color-fg-muted);
+  }
+  [data-scope="file-upload"][data-part="item"]:where([data-type="rejected"]) {
+    border-color: var(--ui-color-invalid);
+  }
+  :where([data-scope="file-upload"][data-part="item"][data-type="rejected"])
+    [data-scope="file-upload"][data-part="item-size-text"] {
+    color: var(--ui-color-danger-text);
+  }
+
+  @media (forced-colors: active) {
+    /* 状態を色で示せないので、枠を太くする */
+    [data-scope="file-upload"][data-part="dropzone"]:where([data-invalid], [data-dragging]) {
+      border-width: calc(var(--ui-border-width) * 2);
+    }
+    [data-scope="file-upload"][data-part="dropzone"]:where([data-disabled]) {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}

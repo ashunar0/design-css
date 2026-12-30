@@ -1,0 +1,5 @@
+# npm に公開すると、このファイルは不要になる
+overrides:
+  "@design-css/core": file:../../packages/.tarballs/design-css-core-0.0.0.tgz
+  "@design-css/react": file:../../packages/.tarballs/design-css-react-0.0.0.tgz
+  "@design-css/styles": file:../../packages/.tarballs/design-css-styles-0.0.0.tgz

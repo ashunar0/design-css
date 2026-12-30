@@ -1,0 +1,8 @@
+/* Hono 版の見本だけの並べ方。ほかは demo/invoices/invoices.css を使う */
+.bulk {
+  align-items: center;
+}
+.client {
+  --ui-description-list-term-width: 4.5rem;
+  margin-top: 0.75rem;
+}

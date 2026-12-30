@@ -1,0 +1,108 @@
+/* デザインシステムの雛形。コピーして値を書き換える。このままでも動く */
+
+:root,
+[data-theme] {
+  color-scheme: light;
+
+  /* ==== 必須 ==== */
+
+  /* 面 */
+  --ui-color-bg: #ffffff; /* ページの背景 */
+  --ui-color-surface: #ffffff; /* カード・ダイアログ・入力欄の背景 */
+  --ui-color-surface-sunken: #ebebeb; /* 一段沈んだ面（控えめなボタン、Badge など） */
+  --ui-color-hover: #f5f5f5; /* マウスを重ねた項目の背景 */
+
+  /* 文字 */
+  --ui-color-fg: #1c1c1c; /* 見出し・主要な文字 */
+  --ui-color-fg-soft: #404040; /* 本文 */
+  --ui-color-fg-muted: #666666; /* 補助・ラベル */
+  --ui-color-fg-subtle: #949494; /* 最も薄い文字 */
+
+  /* 線 */
+  --ui-color-border: #e0e0e0; /* 枠線・区切り線 */
+  --ui-color-border-strong: #808080; /* 濃い枠線（Checkbox など） */
+
+  /* アクセント（accent） */
+  --ui-color-accent-subtle: #eaf1ff; /* 淡い背景 */
+  --ui-color-accent-border: #b9d0ff; /* 淡い背景に合う枠線 */
+  --ui-color-accent-fg: #1d4ed8; /* 淡い背景の上の文字 */
+  --ui-color-accent-solid: #2563eb; /* 塗り */
+  --ui-color-accent-solid-fg: #ffffff; /* 塗りの上の文字 */
+
+  /* 成功（success） */
+  --ui-color-success-subtle: #e8f7ee; /* 淡い背景 */
+  --ui-color-success-border: #a9dfbf; /* 淡い背景に合う枠線 */
+  --ui-color-success-fg: #146c3a; /* 淡い背景の上の文字 */
+  --ui-color-success-solid: #157f43; /* 塗り */
+  --ui-color-success-solid-fg: #ffffff; /* 塗りの上の文字 */
+
+  /* エラー・削除（danger） */
+  --ui-color-danger-subtle: #fdecec; /* 淡い背景 */
+  --ui-color-danger-border: #f5b8b8; /* 淡い背景に合う枠線 */
+  --ui-color-danger-fg: #b01c1c; /* 淡い背景の上の文字 */
+  --ui-color-danger-solid: #d12626; /* 塗り */
+  --ui-color-danger-solid-fg: #ffffff; /* 塗りの上の文字 */
+
+  /* 注意（warning） */
+  --ui-color-warning-subtle: #fff5dc; /* 淡い背景 */
+  --ui-color-warning-border: #f2d58a; /* 淡い背景に合う枠線 */
+  --ui-color-warning-fg: #7d5200; /* 淡い背景の上の文字 */
+  --ui-color-warning-solid: #f5b301; /* 塗り */
+  --ui-color-warning-solid-fg: #1c1c1c; /* 塗りの上の文字 */
+
+  /* お知らせ（info） */
+  --ui-color-info-subtle: #e6f5fb; /* 淡い背景 */
+  --ui-color-info-border: #a8d9ec; /* 淡い背景に合う枠線 */
+  --ui-color-info-fg: #0b6080; /* 淡い背景の上の文字 */
+  --ui-color-info-solid: #0b7299; /* 塗り */
+  --ui-color-info-solid-fg: #ffffff; /* 塗りの上の文字 */
+
+  /* フォーカスの輪 */
+  --ui-color-ring: #2563eb; /* フォーカスの輪の色 */
+
+  /* 書体 */
+  --ui-font-sans: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; /* 書体 */
+
+  /* 角丸 */
+  --ui-radius-sm: 0.25rem; /* 小（一覧の項目など） */
+  --ui-radius-md: 0.375rem; /* 中（ボタン・入力欄・メニュー） */
+  --ui-radius-lg: 0.75rem; /* 大（カード・ダイアログ） */
+
+  /* 影 */
+  --ui-shadow-raised:
+    0 1px 2px rgb(0 0 0 / 0.05), 0 4px 8px rgb(0 0 0 / 0.06); /* 置かれた面（浮かせたカード） */
+  --ui-shadow-floating: 0 8px 24px rgb(0 0 0 / 0.12); /* 浮かせて出す面（メニュー・ダイアログ） */
+}
+
+/* ダークモード。変わる値だけを書く */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-color-bg: #171717;
+  --ui-color-surface: #212121;
+  --ui-color-surface-sunken: #303030;
+  --ui-color-hover: #2b2b2b;
+  --ui-color-fg: #f7f7f7;
+  --ui-color-fg-soft: #d9d9d9;
+  --ui-color-fg-muted: #a8a8a8;
+  --ui-color-fg-subtle: #787878;
+  --ui-color-border: #3b3b3b;
+  --ui-color-border-strong: #8f8f8f;
+  --ui-color-accent-subtle: #14254d;
+  --ui-color-accent-border: #1f3c80;
+  --ui-color-accent-fg: #8db4ff;
+  --ui-color-success-subtle: #0d2e1b;
+  --ui-color-success-border: #175232;
+  --ui-color-success-fg: #6fd69a;
+  --ui-color-danger-subtle: #3d1212;
+  --ui-color-danger-border: #6e2020;
+  --ui-color-danger-fg: #ff9c9c;
+  --ui-color-warning-subtle: #362500;
+  --ui-color-warning-border: #614400;
+  --ui-color-warning-fg: #f7c948;
+  --ui-color-info-subtle: #0a2a36;
+  --ui-color-info-border: #134a60;
+  --ui-color-info-fg: #7ccbe8;
+  --ui-color-ring: #8db4ff;
+  --ui-shadow-raised: 0 4px 8px rgb(0 0 0 / 0.4);
+  --ui-shadow-floating: 0 8px 24px rgb(0 0 0 / 0.5);
+}

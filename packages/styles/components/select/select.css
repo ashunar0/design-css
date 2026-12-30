@@ -1,0 +1,181 @@
+/* Select — root / label / control / trigger / value-text / indicator / clear-trigger /
+            positioner / content / item / item-text / item-indicator / item-group / item-group-label
+
+   trigger の枠と大きさは input.css、候補の一覧は options.css が当てる。
+   Combobox にもある部品（ラベル、×、一覧の幅など）と、DatePicker の root・label は、ここで一緒に当てる
+     trigger    data-size（input.css と同じ） / data-placeholder-shown（未選択）
+     indicator  data-state = open / closed */
+
+@layer ui.components {
+  :is(
+    [data-scope="select"],
+    [data-scope="combobox"],
+    [data-scope="date-picker"]
+  )[data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 2);
+    width: 100%;
+  }
+  /* Field のラベルと同じ見た目 */
+  :is(
+    [data-scope="select"],
+    [data-scope="combobox"],
+    [data-scope="date-picker"]
+  )[data-part="label"] {
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    color: var(--ui-color-fg);
+  }
+
+  /* ---- 選択欄 ------------------------------------------------------------ */
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="control"] {
+    --_select-padding-x: var(--ui-input-padding-x-md);
+    --_icon-size: var(--ui-icon-size-md);
+
+    position: relative;
+    width: 100%;
+  }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="control"]:where([data-size="xs"]) {
+    --_select-padding-x: var(--ui-input-padding-x-xs);
+  }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="control"]:where([data-size="sm"]) {
+    --_select-padding-x: var(--ui-input-padding-x-sm);
+  }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="control"]:where([data-size="lg"]) {
+    --_select-padding-x: var(--ui-input-padding-x-lg);
+  }
+
+  [data-scope="select"][data-part="trigger"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--ui-spacing) * 2);
+    text-align: start;
+    cursor: pointer;
+  }
+  [data-scope="select"][data-part="trigger"]:where([data-readonly]) {
+    cursor: default;
+  }
+  [data-scope="select"][data-part="trigger"]:where(:disabled) {
+    cursor: not-allowed;
+  }
+  [data-scope="select"][data-part="value-text"] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-scope="select"][data-part="trigger"]:where([data-placeholder-shown]:not(:disabled)) {
+    color: var(--ui-placeholder);
+  }
+
+  /* ---- 矢印と選択解除 ---------------------------------------------------- */
+  [data-scope="select"][data-part="indicator"] {
+    flex-shrink: 0;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+    color: var(--ui-color-fg-muted);
+    transition: rotate var(--ui-duration-fast) var(--ui-ease);
+  }
+  [data-scope="select"][data-part="indicator"]:where([data-state="open"]) {
+    rotate: 180deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="select"][data-part="indicator"] {
+      transition: none;
+    }
+  }
+
+  /* trigger は button なので、中にはボタンを置けない。矢印の左に重ねる */
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="clear-trigger"] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(
+      var(--_select-padding-x) + var(--ui-border-width) + var(--_icon-size) + var(--ui-spacing)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--_icon-size) + var(--ui-spacing) * 2);
+    height: calc(var(--_icon-size) + var(--ui-spacing) * 2);
+    margin: auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background-color: transparent;
+    color: var(--ui-color-fg-muted);
+    cursor: pointer;
+  }
+  [data-scope="select"][data-part="control"]:where(
+      :has(> [data-scope="select"][data-part="clear-trigger"]:not([hidden]))
+    )
+    [data-scope="select"][data-part="value-text"] {
+    padding-inline-end: calc(var(--_icon-size) + var(--ui-spacing) * 2);
+  }
+  @media (hover: hover) {
+    :is([data-scope="select"], [data-scope="combobox"])[data-part="clear-trigger"]:where(:hover) {
+      background-color: var(--ui-color-hover);
+      color: var(--ui-color-fg);
+    }
+  }
+  @media (hover: none) {
+    :is([data-scope="select"], [data-scope="combobox"])[data-part="clear-trigger"]:where(:active) {
+      background-color: var(--ui-color-hover);
+      color: var(--ui-color-fg);
+    }
+  }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="clear-trigger"]:where(
+      :focus-visible
+    ) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+  }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="clear-trigger"]:where(:disabled) {
+    visibility: hidden;
+  }
+
+  /* 中身がなければ描く。Lucide の ChevronDown と X と同じ形 */
+  :is([data-scope="select"], [data-scope="combobox"]):is(
+      [data-part="indicator"],
+      [data-part="trigger"],
+      [data-part="clear-trigger"]
+    ):where(:empty)::before {
+    content: "";
+    display: block;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="clear-trigger"]:where(
+      :empty
+    )::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  }
+
+  /* ---- 候補の一覧 -------------------------------------------------------- */
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="content"] {
+    /* 選択欄が画面の幅いっぱいのときも、画面からはみ出さない */
+    min-width: min(var(--reference-width), var(--available-width));
+    max-height: min(calc(var(--ui-spacing) * 72), var(--available-height));
+  }
+  /* 印の色だけに頼らず、太さでも選択中とわかるようにする */
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item"]:where(
+      [data-state="checked"]
+    ) {
+    font-weight: var(--ui-font-medium);
+  }
+
+  @media (forced-colors: active) {
+    :is([data-scope="select"], [data-scope="combobox"]):is(
+        [data-part="indicator"],
+        [data-part="trigger"],
+        [data-part="clear-trigger"]
+      ):where(:empty)::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}

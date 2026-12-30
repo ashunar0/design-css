@@ -1,0 +1,17 @@
+/* Totality Festival のページの背景。中心の藍色とシアンから、縁の黒へ変わる円形のグラデーション。
+   部品ではないので、@design-css/styles/page.css と同じ body に書く */
+
+@layer ui.design {
+  body {
+    background-image:
+      radial-gradient(circle at 80% 0%, rgb(0 227 253 / 0.16), transparent 40%),
+      radial-gradient(circle at 50% 30%, #523d6c, transparent 65%); /* on-tertiary-fixed-variant */
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Space Grotesk", var(--ui-font-sans);
+  }
+}

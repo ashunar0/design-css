@@ -1,0 +1,34 @@
+/* Checkbox — root（<label>） / control（<input type="checkbox">） / label / description / group
+
+   配置と、箱の枠・背景・状態は choice.css が当てる。ここは印とグループだけ
+   印は control の ::before に mask で描く */
+
+@layer ui.components {
+  [data-scope="checkbox"][data-part="control"] {
+    border-radius: var(--ui-check-radius);
+  }
+
+  /* ---- 印（Lucide の Check / Minus と同じ形） -----------------------------
+     未選択でも枠だけは置く。印の有無で baseline が変わると、切り替えるたびに箱が動く */
+  [data-scope="checkbox"][data-part="control"]::before {
+    content: "";
+    flex-shrink: 0;
+    width: var(--ui-icon-size-xs);
+    height: var(--ui-icon-size-xs);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  [data-scope="checkbox"][data-part="control"]:where(:checked, :indeterminate)::before {
+    background-color: currentColor;
+  }
+  /* :checked と同時に当てはまることがあるので、後ろに書いて横線を優先する */
+  [data-scope="checkbox"][data-part="control"]:where(:indeterminate)::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  }
+
+  [data-scope="checkbox"][data-part="group"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 2);
+  }
+}

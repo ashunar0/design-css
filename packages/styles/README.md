@@ -1,0 +1,102 @@
+# @design-css/styles
+
+design-css のコンポーネントの CSS と、`design.css` の雛形。[`@design-css/react`](https://www.npmjs.com/package/@design-css/react) か [`@design-css/hono`](https://www.npmjs.com/package/@design-css/hono) と一緒に使う。
+
+## インストール
+
+```bash
+npm install @design-css/react @design-css/styles   # React
+npm install @design-css/hono @design-css/styles    # Hono JSX
+```
+
+`@design-css/react`（または `@design-css/hono`）と同じバージョンにする。
+
+## 使い方
+
+1. 雛形をコピーし、値を書き換える
+
+   ```bash
+   cp node_modules/@design-css/styles/design.template.css src/design.css
+   ```
+
+2. アプリの CSS で読み込む
+
+   ```css
+   @import "@design-css/styles/styles.css"; /* コンポーネント。最初に書く */
+   @import "tailwindcss"; /* Tailwind CSS を使う場合 */
+   @import "./design.css"; /* デザイン */
+   @import "@design-css/styles/page.css"; /* 省略可 */
+   @import "@design-css/styles/tailwind.css"; /* 省略可 */
+   ```
+
+`styles.css` を Tailwind CSS より後に読み込むと、`className` に書いたクラスでコンポーネントの見た目を上書きできなくなる。
+
+| ファイル | 内容 |
+|---|---|
+| `styles.css` | すべてのコンポーネントの CSS と、省略した項目の標準値 |
+| `design.template.css` | `design.css` の雛形 |
+| `page.css` | `body` の背景・文字の色・書体・行間 |
+| `tailwind.css` | `text-fg-muted`・`bg-surface`・`rounded-md` など、`design.css` の値を Tailwind CSS のクラスで使うための設定。Tailwind CSS 4 が必要 |
+
+## design.css の書き方
+
+`--ui-` で始まる変数に値を書く。セレクタは雛形のままにし、値だけを変える。
+
+```css
+:root,
+[data-theme] {
+  --ui-color-accent-solid: #0f766e; /* 塗りのボタンなど */
+  --ui-color-accent-solid-fg: #ffffff; /* その上の文字 */
+  --ui-font-sans: "Noto Sans JP", sans-serif;
+  --ui-radius-md: 0.5rem; /* ボタン・入力欄・メニューの角丸 */
+  /* ほかの項目は雛形を参照 */
+}
+```
+
+- 雛形にある 42 項目は必須。色・書体・角丸・影を指定する
+- 省略できる項目が 126 ある。文字の大きさ、余白、ホバーの色など。名前と標準値は、このパッケージの `defaults.css` にある。ほかに、次の 3 つも指定できる
+
+  | 名前 | 標準値 | 内容 |
+  |---|---|---|
+  | `--ui-toast-offset-bottom` | `1rem` | 通知の、画面の下端からの距離。`:root` に書く |
+  | `--ui-description-list-term-width` | `128px`（`--ui-spacing` の 32 倍） | `DescriptionList` の項目名の列の幅。一覧ごとに `style` でも指定できる |
+  | `--ui-field-optional-text` | `"任意"` | `Field.Label` に `optional` を付けたときに表示する文字。引用符で囲む |
+
+- ダークモードの値は `[data-theme="dark"]` に書く。`<html data-theme="dark">` のように指定すると切り替わる。画面の一部だけに指定することもできる
+- 書体のファイルは読み込まない。アプリで読み込む
+
+## コンポーネントごとの見た目の変更
+
+変数で表せない見た目は、`@layer ui.design` の中に CSS を書いて変える。
+
+```css
+@layer ui.design {
+  [data-scope="button"][data-part="root"] {
+    letter-spacing: 0.1em;
+  }
+  [data-scope="button"][data-part="root"][data-emphasis="outline"]:hover {
+    box-shadow: 0 0 24px rgb(0 227 253 / 0.35);
+  }
+}
+```
+
+- コンポーネントの標準の CSS より優先され、`className` に書いた Tailwind CSS のクラスはさらに優先される
+- セレクタには `data-scope`・`data-part`・`data-emphasis` などの属性を使う
+- `--_` で始まる変数は内部用で、予告なく変わる。`--ui-dialog-scrollbar-width`・`--ui-table-viewport-width`・`--ui-table-pin-2`・`--ui-table-pin-3` も、コンポーネントが値を入れる内部用なので、書き換えない
+
+## コンポーネント
+
+`data-scope` の値の一覧。`IconButton` は `button` と同じ CSS を使う。
+
+`actions`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`combobox`、`date-picker`、`description-list`、`dialog`、`field`、`file-upload`、`icon`、`input`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`popover`、`progress`、`radio-group`、`select`、`sidebar`、`spinner`、`steps`、`switch`、`table`、`tabs`、`tag`、`textarea`、`timeline`、`toast`、`tooltip`、`visually-hidden`
+
+## 対応ブラウザ
+
+| 機能 | Chrome・Edge | Safari | Firefox | 未対応の場合 |
+|---|---|---|---|---|
+| Alert・Tabs・Table の種類の切り替え | 111 | 18 | 151 | 標準の種類で表示する |
+| Tabs の選択中の印のアニメーション | 131 | 26 | 147 | アニメーションなしで表示する |
+
+## ライセンス
+
+MIT

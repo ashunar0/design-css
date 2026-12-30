@@ -1,0 +1,117 @@
+/* Totality Festival。元は同じフォルダの DESIGN.md（出典は README.md）。
+   「推測」は、DESIGN.md に対応する記述がなく、値か割り当てを決めたもの */
+
+:root,
+[data-theme] {
+  color-scheme: dark;
+
+  /* ==== 必須 ==== */
+
+  /* 面 */
+  --ui-color-bg: #121318; /* background */
+  --ui-color-surface: #1a1b21; /* surface-container-low。card-glass-level-2（20% の半透明）を bg に重ねた色とほぼ同じ */
+  --ui-color-surface-sunken: #34343a; /* surface-container-highest */
+  --ui-color-hover: #292a2f; /* surface-container-high（list-item-hover） */
+
+  /* 文字 */
+  --ui-color-fg: #e3e1e9; /* on-surface */
+  --ui-color-fg-soft: #e3e1e9; /* on-surface */
+  --ui-color-fg-muted: #d0c6ab; /* on-surface-variant */
+  --ui-color-fg-subtle: #999077; /* outline。推測 */
+
+  /* 線 */
+  --ui-color-border: rgb(255 255 255 / 0.1); /* パネルの縁（白の 10%） */
+  --ui-color-border-strong: #999077; /* outline */
+
+  /* アクセント（accent）。primary */
+  --ui-color-accent-subtle: #3a3000; /* on-primary。推測 */
+  --ui-color-accent-border: #544600; /* on-primary-fixed-variant。推測 */
+  --ui-color-accent-fg: #ffe16d; /* primary-fixed。推測 */
+  --ui-color-accent-solid: #fff6df; /* primary */
+  --ui-color-accent-solid-fg: #3a3000; /* on-primary */
+
+  /* 成功（success）。DESIGN.md に緑がないため、すべて推測 */
+  --ui-color-success-subtle: #0f5223;
+  --ui-color-success-border: #146c2e;
+  --ui-color-success-fg: #c4eed0;
+  --ui-color-success-solid: #6dd58c;
+  --ui-color-success-solid-fg: #0a3818;
+
+  /* エラー・削除（danger）。error */
+  --ui-color-danger-subtle: #93000a; /* error-container */
+  --ui-color-danger-border: #ba1a1a; /* 推測 */
+  --ui-color-danger-fg: #ffdad6; /* on-error-container */
+  --ui-color-danger-solid: #ffb4ab; /* error */
+  --ui-color-danger-solid-fg: #690005; /* on-error */
+
+  /* 注意（warning）。DESIGN.md にないため、金色を割り当てる。推測 */
+  --ui-color-warning-subtle: #544600;
+  --ui-color-warning-border: #705e00;
+  --ui-color-warning-fg: #ffe16d;
+  --ui-color-warning-solid: #ffd700; /* primary-container */
+  --ui-color-warning-solid-fg: #3a3000;
+
+  /* お知らせ（info）。secondary */
+  --ui-color-info-subtle: #004f58; /* on-secondary-fixed-variant */
+  --ui-color-info-border: #00616d; /* on-secondary-container */
+  --ui-color-info-fg: #9cf0ff; /* secondary-fixed */
+  --ui-color-info-solid: #00e3fd; /* secondary-container */
+  --ui-color-info-solid-fg: #00363d; /* on-secondary */
+
+  /* フォーカスの輪 */
+  --ui-color-ring: #00e3fd; /* secondary-container。本文の「Secondary Cyan」 */
+
+  /* 書体。本文の Inter を指定する。見出しとラベルの Space Grotesk は指定できない */
+  --ui-font-sans: "Inter", "Hiragino Sans", "Noto Sans JP", sans-serif;
+
+  /* 角丸 */
+  --ui-radius-sm: 0.375rem; /* rounded.md（list-item-hover） */
+  --ui-radius-md: 0.5rem; /* rounded.lg（button、input-field） */
+  --ui-radius-lg: 0.75rem; /* rounded.xl（card-glass-level-2） */
+
+  /* 影。落ちる影は使わず、浮かせた面だけを光らせる */
+  --ui-shadow-raised: 0 0 0 transparent;
+  --ui-shadow-floating: 0 0 40px rgb(0 227 253 / 0.15); /* 強さは推測 */
+
+  /* ==== 省略可 ==== */
+
+  /* 色 */
+  --ui-color-surface-muted: #1e1f25; /* surface-container */
+  --ui-color-overlay: rgb(13 14 19 / 0.7); /* surface-container-lowest。濃さは推測 */
+  --ui-color-danger-text: #ffb4ab; /* error */
+  --ui-color-link: #bdf4ff; /* secondary */
+  --ui-color-accent-solid-hover: #ffe16d; /* primary-fixed（button-primary-hover） */
+  --ui-input-bg: #0d0e13; /* surface-container-lowest */
+  --ui-input-border: #999077; /* outline。推測。outline-variant では、欄の範囲が見えにくい */
+
+  /* 文字組み */
+  --ui-leading-ui: 1.43; /* label-md（14px / 20px） */
+  --ui-leading-heading: 1.25; /* headline-md（32px / 40px） */
+  --ui-leading-body: 1.5; /* body-md（16px / 24px） */
+
+  /* 形 */
+  --ui-check-radius: 0.25rem; /* rounded.DEFAULT。推測 */
+
+  /* 大きさ。md の 48px と 12px だけが指定。ほかは比率を合わせた推測 */
+  --ui-control-height-xs: 2rem;
+  --ui-control-height-sm: 2.5rem;
+  --ui-control-height-md: 3rem;
+  --ui-control-height-lg: 3.5rem;
+  --ui-control-height-xl: 4rem;
+  --ui-button-padding-x-sm: 0.625rem;
+  --ui-button-padding-x-md: 0.75rem;
+  --ui-button-padding-x-lg: 1rem;
+  --ui-button-padding-x-xl: 1.25rem;
+
+  /* Button。outline を button-secondary に合わせる */
+  --ui-button-outline-bg: transparent;
+  --ui-button-outline-border: #bdf4ff; /* secondary */
+  --ui-button-tint-hover: rgb(0 227 253 / 0.1);
+
+  /* Switch。オンの背景が明るいので、つまみを暗くする。推測 */
+  --ui-switch-off-bg: #999077;
+  --ui-switch-thumb: #121318;
+
+  /* Dialog */
+  --ui-dialog-title-size: var(--ui-text-2xl); /* 推測。DESIGN.md の最小の見出しは 32px */
+}
