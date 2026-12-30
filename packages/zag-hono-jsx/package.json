@@ -1,7 +1,6 @@
 {
   "name": "zag-hono-jsx",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Zag.js を Hono JSX で使うためのアダプター",
   "keywords": [
     "adapter",

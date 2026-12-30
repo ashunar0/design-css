@@ -1,7 +1,6 @@
 {
   "name": "@design-css/hono",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "design.css を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント",
   "keywords": [
     "accessibility",
