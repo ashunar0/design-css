@@ -37,9 +37,7 @@ export function LinkSection() {
               認証コードを再送信（無効）
             </button>
           </Link>
-          <span>
-            送信した回数: <span data-testid="link-count">{count}</span>
-          </span>
+          <span>送信した回数: {count}</span>
         </div>
       </Item>
     </section>

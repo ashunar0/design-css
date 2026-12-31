@@ -17,7 +17,6 @@ function ExpenseForm() {
   return (
     <form
       noValidate
-      data-testid="file-form"
       style={{ display: "grid", gap: "1rem" }}
       onSubmit={(event) => {
         event.preventDefault();
@@ -51,7 +50,7 @@ function ExpenseForm() {
           領収書をリセット
         </Button>
       </div>
-      <output data-testid="file-sent">{sent}</output>
+      <output>{sent}</output>
     </form>
   );
 }
@@ -64,7 +63,7 @@ function ActionForm() {
     return `${++count.current} 回目: ${describe(data, "statement")}`;
   }, "");
   return (
-    <form action={action} data-testid="file-action" style={{ display: "grid", gap: "1rem" }}>
+    <form action={action} style={{ display: "grid", gap: "1rem" }}>
       <Field.Root required>
         <Field.Label>
           明細ファイル
@@ -75,7 +74,7 @@ function ActionForm() {
       <div>
         <Button type="submit">明細を送信</Button>
       </div>
-      <output data-testid="file-action-result">{result}</output>
+      <output>{result}</output>
     </form>
   );
 }

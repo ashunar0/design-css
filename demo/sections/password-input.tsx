@@ -7,7 +7,6 @@ function LoginForm() {
   return (
     <form
       className="stretch"
-      data-testid="password-form"
       onSubmit={(event) => {
         event.preventDefault();
         setResult(String(new FormData(event.currentTarget).get("password")));
@@ -22,7 +21,7 @@ function LoginForm() {
         <Button type="reset" emphasis="outline">
           リセット
         </Button>
-        <span data-testid="password-result">{result}</span>
+        {result}
       </div>
     </form>
   );

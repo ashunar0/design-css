@@ -141,7 +141,7 @@ function SharedPopover() {
           </Popover.Content>
         </Popover.Root>
       )}
-      <span data-testid="reaction">{reaction}</span>
+      {reaction}
     </div>
   );
 }
