@@ -20,7 +20,14 @@ const shared = (name: Library) => {
   return {
     plugins: name === "hono" ? [countRenders] : [],
     oxc: { jsx: { runtime: "automatic" as const, importSource: jsx } },
-    resolve: { alias: { "#ui": path(ui), "#lib": path(`tests/lib/${name}.js`), "#jsx": jsx } },
+    resolve: {
+      alias: {
+        "#ui": path(ui),
+        "#lib": path(`tests/lib/${name}.js`),
+        "#server": path(`tests/lib/${name}-server.js`),
+        "#jsx": jsx,
+      },
+    },
   };
 };
 /** tabs.hono.test.jsx のように書くと、そちらだけで動かす */
@@ -48,7 +55,7 @@ const inBrowser = (name: Library) => ({
       instances: browsers.map((browser) => ({
         browser: browser as "chromium",
         include: browser === "chromium" ? ["tests/**/*.test.jsx"] : ["tests/**/*.all.test.jsx"],
-        exclude: [onlyOther(name), "tests/**/*.dom.test.jsx"],
+        exclude: [onlyOther(name), "tests/**/*.{dom,server}.test.jsx"],
       })),
     },
   },
@@ -68,6 +75,17 @@ const inDom = (name: Library) => ({
   },
 });
 
+/** document のない Node.js。サーバーで作る HTML だけに使う */
+const onServer = (name: Library) => ({
+  ...shared(name),
+  test: {
+    name: `${name}-server`,
+    environment: "node",
+    include: ["tests/**/*.server.test.jsx"],
+    exclude: [onlyOther(name)],
+  },
+});
+
 export default defineConfig({
   test: {
     // --changed のときに、全部を動かすファイル。共通の CSS は @import で読み込むので、使うテストをたどれない
@@ -80,6 +98,8 @@ export default defineConfig({
     ],
     projects: [
       { test: { name: "node", environment: "node", include: ["tests/**/*.node.test.ts"] } },
+      onServer("react"),
+      onServer("hono"),
       inDom("react"),
       inDom("hono"),
       inBrowser("react"),
