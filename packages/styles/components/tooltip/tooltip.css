@@ -16,6 +16,12 @@
     color: var(--ui-tooltip-fg);
   }
 
+  /* 見た目は持たないが、キーボードで選択したときの枠だけは、ほかの部品とそろえる */
+  [data-scope="tooltip"][data-part="trigger"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
   /* ハイコントラスト表示では背景色がなくなり、下の画面と見分けられなくなる。文字の色と背景を入れ替えて塗る */
   @media (forced-colors: active) {
     [data-scope="tooltip"][data-part="content"] {

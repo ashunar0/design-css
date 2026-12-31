@@ -1,6 +1,8 @@
 // Avatar・IconButton・Actions・Link・PasswordInput・Card・AppShell・Sidebar と、Popover の anchor を、確認画面で確かめる。
 //   pnpm check:parts            3 つのブラウザを同時に動かす
 //   pnpm check:parts chromium   1 つだけ動かす
+// page.css がアプリで書いた要素に付ける、フォーカスの枠も確かめる
+import { readFileSync } from "node:fs";
 import { check, holdUntil, settle } from "./lib/check.mjs";
 
 await check("#password-input", async ({ engine, group, same }) => {
@@ -245,6 +247,53 @@ await check("#password-input", async ({ engine, group, same }) => {
       await near("パスワード（未入力）").evaluate((e) => getComputedStyle(e).outlineStyle),
       "solid",
     );
+  });
+
+  await group("page.css のフォーカスの枠", async (page) => {
+    const ring = "rgb(255, 0, 255)";
+    const ringOf = (selector) =>
+      page.evaluate((selector) => {
+        const element = document.querySelector(selector);
+        element.focus();
+        const { outlineStyle, outlineColor, outlineOffset } = getComputedStyle(element);
+        return outlineStyle === "none"
+          ? "none"
+          : `${outlineStyle} ${outlineColor} ${outlineOffset}`;
+      }, selector);
+    const parts = {
+      Button: '[data-scope="button"][data-part="root"]:enabled',
+      入力欄: '[data-scope="input"][data-part="root"]:enabled',
+      Checkbox: '[data-scope="checkbox"][data-part="control"]:enabled',
+    };
+    const readParts = async () => {
+      const all = {};
+      for (const [name, selector] of Object.entries(parts)) all[name] = await ringOf(selector);
+      return all;
+    };
+    await page.addStyleTag({
+      content: `:root, [data-theme] { --ui-color-ring: ${ring} !important }`,
+    });
+    await page.evaluate(() =>
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<div id="own"><a href="#own">リンク</a><button>ボタン</button><a class="own" href="#own">変更したリンク</a></div>',
+      ),
+    );
+    // 最後の操作がキーボードなら、focus() で移っても :focus-visible になる
+    await page.keyboard.press("Shift");
+    const before = await readParts();
+    await page.addStyleTag({ content: readFileSync("packages/styles/page.css", "utf8") });
+    same(
+      "アプリで書いたリンクとボタンの枠が、Button と同じになる",
+      [await ringOf("#own a"), await ringOf("#own button")],
+      [before.Button, before.Button],
+    );
+    same("Button の枠は --ui-color-ring の色", before.Button.includes(ring), true);
+    same("部品の枠は変わらない", await readParts(), before);
+    await page.evaluate(() => (document.body.tabIndex = -1));
+    same("body には表示しない", await ringOf("body"), "none");
+    await page.addStyleTag({ content: "@layer utilities { .own { outline-style: none } }" });
+    same("Tailwind と同じレイヤーのクラスで消せる", await ringOf("#own .own"), "none");
   });
 
   await group("AppShell", async (page) => {

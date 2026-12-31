@@ -41,6 +41,11 @@
   [data-scope="combobox"][data-part="trigger"]:where([data-readonly]) {
     cursor: default;
   }
+  /* 標準では、キーボードで選択できない。focusable を指定した場合の枠を、入力欄の枠に重ならないよう、内側に描く */
+  [data-scope="combobox"][data-part="trigger"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
   /* 枠の外にあるので、入力欄と同じ薄さにする */
   [data-scope="combobox"][data-part="trigger"]:where(:disabled) {
     cursor: not-allowed;

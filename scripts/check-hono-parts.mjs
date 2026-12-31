@@ -98,6 +98,49 @@ const ZAG =
   /^(@zag-js\/(?!react$).+|@floating-ui\/(core|dom|utils)|proxy-compare|@internationalized\/date)$/;
 const bundled = packagesOf(await bundle(`export * from "/packages/hono/src/index.ts"`));
 
+// ---- フォーカスの枠 ----
+
+/**
+ * キーボードで選択した部品のうち、枠がブラウザの標準のままのものを window.defaultRings に集める。
+ * 標準の枠は、outline-style が auto になる。部品の CSS に :focus-visible を書き忘れると、--ui-color-ring を変えても変わらない
+ */
+const watchRings = (page) =>
+  page.evaluate(() => {
+    const names = (window.defaultRings = new Set());
+    window.checkRing = (element = document.activeElement) => {
+      if (!element?.matches("[data-scope]:focus-visible")) return;
+      const { outlineStyle, opacity } = getComputedStyle(element);
+      // FileUpload の入力欄のように、透明にして、隣の要素に枠を表示するものは除く
+      if (outlineStyle === "auto" && opacity !== "0")
+        names.add(`${element.dataset.scope} の ${element.dataset.part}`);
+    };
+    // 部品の動きを変えないように、フォーカスが移った直後ではなく、次に描くときに調べる
+    const frame = window.requestAnimationFrame.bind(window);
+    document.addEventListener("focusin", () => frame(() => window.checkRing()), true);
+  });
+/** 表示されている部品と、閉じている Dialog・Popover の中の部品に、順にフォーカスする。ページは元に戻さない */
+const focusAll = async (page) => {
+  // 最後の操作がキーボードなら、focus() で移っても :focus-visible になる
+  await page.keyboard.press("Shift");
+  await page.evaluate(() => {
+    const visit = (root) => {
+      for (const element of root.querySelectorAll("[data-scope]")) {
+        if (!element.matches("a, button, input, textarea, select, [tabindex]")) continue;
+        element.focus();
+        if (document.activeElement === element) window.checkRing(element);
+      }
+    };
+    visit(document);
+    for (const dialog of document.querySelectorAll(
+      "dialog[data-scope]:not([open], :popover-open)",
+    )) {
+      if (dialog.popover) dialog.showPopover();
+      else dialog.show();
+      visit(dialog);
+    }
+  });
+};
+
 // ---- 操作 ----
 
 /** server=1 で開いた画面に、サーバーで描いた HTML を入れておく */
@@ -119,12 +162,16 @@ await check(
   "#root > *",
   async ({ engine, group: start, same }) => {
     // 負荷が高いと、Firefox はボタンを 1 回押すのに 3 秒以上かかることがある。標準の 5 秒では足りない
+    const rings = new Set();
     const group = (title, test, options) =>
       start(
         title,
         async (page) => {
           page.setDefaultTimeout(15_000);
+          await watchRings(page);
           await test(page);
+          for (const name of await page.evaluate(() => [...(window.defaultRings ?? [])]))
+            rings.add(name);
         },
         options,
       );
@@ -150,6 +197,7 @@ await check(
           await open(`${scene} の表示`, scene, async (page) => {
             await settle(page);
             doms[library][scene] = await page.locator("#root").innerHTML();
+            await focusAll(page);
           });
         await part.operate({
           engine,
@@ -205,6 +253,7 @@ await check(
         same,
         soon: async (title, read, expected) => same(title, await until(read, expected), expected),
       });
+    same("枠がブラウザの標準のままの部品がない", [...rings].sort(), []);
   },
   { ...config, plugins: [...config.plugins, serverHtml] },
 );

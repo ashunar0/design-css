@@ -98,6 +98,14 @@
     left: 0;
   }
 
+  /* 見た目は持たないが、キーボードで選択したときの枠だけは、ほかの部品とそろえる */
+  [data-scope="dialog"]:is([data-part="trigger"], [data-part="close-trigger"]):where(
+      :focus-visible
+    ) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
   [data-scope="dialog"][data-part="title"] {
     margin: 0;
     font-size: var(--ui-dialog-title-size);

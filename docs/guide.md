@@ -12,12 +12,13 @@ CSS は次の順に書く。
 @import "@design-css/styles/styles.css"; /* コンポーネント。必ず最初に書く */
 @import "tailwindcss";
 @import "./design.css"; /* デザイン。@design-css/styles/design.template.css をコピーして作る */
-@import "@design-css/styles/page.css"; /* 省略可。ページ全体の文字と背景 */
+@import "@design-css/styles/page.css"; /* 省略可。ページ全体の文字と背景、フォーカスの枠 */
 @import "@design-css/styles/tailwind.css"; /* 省略可。design.css の値を Tailwind のクラスで使う */
 ```
 
 - `styles.css` を Tailwind より後に読み込むと、コンポーネントの CSS が utilities より優先され、クラスで上書きできなくなる
 - `page.css` は、`body` の背景・文字の色・書体・大きさ・行間を決める。コンポーネントだけを使う場合は読み込まない。その場合も、コンポーネントの文字の色はページから継承する
+- `page.css` は、アプリで書いたリンクやボタンを、キーボードで選択したときの枠も `--ui-color-ring` の色にする。Tailwind のクラス（`outline-none` など）や、アプリの CSS で上書きできる。`tailwindcss` より後に読み込む。先に読み込むと、Firefox ではブラウザの標準の枠になる
 - `tailwind.css` は、変数の名前から `--ui-color-` などを除いた名前のクラスを足す。`text-fg-muted`、`bg-surface-muted`、`rounded-md`、`shadow-floating` など。Tailwind の `text-sm` などの大きさと、`p-4` などの余白も、`design.css` の値になる
 
 ## 注意点
@@ -27,7 +28,7 @@ CSS は次の順に書く。
 - Breadcrumbs の中に TanStack Router の `Link` を置く場合は、`activeOptions={{ exact: true }}` を指定する。指定しないと、上の階層のリンクにも `aria-current="page"` が付き、読み上げで現在のページと区別できない
 - Popover の余白と最大の幅は、`Popover.Content` の `className` で変える（`p-2`、`max-w-96` など）。標準は 16px と 20rem
 - 1 つの Popover を複数のボタンで共用する場合は、`Popover.Trigger` を置かず、`Popover.Root` の `anchor` に押したボタンを渡す。開いている間だけ描画すればよい
-- ほかのライブラリが描画する入力欄には、`data-scope="input" data-part="root"` を付けると、Input と同じ見た目になる
+- ほかのライブラリが描画する入力欄には、`data-scope="input" data-part="root"` を付けると、Input と同じ見た目になる。大きさやエラーの指定は、[`@design-css/react` の README](../packages/react/README.md#ほかのライブラリの入力欄)を参照
 - Dialog の中でも使うフォームでは、ボタンを `Dialog.Footer` ではなく `Actions` に置ける。見た目は同じ
 - 下部にメニューを固定する画面では、`:root` に `--ui-toast-offset-bottom` を書き、Toast の下端からの距離を変える。標準は `1rem`
 - ページの上端や右端に固定した要素は、Dialog を開いたときにスクロールバーの幅だけずれることがある（Windows など）。防ぐには `html { scrollbar-gutter: stable }` を書く。スクロールしない画面にも、スクロールバーの幅の余白が付く

@@ -31,6 +31,14 @@
     z-index: -1;
   }
 
+  /* 見た目は持たないが、キーボードで選択したときの枠だけは、ほかの部品とそろえる */
+  [data-scope="popover"]:is([data-part="trigger"], [data-part="close-trigger"]):where(
+      :focus-visible
+    ) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
   [data-scope="popover"][data-part="title"] {
     margin: 0;
     font-size: var(--ui-text-sm);

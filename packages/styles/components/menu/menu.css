@@ -9,6 +9,12 @@
     min-width: calc(var(--ui-spacing) * 40);
   }
 
+  /* 見た目は持たないが、キーボードで選択したときの枠だけは、ほかの部品とそろえる */
+  [data-scope="menu"][data-part="trigger"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
   /* 削除など、危険な操作。文字だけを赤くする */
   [data-scope="menu"][data-part="item"]:where([data-tone="danger"]) {
     color: var(--ui-color-danger-text);

@@ -1,4 +1,4 @@
-/* ページ全体の文字と背景。部品だけを使う場合は読み込まなくてよい。
+/* ページ全体の文字と背景と、フォーカスの枠。部品だけを使う場合は読み込まなくてよい。
    Tailwind の preflight と同じ base レイヤーに書くので、クラスで上書きできる */
 
 @layer base {
@@ -26,5 +26,14 @@
   h3,
   h4 {
     line-height: var(--ui-leading-heading);
+  }
+
+  /* キーボードで選択したときの枠。アプリで書いたリンクやボタンなどが、ブラウザの標準の色になるのを防ぐ。
+     部品の CSS（ui）と、アプリのクラスやレイヤーの外の CSS のほうが強い。
+     Tailwind の preflight が、Firefox で :-moz-focusring に標準の枠を指定する。これと同じ強さにし、後に読み込んで
+     上書きするので、:focus-visible は :where() で囲まない。ページ全体と iframe には、ブラウザも枠を表示しない */
+  :focus-visible:where(:not(html, body, iframe)) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
   }
 }
