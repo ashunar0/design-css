@@ -10,9 +10,9 @@ import { page } from "vitest/browser";
 let response = [];
 const send = () => new Promise((resolve) => setTimeout(() => resolve(response), 50));
 
+const errors = signal([]);
 function Form() {
   const formRef = useRef(null);
-  const errors = signal([]);
   const submit = async () => {
     errors.value = await send();
     focusFirstInvalid(formRef.current);
