@@ -123,6 +123,7 @@ const onServer = (name: Library) => ({
     environment: "node",
     include: ["tests/**/*.server.test.jsx"],
     exclude: [onlyOther(name)],
+    setupFiles: ["tests/lib/setup.js"],
     // React 版と Hono 版の HTML を比べるテストが、負荷の高いときに標準の 5 秒を超えた
     ...patience,
   },
@@ -140,7 +141,14 @@ export default defineConfig({
       "**/packages/styles/entries/*.css",
     ],
     projects: [
-      { test: { name: "node", include: ["tests/**/*.node.test.{ts,js}"], ...patience } },
+      {
+        test: {
+          name: "node",
+          include: ["tests/**/*.node.test.{ts,js}"],
+          setupFiles: ["tests/lib/setup.js"],
+          ...patience,
+        },
+      },
       onServer("react"),
       onServer("hono"),
       inDom("react"),
