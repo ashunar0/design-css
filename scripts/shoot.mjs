@@ -1,10 +1,16 @@
 // 確認画面を、4 つのデザイン × light・dark × パソコンの幅・390px で撮影する。画像は .shots/ に置く（コミットしない）。
-//   pnpm shoot
-import { mkdirSync } from "node:fs";
+//   pnpm shoot before   変更する前に撮影する
+//   pnpm shoot          撮影する。変更前の画像があれば比べて、違いのある画像だけを .shots/diff.html に並べる
+import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { compareShots } from "./lib/compare-shots.mjs";
 
-const OUT = ".shots/demo";
+const BEFORE = ".shots/before";
+const AFTER = ".shots/demo";
+const OUT = process.argv[2] === "before" ? BEFORE : AFTER;
+// 見本を減らしたときに、前に撮影した画像が残らないようにする
+rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const server = await createServer({ server: { port: 0 }, logLevel: "error" });
@@ -26,9 +32,11 @@ const contexts = {};
 for (const width of [1280, 390]) {
   const browser = await chromium.launch();
   contexts[width] = await browser.newContext({ viewport: { width, height: 844 } });
+  // カレンダーの「今日」の印が、撮影した日によって変わらないようにする
+  await contexts[width].clock.setFixedTime("2026-12-28T09:00:00+09:00");
 }
 
-// 描画が済み、動いているものが止まるまで待つ。スピナーのように終わらない動きは待たない
+// 描画が済み、動いているものが止まるまで待つ。スピナーのように終わらない動きは、毎回同じ画像になるように、決まった時点で止める
 const settle = (page) =>
   page.evaluate(async () => {
     const frame = () => new Promise(requestAnimationFrame);
@@ -44,6 +52,12 @@ const settle = (page) =>
       await Promise.allSettled(moving().map((a) => a.finished));
       await frame();
     }
+    for (const animation of document.getAnimations()) {
+      if (animation.effect.getComputedTiming().endTime !== Infinity) continue;
+      animation.pause();
+      animation.currentTime = 300;
+    }
+    await frame();
   });
 
 async function open(name, { width, design, theme }, query) {
@@ -62,6 +76,10 @@ async function open(name, { width, design, theme }, query) {
     await page.screenshot({ path: `${OUT}/${name}${file}.png`, ...options });
   };
   await page.goto(`${base}?page=${query}&design=${design}&theme=${theme}`);
+  // 開閉の途中の描画が残ると、位置が 1px ずれることがある
+  await page.addStyleTag({
+    content: "* { --ui-duration-fast: 0ms !important; --ui-duration-md: 0ms !important; }",
+  });
   await page.evaluate(() => document.fonts.ready);
   await capture("", { fullPage: true });
   const overflow = await page.evaluate(
@@ -181,6 +199,7 @@ async function shootParts(job) {
   }
   // Toast は 5 秒表示されるので、最後に撮って、消えるのを待たずにページを閉じる
   // 390px では Toast が次のボタンを隠すので、マウスを使わずに続けて押す
+  await page.mouse.move(0, 0);
   await scrollTo(button("元に戻すボタン付き"));
   for (const label of ["成功", "エラー", "元に戻すボタン付き"])
     await button(label).evaluate((element) => element.click());
@@ -208,7 +227,12 @@ async function shootInvoices(job) {
   await choose("ステータス", ["承認待ち", "入金済み"]);
   await choose("取引先", [/建設/, /商事/]);
   for (const index of [2, 3]) await page.getByRole("checkbox").nth(index).check();
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // スクロールの位置と、マウスが乗る行は、撮影するたびに変わる
+  const reset = async () => {
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => window.scrollTo(0, 0));
+  };
+  await reset();
   await capture("-filter", { fullPage: true });
   await page
     .getByRole("button", { name: /の操作$/ })
@@ -218,6 +242,7 @@ async function shootInvoices(job) {
   await page.getByLabel("金額").fill("0");
   await page.getByRole("button", { name: "保存" }).click();
   await page.getByText("1 以上の整数を入力してください。").waitFor();
+  await reset();
   await capture("-edit");
   await page.close();
 }
@@ -229,7 +254,15 @@ await Promise.all(
   }),
 );
 
+console.log(failed ? "問題があります" : `${OUT} に保存しました`);
+if (OUT === AFTER && existsSync(BEFORE)) {
+  const html = ".shots/diff.html";
+  const page = await contexts[1280].newPage();
+  const { total, changed } = await compareShots(page, BEFORE, AFTER, html);
+  console.log(`${total} 枚のうち、違いのある画像は ${changed.length} 枚です`);
+  if (changed.length > 0) console.log([...changed, `${html} で確認できます`].join("\n"));
+}
+
 await Promise.all(Object.values(contexts).map((context) => context.browser().close()));
 await server.close();
-console.log(failed ? "問題があります" : `${OUT} に保存しました`);
 process.exit(failed ? 1 : 0);

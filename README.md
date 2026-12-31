@@ -124,7 +124,7 @@ oxlint の指摘を外す場合は、`oxlint-disable-next-line 規則 -- 理由`
 | `pnpm test:changed` | 変更に関係するテストだけを、Chromium で実行する | 作業中、コミットの前 |
 | `pnpm test` | すべてのテストを、Chromium・Firefox・WebKit で実行する | 公開の前 |
 | `pnpm check:install` | 公開するファイルを npm・yarn・bun・pnpm でインストールし、README の例をビルドできること。先に `pnpm build:packages --pack` を実行する | 公開の前 |
-| `pnpm shoot` | 確認画面の画像を撮る | CSS を変えたとき、公開の前 |
+| `pnpm shoot` | 確認画面の画像を撮る。変更する前に `pnpm shoot before` で撮っておくと、違いのある画像だけを `.shots/diff.html` に並べる | CSS を変えたとき、公開の前 |
 
 - `pnpm test:changed` は、コミットしていない変更だけを対象にする。コミットした分も含める場合は、`pnpm test:changed main` のように比べる相手を指定する
 - 1 つのコンポーネントだけを実行する場合は、`pnpm test tests/dialog` のように場所を指定する
