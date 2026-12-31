@@ -3,6 +3,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 import { serverHtml } from "./tests/lib/commands.ts";
 import { countRenders } from "./tests/lib/count-renders.ts";
+import { cssEntries } from "./tests/lib/css-entries.ts";
 
 const path = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 /** BROWSERS=chromium のように選べる。省略すると 3 つ */
@@ -18,7 +19,7 @@ type Library = keyof typeof libraries;
 const shared = (name: Library) => {
   const { ui, jsx } = libraries[name];
   return {
-    plugins: name === "hono" ? [countRenders] : [],
+    plugins: name === "hono" ? [cssEntries, countRenders] : [cssEntries],
     oxc: { jsx: { runtime: "automatic" as const, importSource: jsx } },
     resolve: {
       alias: {
@@ -88,13 +89,12 @@ const onServer = (name: Library) => ({
 
 export default defineConfig({
   test: {
-    // --changed のときに、全部を動かすファイル。共通の CSS は @import で読み込むので、使うテストをたどれない
+    // --changed のときに、全部を動かすファイル。標準の指定は置き換わるので、必要なものをすべて書く
     forceRerunTriggers: [
       "**/package.json",
+      "**/pnpm-lock.yaml",
       "**/vitest.config.*",
-      "**/packages/styles/*.css",
-      "**/packages/styles/components/*.css",
-      "**/packages/styles/components/popup/*.css",
+      "**/packages/styles/entries/*.css",
     ],
     projects: [
       { test: { name: "node", environment: "node", include: ["tests/**/*.node.test.{ts,js}"] } },

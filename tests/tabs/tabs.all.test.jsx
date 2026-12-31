@@ -1,6 +1,5 @@
 // Tabs の基本の操作。React 版と Hono 版に、同じ内容をそれぞれ確かめる
-// @import の先は --changed がたどらないので、コンポーネントの CSS を直接読み込む
-import "../../packages/styles/components/tabs/tabs.css";
+import "@design-css/styles/tabs.css";
 import { mount } from "#lib";
 import { expect, test } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
