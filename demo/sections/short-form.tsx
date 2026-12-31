@@ -27,11 +27,11 @@ const policies = [
   { label: "招待制", value: "invite", disabled: true },
 ] as const;
 
-/** 左に短い書き方、右に組み立てる書き方を置く。check:short で、2 つの HTML が同じことを確かめる */
+/** 左に短い書き方、右に組み立てる書き方を置く。2 つの見た目が同じことを確認する */
 function Pair({ name, short, parts }: { name: string; short: ReactNode; parts: ReactNode }) {
   return (
     <Item title={name}>
-      <div className="fields" data-pair={name}>
+      <div className="fields">
         <div>{short}</div>
         <div>{parts}</div>
       </div>
@@ -395,7 +395,6 @@ function NarrowSelects() {
   return (
     <div
       style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem", width: 230 }}
-      data-testid="narrow"
     >
       {["日数", "時間数", "分数"].map((label) => (
         <Field.Root key={label}>
@@ -453,8 +452,8 @@ function ShortForm() {
           短い書き方のリセット
         </Button>
       </div>
-      <output data-testid="short-sent">{sent}</output>
-      <output data-testid="short-values">{JSON.stringify([role, days])}</output>
+      <output>{sent}</output>
+      <output>{JSON.stringify([role, days])}</output>
     </form>
   );
 }

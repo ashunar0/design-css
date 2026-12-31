@@ -6,7 +6,7 @@ import { Corner } from "./scenes";
 
 const opened = () => document.querySelectorAll("dialog[open]").length;
 
-// a0eaa10: ダブルクリックの 2 回目が背面を押したことになり、開いてすぐ閉じた
+// ダブルクリックの 2 回目が背面を押したことになり、開いてすぐ閉じた
 test("開くボタンをダブルクリックしても開いたままで、あとから背面を押すと閉じる", async () => {
   mount(Corner);
   await page.getByRole("button", { name: "開く" }).dblClick();

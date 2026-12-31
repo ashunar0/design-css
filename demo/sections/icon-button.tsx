@@ -64,7 +64,7 @@ export function IconButtonSection() {
           <IconButton type="submit" emphasis="outline" label="検索を実行">
             <Icon>{search}</Icon>
           </IconButton>
-          <span data-testid="icon-button-result">{query}</span>
+          {query}
         </form>
       </Item>
     </section>

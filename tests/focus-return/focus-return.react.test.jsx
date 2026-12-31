@@ -8,7 +8,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { AfterSelect, fetching } from "./scenes";
 
-// 14629a7: 開いている間だけ描画した Dialog を閉じたあと、Select と Combobox がキーに反応しなかった
+// 開いている間だけ描画した Dialog を閉じたあと、Select と Combobox がキーに反応しなかった
 test.each([
   ["Select", "処理", "差し戻し"],
   ["Combobox", "担当者", "佐藤"],

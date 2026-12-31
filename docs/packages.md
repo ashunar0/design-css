@@ -64,7 +64,7 @@ JavaScript と型定義にビルドして公開する（`pnpm build:packages`）
 - `packages/hono/src/` に同じ場所のファイルがあれば、変換せずにそれを使う（`lib/state.ts` など）
 - 生成したファイルもコミットする。`pnpm check:hono` で、今の React 版と合っているかを確認する
 
-React 版を書くときは、次の 3 つを守る。変換のときには見つからず、`pnpm check:hono-parts` で初めてわかる。
+React 版を書くときは、次の 3 つを守る。変換のときには見つからず、`pnpm test` で初めてわかる。
 
 - 描画中の `setState` は、変えたあとの値で描画する
 - イベントの登録は `useLayoutEffect` で行う

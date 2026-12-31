@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { page, server, userEvent } from "vitest/browser";
 import { Controlled } from "./scenes";
 
-// 5c01acc・e1a5f56: Safari で、入力した文字が消えて元の値に戻った。Firefox は、Option+Tab では移らない
+// Safari で、入力した文字が消えて元の値に戻った。Firefox は、Option+Tab では移らない
 test.skipIf(server.browser === "firefox")(
   "文字を入力して Option+Tab で離れると、候補を選択する",
   async () => {

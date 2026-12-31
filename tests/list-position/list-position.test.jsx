@@ -18,7 +18,7 @@ const offset = () => {
 };
 const BELOW = [0, 8];
 
-// 5e45c71: 前の位置に表示し、マウスの下の項目が反応した
+// 前の位置に表示し、マウスの下の項目が反応した
 test.each([
   ["Select", person],
   ["Menu", page.getByRole("button", { name: "操作" })],

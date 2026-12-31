@@ -23,7 +23,7 @@ test("見出しで Enter を押すと並べ替え、向きを aria-sort で伝�
   await expect.poll(state).toEqual(["312", null, "descending"]);
   await expect.element(due).toHaveFocus();
 
-  // c7de97f: Enter を押し続けると、押している間ずっと並べ替えていた。1 回だけ並べ替える
+  // Enter を押し続けると、押している間ずっと並べ替えていた。1 回だけ並べ替える
   page.getByRole("button", { name: "番号" }).element().focus();
   await userEvent.keyboard("{Enter>6/}");
   await expect.poll(state).toEqual(["123", "ascending", null]);

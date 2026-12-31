@@ -14,7 +14,7 @@ test("番号と「次へ」で移動し、最後のページでも「次へ」�
 
   const next = page.getByRole("button", { name: "次のページ" });
   next.element().focus();
-  // c7de97f: Enter を押し続けると、押している間ずっとページが進んでいた。1 ページだけ進む
+  // Enter を押し続けると、押している間ずっとページが進んでいた。1 ページだけ進む
   await userEvent.keyboard("{Enter>6/}");
   await expect.poll(current).toBe("7");
   for (const expected of ["8", "9", "10"]) {

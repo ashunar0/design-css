@@ -12,7 +12,7 @@ const button = (name) => page.getByRole("button", { name, exact: true });
 const opened = () =>
   [...document.querySelectorAll("dialog[open]")].map((e) => e.querySelector("h2").textContent);
 
-// 377956e: 閉じるアニメーションの途中で開き直すと、前に入力した値が残っていた
+// 閉じるアニメーションの途中で開き直すと、前に入力した値が残っていた
 test("閉じる途中で開き直しても、入力欄が最初の値に戻る", async () => {
   mount(Comment);
   const input = page.getByLabelText("内容");

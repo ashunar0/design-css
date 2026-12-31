@@ -68,6 +68,7 @@ Select・Menu・Combobox・Toaster と、DatePicker のカレンダーの動作�
 | [設計の決定事項](docs/decisions.md) | コンポーネントごとの動作と配置、その理由 |
 | [パッケージの分け方](docs/packages.md) | 5 つのパッケージの構成と依存、Hono 版の生成 |
 | [zag-hono-jsx の設計](docs/zag-hono-jsx.md) | Zag.js と Hono JSX をつなぐ処理 |
+| [テストの書き方](docs/testing.md) | 環境の選び方、見本の共有、書くときの規則 |
 | [npm への公開手順](docs/release.md) | バージョンの決め方と手順 |
 
 ## 開発
@@ -95,7 +96,8 @@ pnpm dev:hono                  # 確認画面（Hono JSX）
 | `designs/` | 確認画面とテストで使うデザイン。[hisui](https://github.com/ashunar0/hisui) と [kohaku](https://github.com/ashunar0/kohaku-ui) の色や角丸を写したものと、角丸も影もない見本 |
 | `demo/` | 確認画面 |
 | `examples/` | パッケージをインストールして使うアプリの例 |
-| `scripts/` | ビルド、チェック、テスト |
+| `tests/` | テスト |
+| `scripts/` | ビルド、チェック、確認画面の撮影 |
 
 ### 規則
 
@@ -115,21 +117,21 @@ pnpm dev:hono                  # 確認画面（Hono JSX）
 
 oxlint の指摘を外す場合は、`oxlint-disable-next-line 規則 -- 理由` と書く。JSX の子の位置では `{/* */}` に書く。`//` で書くと、画面に文字として表示される。
 
-変更した内容に合わせて、次のテストも実行する。ブラウザを使うものは、Chromium・Firefox・WebKit で実行する。
+テストは Vitest で書く。
 
-| コマンド | 対象 |
-|---|---|
-| `pnpm check:forms`・`check:number`・`check:date`・`check:files` | 入力欄、NumberInput、DatePicker、FileUpload |
-| `pnpm check:dialog`・`check:press`・`check:touch` | Dialog と通知、長押しとダブルクリック、タッチ端末 |
-| `pnpm check:list`・`check:table`・`check:parts`・`check:display`・`check:progress` | 一覧、Table の列の固定、そのほかのコンポーネント |
-| `pnpm check:short` | 短い書き方と、組み立てる書き方が同じ HTML になること |
-| `pnpm check:errors`・`check:errors:load` | エラーのある欄へのフォーカスの移動。`load` は負荷が高い場合 |
-| `pnpm check:screen` | 見本の画面（請求書の一覧）の操作 |
-| `pnpm check:functions` | `functions` の関数と hooks |
-| `pnpm check:hono-parts` | Hono 版と React 版の HTML と動作の一致。時間がかかるので、`chromium --only=dialog,menu` のように範囲を指定できる |
-| `pnpm check:zag-hono` | `zag-hono-jsx` |
-| `pnpm check:jsdom` | jsdom で表示しても失敗しないこと。ブラウザは使わない |
-| `pnpm check:install` | 公開するファイルを npm・yarn・bun・pnpm でインストールし、README の例をビルドできること。先に `pnpm build:packages --pack` を実行する |
+| コマンド | 内容 | 実行するとき |
+|---|---|---|
+| `pnpm test:changed` | 変更に関係するテストだけを、Chromium で実行する | 作業中、コミットの前 |
+| `pnpm test` | すべてのテストを、Chromium・Firefox・WebKit で実行する | 公開の前 |
+| `pnpm check:install` | 公開するファイルを npm・yarn・bun・pnpm でインストールし、README の例をビルドできること。先に `pnpm build:packages --pack` を実行する | 公開の前 |
+| `pnpm shoot` | 確認画面の画像を撮る | CSS を変えたとき、公開の前 |
+
+- `pnpm test:changed` は、コミットしていない変更だけを対象にする。コミットした分も含める場合は、`pnpm test:changed main` のように比べる相手を指定する
+- 1 つのコンポーネントだけを実行する場合は、`pnpm test tests/dialog` のように場所を指定する
+- ブラウザを選ぶ場合は、`BROWSERS=webkit pnpm test` のように指定する
+- WebKit のテストは macOS で実行する。Linux の WebKit は、ボタンを押したときのフォーカスが Safari と違う
+
+テストは `tests/<コンポーネントの名前>/` に置く。同じファイルを、React 版と Hono 版の両方で実行する。Node.js・happy-dom・ブラウザのどれで実行するかは、ファイルの名前で決まる。詳しくは[テストの書き方](docs/testing.md)を参照。
 
 ### 公開前のパッケージの使用
 

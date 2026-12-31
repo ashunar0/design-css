@@ -105,7 +105,7 @@ test("Tag を外すと入力欄に移り、一覧は開かない。無効と読�
   expect(state()).toEqual(["", false]);
 });
 
-// be04860: リセットしても、最初の文字に戻らなかった
+// リセットしても、最初の文字に戻らなかった
 test("候補にない文字を許可すると、入力した文字を送信し、リセットで最初の文字に戻る", async () => {
   mount(Custom);
   await type("臨時の担当");
@@ -117,7 +117,7 @@ test("候補にない文字を許可すると、入力した文字を送信し�
   await expect.poll(() => state()).toEqual(["山田", false]);
 });
 
-// 57986f7: 値が決まったあとで候補が届くと、選択中の名前が表示されなかった
+// 値が決まったあとで候補が届くと、選択中の名前が表示されなかった
 test("候補があとから届くと名前を表示し、候補から消えても残る", async () => {
   mount(Late);
   await expect.poll(() => [...state(), values()]).toEqual(["", false, "person=sato"]);
@@ -176,7 +176,7 @@ test("ラベルを押すとフォーカスだけが移る。読み取り専用�
   expect(state("固定")).toEqual(["伊藤", false]);
 });
 
-// ad50b12: Dialog の中で一覧を開いて背面を押すと、Dialog まで閉じて入力が消えた
+// Dialog の中で一覧を開いて背面を押すと、Dialog まで閉じて入力が消えた
 test("Dialog の中では、Esc と背面のクリックで一覧だけが閉じ、はみ出した候補も選択できる", async () => {
   mount(InDialog);
   await button("編集").click();

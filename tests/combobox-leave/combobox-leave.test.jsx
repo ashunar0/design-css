@@ -25,7 +25,7 @@ async function leaveSoon(Scene, leave) {
   await frames();
 }
 
-// 49fc9b0・50fec8c: 移った先から、入力欄にフォーカスが戻った
+// 移った先から、入力欄にフォーカスが戻った
 test.each([
   ["Tab", () => userEvent.keyboard("{Tab}"), "次", "鈴木"],
   ["Shift+Tab", () => userEvent.keyboard("{Shift>}{Tab}{/Shift}"), "前", "佐藤"],

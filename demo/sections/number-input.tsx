@@ -19,9 +19,7 @@ function Controlled({
     <Field.Root>
       <Field.Label>{label}</Field.Label>
       <NumberInput {...props} value={value} onValueChange={(details) => setValue(details.value)} />
-      <Field.HelperText>
-        値: <span data-testid={label}>{JSON.stringify(value)}</span>
-      </Field.HelperText>
+      <Field.HelperText>値: {JSON.stringify(value)}</Field.HelperText>
     </Field.Root>
   );
 }
@@ -49,9 +47,7 @@ function Lines() {
           />
         </Field.Root>
       ))}
-      <p>
-        合計 <span data-testid="total">¥{total.toLocaleString("ja-JP")}</span>
-      </p>
+      <p>合計 ¥{total.toLocaleString("ja-JP")}</p>
       <div>
         <Button
           emphasis="outline"
@@ -71,7 +67,6 @@ function FormSample({ noValidate }: { noValidate?: boolean }) {
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- 送信のショートカット。操作は中の入力欄で受け付ける
     <form
       className="stretch"
-      data-testid={noValidate ? "novalidate-form" : "number-form"}
       noValidate={noValidate}
       onSubmit={(event) => {
         event.preventDefault();

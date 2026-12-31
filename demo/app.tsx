@@ -45,7 +45,6 @@ import { ActionsSection } from "./sections/actions";
 import { AppShellSection } from "./sections/app-shell";
 import { FormResetSection } from "./sections/form-reset";
 import { ShortFormSection } from "./sections/short-form";
-import { PressSection } from "./sections/press";
 import { AvatarSection } from "./sections/avatar";
 import { CardSection } from "./sections/card";
 import { IconButtonSection } from "./sections/icon-button";
@@ -1133,7 +1132,6 @@ export function App({
             <AvatarSection />
             <CardSection />
             <AppShellSection />
-            <PressSection />
             <FormResetSection />
             <ShortFormSection />
             <TagSection />

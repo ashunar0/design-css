@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { Invalid } from "./scenes";
 
-// 4b93d24: kohaku では輪が枠線に重なり、色も同じなので、フォーカスしても見た目が変わらなかった
+// kohaku では輪が枠線に重なり、色も同じなので、フォーカスしても見た目が変わらなかった
 test("kohaku でも、エラーのある入力欄の輪が、枠線の外に見える", async () => {
   mount(Invalid);
   await page.getByRole("textbox").click();

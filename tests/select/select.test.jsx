@@ -73,7 +73,7 @@ test("リセットすると、表示も送信する値も最初に戻る", async
   await expect.poll(() => [...state("果物"), values()]).toEqual(["みかん", false, "fruit=orange"]);
 });
 
-// 35027e8: React が送信のあとにフォームをリセットし、選択した値が消えたり、表示と違う値を送信したりした
+// React が送信のあとにフォームをリセットし、選択した値が消えたり、表示と違う値を送信したりした
 test("form action の送信が終わっても、選択した値が残る", async () => {
   mount(Action);
   await choose("都市", "大阪");
@@ -84,7 +84,7 @@ test("form action の送信が終わっても、選択した値が残る", async
   }
 });
 
-// 6aa00f6: 選択肢が増減すると、ブラウザが送信用の select で別の項目を選択した
+// 選択肢が増減すると、ブラウザが送信用の select で別の項目を選択した
 test("選択肢が増減しても、表示と送信する値が同じ", async () => {
   mount(Items);
   for (const name of ["増やす", "減らす", "増やす"]) {
@@ -114,7 +114,7 @@ test("選択肢があとから届くと最初の値を表示し、空になっ�
   await expect.poll(() => [...state("都市"), values()]).toEqual(["東京", false, "city=東京"]);
 });
 
-// ad50b12: Dialog の中で一覧を開いて背面を押すと、Dialog まで閉じて入力が消えた
+// Dialog の中で一覧を開いて背面を押すと、Dialog まで閉じて入力が消えた
 test("Dialog の中では、Esc と背面のクリックで一覧だけが閉じる", async () => {
   mount(InDialog);
   await button("編集").click();

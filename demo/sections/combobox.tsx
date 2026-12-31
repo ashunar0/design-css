@@ -113,7 +113,6 @@ function FormSample() {
   return (
     <form
       className="stretch"
-      data-testid="form"
       onSubmit={(event) => {
         event.preventDefault();
         setResult(new URLSearchParams(new FormData(event.currentTarget) as never).toString());

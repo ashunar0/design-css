@@ -5,7 +5,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { Submit } from "./scenes";
 
-// daca17d: Safari は、aria-live の要素を文と同時に足すと、読み上げない
+// Safari は、aria-live の要素を文と同時に足すと、読み上げない
 test("エラーが出る前から空の要素を置き、同じ要素にエラーの文を入れる", async () => {
   mount(Submit);
   const find = () => document.querySelector('[data-part="error-text"]');

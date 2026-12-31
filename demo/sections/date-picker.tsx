@@ -35,20 +35,17 @@ function Controlled() {
     <Field.Root>
       <Field.Label>請求日</Field.Label>
       <DemoDatePicker value={value} onValueChange={(details) => setValue(details.value)} />
-      <Field.HelperText>
-        値: <span data-testid="controlled">{JSON.stringify(value)}</span>
-      </Field.HelperText>
+      <Field.HelperText>値: {JSON.stringify(value)}</Field.HelperText>
     </Field.Root>
   );
 }
 
 /** 送信とリセット */
-function FormSample({ children, id }: { children: ReactNode; id: string }) {
+function FormSample({ children }: { children: ReactNode }) {
   const [result, setResult] = useState("");
   return (
     <form
       className="stretch"
-      data-testid={id}
       onSubmit={(event) => {
         event.preventDefault();
         setResult(new URLSearchParams(new FormData(event.currentTarget) as never).toString());
@@ -133,7 +130,7 @@ export function DatePickerSection() {
         </div>
       </Item>
       <Item title="フォーム">
-        <FormSample id="date-form">
+        <FormSample>
           <Field.Root required>
             <Field.Label>
               発行日

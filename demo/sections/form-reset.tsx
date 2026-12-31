@@ -108,7 +108,7 @@ function ControlledForm() {
           値を戻す
         </Button>
       </div>
-      <output data-testid="controlled-error">{error}</output>
+      <output>{error}</output>
     </form>
   );
 }
@@ -117,7 +117,7 @@ function ControlledForm() {
 function UncontrolledForm() {
   const candidates = useComboboxCollection({ items: plans });
   return (
-    <form style={{ display: "grid", gap: "1rem" }} data-testid="uncontrolled">
+    <form style={{ display: "grid", gap: "1rem" }}>
       <Field.Root>
         <Field.Label>戻る金額</Field.Label>
         <NumberInput name="amount" defaultValue="1000" />

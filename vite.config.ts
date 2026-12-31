@@ -11,6 +11,6 @@ const worktrees = fileURLToPath(new URL(".claude/worktrees/**", import.meta.url)
 export default defineConfig({
   plugins: [react()],
   server: { watch: { ignored: [worktrees] } },
-  // 指定しないと、examples/ や scripts/ の HTML まで依存を調べる
+  // 指定しないと、examples/ の HTML まで依存を調べる
   optimizeDeps: { entries: ["index.html"] },
 });

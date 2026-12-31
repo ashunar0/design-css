@@ -93,7 +93,7 @@ function Sample({ size }: { size?: "sm" }) {
             </p>
           ))}
         </AppShell.Body>
-        <div data-testid="composer" style={{ padding: "0.75rem 1rem" }}>
+        <div style={{ padding: "0.75rem 1rem" }}>
           <Input aria-label="メッセージを入力" />
         </div>
       </AppShell.Main>

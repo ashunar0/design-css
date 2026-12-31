@@ -6,7 +6,7 @@ export function TimelineSection() {
     <section id="timeline">
       <h2>Timeline</h2>
       <Item title="標準">
-        <Timeline data-testid="timeline">
+        <Timeline>
           <Timeline.Item state="done">
             申請
             <div className="note">佐藤 花子・12月24日 10:12</div>

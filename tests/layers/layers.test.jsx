@@ -30,7 +30,7 @@ async function openInDialog() {
   await expect.poll(() => performance.now() - timeStamp).toBeGreaterThan(600);
 }
 
-// ad50b12: 一覧だけでなく、Dialog も閉じた
+// 一覧だけでなく、Dialog も閉じた
 test("Dialog の中で一覧を開いて背面を押すと、一覧だけを閉じる", async () => {
   await openInDialog();
   await person.click();
@@ -41,7 +41,7 @@ test("Dialog の中で一覧を開いて背面を押すと、一覧だけを閉�
   await expect.poll(opened).toEqual([false, false]);
 });
 
-// 2e12119: 一覧だけでなく、Popover も閉じた
+// 一覧だけでなく、Popover も閉じた
 test("Popover の中で一覧を開いて外側を押すと、一覧だけを閉じる", async () => {
   mount(InPopover);
   await button("条件").click();

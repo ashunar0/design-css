@@ -7,7 +7,7 @@ export function DescriptionListSection() {
     <section id="description-list">
       <h2>DescriptionList</h2>
       <Item title="標準">
-        <DescriptionList data-testid="description-list">
+        <DescriptionList>
           <DescriptionList.Item term="申請番号">EX-1042</DescriptionList.Item>
           <DescriptionList.Item term="状態" align="center">
             <Badge tone="warning">承認待ち</Badge>
@@ -25,7 +25,6 @@ export function DescriptionListSection() {
       </Item>
       <Item title="狭い幅と長い文字">
         <DescriptionList
-          data-testid="description-list-narrow"
           className="narrow"
           style={{ "--ui-description-list-term-width": "5rem" } as CSSProperties}
         >

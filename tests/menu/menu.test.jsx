@@ -32,7 +32,7 @@ test("開いたまま続けて選択すると、そのたびに最新の処理�
   await expect.element(count).toHaveTextContent("2");
 });
 
-// 5b46453: 位置が決まるまで親と同じ場所に表示し、マウスの下の項目が反応した
+// 位置が決まるまで親と同じ場所に表示し、マウスの下の項目が反応した
 test("入れ子の Menu は、位置が決まるまで画面の外にある", async () => {
   mount(Nested);
   const places = watchFirstPlace();

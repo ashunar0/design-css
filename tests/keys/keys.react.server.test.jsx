@@ -13,7 +13,7 @@ const inMenu = (children) => (
   </Menu.Root>
 );
 
-// 9cc7d5b: 「key を含む props を展開している」と警告された。同じ警告は 1 回だけなので、失敗するのは最初の 1 件になる
+// 「key を含む props を展開している」と警告された。同じ警告は 1 回だけなので、失敗するのは最初の 1 件になる
 test.each([
   ["Menu.Item", () => inMenu(names.map((name) => <Menu.Item key={name} value={name} />))],
   [

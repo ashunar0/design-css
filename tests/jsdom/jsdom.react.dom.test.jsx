@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // 使う側のテストで、画面に置いただけで失敗しないことの確認。使う側は jsdom を使うことが多い。
-// 5f440aa: jsdom には showPopover や ResizeObserver などがなく、コンポーネントが描画の中で呼ぶと、画面全体が表示されなくなった
+// jsdom には showPopover や ResizeObserver などがなく、コンポーネントが描画の中で呼ぶと、画面全体が表示されなくなった
 import { Toaster, toaster } from "@design-css/react";
 import { mount } from "#lib";
 import { expect, test } from "vitest";

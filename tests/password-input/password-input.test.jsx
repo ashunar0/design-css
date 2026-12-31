@@ -24,7 +24,7 @@ test("送信とリセットで隠す。1 回目の操作でも、label の中に
   await expect.poll(() => [input().type, input().value]).toEqual(["password", ""]);
 });
 
-// c7de97f: 押し続けると、キーの繰り返しのたびに切り替わった
+// 押し続けると、キーの繰り返しのたびに切り替わった
 test("Enter を押し続けても、1 回だけ切り替える", async () => {
   mount(Login);
   await expect.element(button("パスワードを表示")).toBeVisible();

@@ -77,7 +77,7 @@ function visitAll() {
   return { seen: [...seen], defaults };
 }
 
-// d38c81c: Dialog や Menu の Trigger に素のボタンを使うと、枠がブラウザの標準の色になっていた
+// Dialog や Menu の Trigger に素のボタンを使うと、枠がブラウザの標準の色になっていた
 test("フォーカスの枠が、ブラウザの標準のままのコンポーネントがない", async () => {
   applyDesign("hisui", "light");
   mount(() => (

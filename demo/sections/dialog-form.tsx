@@ -74,7 +74,7 @@ function CommentDialog({ modal }: { modal?: boolean }) {
           </Dialog.Context>
         </Dialog.Content>
       </Dialog.Root>
-      <span data-testid={name}>{comment}</span>
+      {comment}
     </div>
   );
 }
@@ -89,7 +89,7 @@ function SlowList() {
         取引先
       </h4>
       {/* フォーカスできる要素の中にボタンがあると、Safari はクリックでこの要素にフォーカスを置く */}
-      <ul tabIndex={-1} data-testid="slow-list">
+      <ul tabIndex={-1}>
         {names.map((name) => (
           <li key={name}>
             {name}
@@ -139,15 +139,7 @@ function OpenOnly() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const open = () => setIsOpen(true);
   return (
-    // data-focused は、React の onFocus が呼ばれたかを検査で確かめるため
-    <div
-      className="stack"
-      data-testid="open-only"
-      onFocus={(event) => {
-        event.currentTarget.dataset.focused =
-          event.target.textContent || event.target.ariaLabel || "";
-      }}
-    >
+    <div className="stack">
       <h4 ref={headingRef} tabIndex={-1} className="flush">
         請求書
       </h4>

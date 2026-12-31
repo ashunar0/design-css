@@ -51,7 +51,7 @@ test("Tab でも、選択しない場合がある", async () => {
   await expect.poll(() => state("自由")).toEqual(["すず", false]);
 });
 
-// e1a5f56: フォーカスが移らない Alt+Tab（Firefox と Windows）でも、候補が選択された
+// フォーカスが移らない Alt+Tab（Firefox と Windows）でも、候補が選択された
 test("フォーカスが移らない Alt+Tab では選択せず、あとで欄を離れても選択しない", async () => {
   mount(Controlled);
   await search("すず", "鈴木");
@@ -63,7 +63,7 @@ test("フォーカスが移らない Alt+Tab では選択せず、あとで欄�
   await expect.poll(() => [output(), ...state()]).toEqual(["", "佐藤", false]);
 });
 
-// f69863b: 入力してすぐ Tab を押すと、一覧が開いたまま残り、次の欄に重なった
+// 入力してすぐ Tab を押すと、一覧が開いたまま残り、次の欄に重なった
 test("一覧を開いてすぐ Tab を押しても、選択して閉じる", async () => {
   mount(Basic);
   await expect.element(input()).toBeVisible();
@@ -75,7 +75,7 @@ test("一覧を開いてすぐ Tab を押しても、選択して閉じる", asy
   await expect.poll(() => state()).toEqual(["鈴木", false]);
 });
 
-// fe84467: 開いた直後に入力すると、絞り込みで消えた候補が強調されたままで、Enter で選択できなかった
+// 開いた直後に入力すると、絞り込みで消えた候補が強調されたままで、Enter で選択できなかった
 test.each([
   ["入力して", () => insert("すず")],
   [
@@ -103,7 +103,7 @@ test.each([
   await expect.poll(() => [output(), ...state()]).toEqual(["[suzuki]", "鈴木", false]);
 });
 
-// 絞り込みは、閉じたあとに遅れて解除する（50fec8c）。その前に開き直したときは、解除しない
+// 絞り込みは、閉じたあとに遅れて解除する。その前に開き直したときは、解除しない
 test("Esc で閉じてすぐ入力しても、文字が残り、候補を絞り込む", async () => {
   mount(Controlled);
   await search("すず", "鈴木");

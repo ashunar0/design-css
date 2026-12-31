@@ -34,15 +34,13 @@
         "packages/hono/src/**",
         "packages/zag-hono-jsx/**",
         "demo/hono/**",
-        "scripts/hono/**",
-        "scripts/functions/hono.tsx",
         "examples/design-css-hono/**"
       ],
       "rules": { "react/immutability": "off" }
     },
     {
       // 型の確認だけに使う。要素を配列に並べているが、描画しない
-      "files": ["demo/short-form-types.tsx", "scripts/hono/types.tsx"],
+      "files": ["demo/short-form-types.tsx", "tests/types/**"],
       "rules": { "react/jsx-key": "off" }
     }
   ]

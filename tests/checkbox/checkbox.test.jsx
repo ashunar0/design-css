@@ -71,7 +71,7 @@ test("リセットすると、任せた項目は最初の状態に戻り、使�
   await expect.poll(state).toEqual([true, false, "false"]);
 });
 
-// daca17d: React が送信のあとにフォームをリセットし、値はオンのまま、表示だけがオフになった
+// React が送信のあとにフォームをリセットし、値はオンのまま、表示だけがオフになった
 test("form action の送信が終わっても、使う側の値と同じ表示になる", async () => {
   mount(Action);
   await box("使う側が持つ").click();

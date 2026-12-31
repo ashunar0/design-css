@@ -68,7 +68,7 @@ test("type を省略しても undefined でも標準の種類になり、更新�
   expect(typeOf("失敗")).toBe("error");
 });
 
-// a05973f: 成功の通知だけが 2 秒で消えた
+// 成功の通知だけが 2 秒で消えた
 test("成功の通知も、ほかの種類と同じ 5 秒間表示する", async () => {
   mount(App);
   toaster.create({ title: "標準" });
