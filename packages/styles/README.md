@@ -34,9 +34,29 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 | ファイル | 内容 |
 |---|---|
 | `styles.css` | すべてのコンポーネントの CSS と、省略した項目の標準値 |
+| `base.css`、`button.css` など | `styles.css` を分けたもの。[CSS を減らす場合](#css-を減らす場合)を参照 |
 | `design.template.css` | `design.css` の雛形 |
-| `page.css` | `body` の背景・文字の色・書体・行間 |
+| `page.css` | `body` の背景・文字の色・書体・行間と、アプリで書いたリンクやボタンのフォーカスの枠 |
 | `tailwind.css` | `text-fg-muted`・`bg-surface`・`rounded-md` など、`design.css` の値を Tailwind CSS のクラスで使うための設定。Tailwind CSS 4 が必要 |
+
+### CSS を減らす場合
+
+基本は `styles.css` の 1 行でよい。使うコンポーネントが少なく、CSS を減らしたい場合だけ、`styles.css` の代わりに `base.css` と、使うコンポーネントの CSS を読み込む。
+
+```css
+@import "@design-css/styles/base.css"; /* 必須。最初に書く */
+@import "@design-css/styles/button.css";
+@import "@design-css/styles/dialog.css";
+@import "tailwindcss"; /* ここから下は styles.css の場合と同じ */
+@import "./design.css";
+```
+
+- ファイル名は[コンポーネント](#コンポーネント)の一覧にある。一緒に必要な CSS も入っているので、`dialog.css` を読み込めば、Dialog の中の × ボタンも表示できる
+- ほかのライブラリの入力欄に `data-scope="input"` を付けて、Input と同じ見た目にする場合は、`input.css` も読み込む
+- コンポーネントの CSS は、どの順番で書いても、重複して読み込んでも、見た目は変わらない
+- `base.css` がないと、大きさや枠がなくなり、画面の上端に「@design-css/styles/base.css が読み込まれていません」と表示される
+- ページごとに分ける場合は、`import "@design-css/styles/button.css"` のように JavaScript からも読み込める。Vite では、共通の CSS が重複するので、1 つの CSS ファイルに `@import` を並べるほうが小さくなる
+- 10 個使う場合で、gzip 後の大きさは 17 KB から 10 KB ほどになる。大半のコンポーネントを使う場合は、小さくならないので `styles.css` を使う
 
 ## design.css の書き方
 
@@ -86,9 +106,12 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 
 ## コンポーネント
 
-`data-scope` の値の一覧。`IconButton` は `button` と同じ CSS を使う。
+`data-scope` の値と、コンポーネントごとの CSS のファイル名（`button` なら `button.css`）。違うのは次の 2 つだけ。
 
-`actions`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`combobox`、`date-picker`、`description-list`、`dialog`、`field`、`file-upload`、`icon`、`input`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`popover`、`progress`、`radio-group`、`select`、`sidebar`、`spinner`、`steps`、`switch`、`table`、`tabs`、`tag`、`textarea`、`timeline`、`toast`、`tooltip`、`visually-hidden`
+- `Breadcrumbs`: `data-scope` は `breadcrumb`、ファイル名は `breadcrumbs.css`
+- `IconButton`: `data-scope` は `button`、ファイル名は `icon-button.css`
+
+`actions`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`combobox`、`date-picker`、`description-list`、`dialog`、`field`、`file-upload`、`icon`、`icon-button`、`input`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`popover`、`progress`、`radio-group`、`select`、`sidebar`、`spinner`、`steps`、`switch`、`table`、`tabs`、`tag`、`textarea`、`timeline`、`toast`、`tooltip`、`visually-hidden`
 
 ## 対応ブラウザ
 

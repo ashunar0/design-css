@@ -209,6 +209,25 @@ async function tryManager(manager) {
         "--logLevel",
         "warn",
       ]);
+      if (dependencies["@design-css/styles"]) {
+        // styles.css の代わりに、base.css とコンポーネントごとの CSS を読み込む
+        const css = join(folder, "src/app.css");
+        const entries = readdirSync("packages/styles/entries").filter((e) => e !== "base.css");
+        const before = readFileSync(css, "utf8");
+        const after = before.replace(
+          '@import "@design-css/styles/styles.css";',
+          ["base.css", ...entries].map((e) => `@import "@design-css/styles/${e}";`).join("\n"),
+        );
+        if (after === before) throw new Error("src/app.css に styles.css の @import がない");
+        writeFileSync(css, after);
+        await step("コンポーネントごとの CSS でのビルド", [
+          "node",
+          "node_modules/vite/bin/vite.js",
+          "build",
+          "--logLevel",
+          "warn",
+        ]);
+      }
       const target = Object.keys(dependencies)[0];
       await step("Node.js での読み込み", [
         "node",

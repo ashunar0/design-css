@@ -17,6 +17,7 @@ CSS は次の順に書く。
 ```
 
 - `styles.css` を Tailwind より後に読み込むと、コンポーネントの CSS が utilities より優先され、クラスで上書きできなくなる
+- 使うコンポーネントが少なく、CSS を減らしたい場合は、`styles.css` の代わりに、`base.css` と `button.css` などを読み込む。[CSS を減らす場合](../packages/styles/README.md#css-を減らす場合)を参照
 - `page.css` は、`body` の背景・文字の色・書体・大きさ・行間を決める。コンポーネントだけを使う場合は読み込まない。その場合も、コンポーネントの文字の色はページから継承する
 - `page.css` は、アプリで書いたリンクやボタンを、キーボードで選択したときの枠も `--ui-color-ring` の色にする。Tailwind のクラス（`outline-none` など）や、アプリの CSS で上書きできる。`tailwindcss` より後に読み込む。先に読み込むと、Firefox ではブラウザの標準の枠になる
 - `tailwind.css` は、変数の名前から `--ui-color-` などを除いた名前のクラスを足す。`text-fg-muted`、`bg-surface-muted`、`rounded-md`、`shadow-floating` など。Tailwind の `text-sm` などの大きさと、`p-4` などの余白も、`design.css` の値になる

@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite",
     "dev:hono": "vite --config demo/hono/vite.config.ts",
-    "check": "pnpm run \"/^(typecheck|lint|fmt:check|check:css|check:hono|check:deps|check:readme)$/\"",
+    "check": "pnpm run \"/^(typecheck|lint|fmt:check|check:css|check:entries|check:hono|check:deps|check:readme)$/\"",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --deny-warnings --report-unused-disable-directives",
@@ -17,6 +17,8 @@
     "preview": "vite preview",
     "build:hono": "node scripts/build-hono.mjs",
     "check:hono": "node scripts/build-hono.mjs --check",
+    "build:entries": "node scripts/build-entries.mjs",
+    "check:entries": "node scripts/build-entries.mjs --check",
     "build:packages": "node scripts/build-packages.mjs",
     "set-version": "node scripts/set-version.mjs",
     "check:hono-parts": "node scripts/check-hono-parts.mjs",

@@ -89,7 +89,7 @@ export function importsOf(source, file) {
     .map((node) => node.source.value);
 }
 
-function parse(source, file) {
+export function parse(source, file) {
   const { program, errors } = parseSync(file, source);
   if (errors.length) throw new Error(`${file} ${errors[0].message}`);
   return program;

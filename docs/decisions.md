@@ -106,3 +106,42 @@
 コンポーネントの CSS が `@container style(--ui-alert-emphasis: outline)` で変数の値を調べ、種類を切り替える。
 
 種類の違いを値に分解する方法（背景の色を混ぜる割合、印の高さと位置などを 1 つずつ変数にする）は採用しなかった。Tabs だけで変数が 12 個になり、デザインを作る人が、組み合わせて正しく見える値を自分で探すことになるため。
+
+## コンポーネントごとの CSS
+
+`styles.css` の 1 行を基本とし、CSS を減らしたいアプリのために、`base.css` と、コンポーネントごとの CSS も公開する。使っているコンポーネントを調べて CSS を選ぶ処理は、フレームワークの側の役割なので、design-css には入れない。
+
+| 項目 | 決定 | 理由 |
+|---|---|---|
+| CSS を import する場所 | アプリ。コンポーネントの JavaScript では import しない | 下の「採用しなかった方法」を参照 |
+| 標準値と、部品の土台の CSS | `base.css` に分け、アプリで最初に読み込む | 各ファイルに入れても、Tailwind より前にレイヤーを宣言するために、アプリの CSS に 1 行必要になる。分けると重複もなくなる |
+| `base.css` を読み込んでいないとき | 画面の上端に、ファイル名の入った文を表示する | 色だけが残り、チェックボックスが見えなくなるなど、原因がわかりにくい崩れ方になる |
+| 一緒に必要な CSS（Dialog の × ボタンなど） | コンポーネントごとのファイルに `@import` で入れる | Mantine のように文書で案内すると、書き忘れても、エラーにならない |
+| 読み込む順番 | 決めない。どの順番でも、重複しても、同じ見た目にする | Next.js は CSS の順番を保証しない。ページごとに分けると、同じ CSS が 2 つのファイルに入る |
+| ファイルの作り方 | コンポーネントの `data-scope` と、CSS のセレクタから作り、コミットする（`pnpm build:entries`） | 対応表を手で書くと、更新を忘れたときに CSS が漏れる |
+| ファイルの名前 | コンポーネントのフォルダの名前 | `Breadcrumbs` の `data-scope` は `breadcrumb`、`IconButton` は `button` で、公開している名前と違う |
+
+### 採用しなかった方法
+
+コンポーネントの JavaScript が自分の CSS を import する方法（Primer React、Cloudscape、React Spectrum S2 の形）では、アプリが CSS を選ばなくてよい。採用しなかったのは、次の問題があるため。
+
+- Node.js での直接の import、Vite の SSR、React Router、Vitest、Next.js の Pages Router で、標準の設定のままだと `Unknown file extension ".css"` のエラーになる。使う側で、パッケージをビルドの対象に含める設定が必要になる
+- Next.js のサーバーコンポーネントから Button と Badge だけを使っても、すべてのコンポーネントの CSS が入る
+
+### 大きさ
+
+2026-12-31 に、Vite 8.4.6 と Tailwind CSS 4.3.5 で計測した。圧縮なし / gzip（KB）。`design.template.css` と `page.css` を含む。3 個は Button・Field・Dialog。
+
+| 読み込み方 | 3 個 | 10 個 | 39 個 |
+|---|---|---|---|
+| `styles.css` | 136.1 / 17.2 | 同じ | 同じ |
+| CSS の `@import` を並べる | 35.6 / 5.7 | 68.2 / 9.4 | 136.1 / 17.4 |
+| JavaScript から import | 37.0 / 5.7 | 81.9 / 9.7 | 214.7 / 19.7 |
+| 標準値も各ファイルに入れ、JavaScript から import | 39.7 / 5.8 | 94.3 / 9.8 | 267.1 / 20.2 |
+| コンポーネントの JavaScript が import | 37.0 / 5.7 | 69.6 / 9.4 | 137.5 / 17.4 |
+| Tailwind と `styles.css` | 143.0 / 18.8 | 144.7 / 19.1 | 144.7 / 19.1 |
+| Tailwind と、CSS の `@import` | 41.8 / 6.9 | 79.7 / 10.7 | 165.6 / 19.2 |
+| Tailwind と、JavaScript から import | 43.3 / 7.2 | 89.9 / 11.6 | 222.7 / 21.5 |
+
+- JavaScript から import すると、Vite は `@import` をファイルごとに展開するので、共通の CSS が重複する。Tailwind は `@import` を並べた場合も重複する
+- Next.js 16.5.3 では、Turbopack でも webpack でも重複しない

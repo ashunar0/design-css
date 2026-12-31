@@ -3,6 +3,9 @@
 @layer ui.defaults {
   :root,
   [data-theme] {
+    /* 読み込んだことを、missing-base.css に知らせる */
+    --_base: none;
+
     /* 色の派生 */
     --ui-color-surface-muted: var(--ui-color-hover); /* わずかに沈んだ面 */
     --ui-color-surface-sunken-hover: color-mix(

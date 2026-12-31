@@ -1,0 +1,15 @@
+/* base.css を読み込んでいないときに、画面の上端に表示する。コンポーネントごとの CSS（entries/）から読み込む。
+   base.css と styles.css が読み込む defaults.css に --_base: none があると、どの指定も初期値になる。
+   ない場合は色だけが残り、大きさや枠がなくなるので、原因がわかりにくい */
+
+@layer ui.defaults {
+  body::before {
+    content: var(--_base, "@design-css/styles/base.css が読み込まれていません");
+    position: var(--_base, fixed);
+    inset: var(--_base, 0 0 auto);
+    z-index: var(--_base, 2147483647);
+    padding: var(--_base, 8px 16px);
+    background: var(--_base, #b91c1c);
+    color: var(--_base, #fff);
+  }
+}

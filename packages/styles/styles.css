@@ -1,6 +1,6 @@
 /* 基盤の CSS の入口。デザインの CSS（design.css）は、これとは別に、レイヤーの外で読み込む。
 
-   レイヤーの順番はここだけで宣言する。
+   レイヤーの順番はここだけで宣言する。コンポーネントごとの CSS（entries/）は、このファイルから作る（pnpm build:entries）。
    - ui は、Tailwind の preflight（base）より強く、utilities より弱い
    - ui の中は、標準値 → 部品の土台 → 複数の部品で共有する CSS → 部品の CSS → デザインが足す部品ごとの CSS の順に強くなる
    - ui.design は、基盤では使わない。デザインごとに部品の見た目を変える CSS を、使う側が @layer ui.design { … } に書く

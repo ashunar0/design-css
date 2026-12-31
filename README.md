@@ -104,12 +104,14 @@ pnpm dev:hono                  # 確認画面（Hono JSX）
 - コンポーネントの CSS に、色や角丸などの値を直接書かない。必ず `--ui-*` を参照する
 - デザインの CSS（`designs/`）には値だけを書く。セレクタは雛形のままにし、省略できる変数は、標準と違うものだけを書く
 - レイヤーの順番は `packages/styles/styles.css` だけで宣言する
+- コンポーネントや、その CSS の `data-scope` を変えたら、`pnpm build:entries` で `packages/styles/entries/`（コンポーネントごとに読み込む CSS）を作り直し、一緒にコミットする
+- 違うファイルから、同じ要素の同じプロパティを、同じ詳細度で決めない。コンポーネントごとの CSS を読み込む順番で、見た目が変わる。`pnpm check:entries` で見つける
 - 見た目の種類の名前は `packages/core/src/emphasis.ts` だけに書く。デザインの CSS に書いた名前が間違っていても、ブラウザはエラーにしない。`pnpm check:css` で見つける
 - コントラスト比も `pnpm check:css` で確認する。Alert・Toast・Timeline のアイコンと、塗りの Button・Badge の文字が、背景に対して 3 以上かを、デザインごとに計算する
 
 ### チェックとテスト
 
-コミットの前に `pnpm check` を実行する。型、oxlint、整形（oxfmt）、CSS の規則、Hono 版の一致、依存の書き忘れ、パッケージの README にある名前を、数秒で確認する。整形は `pnpm fmt` で修正する。Markdown と、生成した Hono 版は整形しない。
+コミットの前に `pnpm check` を実行する。型、oxlint、整形（oxfmt）、CSS の規則、コンポーネントごとの CSS の漏れ、Hono 版の一致、依存の書き忘れ、パッケージの README にある名前を、数秒で確認する。整形は `pnpm fmt` で修正する。Markdown と、生成した Hono 版は整形しない。
 
 oxlint の指摘を外す場合は、`oxlint-disable-next-line 規則 -- 理由` と書く。JSX の子の位置では `{/* */}` に書く。`//` で書くと、画面に文字として表示される。
 

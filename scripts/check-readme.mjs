@@ -77,6 +77,15 @@ for (const e of used)
   if (!declared.has(e) && !documented.has(e))
     problems.push(`${e} が、defaults.css にも packages/styles/README.md にもない`);
 
+/* ---- コンポーネントごとの CSS ---- */
+const listed =
+  readme("styles")
+    .split("\n## コンポーネント\n")[1]
+    ?.match(/^`actions`.*$/m)?.[0] ?? "";
+const files = readdirSync(`${STYLES}/entries`).filter((e) => e !== "base.css");
+if (`${[...quoted(listed)]}` !== `${files.map((e) => e.replace(".css", "")).sort()}`)
+  problems.push("packages/styles/README.md のコンポーネントの一覧が、entries/ のファイルと違う");
+
 /* ---- 例のコードの型。公開するファイルでの確認は check:install で行う ---- */
 const JSX = { react: "react", hono: "hono/jsx", "zag-hono-jsx": "hono/jsx" };
 const EXAMPLES = resolve("node_modules/.readme");

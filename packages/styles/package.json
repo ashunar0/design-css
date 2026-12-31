@@ -22,7 +22,8 @@
   },
   "files": [
     "*.css",
-    "components"
+    "components",
+    "entries"
   ],
   "type": "module",
   "sideEffects": [
@@ -32,7 +33,8 @@
     "./styles.css": "./styles.css",
     "./page.css": "./page.css",
     "./tailwind.css": "./tailwind.css",
-    "./design.template.css": "./design.template.css"
+    "./design.template.css": "./design.template.css",
+    "./*.css": "./entries/*.css"
   },
   "publishConfig": {
     "access": "public"
