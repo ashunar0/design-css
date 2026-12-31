@@ -5,7 +5,8 @@ import "@design-css/styles/select.css";
 import { mount } from "#lib";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { button, choose, clickCorner, select, state, values } from "./actions";
+import { button, clickOutside, openDialogs, values } from "../field/actions";
+import { choose, select, state } from "./actions";
 import {
   Action,
   Basic,
@@ -20,7 +21,6 @@ import {
 } from "./scenes";
 
 const output = () => document.querySelector("output").textContent;
-const dialogs = () => document.querySelectorAll("dialog[open]").length;
 
 test("使う側の値を表示し、変更を断ると元の表示に戻る", async () => {
   mount(Controlled);
@@ -121,16 +121,16 @@ test("選択肢があとから届くと最初の値を表示し、空になっ�
 test("Dialog の中では、Esc と背面のクリックで一覧だけが閉じる", async () => {
   mount(InDialog);
   await button("編集").click();
-  for (const close of [() => userEvent.keyboard("{Escape}"), clickCorner]) {
+  for (const close of [() => userEvent.keyboard("{Escape}"), clickOutside]) {
     await select("中").click();
     await expect.poll(() => state("中")[1]).toBe(true);
     await expect.element(page.getByRole("listbox")).toHaveFocus();
     await close();
     await expect.poll(() => state("中")[1]).toBe(false);
-    expect(dialogs()).toBe(1);
+    expect(openDialogs()).toBe(1);
   }
   await userEvent.keyboard("{Escape}");
-  await expect.poll(dialogs).toBe(0);
+  await expect.poll(openDialogs).toBe(0);
 });
 
 // 14629a7: 描いた Dialog を閉じたあと、React の処理の順番によって、Select がキーに反応しなかった
@@ -152,7 +152,7 @@ test("選択して開いた Dialog を閉じると、Select にフォーカス�
   await choose("操作", "編集");
   await expect.element(button("キャンセル")).toHaveFocus();
   await button("キャンセル").click();
-  await expect.poll(dialogs).toBe(0);
+  await expect.poll(openDialogs).toBe(0);
   await expect.element(select("操作")).toHaveFocus();
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => state("操作")[1]).toBe(true);

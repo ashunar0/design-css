@@ -3,21 +3,18 @@ import "@design-css/styles/select.css";
 import { mount } from "#lib";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { choose, clickCorner, select, state } from "./actions";
+import { clickOutside } from "../field/actions";
+import { choose, select, state } from "./actions";
 import { Basic } from "./scenes";
 
 test("マウスで開いて選択し、外側を押すと閉じる", async () => {
-  mount(() => (
-    <div style={{ padding: 100 }}>
-      <Basic />
-    </div>
-  ));
+  mount(Basic);
   await choose("果物", "もも");
   await expect.poll(() => state("果物")).toEqual(["もも", false]);
   await expect.element(select("果物")).toHaveFocus();
   await select("果物").click();
   await expect.poll(() => state("果物")).toEqual(["もも", true]);
-  await clickCorner();
+  await clickOutside();
   await expect.poll(() => state("果物")).toEqual(["もも", false]);
 });
 
