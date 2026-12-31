@@ -94,7 +94,9 @@ export function Rows() {
   const headingRef = useRef(null);
   const [names, setNames] = useState(["商事", "物流", "製作所", "運輸"]);
   const [isOpen, setIsOpen] = useState(false);
-  rows.remove = (name) => setNames((all) => all.filter((other) => other !== name));
+  useLayoutEffect(() => {
+    rows.remove = (name) => setNames((all) => all.filter((other) => other !== name));
+  }, []);
   return (
     <main>
       <h2 ref={headingRef} tabIndex={-1}>
