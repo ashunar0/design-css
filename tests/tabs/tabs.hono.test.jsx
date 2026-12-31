@@ -7,24 +7,24 @@ import { Sample } from "./scenes";
 
 test("value に signal を渡すと、描き直さずに反映する", async () => {
   const value = signal("basic");
-  let renders = 0;
-  const Scene = () => {
-    renders++;
-    return (
-      <Sample
-        label="signal"
-        value={value}
-        onValueChange={(details) => (value.value = details.value)}
-      />
-    );
-  };
-  mount(Scene);
+  mount(() => (
+    <Sample
+      label="signal"
+      value={value}
+      onValueChange={(details) => (value.value = details.value)}
+    />
+  ));
   const selected = page.getByRole("tab", { selected: true });
   await expect.element(selected).toHaveTextContent("基本情報");
+  expect(window.renderNames).toContain("Sample");
+  window.renderNames = [];
+
   value.value = "memo";
   await expect.element(selected).toHaveTextContent("メモ");
+  await expect.element(page.getByText("メモの中身")).toBeVisible();
   await selected.click();
   await userEvent.keyboard("{Home}");
   await expect.element(selected).toHaveTextContent("基本情報");
-  expect([value.value, renders]).toEqual(["basic", 1]);
+  expect(value.value).toBe("basic");
+  expect(window.renderNames).toEqual([]);
 });

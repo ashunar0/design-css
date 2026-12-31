@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 import { serverHtml } from "./tests/lib/commands.ts";
+import { countRenders } from "./tests/lib/count-renders.ts";
 
 const path = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 /** BROWSERS=chromium のように選べる。省略すると 3 つ */
@@ -9,6 +10,7 @@ const browsers = (process.env.BROWSERS ?? "chromium,firefox,webkit").split(",");
 
 /** 同じテストを、React 版と Hono 版のそれぞれに対して動かす。#ui がコンポーネント、#jsx が useState など、#lib が描画の方法 */
 const project = (name: string, other: string, ui: string, jsx: string) => ({
+  plugins: name === "hono" ? [countRenders] : [],
   oxc: { jsx: { runtime: "automatic" as const, importSource: jsx } },
   resolve: { alias: { "#ui": path(ui), "#lib": path(`tests/lib/${name}.js`), "#jsx": jsx } },
   // 途中で依存を見つけると、ページが読み込み直される
