@@ -12,10 +12,13 @@ const opened = () => document.querySelectorAll("dialog[open]").length;
 /** 背面を押して閉じる。開いた直後の 0.5 秒はダブルクリックとみなして無視するので、閉じるまで押す */
 const clickOutside = () =>
   expect
-    .poll(async () => {
-      await page.elementLocator(document.documentElement).click({ position: { x: 5, y: 5 } });
-      return opened();
-    }, { timeout: 5000 })
+    .poll(
+      async () => {
+        await page.elementLocator(document.documentElement).click({ position: { x: 5, y: 5 } });
+        return opened();
+      },
+      { timeout: 5000 },
+    )
     .toBe(0);
 
 test("開くと指定した欄にフォーカスが移り、× で閉じるとボタンに戻る", async () => {
