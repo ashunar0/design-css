@@ -37,9 +37,16 @@ test("枠の中では、基準の位置に来た見出しに変わる。スク�
   }
   root.scrollTop = 0;
   await expect.poll(() => seen.at(-1)).toBe("0");
-  // 画像の読み込みなどで、上の本文の高さが変わった場合
-  root.querySelector("div").style.height = "10px";
-  await expect.poll(() => seen).toEqual(["0", "1", "0", "2", "0", "1"]);
+  // 画像の読み込みなどで、上の本文の高さが変わった場合。30px では、見出しが基準の線をまたぐ
+  for (const [height, expected] of [
+    [30, "1"],
+    [400, "0"],
+    [10, "1"],
+  ]) {
+    root.querySelector("div").style.height = `${height}px`;
+    await expect.poll(() => seen.at(-1)).toBe(expected);
+  }
+  expect(seen).toEqual(["0", "1", "0", "2", "0", "1", "0", "1"]);
 });
 
 test("ページ全体では、スクロールしない画面を下端とみなさない。終了すると知らせない", async () => {
