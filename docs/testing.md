@@ -67,6 +67,6 @@ WebKit でも、Safari と同じく、ボタンを押したときにフォーカ
 - **時間切れは標準より長い。** 操作は 15 秒、`expect.poll` は 10 秒、テスト 1 件は 60 秒
 - **依存をすべて先に変換する。** 実行の途中で新しい依存が見つかると、ページが読み込み直され、テストが失敗する。`packages/*/package.json` から一覧を作るので、パッケージを足しても設定の変更は要らない
 - **タッチ端末のテストは、ページを分ける。** テストの途中でタッチを有効にすると、元に戻しても、Linux では `(hover: none)` が true のまま残り、あとのテストに影響した
-- **コンポーネントごとの CSS は、`tests/lib/css-entries.ts` で JavaScript の import に展開する。** Vitest は CSS の `@import` の先をたどらないので、展開しないと、`button.css` を変えても Dialog のテストが選ばれない
+- **コンポーネントごとの CSS と `styles.css` は、`tests/lib/css-entries.ts` で JavaScript の import に展開する。** Vitest は CSS の `@import` の先をたどらないので、展開しないと、`button.css` を変えても Dialog のテストが選ばれない
 
 `packages/core` のファイルは、React 版と Hono 版が `internal.ts` からまとめて読み込む。1 つ変えると、関係のないコンポーネントを含む約 560 件が動く（Chromium で 48 秒）。
