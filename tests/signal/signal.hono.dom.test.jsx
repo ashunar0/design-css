@@ -1,0 +1,196 @@
+// signal をそのまま渡した値が、コンポーネントを描き直さずに反映される。
+// React 版からの変換では、props をそのまま読む書き方などを見つけられない
+import { mount } from "#lib";
+import { Alert } from "#ui/alert";
+import { Avatar } from "#ui/avatar";
+import { Badge } from "#ui/badge";
+import { Button } from "#ui/button";
+import { FileUpload } from "#ui/file-upload";
+import { Menu } from "#ui/menu";
+import { Pagination } from "#ui/pagination";
+import { Progress } from "#ui/progress";
+import { Sidebar } from "#ui/sidebar";
+import { Steps } from "#ui/steps";
+import { Timeline } from "#ui/timeline";
+import { signal } from "hono/jsx/signal";
+import { expect, onTestFinished, test, vi } from "vitest";
+import { change } from "./change";
+
+const all = (selector) => [...document.querySelectorAll(selector)];
+/** selector に一致する要素の、属性の値 */
+const attributes = (selector, ...names) =>
+  names.map((name) => document.querySelector(selector).getAttribute(name));
+
+test("Button の loading と disabled", async () => {
+  const [loading, disabled] = [signal(false), signal(false)];
+  mount(() => (
+    <Button loading={loading} disabled={disabled}>
+      保存
+    </Button>
+  ));
+  const state = () => attributes("button", "aria-busy", "aria-disabled", "disabled");
+  await expect.poll(state).toEqual([null, null, null]);
+  await change(() => (loading.value = true), state, ["true", "true", null]);
+  await change(() => (loading.value = false), state, [null, null, null]);
+  await change(() => (disabled.value = true), state, [null, null, ""]);
+});
+
+test("Pagination の page と count", async () => {
+  const [page, count] = [signal(1), signal(50)];
+  mount(() => (
+    <Pagination.Root
+      page={page}
+      count={count}
+      onPageChange={(details) => (page.value = details.page)}
+    />
+  ));
+  const state = () =>
+    all('[data-part="item"]').map((e) =>
+      e.hasAttribute("aria-current") ? `[${e.textContent}]` : e.textContent,
+    );
+  await expect.poll(state).toEqual(["[1]", "2", "3", "4", "5"]);
+  await change(() => (page.value = 4), state, ["1", "2", "3", "[4]", "5"]);
+  await change(() => document.querySelector('[data-part="next-trigger"]').click(), state, [
+    "1",
+    "2",
+    "3",
+    "4",
+    "[5]",
+  ]);
+  count.value = 20;
+  await expect.poll(state).toEqual(["1", "[2]"]);
+});
+
+test("Progress の value", async () => {
+  const value = signal(30);
+  mount(() => <Progress label="取り込み" showValue value={value} />);
+  const state = () => [
+    ...attributes('[role="progressbar"]', "aria-valuenow"),
+    ...attributes('[data-part="root"]', "data-state"),
+    document.querySelector('[data-part="value-text"]').textContent,
+  ];
+  await expect.poll(state).toEqual(["30", "loading", "30%"]);
+  await change(() => (value.value = 100), state, ["100", "complete", "100%"]);
+  await change(() => (value.value = null), state, [null, "indeterminate", ""]);
+});
+
+test("Avatar の src", async () => {
+  // happy-dom は画像を読み込まず、最初から「読み込めなかった」とみなす
+  const complete = vi.spyOn(HTMLImageElement.prototype, "complete", "get").mockReturnValue(false);
+  onTestFinished(() => complete.mockRestore());
+  const src = signal("/a.png");
+  mount(() => <Avatar name="山田" src={src} />);
+  const state = () => [
+    document.querySelector('[data-part="root"]').textContent,
+    all("img").map((e) => e.getAttribute("src")),
+  ];
+  await expect.poll(state).toEqual(["山", ["/a.png"]]);
+  const notify = (type) => document.querySelector("img").dispatchEvent(new Event(type));
+  await change(() => notify("load"), state, ["", ["/a.png"]]);
+  await change(() => (src.value = "/b.png"), state, ["山", ["/b.png"]]);
+  await change(() => notify("error"), state, ["山", []]);
+});
+
+test("Sidebar の current と unread", async () => {
+  const [current, unread] = [signal(false), signal(true)];
+  mount(() => (
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.MenuItem>
+          <Sidebar.MenuButton href="#a" current={current} unread={unread}>
+            請求書
+          </Sidebar.MenuButton>
+        </Sidebar.MenuItem>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  ));
+  const state = () => attributes("a", "aria-current", "aria-description");
+  await expect.poll(state).toEqual([null, "未読あり"]);
+  await change(() => (current.value = true), state, ["page", "未読あり"]);
+  await change(() => (unread.value = false), state, ["page", null]);
+});
+
+test("Timeline の state", async () => {
+  const value = signal("current");
+  mount(() => (
+    <Timeline>
+      <Timeline.Item state={value}>承認</Timeline.Item>
+    </Timeline>
+  ));
+  const state = () => attributes('[data-part="item"]', "data-state", "aria-current");
+  await expect.poll(state).toEqual(["current", "step"]);
+  await change(() => (value.value = "done"), state, ["done", null]);
+});
+
+test("Badge の tone", async () => {
+  const tone = signal("warning");
+  mount(() => <Badge tone={tone}>状態</Badge>);
+  const state = () => attributes('[data-scope="badge"]', "data-tone");
+  await expect.poll(state).toEqual(["warning"]);
+  await change(() => (tone.value = "success"), state, ["success"]);
+});
+
+test("Alert の tone", async () => {
+  const tone = signal("warning");
+  mount(() => <Alert tone={tone} title="お知らせ" />);
+  const state = () => attributes('[data-scope="alert"]', "data-tone");
+  await expect.poll(state).toEqual(["warning"]);
+  await change(() => (tone.value = "success"), state, ["success"]);
+});
+
+test("Steps の step", async () => {
+  const step = signal(0);
+  mount(() => <Steps steps={["選択", "確認", "完了"]} step={step} />);
+  const state = () => [
+    all("li").findIndex((e) => e.querySelector("[aria-current]")),
+    all("li[data-complete]").length,
+  ];
+  await expect.poll(state).toEqual([0, 0]);
+  // 完了した段階に、読み上げ用の「完了」を足す
+  await change(() => (step.value = 1), state, [1, 1], ["VisuallyHidden"]);
+  await change(() => (step.value = 0), state, [0, 0]);
+});
+
+test("FileUpload の acceptedFiles と disabled", async () => {
+  const [files, disabled] = [signal([]), signal(false)];
+  mount(() => <FileUpload aria-label="領収書" acceptedFiles={files} disabled={disabled} />);
+  const state = () => [
+    all('[data-part="item-name"]').map((e) => e.textContent),
+    document.querySelector('input[type="file"]').disabled,
+  ];
+  await expect.poll(state).toEqual([[], false]);
+  await change(
+    () => (files.value = [new File(["1"], "a.txt")]),
+    state,
+    [["a.txt"], false],
+    ["Item", "IconButton", "Button", "Icon", "Slot"],
+  );
+  await change(() => (disabled.value = true), state, [["a.txt"], true]);
+  await change(() => (files.value = []), state, [[], true]);
+});
+
+test("Menu の項目の checked・value・disabled", async () => {
+  const [checked, value, disabled] = [signal(false), signal("name"), signal(false)];
+  mount(() => (
+    <Menu.Root>
+      <Menu.Trigger>表示</Menu.Trigger>
+      <Menu.Content>
+        <Menu.CheckboxItem value="grid" checked={checked} disabled={disabled}>
+          枠線
+        </Menu.CheckboxItem>
+        <Menu.RadioItemGroup value={value}>
+          <Menu.RadioItem value="name">名前順</Menu.RadioItem>
+          <Menu.RadioItem value="date">日付順</Menu.RadioItem>
+        </Menu.RadioItemGroup>
+      </Menu.Content>
+    </Menu.Root>
+  ));
+  const state = () => [
+    all('[aria-checked="true"]').map((e) => e.textContent),
+    all('[role^="menuitem"][aria-disabled="true"]').map((e) => e.textContent),
+  ];
+  await expect.poll(state).toEqual([["名前順"], []]);
+  await change(() => (checked.value = true), state, [["枠線", "名前順"], []]);
+  await change(() => (value.value = "date"), state, [["枠線", "日付順"], []]);
+  await change(() => (disabled.value = true), state, [["枠線", "日付順"], ["枠線"]]);
+});
