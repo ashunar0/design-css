@@ -1,13 +1,6 @@
 // :focus-visible の書き忘れを、全コンポーネントで見つける。CSS は共通なので、React 版だけで確認する
 import "@design-css/styles/styles.css";
-import {
-  Combobox,
-  createListCollection,
-  Dialog,
-  Menu,
-  Popover,
-  Tooltip,
-} from "@design-css/react";
+import { Combobox, createListCollection, Dialog, Menu, Popover, Tooltip } from "@design-css/react";
 import { mount } from "#lib";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";

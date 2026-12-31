@@ -22,7 +22,7 @@ test("段階を押して移動でき、取り消しと、使う側が断った�
   mount(Pressable);
   const log = () => page.getByRole("status").element().textContent;
   (await trigger("内容確認").findElement()).focus();
-  await userEvent.keyboard("{Enter>6/}");
+  await userEvent.keyboard("{Enter}");
   await expect.poll(log).toBe("1");
   expect(content()).toBe("次の中身");
   await expect.element(trigger("内容確認")).toHaveFocus();
@@ -36,6 +36,9 @@ test("段階を押して移動でき、取り消しと、使う側が断った�
 
   document.body.replaceChildren();
   mount(Refused);
-  await trigger("内容確認").click();
+  (await trigger("内容確認").findElement()).focus();
+  // c7de97f: Enter を押し続けると、押している間ずっと実行されていた。1 回だけ知らせる
+  await userEvent.keyboard("{Enter>6/}");
+  await expect.poll(log).toBe("1");
   expect(content()).toBe("最初の中身");
 });

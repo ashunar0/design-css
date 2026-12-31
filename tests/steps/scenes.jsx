@@ -60,17 +60,18 @@ const Free = ({ label, ...props }) => (
   </Steps.Root>
 );
 
-/** 段階を押して移動する */
-export function Pressable() {
+/** 段階を押して移動する。変更の知らせを、続けて表示する */
+const Logged = (props) => {
   const [log, setLog] = useState("");
   return (
     <div>
-      <Free label="手順" onStepChange={({ step }) => setLog((log) => `${log}${step}`)} />
+      <Free label="手順" onStepChange={({ step }) => setLog((log) => `${log}${step}`)} {...props} />
       <output>{log}</output>
     </div>
   );
-}
-export const Refused = () => <Free label="手順" step={0} />;
+};
+export const Pressable = () => <Logged />;
+export const Refused = () => <Logged step={0} />;
 
 /** 短い書き方と、同じ内容を組み立てる書き方 */
 export const Short = () => (
