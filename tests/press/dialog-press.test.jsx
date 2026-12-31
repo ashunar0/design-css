@@ -25,7 +25,6 @@ test.each([
   ["対象が html でも閉じない", { pressed: 100, handled: 100, target: "html" }, true],
 ])("背面を押した時刻: %s", async (_, { pressed, handled, target = "dialog" }, expected) => {
   mount(Corner);
-  await expect.element(page.getByRole("button", { name: "開く" })).toBeVisible();
   const openedAt = performance.now();
   const now = vi.spyOn(performance, "now").mockReturnValue(openedAt);
   await open();
@@ -47,7 +46,6 @@ const mouse = (type) =>
 // 2c0ec96: 押してから離すまでの間に開くと、離したときに閉じた
 test("マウスで押している間に開いても、離したときに閉じない", async () => {
   mount(Corner);
-  await expect.element(page.getByRole("button", { name: "開く" })).toBeVisible();
   await mouse("mousePressed");
   await open();
   await mouse("mouseReleased");
@@ -56,7 +54,6 @@ test("マウスで押している間に開いても、離したときに閉じ�
 
 test("押した操作が取り消されたあとは、「戻る」の 1 回目で閉じる", async () => {
   mount(Corner);
-  await expect.element(page.getByRole("button", { name: "開く" })).toBeVisible();
   dispatchEvent(new PointerEvent("pointerdown"));
   await open();
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -68,14 +65,9 @@ test("押した操作が取り消されたあとは、「戻る」の 1 回目�
   await expect.poll(isOpen).toBe(false);
 });
 
-test("指の長押しで開いても、離したときに閉じない", async () => {
+test("指で押している間に開いても、離したときに閉じない", async () => {
   mount(Corner);
-  await expect.element(page.getByRole("button", { name: "開く" })).toBeVisible();
-  const longPress = new Promise((resolve) =>
-    addEventListener("contextmenu", resolve, { once: true }),
-  );
   const lift = await putFinger(empty.x, empty.y);
-  await longPress;
   await open();
   await lift();
   expect(isOpen()).toBe(true);

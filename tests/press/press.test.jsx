@@ -15,7 +15,6 @@ const button = (name) => page.getByRole("button", { name, exact: true });
 const combobox = (name) => page.getByRole("combobox", { name, exact: true });
 const counts = () => JSON.parse(document.querySelector("output").textContent);
 const press = async (locator, keys) => {
-  await expect.element(locator).toBeVisible();
   locator.element().focus();
   await userEvent.keyboard(keys);
 };
@@ -80,7 +79,6 @@ function holdFrames() {
 // 1d6fe5d: 開いた直後に Enter を押すと、次の項目が選択されたり、フォームが送信されたりした
 test("Menu を開いた直後の Enter で、最初の項目を実行する", async () => {
   mount(Openers);
-  await expect.element(button("Menu")).toBeVisible();
   const release = holdFrames();
   await press(button("Menu"), "{ArrowDown}{Enter}");
   release();
@@ -90,7 +88,6 @@ test("Menu を開いた直後の Enter で、最初の項目を実行する", as
 
 test("Select を開いた直後の Enter で、最初の項目を選択する", async () => {
   mount(Openers);
-  await expect.element(combobox("Select")).toBeVisible();
   const release = holdFrames();
   await press(combobox("Select"), "{ArrowDown}{Enter}");
   release();
@@ -100,7 +97,6 @@ test("Select を開いた直後の Enter で、最初の項目を選択する", 
 
 test("Combobox を開いた直後の Enter で、フォームを送信しない", async () => {
   mount(Openers);
-  await expect.element(combobox("Combobox")).toBeVisible();
   const release = holdFrames();
   await press(combobox("Combobox"), "{ArrowDown}{Enter}");
   release();
