@@ -58,6 +58,91 @@ pnpm exec vitest run --project=hono-dom   # 環境を絞る
 - **時間切れ**: 負荷が高いときに失敗しないよう、標準より長くした。操作は 15 秒、`expect.poll` と `expect.element` は 10 秒（標準は 1 秒）、テスト 1 件は 60 秒。
 - **`mount`**: React 版も、戻る前に描画を終える。「まだ表示しない」の確認が、描画の前に通ることはない。サーバーの HTML から始める場合は、描画の完了を待つ。
 
+## 移行の途中で計測した時間
+
+2026-12-31 に、4 人の途中のブランチと list-fixes を一時的にまとめて計測した。省電力用のコア 6 つで、ほかの作業と同時に動かした（ロードアベレージ 16〜21）。各条件は 1 回しか計測していないので、おおよその値として扱う。全員が終わったら計測し直す。
+
+### 全体（820 件、3 ブラウザ）
+
+| 同時に動かす数 | 時間 | 結果 |
+|---|---|---|
+| 標準 | 279 秒 | 733 件だけ実行し、1 件失敗。Firefox は接続の時間切れで 1 件も動かなかった |
+| 4 | 225 秒 | すべて通過 |
+| 4、動きを減らす設定 | 235 秒 | 2 件失敗（Dialog を閉じる途中で開き直すテスト） |
+
+目標の 5 分以内には、4 にすれば収まる見込み。
+
+### `--changed`（Chromium だけ、同時に動かす数は標準）
+
+| 変更したファイル | 件数 | 時間 |
+|---|---|---|
+| React 版の `tabs.tsx` | 7 | 9 秒 |
+| Hono 版の `select.tsx` | 74 | 37 秒 |
+| React 版の `select.tsx` | 82 | 141 秒（1 件失敗） |
+| React 版の `button.tsx` | 148 | 160 秒（1 件失敗） |
+| core の `tabs-behavior.ts` | 448 | 176 秒（3 件失敗） |
+
+目標の 1 分以内に収まらないものがある。失敗の原因はすべて時間切れ。core は、Tabs の処理を変えただけで、Chromium で動かす 646 件のうち 448 件が動く。
+
+### 時間のかかるテスト（全体を 4 で動かしたとき）
+
+| 秒 | 環境 | テスト |
+|---|---|---|
+| 14.8 | React・Firefox | file-upload: 2 回に分けて選択すると足され、一覧と同じファイルを送信する |
+| 8.0 | React・Firefox | combobox: クリックで開いて選択し、Esc で閉じる |
+| 7.7 | React・Firefox | demo/invoices: キーボードだけで進められる |
+| 7.7 | React・Chromium | demo/invoices: 同上 |
+| 7.6 | React・Firefox | input: Input に入力した文字が残り、変更が届く |
+| 7.6 | React・Chromium | table: 固定した列の下を通る列が、透けて見えない |
+| 7.0 | React・Chromium | demo/narrow: 390px の幅で横にはみ出さない |
+| 6.9 | React・Firefox | number-input: 欄を離れると桁区切りを付ける |
+| 6.6 | React・Node.js | html/same-html: サーバーの HTML が、React 版と Hono 版で同じ |
+| 6.5 | React・Firefox | radio-group: クリックと矢印キーで選択する |
+| 5.9 | Hono・WebKit | date-picker: マウスで選択し、外側のクリックと Esc で閉じる |
+| 5.6 | React・Firefox | switch: Space とラベルで切り替わる |
+| 5.6 | React・happy-dom | jsdom: 確認画面の全体を表示できる |
+| 5.5 | React・Chromium | focus-ring: 枠が標準のままのコンポーネントがない |
+| 5.4 | Hono・Firefox | date-picker: マウスで選択し、外側のクリックと Esc で閉じる |
+| 5.1 | React・Chromium | date-picker: Dialog の中では、カレンダーだけが閉じる |
+| 5.1 | React・Firefox | focus-ring: 枠が標準のままのコンポーネントがない |
+| 4.8 | Hono・WebKit | focus-return: Popover の中のボタンから開く |
+| 4.6 | Hono・Firefox | focus-return: Menu の項目から開く |
+| 4.5 | Hono・WebKit | select: マウスで開いて選択し、外側を押すと閉じる |
+
+中央値は 0.4 秒で、3 秒を超えたのは 48 件。順位は負荷で大きく変わる。
+
+### 短くする案
+
+1. **同時に動かす数を 4 にする（`maxWorkers: 4`）。** 標準では、使えるコアより多くのブラウザと Node.js を同時に動かすので、互いに遅くなる。Select など 117 件の実行時間の合計は、標準の 178〜221 秒が 121 秒になった。`--changed` での効果と、GitHub Actions での適切な数は計測していない。
+2. **Node.js のテストも、時間切れを 60 秒にする。** 38a8f85 で延ばしたのはブラウザと happy-dom だけで、サーバーのテストは 5 秒のまま。`same-html` が 3 回失敗した。短くはならないが、負荷による失敗を防ぐ。
+3. **focus-return の Firefox を減らせるか検討する。** 11 件を React 版と Hono 版の両方で、3 ブラウザで動かしている。Firefox の分は、読み込みを含めて延べ 49 秒。コメントにある不具合は Safari のものが多い。担当の list-overlays が判断する。
+4. **core の読み込みを分ける。** core を変更したときに動くテストを減らす。次の手順で計測してから決める。
+
+採用しない案:
+
+- **動きを減らす設定**: 標準の数で動かすと、Select などの合計が約半分になった。しかし、全体を 4 で動かすと短くならず、アニメーションのテストが失敗する。
+- **`isolate: false`**: ブラウザを使わない 254 件が 32 秒から 21 秒になった。テストの間で状態が残り、順番によって結果が変わるおそれがあるので、時間が足りないときだけ検討する。
+- **待ち方の変更**: 固定の時間で待つ箇所はほとんどなく、最長で 0.25 秒。
+- **ファイルの分割**: 一番長い date-picker でも 38 秒で、全体の時間を決めていない。
+
+### core の読み込みを分けるかを決めるための計測手順
+
+全員のテストがそろい、ほかの作業が止まってから行う。
+
+1. 未コミットの変更がないことを確認する。
+2. 使うコンポーネントが少ない `packages/core/src/tabs/tabs-behavior.ts` と、多い `packages/core/src/lib/split-props.ts` を、1 つずつ次のように計測する。
+
+   ```bash
+   f=packages/core/src/tabs/tabs-behavior.ts
+   echo '// 計測' >> $f
+   BROWSERS=chromium pnpm vitest list --changed --filesOnly | wc -l   # ファイルの数
+   ~/.local/share/ui-base-swap/slot.sh pnpm test:changed              # 件数と時間
+   git restore $f
+   ```
+
+3. `@design-css/core/internal` の読み込みを、使うファイルへの直接の読み込みに一時的に変え、同じ計測をする。今は React 版と Hono 版の 54 ファイルが `internal` を読み込んでいる。
+4. `tabs-behavior.ts` の件数と時間が大きく減り、1 分以内に収まるなら、分ける。
+
 ## `--changed` の確認結果
 
 1 ファイルずつ変更して、選ばれたテストを確認した。Tabs の試作だけがある状態での結果。
