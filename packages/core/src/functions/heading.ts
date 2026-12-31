@@ -37,6 +37,8 @@ export function trackHeading(
   const observer = new IntersectionObserver(update, {
     root,
     rootMargin: `-${line}px 0px 1000000px 0px`,
+    // 0 だけでは、見出しが基準の位置をまたいで止まったときに気づかない
+    threshold: [0, 1],
   });
   for (const heading of headings) observer.observe(heading);
   const target = root ?? document;

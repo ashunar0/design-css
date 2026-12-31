@@ -10,14 +10,14 @@ const VALUES = new Set([
   "isValidElement",
   "useCallback",
   "useContext",
-  "useEffect",
   "useId",
   "useLayoutEffect",
   "useMemo",
   "useRef",
   "useState",
-  "useSyncExternalStore",
 ]);
+/** packages/hono/src/lib/effects.ts に、同じ名前で用意した hooks */
+const EFFECTS = new Set(["useEffect", "useSyncExternalStore"]);
 /** packages/hono/src/jsx.ts に、同じ名前で用意した型 */
 const TYPES = new Set([
   "ChangeEvent",
@@ -99,9 +99,10 @@ export function parse(source, file) {
  * @param file 例外に書く名前。拡張子で構文を決める
  * @param types packages/hono/src/jsx.ts の、出力するファイルから見た場所
  * @param state packages/hono/src/lib/state.ts の、出力するファイルから見た場所
+ * @param effects packages/hono/src/lib/effects.ts の、出力するファイルから見た場所
  * @param resolve 相対パスの読み込み先を、出力するファイルから見た場所に替える
  */
-export function toHono(source, file, { types, state, resolve }) {
+export function toHono(source, file, { types, state, effects, resolve }) {
   const edits = [];
   const replace = ({ start, end }, text) => edits.push({ start, end, text });
   const fail = ({ start }, message) => {
@@ -178,21 +179,27 @@ export function toHono(source, file, { types, state, resolve }) {
 
   function importReact(node) {
     const values = [];
+    const effectNames = [];
     const typeNames = [];
     for (const specifier of node.specifiers) {
       const name = specifier.imported?.name;
       if (!name || specifier.local.name !== name)
         fail(specifier, "react の import は { 名前 } の形だけに対応している");
       const isType = node.importKind === "type" || specifier.importKind === "type";
-      if (!(isType ? TYPES : VALUES).has(name))
+      const isEffect = !isType && EFFECTS.has(name);
+      if (!isEffect && !(isType ? TYPES : VALUES).has(name))
         fail(specifier, `${name} の書き換え方が決まっていない`);
-      (isType ? typeNames : values).push(name);
+      (isType ? typeNames : isEffect ? effectNames : values).push(name);
     }
     const line = (keyword, names, from) =>
       names.length ? [`${keyword} { ${names.join(", ")} } from "${from}";`] : [];
     replace(
       node,
-      [...line("import", values, "hono/jsx"), ...line("import type", typeNames, types)].join("\n"),
+      [
+        ...line("import", values, "hono/jsx"),
+        ...line("import", effectNames, effects),
+        ...line("import type", typeNames, types),
+      ].join("\n"),
     );
   }
 

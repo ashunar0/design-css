@@ -1,7 +1,8 @@
 /** @jsxImportSource hono/jsx */
 // packages/react/src/components/menu/menu.tsx から作ったファイル。直接編集しない（pnpm build:hono）
 import * as menu from "@zag-js/menu";
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef } from "hono/jsx";
+import { createContext, useContext, useId, useLayoutEffect, useRef } from "hono/jsx";
+import { useEffect } from "../../../lib/effects";
 import type { ReactNode } from "../../../jsx";
 import { createPortal } from "hono/jsx/dom";
 import { splitProps } from "@design-css/core/internal";

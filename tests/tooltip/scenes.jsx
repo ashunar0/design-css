@@ -17,3 +17,13 @@ export const Basic = () => (
     </Item>
   </main>
 );
+
+/** 離れてから 300 ミリ秒で閉じる */
+export const Delayed = () => (
+  <main style={{ height: "40rem", padding: "6rem" }}>
+    <Tooltip.Root openDelay={0} closeDelay={300}>
+      <Tooltip.Trigger>再計算</Tooltip.Trigger>
+      <Tooltip.Content>合計を計算し直します。</Tooltip.Content>
+    </Tooltip.Root>
+  </main>
+);

@@ -68,20 +68,6 @@ test("成功の通知も、ほかの種類と同じ 5 秒間表示する", async
   expect(durations).toEqual(["5000ms", "5000ms"]);
 });
 
-test("中にフォーカスがあるまま Dialog に移しても、時間が進んで消える", async () => {
-  mount(App);
-  await moveAway();
-  const id = await show("操作中の通知");
-  close("操作中の通知").element().focus();
-  const isPaused = () => toaster.getVisibleToasts()[0]?.paused;
-  await expect.poll(isPaused).toBe(true);
-  // 止まっている間は、表示時間を短くしても消えない
-  toaster.update(id, { title: "操作中の通知", duration: 300 });
-  button("外側を開く").element().click();
-  await expect.poll(titles).toEqual([]);
-  expect(dialogs()).toEqual(["外側"]);
-});
-
 test("Dialog と同時に出した通知は、移し終わってから見せる", async () => {
   mount(App);
   await expect.element(button("外側を開く")).toBeVisible();

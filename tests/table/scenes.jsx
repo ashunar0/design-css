@@ -96,9 +96,13 @@ export const Limited = () => <Wide maxHeight="8rem" />;
 export function Changing() {
   const [pinnedColumns, setPinnedColumns] = useState(2);
   const [count, setCount] = useState(0);
+  const [maxHeight, setMaxHeight] = useState(undefined);
   return (
     <div>
-      <Wide pinnedColumns={pinnedColumns} />
+      <Wide pinnedColumns={pinnedColumns} maxHeight={maxHeight} />
+      <button type="button" onClick={() => setMaxHeight("8rem")}>
+        高さを制限
+      </button>
       <button type="button" onClick={() => setPinnedColumns(3)}>
         3 列を固定
       </button>
