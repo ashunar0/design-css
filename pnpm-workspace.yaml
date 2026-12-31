@@ -2,4 +2,4 @@ packages:
   - packages/*
 # pnpm は、公開から 24 時間たっていないパッケージを拒否する。自分たちで公開した直後のものだけ、バージョンを指定して除外する
 minimumReleaseAgeExclude:
-  - shot-viewer@0.1.0
+  - shot-viewer@0.2.0
