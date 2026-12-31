@@ -1,0 +1,59 @@
+# npm に公開する前のチェック。GitHub の Actions の画面から手動で動かす。公開はしない（手順は docs/release.md）
+name: 公開前のチェック
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm check
+      - run: pnpm build
+
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # check:install は、npm・yarn・bun・pnpm のそれぞれで入れる。ランナーの yarn は 1 系なので、4 系に変える
+      - uses: oven-sh/setup-bun@v2
+      - run: corepack enable yarn && corepack install --global yarn@4
+      - run: pnpm build:packages --pack
+      - run: pnpm check:install
+      - run: pnpm check:jsdom
+
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm exec vitest run --project=node --project="*-server" --project="*-dom"
+
+  browser:
+    name: ${{ matrix.browser }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false # 1 つが失敗しても、ほかの結果を確認する
+      matrix:
+        include:
+          - { browser: chromium, os: ubuntu-latest }
+          - { browser: firefox, os: ubuntu-latest }
+          # Linux の WebKit は、ボタンを押すとフォーカスが移るなど、Safari と動作が違う
+          - { browser: webkit, os: macos-latest }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          browser: ${{ matrix.browser }}
+      - run: pnpm exec vitest run --project="*($BROWSERS)"
+        env:
+          BROWSERS: ${{ matrix.browser }}
