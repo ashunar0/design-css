@@ -17,6 +17,14 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["demo", "scripts/functions", "scripts/hono", "packages", "vite.config.ts"],
+  "include": [
+    "demo",
+    "scripts/functions",
+    "scripts/hono",
+    "tests",
+    "packages",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ],
   "exclude": ["packages/*/dist"]
 }

@@ -1,0 +1,30 @@
+// Hono 版だけの確認。signal をそのまま渡したとき、コンポーネントを描き直さない
+import { mount } from "#lib";
+import { signal } from "hono/jsx/signal";
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { Sample } from "./scenes";
+
+test("value に signal を渡すと、描き直さずに反映する", async () => {
+  const value = signal("basic");
+  let renders = 0;
+  const Scene = () => {
+    renders++;
+    return (
+      <Sample
+        label="signal"
+        value={value}
+        onValueChange={(details) => (value.value = details.value)}
+      />
+    );
+  };
+  mount(Scene);
+  const selected = page.getByRole("tab", { selected: true });
+  await expect.element(selected).toHaveTextContent("基本情報");
+  value.value = "memo";
+  await expect.element(selected).toHaveTextContent("メモ");
+  await selected.click();
+  await userEvent.keyboard("{Home}");
+  await expect.element(selected).toHaveTextContent("基本情報");
+  expect([value.value, renders]).toEqual(["basic", 1]);
+});
