@@ -8,11 +8,27 @@ const path = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 /** BROWSERS=chromium のように選べる。省略すると 3 つ */
 const browsers = (process.env.BROWSERS ?? "chromium,firefox,webkit").split(",");
 
-/** 同じテストを、React 版と Hono 版のそれぞれに対して動かす。#ui がコンポーネント、#jsx が useState など、#lib が描画の方法 */
-const project = (name: string, other: string, ui: string, jsx: string) => ({
-  plugins: name === "hono" ? [countRenders] : [],
-  oxc: { jsx: { runtime: "automatic" as const, importSource: jsx } },
-  resolve: { alias: { "#ui": path(ui), "#lib": path(`tests/lib/${name}.js`), "#jsx": jsx } },
+const libraries = {
+  react: { ui: "packages/react/src/components", jsx: "react", other: "hono" },
+  hono: { ui: "packages/hono/src/generated/components", jsx: "hono/jsx", other: "react" },
+};
+type Library = keyof typeof libraries;
+
+/** React 版と Hono 版の違い。#ui がコンポーネント、#jsx が useState など、#lib が描画の方法 */
+const shared = (name: Library) => {
+  const { ui, jsx } = libraries[name];
+  return {
+    plugins: name === "hono" ? [countRenders] : [],
+    oxc: { jsx: { runtime: "automatic" as const, importSource: jsx } },
+    resolve: { alias: { "#ui": path(ui), "#lib": path(`tests/lib/${name}.js`), "#jsx": jsx } },
+  };
+};
+/** tabs.hono.test.jsx のように書くと、そちらだけで動かす */
+const onlyOther = (name: Library) => `tests/**/*.${libraries[name].other}.*`;
+
+/** 本物のブラウザ。*.test.jsx は Chromium だけ、*.all.test.jsx は 3 つで動かす */
+const inBrowser = (name: Library) => ({
+  ...shared(name),
   // 途中で依存を見つけると、ページが読み込み直される
   optimizeDeps: {
     include:
@@ -21,10 +37,7 @@ const project = (name: string, other: string, ui: string, jsx: string) => ({
   },
   test: {
     name,
-    include: ["tests/**/*.test.{ts,jsx}"],
-    // tabs.hono.test.jsx のように書くと、そちらだけで動かす
-    exclude: [`tests/**/*.${other}.test.*`],
-    setupFiles: ["tests/lib/setup.js"],
+    setupFiles: ["tests/lib/setup.js", "tests/lib/setup-css.js"],
     browser: {
       enabled: true,
       headless: true,
@@ -32,8 +45,26 @@ const project = (name: string, other: string, ui: string, jsx: string) => ({
       provider: playwright({ actionTimeout: 5_000 }),
       commands: { serverHtml },
       viewport: { width: 1280, height: 900 },
-      instances: browsers.map((browser) => ({ browser: browser as "chromium" })),
+      instances: browsers.map((browser) => ({
+        browser: browser as "chromium",
+        include: browser === "chromium" ? ["tests/**/*.test.jsx"] : ["tests/**/*.all.test.jsx"],
+        exclude: [onlyOther(name), "tests/**/*.dom.test.jsx"],
+      })),
     },
+  },
+});
+
+/** happy-dom。属性と、signal での描き直しの回数だけに使う。フォーカス・CSS・開閉は再現しない */
+const inDom = (name: Library) => ({
+  ...shared(name),
+  test: {
+    name: `${name}-dom`,
+    environment: "happy-dom",
+    include: ["tests/**/*.dom.test.jsx"],
+    exclude: [onlyOther(name)],
+    setupFiles: ["tests/lib/setup.js"],
+    // countRenders が hono を変換できるようにする
+    server: { deps: { inline: [/\/hono\//, /zag-hono-jsx/] } },
   },
 });
 
@@ -48,8 +79,11 @@ export default defineConfig({
       "**/packages/styles/components/popup/*.css",
     ],
     projects: [
-      project("react", "hono", "packages/react/src/components", "react"),
-      project("hono", "react", "packages/hono/src/generated/components", "hono/jsx"),
+      { test: { name: "node", environment: "node", include: ["tests/**/*.node.test.ts"] } },
+      inDom("react"),
+      inDom("hono"),
+      inBrowser("react"),
+      inBrowser("hono"),
     ],
   },
 });

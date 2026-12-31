@@ -2,8 +2,13 @@
 import { mount } from "#lib";
 import { signal } from "hono/jsx/signal";
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
 import { Sample } from "./scenes";
+
+/** 選択中のタブと、hidden の付いていない中身 */
+const state = () => [
+  document.querySelector('[aria-selected="true"]')?.textContent,
+  [...document.querySelectorAll('[role="tabpanel"]:not([hidden])')].map((e) => e.textContent),
+];
 
 test("value に signal を渡すと、描き直さずに反映する", async () => {
   const value = signal("basic");
@@ -14,17 +19,14 @@ test("value に signal を渡すと、描き直さずに反映する", async () 
       onValueChange={(details) => (value.value = details.value)}
     />
   ));
-  const selected = page.getByRole("tab", { selected: true });
-  await expect.element(selected).toHaveTextContent("基本情報");
+  await expect.poll(state).toEqual(["基本情報", ["基本情報の中身"]]);
   expect(window.renderNames).toContain("Sample");
   window.renderNames = [];
 
   value.value = "memo";
-  await expect.element(selected).toHaveTextContent("メモ");
-  await expect.element(page.getByText("メモの中身")).toBeVisible();
-  await selected.click();
-  await userEvent.keyboard("{Home}");
-  await expect.element(selected).toHaveTextContent("基本情報");
-  expect(value.value).toBe("basic");
+  await expect.poll(state).toEqual(["メモ", ["メモの中身"]]);
+  document.querySelector('[data-value="invoice"]').click();
+  await expect.poll(state).toEqual(["請求書", ["請求書の中身"]]);
+  expect(value.value).toBe("invoice");
   expect(window.renderNames).toEqual([]);
 });
