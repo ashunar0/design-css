@@ -46,13 +46,15 @@
 
 | 操作 | 書き方 | ブラウザ |
 |---|---|---|
-| 長押し、ダブルクリック | `userEvent.keyboard("{Enter>6/}")`、`dblClick` | 3 つ |
+| 長押し、ダブルクリック | `userEvent.keyboard("{Enter>6/}")`、`dblClick`。もう一度 `keyboard` を呼ぶとキーが離れるので、押したまま待つときは `tests/press/press.test.jsx` の `enter` | 3 つ |
 | 日本語の変換 | `tests/lib/composition.js` | Chromium。Safari のキーを再現する `pressLikeSafari` だけは 3 つ |
 | タイムゾーンと今の時刻 | `tests/lib/device.js` の `setClock`。Node.js では `tests/lib/node-clock.js` | Chromium |
 | ハイコントラスト表示、動きを減らす設定 | `tests/lib/device.js` の `emulateMedia` | Chromium |
 | タッチ | `tests/lib/device.js` の `emulateTouch`、`putFinger` | Chromium |
 | 画面の幅 | `page.viewport(390, 844)` | 3 つ |
 | クリップボード | 同時に動くページで共有されるので、`writeText` を差し替える | 3 つ |
+
+指の長押しは確認していない。Chromium に送るタッチの操作では、長押しと短く押したときを区別できない。
 
 WebKit でも、Safari と同じく、ボタンを押したときにフォーカスは移らない。ただし Linux の WebKit では移るので、WebKit のテストは macOS で実行する。
 
