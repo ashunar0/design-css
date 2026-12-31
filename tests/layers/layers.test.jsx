@@ -45,6 +45,10 @@ test("Dialog の中で一覧を開いて背面を押すと、一覧だけを閉�
 test("Popover の中で一覧を開いて外側を押すと、一覧だけを閉じる", async () => {
   mount(InPopover);
   await button("条件").click();
+  // 外側のクリックは、Popover が画面全体に敷く透明な面で受ける。Popover が開くアニメーションの間は、
+  // transform のために面が Popover の大きさになり、外側を押すと両方閉じる。人の操作より短いので、終わるまで待つ
+  await expect.poll(opened).toEqual([true, false]);
+  await expect.poll(() => document.querySelector("dialog").getAnimations()).toEqual([]);
   await person.fill("佐");
   await expect.poll(opened).toEqual([true, true]);
   await clickOutside();
