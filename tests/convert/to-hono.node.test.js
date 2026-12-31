@@ -2,11 +2,11 @@
 import { expect, test } from "vitest";
 import { toHono } from "../../scripts/lib/to-hono.mjs";
 
-const convert = (source: string) =>
+const convert = (source) =>
   toHono(`import { useId } from "react";\n${source}`, "sample.tsx", {
     types: "../jsx",
     state: "../lib/state",
-    resolve: (from: string) => from,
+    resolve: (from) => from,
   });
 
 test("状態を読む属性を computed で包む", () => {

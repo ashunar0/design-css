@@ -97,7 +97,7 @@ export default defineConfig({
       "**/packages/styles/components/popup/*.css",
     ],
     projects: [
-      { test: { name: "node", environment: "node", include: ["tests/**/*.node.test.ts"] } },
+      { test: { name: "node", environment: "node", include: ["tests/**/*.node.test.{ts,js}"] } },
       onServer("react"),
       onServer("hono"),
       inDom("react"),
