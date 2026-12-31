@@ -52,6 +52,12 @@ BROWSERS=chromium pnpm exec vitest run    # ブラウザを絞る
 pnpm exec vitest run --project=hono-dom   # 環境を絞る
 ```
 
+## 設定で決めていること
+
+- **依存の事前変換**: Vite は、npm の依存を最初に変換して `node_modules/.vite` に残す。あとから別の依存が見つかると、ページが読み込み直され、テストが失敗する。Tabs だけを動かしたあとに Menu のテストを足す、といった場合に起きる。`packages/*/package.json` の dependencies をすべて先に変換するので、コンポーネントが使うパッケージを足しても、設定の変更は要らない。
+- **時間切れ**: 負荷が高いときに失敗しないよう、標準より長くした。操作は 15 秒、`expect.poll` と `expect.element` は 10 秒（標準は 1 秒）、テスト 1 件は 60 秒。
+- **`mount`**: React 版も、戻る前に描画を終える。「まだ表示しない」の確認が、描画の前に通ることはない。サーバーの HTML から始める場合は、描画の完了を待つ。
+
 ## `--changed` の確認結果
 
 1 ファイルずつ変更して、選ばれたテストを確認した。Tabs の試作だけがある状態での結果。
