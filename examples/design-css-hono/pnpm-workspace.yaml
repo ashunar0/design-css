@@ -1,6 +1,6 @@
 # npm に公開すると、このファイルは不要になる
 overrides:
-  "@design-css/core": file:../../packages/.tarballs/design-css-core-0.1.0.tgz
-  "@design-css/hono": file:../../packages/.tarballs/design-css-hono-0.1.0.tgz
-  "@design-css/styles": file:../../packages/.tarballs/design-css-styles-0.1.0.tgz
-  zag-hono-jsx: file:../../packages/.tarballs/zag-hono-jsx-0.1.0.tgz
+  "@design-css/core": file:../../packages/.tarballs/design-css-core-0.1.1.tgz
+  "@design-css/hono": file:../../packages/.tarballs/design-css-hono-0.1.1.tgz
+  "@design-css/styles": file:../../packages/.tarballs/design-css-styles-0.1.1.tgz
+  zag-hono-jsx: file:../../packages/.tarballs/zag-hono-jsx-0.1.1.tgz
