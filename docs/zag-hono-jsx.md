@@ -49,4 +49,4 @@ Hono は、`style` のオブジェクトが変わると、全部を消して書�
 
 ## 確認した範囲
 
-`pnpm check:zag-hono` で、design-css を使わない Select の操作、`useMachine` などの単体の動作、サーバーの HTML を、3 つのブラウザで確認する。使ったことのある Zag.js のコンポーネントは、`@design-css/hono` が使う Select・Combobox・Menu・Toast・DatePicker の 5 つだけ。
+`tests/zag-hono-jsx/` のテストで、design-css を使わない Select の操作を 3 つのブラウザで、`useMachine` などの単体の動作とサーバーの HTML をブラウザなしで確認する。使ったことのある Zag.js のコンポーネントは、`@design-css/hono` が使う Select・Combobox・Menu・Toast・DatePicker の 5 つだけ。

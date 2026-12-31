@@ -206,7 +206,7 @@ useHotkey("/", () => searchRef.current?.focus());
 
 ## 確認した範囲
 
-`pnpm check:functions` で、同じ内容の React と Hono のページを、Chromium・Firefox・WebKit で確認する。次の内容は確認していない。
+`tests/functions/` のテストで確認する。hooks は React 版と Hono 版の両方、共通の関数は 1 回だけ動かす。次の内容は確認していない。
 
 - 実機の Safari、iOS、Android、Windows。Windows のキーは、`navigator.platform` を書き換えて確認した
 - 実際の日本語入力ソフト。変換中のキーは、同じ形のイベントを送って確認した
