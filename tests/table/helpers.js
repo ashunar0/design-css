@@ -3,13 +3,16 @@ import { expect } from "vitest";
 
 export const root = () => document.querySelector('[data-scope="table"][data-part="root"]');
 
-/** 行ごとの、固定したセルの左端の位置 */
+/**
+ * 行ごとの、固定したセルの左端の位置。table.tsx が固定する位置と同じく、端数を切り捨てる。
+ * スクロールする前は、列の幅の端数が付いた位置にある。0.01 は、小数の計算の誤差の分
+ */
 export const pins = () => {
   const left = root().getBoundingClientRect().left + root().clientLeft;
   return [...root().querySelectorAll("tr")].map((row) =>
     [...row.cells]
       .filter((cell) => getComputedStyle(cell).position === "sticky")
-      .map((cell) => Math.round(cell.getBoundingClientRect().left - left)),
+      .map((cell) => Math.floor(cell.getBoundingClientRect().left - left + 0.01)),
   );
 };
 
