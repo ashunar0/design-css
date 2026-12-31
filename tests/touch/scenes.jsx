@@ -69,10 +69,15 @@ export const Inputs = () => (
   </div>
 );
 
-/** 390px の画面の Dialog の中に、3 つ並べたときの幅 */
+/** 390px の画面の Dialog の中に、3 つ並べたときの幅。列は、文字に合わせて広がらないようにする */
 export const Narrow = () => (
   <div
-    style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", width: "230px" }}
+    style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+      gap: "8px",
+      width: "230px",
+    }}
   >
     {["日数", "時間数", "分数"].map((label) => (
       <Select key={label} aria-label={label} items={["28"]} defaultValue="28" size="sm" />
