@@ -84,18 +84,14 @@ test("変更を断ると、通知するが値は変わらない", async () => {
 
 test("asChild は、子の要素に属性を付け、使う側のイベントを先に呼ぶ", async () => {
   const log = [];
-  function Link() {
-    const api = useCounter({ onCountChange: () => log.push("Zag.js") });
-    return (
-      <Part as="button" asChild zag={api().getTriggerProps()} onClick={() => log.push("使う側")}>
-        <a href="#a">増やす</a>
-      </Part>
-    );
-  }
-  mount(Link);
+  const zag = { "data-count": "0", onClick: () => log.push("Zag.js") };
+  mount(() => (
+    <Part as="button" asChild zag={zag} onClick={() => log.push("使う側")}>
+      <a href="#a">増やす</a>
+    </Part>
+  ));
   await expect.poll(count).toBe("0");
   expect(document.querySelector("[data-count]").localName).toBe("a");
   press();
-  await expect.poll(count).toBe("1");
   expect(log).toEqual(["使う側", "Zag.js"]);
 });

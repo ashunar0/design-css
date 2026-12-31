@@ -25,6 +25,7 @@ describe("状態を読む式は、そこだけが更新されるように包む"
   test.each([
     ["状態を読まない式", "<p hidden={props.hidden} />"],
     ["イベント", "<button onClick={() => set(!isOpen())} />"],
+    ["イベントだけで状態を読む要素", "<p>{props.a && <b onClick={() => set(isOpen())} />}</p>"],
     ["読む関数をそのまま渡す属性", "<Row item={() => item()} />"],
   ])("%s は包まない", (_, source) => {
     expect(element(source)).toBe(source);
