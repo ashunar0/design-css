@@ -1,5 +1,5 @@
 // 表示した直後（次のフレームの前）に消しても、エラーにならず、後片付けも済むこと。
-// Hono の useEffect は次のフレームに予約され、消しても取り消されないので、packages/hono/src/lib/use-effect.ts で止めている
+// Hono の useEffect は次のフレームに予約され、消しても取り消されないので、packages/hono/src/lib/effects.ts で止めている
 import { Actions } from "#ui/actions";
 import { Alert } from "#ui/alert";
 import { AppShell } from "#ui/app-shell";
