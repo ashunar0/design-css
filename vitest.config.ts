@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
-import { serverHtml } from "./tests/lib/commands";
+import { serverHtml } from "./tests/lib/commands.ts";
 
 const path = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 /** BROWSERS=chromium のように選べる。省略すると 3 つ */
@@ -37,6 +37,14 @@ const project = (name: string, other: string, ui: string, jsx: string) => ({
 
 export default defineConfig({
   test: {
+    // --changed のときに、全部を動かすファイル。共通の CSS は @import で読み込むので、使うテストをたどれない
+    forceRerunTriggers: [
+      "**/package.json",
+      "**/vitest.config.*",
+      "**/packages/styles/*.css",
+      "**/packages/styles/components/*.css",
+      "**/packages/styles/components/popup/*.css",
+    ],
     projects: [
       project("react", "hono", "packages/react/src/components", "react"),
       project("hono", "react", "packages/hono/src/generated/components", "hono/jsx"),
