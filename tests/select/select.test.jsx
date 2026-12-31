@@ -25,7 +25,9 @@ const output = () => document.querySelector("output").textContent;
 test("使う側の値を表示し、変更を断ると元の表示に戻る", async () => {
   mount(Controlled);
   await choose("使う側が持つ", "みかん");
-  await expect.poll(() => [output(), state("使う側が持つ")]).toEqual(["orange 0", ["みかん", false]]);
+  await expect
+    .poll(() => [output(), state("使う側が持つ")])
+    .toEqual(["orange 0", ["みかん", false]]);
   await button("ももに変更").click();
   await expect.poll(() => state("使う側が持つ")).toEqual(["もも", false]);
   for (const count of [1, 2]) {
@@ -39,7 +41,9 @@ test("使う側の値を表示し、変更を断ると元の表示に戻る", as
 test("解除すると null が届く。解除できない欄では、リセットで未選択に戻ったことを知らせない", async () => {
   mount(Clearable);
   await button("選択を解除").click();
-  await expect.poll(() => [output(), state("解除できる")]).toEqual(["できる:null", ["未選択", false]]);
+  await expect
+    .poll(() => [output(), state("解除できる")])
+    .toEqual(["できる:null", ["未選択", false]]);
   await choose("解除できない", "もも");
   await expect.poll(output).toBe("できる:null できない:peach");
   await button("リセット").click();
@@ -62,21 +66,15 @@ test("複数選択では、選択しても閉じず、すべて送信する", as
   expect(values()).toBe("fruits=orange&fruits=peach");
 });
 
-// 35027e8: リセットすると、表示と違う値を送信した
 test("リセットすると、表示も送信する値も最初に戻る", async () => {
   mount(Basic);
-  for (const [item, value] of [
-    ["もも", "peach"],
-    ["りんご", "apple"],
-  ]) {
-    await choose("果物", item);
-    await expect.poll(() => [...state("果物"), values()]).toEqual([item, false, `fruit=${value}`]);
-    await button("リセット").click();
-    await expect.poll(() => [...state("果物"), values()]).toEqual(["みかん", false, "fruit=orange"]);
-  }
+  await choose("果物", "もも");
+  await expect.poll(() => [...state("果物"), values()]).toEqual(["もも", false, "fruit=peach"]);
+  await button("リセット").click();
+  await expect.poll(() => [...state("果物"), values()]).toEqual(["みかん", false, "fruit=orange"]);
 });
 
-// 35027e8: React が送信のあとにフォームをリセットし、選択した値が消えた
+// 35027e8: React が送信のあとにフォームをリセットし、選択した値が消えたり、表示と違う値を送信したりした
 test("form action の送信が終わっても、選択した値が残る", async () => {
   mount(Action);
   await choose("都市", "大阪");
@@ -133,15 +131,19 @@ test("Dialog の中では、Esc と背面のクリックで一覧だけが閉じ
   await expect.poll(openDialogs).toBe(0);
 });
 
-// 14629a7: 描いた Dialog を閉じたあと、React の処理の順番によって、Select がキーに反応しなかった
-test("開いている間だけ描く Dialog を閉じたあとも、後ろの Select がキーに反応する", async () => {
+// 14629a7: 描いた Dialog を閉じて Select に戻ると、React がフォーカスに気づかず、キーに反応しなかった
+test("開いている間だけ描く Dialog を閉じて Select に戻っても、キーに反応する", async () => {
   mount(InDialog);
-  await button("編集").click();
+  await expect.element(select("後ろ")).toBeVisible();
+  // フォーカスを Select に置いたまま開く
+  select("後ろ").element().focus();
+  button("編集").element().click();
+  await expect.poll(openDialogs).toBe(1);
   await choose("中", "東京");
   await expect.poll(() => state("中")).toEqual(["東京", false]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(() => document.querySelectorAll("dialog").length).toBe(0);
-  select("後ろ").element().focus();
+  await expect.element(select("後ろ")).toHaveFocus();
   await userEvent.keyboard("{ArrowDown}");
   await expect.poll(() => state("後ろ")[1]).toBe(true);
 });

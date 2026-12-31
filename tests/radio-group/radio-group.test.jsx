@@ -27,9 +27,7 @@ test("変更を断ると元の選択に戻り、null を渡すと選択を解除
   await button("選択を解除").click();
   await expect.poll(() => [output(), selected("使う側が持つ")]).toEqual(["null 3", []]);
   await item("使う側が持つ", "月払い").click();
-  await expect
-    .poll(() => [output(), selected("使う側が持つ")])
-    .toEqual(["monthly 3", ["monthly"]]);
+  await expect.poll(() => [output(), selected("使う側が持つ")]).toEqual(["monthly 3", ["monthly"]]);
 });
 
 test("読み取り専用は、クリックでも矢印キーでも変わらない", async () => {

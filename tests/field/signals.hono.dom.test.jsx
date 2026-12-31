@@ -82,7 +82,12 @@ test("PasswordInput", async () => {
   const button = () => document.querySelector("button");
   await check(
     () => (
-      <PasswordInput aria-label="パスワード" value={value} disabled={disabled} onChange={() => {}} />
+      <PasswordInput
+        aria-label="パスワード"
+        value={value}
+        disabled={disabled}
+        onChange={() => {}}
+      />
     ),
     () => [input()?.value, input()?.type, button()?.disabled],
     ["abc", "password", false],

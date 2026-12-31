@@ -28,7 +28,8 @@ test.each([
   mark(before);
   focusFirstInvalid(box);
   expect(await settled()).toBe(first);
-  if (key) document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+  if (key)
+    document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
   mark(after);
   expect(await settled()).toBe(last);
 });

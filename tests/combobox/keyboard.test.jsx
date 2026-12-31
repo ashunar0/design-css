@@ -103,8 +103,8 @@ test.each([
   await expect.poll(() => [output(), ...state()]).toEqual(["[suzuki]", "鈴木", false]);
 });
 
-// 絞り込みは、閉じたあとに遅れて解除する（50fec8c）。その前に入力した文字を、選択中の名前で上書きしない
-test("Esc で閉じてすぐ入力した文字が、消えない", async () => {
+// 絞り込みは、閉じたあとに遅れて解除する（50fec8c）。その前に開き直したときは、解除しない
+test("Esc で閉じてすぐ入力しても、文字が残り、候補を絞り込む", async () => {
   mount(Controlled);
   await search("すず", "鈴木");
   await userEvent.keyboard("{Escape}");
@@ -115,6 +115,9 @@ test("Esc で閉じてすぐ入力した文字が、消えない", async () => {
   input().element().select();
   insert("い");
   await expect.poll(() => [...state(), options()]).toEqual(["い", true, ["伊藤"]]);
+  // 遅れて行う処理が終わっても、変わらない
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect([...state(), options()]).toEqual(["い", true, ["伊藤"]]);
 });
 
 test("日本語の変換中も絞り込み、確定の Enter では選択しない", async () => {

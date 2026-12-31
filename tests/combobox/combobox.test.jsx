@@ -71,7 +71,12 @@ test("複数選択では、選択しても開いたまま Tag が増え、すべ
   await expect.element(input()).not.toHaveAttribute("placeholder");
   await search("すず", "鈴木");
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => [tags(), state()]).toEqual([["佐藤", "鈴木"], ["", true]]);
+  await expect
+    .poll(() => [tags(), state()])
+    .toEqual([
+      ["佐藤", "鈴木"],
+      ["", true],
+    ]);
   expect(options()).toHaveLength(4);
   await userEvent.keyboard("{Escape}");
   // 必須でも、選択していれば、入力欄が空のまま送信できる
@@ -145,20 +150,20 @@ test("必須で未選択なら送信せず、リセットすると最初の値�
   await userEvent.keyboard("{Enter}");
   await search("たなか", "Tanaka");
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => [state(), state("必須")]).toEqual([
-    ["Tanaka", false],
-    ["鈴木", false],
-  ]);
+  await expect
+    .poll(() => [state(), state("必須")])
+    .toEqual([
+      ["Tanaka", false],
+      ["鈴木", false],
+    ]);
   // 選択の Enter では送信しない
   expect(sent()).toBe("");
   await button("送信").click();
   await expect.poll(sent).toBe("own=tanaka&must=suzuki");
   await button("リセット").click();
-  await expect.poll(() => [state(), state("必須"), values()]).toEqual([
-    ["佐藤", false],
-    ["", false],
-    "own=sato",
-  ]);
+  await expect
+    .poll(() => [state(), state("必須"), values()])
+    .toEqual([["佐藤", false], ["", false], "own=sato"]);
 });
 
 test("ラベルを押すとフォーカスだけが移る。読み取り専用は開かない", async () => {

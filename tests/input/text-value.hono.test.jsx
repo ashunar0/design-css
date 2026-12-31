@@ -45,9 +45,11 @@ test("onInput と onChange の両方に、入力した文字を渡してから�
 
 const send = (Type, type, init) =>
   control().dispatchEvent(new Type(type, { bubbles: true, ...init }));
-const write = (value, isComposing = true) => {
-  control().value = value;
+const notify = (isComposing = true) =>
   send(InputEvent, "input", { inputType: "insertCompositionText", isComposing });
+const write = (value) => {
+  control().value = value;
+  notify();
 };
 /** ブラウザが送るイベントでは、次のイベントまでの間にマイクロタスクが動く */
 const microtasks = async () => {
@@ -71,7 +73,7 @@ test.each(["前", "あと"])(
     else control().value = "abcd亜";
     send(CompositionEvent, "compositionend");
     await microtasks();
-    if (order === "あと") write("abcd亜", false);
+    if (order === "あと") notify(false);
     await expect.poll(output).toBe("abcd亜");
     // 遅れて行う処理が終わっても、確定した文字が残る
     await new Promise((resolve) => setTimeout(resolve));

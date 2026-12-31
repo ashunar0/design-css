@@ -81,84 +81,112 @@ function ComboboxParts({ placeholder, ...props }) {
 
 const upload = { "aria-label": "添付", accept: "image/*", maxFiles: 3, style };
 const pairs = {
-  Checkbox: [
-    <Checkbox defaultChecked style={style} description="補足">
-      通知
-    </Checkbox>,
-    <Checkbox.Root style={style}>
-      <Checkbox.Control defaultChecked />
-      <Checkbox.Label>通知</Checkbox.Label>
-      <Checkbox.Description>補足</Checkbox.Description>
-    </Checkbox.Root>,
-  ],
-  "Checkbox（ラベルなし）": [
-    <Checkbox aria-label="行" />,
-    <Checkbox.Root>
-      <Checkbox.Control aria-label="行" />
-    </Checkbox.Root>,
-  ],
-  Switch: [
-    <Switch disabled description="補足">
-      非公開
-    </Switch>,
-    <Switch.Root>
-      <Switch.Control disabled />
-      <Switch.Label>非公開</Switch.Label>
-      <Switch.Description>補足</Switch.Description>
-    </Switch.Root>,
-  ],
-  FileUpload: [
-    <FileUpload {...upload} />,
-    <FileUpload.Root {...upload}>
-      <FileUpload.Dropzone>
-        <span data-scope="file-upload" data-part="dropzone-text">
-          ここにファイルをドロップ
-        </span>
-        <FileUpload.Trigger />
-      </FileUpload.Dropzone>
-      <FileUpload.FileList />
-    </FileUpload.Root>,
-  ],
-  RadioGroup: [
-    <RadioGroup label="権限" items={items} defaultValue="editor" />,
-    <RadioParts label="権限" defaultValue="editor" />,
-  ],
-  "RadioGroup（Field）": [
-    <InField required invalid>
-      <RadioGroup items={items} />
-    </InField>,
-    <InField required invalid>
-      <RadioParts />
-    </InField>,
-  ],
-  Select: [
-    <Select aria-label="権限" items={items} defaultValue="editor" size="sm" clearable />,
-    <SelectParts label="権限" defaultValue={["editor"]} size="sm" clearable />,
-  ],
-  "Select（Field）": [
-    <InField required invalid>
-      <Select items={items} placeholder="未選択" />
-    </InField>,
-    <InField required invalid>
-      <SelectParts placeholder="未選択" />
-    </InField>,
-  ],
-  "Select（Field、無効）": [
-    <InField disabled>
-      <Select items={items} defaultValue="admin" />
-    </InField>,
-    <InField disabled>
-      <SelectParts defaultValue={["admin"]} />
-    </InField>,
-  ],
-  "Combobox（Field）": [
-    <InField required invalid>
-      <Combobox items={items} defaultValue="editor" placeholder="検索" clearable />
-    </InField>,
-    <InField required invalid>
-      <ComboboxParts defaultValue={["editor"]} placeholder="検索" />
-    </InField>,
-  ],
+  Checkbox: {
+    short: (
+      <Checkbox defaultChecked style={style} description="補足">
+        通知
+      </Checkbox>
+    ),
+    parts: (
+      <Checkbox.Root style={style}>
+        <Checkbox.Control defaultChecked />
+        <Checkbox.Label>通知</Checkbox.Label>
+        <Checkbox.Description>補足</Checkbox.Description>
+      </Checkbox.Root>
+    ),
+  },
+  "Checkbox（ラベルなし）": {
+    short: <Checkbox aria-label="行" />,
+    parts: (
+      <Checkbox.Root>
+        <Checkbox.Control aria-label="行" />
+      </Checkbox.Root>
+    ),
+  },
+  Switch: {
+    short: (
+      <Switch disabled description="補足">
+        非公開
+      </Switch>
+    ),
+    parts: (
+      <Switch.Root>
+        <Switch.Control disabled />
+        <Switch.Label>非公開</Switch.Label>
+        <Switch.Description>補足</Switch.Description>
+      </Switch.Root>
+    ),
+  },
+  FileUpload: {
+    short: <FileUpload {...upload} />,
+    parts: (
+      <FileUpload.Root {...upload}>
+        <FileUpload.Dropzone>
+          <span data-scope="file-upload" data-part="dropzone-text">
+            ここにファイルをドロップ
+          </span>
+          <FileUpload.Trigger />
+        </FileUpload.Dropzone>
+        <FileUpload.FileList />
+      </FileUpload.Root>
+    ),
+  },
+  RadioGroup: {
+    short: <RadioGroup label="権限" items={items} defaultValue="editor" />,
+    parts: <RadioParts label="権限" defaultValue="editor" />,
+  },
+  "RadioGroup（Field）": {
+    short: (
+      <InField required invalid>
+        <RadioGroup items={items} />
+      </InField>
+    ),
+    parts: (
+      <InField required invalid>
+        <RadioParts />
+      </InField>
+    ),
+  },
+  Select: {
+    short: <Select aria-label="権限" items={items} defaultValue="editor" size="sm" clearable />,
+    parts: <SelectParts label="権限" defaultValue={["editor"]} size="sm" clearable />,
+  },
+  "Select（Field）": {
+    short: (
+      <InField required invalid>
+        <Select items={items} placeholder="未選択" />
+      </InField>
+    ),
+    parts: (
+      <InField required invalid>
+        <SelectParts placeholder="未選択" />
+      </InField>
+    ),
+  },
+  "Select（Field、無効）": {
+    short: (
+      <InField disabled>
+        <Select items={items} defaultValue="admin" />
+      </InField>
+    ),
+    parts: (
+      <InField disabled>
+        <SelectParts defaultValue={["admin"]} />
+      </InField>
+    ),
+  },
+  "Combobox（Field）": {
+    short: (
+      <InField required invalid>
+        <Combobox items={items} defaultValue="editor" placeholder="検索" clearable />
+      </InField>
+    ),
+    parts: (
+      <InField required invalid>
+        <ComboboxParts defaultValue={["editor"]} placeholder="検索" />
+      </InField>
+    ),
+  },
 };
 
 /** id は、コンポーネントの構成によって変わるので、現れた順の番号に置き換える */
@@ -171,7 +199,7 @@ const html = (element) => {
 };
 
 test.each(Object.keys(pairs))("%s は、短い書き方でも同じ HTML になる", (name) => {
-  const [short, parts] = pairs[name].map(html);
-  expect(short).toContain("data-scope");
-  expect(short).toBe(parts);
+  const { short, parts } = pairs[name];
+  expect(html(short)).toContain("data-scope");
+  expect(html(short)).toBe(html(parts));
 });
