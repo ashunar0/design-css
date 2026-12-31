@@ -118,7 +118,7 @@
     padding-inline-end: var(--_select-padding-x);
     opacity: 1;
   }
-  :where([data-scope="combobox"][data-part="control"]:has(> [data-scope="tag"]))
+  [data-scope="combobox"][data-part="control"]:where(:has(> [data-scope="tag"]))
     > [data-scope="combobox"][data-part="clear-trigger"] {
     inset-block-end: auto;
     inset-inline-end: calc(var(--_select-padding-x) + var(--_icon-size) + var(--ui-spacing));
