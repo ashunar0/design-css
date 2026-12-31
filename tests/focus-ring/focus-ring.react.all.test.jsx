@@ -1,8 +1,16 @@
 // :focus-visible の書き忘れを、全コンポーネントで見つける。CSS は共通なので、React 版だけで確認する
 import "@design-css/styles/styles.css";
-import { Combobox, createListCollection, Dialog, Menu, Popover, Tooltip } from "@design-css/react";
+import {
+  Combobox,
+  createListCollection,
+  Dialog,
+  Menu,
+  Popover,
+  toaster,
+  Tooltip,
+} from "@design-css/react";
 import { mount } from "#lib";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { App } from "../../demo/app";
 import { applyDesign } from "../../demo/design";
@@ -40,28 +48,33 @@ const Triggers = () => (
   </div>
 );
 
-/** フォーカスした要素の種類と、枠がブラウザの標準のまま（outline-style が auto）かどうか。同じ種類は 1 つだけ調べる */
-function rings() {
-  const isDefault = {};
-  const visit = (root) => {
-    for (const element of root.querySelectorAll("[data-scope]")) {
-      const name = `${element.dataset.scope} の ${element.dataset.part}`;
-      if (name in isDefault) continue;
-      if (!element.matches("a, button, input, textarea, select, [tabindex]")) continue;
-      element.focus();
-      if (document.activeElement !== element || !element.matches(":focus-visible")) continue;
-      const { outlineStyle, opacity } = getComputedStyle(element);
-      // FileUpload の入力欄のように、透明にして、隣の要素に枠を表示するものは除く
-      isDefault[name] = outlineStyle === "auto" && opacity !== "0";
-    }
-  };
-  visit(document);
+/** root の中の要素にフォーカスし、枠がブラウザの標準のまま（outline-style が auto）のものを返す。同じ種類は 1 つだけ調べる */
+function visit(root, seen = new Set()) {
+  const defaults = [];
+  for (const element of root.querySelectorAll("[data-scope]")) {
+    const name = `${element.dataset.scope} の ${element.dataset.part}`;
+    if (seen.has(name)) continue;
+    if (!element.matches("a, button, input, textarea, select, [tabindex]")) continue;
+    element.focus();
+    if (document.activeElement !== element || !element.matches(":focus-visible")) continue;
+    seen.add(name);
+    const { outlineStyle, opacity } = getComputedStyle(element);
+    // FileUpload の入力欄のように、透明にして、隣の要素に枠を表示するものは除く
+    if (outlineStyle === "auto" && opacity !== "0") defaults.push(name);
+  }
+  return { seen: [...seen], defaults };
+}
+
+/** 画面と、閉じている Dialog や Popover の中を調べる */
+function visitAll() {
+  const seen = new Set();
+  const defaults = [...visit(document, seen).defaults];
   for (const dialog of document.querySelectorAll("dialog[data-scope]:not([open], :popover-open)")) {
     if (dialog.popover) dialog.showPopover();
     else dialog.show();
-    visit(dialog);
+    defaults.push(...visit(dialog, seen).defaults);
   }
-  return isDefault;
+  return { seen: [...seen], defaults };
 }
 
 // d38c81c: Dialog や Menu の Trigger に素のボタンを使うと、枠がブラウザの標準の色になっていた
@@ -76,7 +89,27 @@ test("フォーカスの枠が、ブラウザの標準のままのコンポー�
   await expect.element(page.getByText("Dialog を開く")).toBeVisible();
   // 最後の操作がキーボードなら、focus() で移っても :focus-visible になる
   await userEvent.keyboard("{Shift}");
-  const isDefault = rings();
-  expect(Object.keys(isDefault).length).toBeGreaterThan(30);
-  expect(Object.keys(isDefault).filter((name) => isDefault[name])).toEqual([]);
+
+  // カレンダーは、開くまで中身がない
+  page.getByRole("button", { name: "請求期間 カレンダーを開く" }).element().focus();
+  await userEvent.keyboard("{Enter}");
+  const calendar = page.getByRole("application");
+  await expect.poll(() => calendar.query()?.contains(document.activeElement)).toBe(true);
+  const inCalendar = visit(calendar.element());
+  expect(inCalendar.seen).toContain("date-picker の table-cell-trigger");
+  expect(inCalendar.defaults).toEqual([]);
+  await userEvent.keyboard("{Escape}");
+  await expect.element(calendar).not.toBeInTheDocument();
+
+  // 通知の中のボタンは、外のボタンと同じ種類なので、分けて調べる
+  onTestFinished(() => void toaster.remove());
+  toaster.create({ title: "削除しました", duration: Infinity, action: { label: "元に戻す" } });
+  const toast = page.getByRole("status", { name: "削除しました" });
+  await expect.element(toast).toBeVisible();
+  const inToast = visit(toast.element());
+  expect(inToast).toEqual({ seen: ["button の root"], defaults: [] });
+
+  const { seen, defaults } = visitAll();
+  expect(seen.length).toBeGreaterThan(30);
+  expect(defaults).toEqual([]);
 });

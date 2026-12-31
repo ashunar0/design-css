@@ -4,7 +4,7 @@ import { mount } from "#lib";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { details, file, input, names, state, upload } from "./files";
-import { Action, Disabled, Form, Refused } from "./scenes";
+import { Action, Controlled, Disabled, Form, Refused } from "./scenes";
 
 const button = (name) => page.getByRole("button", { name });
 const output = () => page.getByRole("status").element().textContent;
@@ -138,6 +138,22 @@ test("文字と無効な欄は受け取らず、外にドロップしてもフ�
   expect([disabled, target].map((e) => e.hasAttribute("data-dragging"))).toEqual([false, false]);
 });
 
+test("大きさ、重複、件数で受け付けない理由を、標準の文で表示する", async () => {
+  mount(Controlled);
+  await expect.poll(zone).not.toBeNull();
+  // 重複は更新日時も比べる。選択の操作では日時が変わるので、ドロップで渡す
+  drag(zone(), "drop", [file("a.pdf")]);
+  await expect.poll(() => names("accepted")).toEqual(["a.pdf"]);
+  const large = file("large.pdf", { size: 2049 });
+  drag(zone(), "drop", [large, file("a.pdf"), file("b.pdf"), file("c.pdf")]);
+  await expect.poll(() => names("rejected")).toEqual(["large.pdf", "a.pdf", "c.pdf"]);
+  expect(details("rejected")).toEqual([
+    "上限の 2 KB を超えています。",
+    "同じファイルを選択済みです。",
+    "選択できるファイルは 2 件までです。",
+  ]);
+});
+
 test("使う側が変更を断ると、一覧にも送信される中身にも残らない", async () => {
   mount(Refused);
   for (const calls of ["1", "2"]) {
@@ -145,4 +161,21 @@ test("使う側が変更を断ると、一覧にも送信される中身にも�
     await expect.poll(output).toBe(calls);
     expect(state()).toEqual([[], [], []]);
   }
+});
+
+test("使う側が値を持つと、変更を受け取り、使う側の値と同じファイルを送信する", async () => {
+  mount(Controlled);
+  await upload(file("a.pdf"), file("b.pdf", { size: 20 }), file("c.txt", { type: "text/plain" }));
+  const changes = page.getByTestId("changes");
+  await expect.element(changes).toHaveTextContent("a.pdf,b.pdf | c.txt");
+  await button("送信").click();
+  await expect.poll(output).toBe("a.pdf(10),b.pdf(20)");
+  // 使う側だけが値を変える
+  await button("先頭を外す").click();
+  await expect.poll(state).toEqual([["b.pdf"], ["c.txt"], ["b.pdf"]]);
+  await button("送信").click();
+  await expect.poll(output).toBe("b.pdf(20)");
+  await button("b.pdf を削除").click();
+  await expect.element(changes).toHaveTextContent("a.pdf,b.pdf | c.txt / | c.txt");
+  await expect.poll(state).toEqual([[], ["c.txt"], []]);
 });

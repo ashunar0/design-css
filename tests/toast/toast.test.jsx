@@ -3,7 +3,7 @@ import "@design-css/styles/dialog.css";
 import "@design-css/styles/toast.css";
 import { mount } from "#lib";
 import { toaster } from "#ui/toast";
-import { expect, onTestFinished, test } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { App, Late } from "./scenes";
 import { button, close, dialogs, moveAway, placeOf, region, show, titles, toast } from "./toast";
@@ -19,6 +19,18 @@ test("題名と説明が読み上げの対象になり、× で閉じる", async
   ]);
   await close("保存しました").click();
   await expect.element(toast("保存しました")).not.toBeInTheDocument();
+});
+
+test("操作のボタンを押すと onClick を呼んで閉じる。closable: false では × を表示しない", async () => {
+  mount(App);
+  const onClick = vi.fn();
+  await show("削除しました", { action: { label: "元に戻す", onClick } });
+  await show("閉じない通知", { closable: false });
+  await expect.element(close("削除しました")).toBeInTheDocument();
+  await expect.element(close("閉じない通知")).not.toBeInTheDocument();
+  await toast("削除しました").getByRole("button", { name: "元に戻す" }).click();
+  expect(onClick).toHaveBeenCalledOnce();
+  await expect.poll(titles).toEqual(["閉じない通知"]);
 });
 
 test("表示時間が過ぎると消える", async () => {

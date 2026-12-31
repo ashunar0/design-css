@@ -56,6 +56,43 @@ export function Refused() {
   );
 }
 
+/** 使う側が値を持ち、受け取った変更を記録する */
+export function Controlled() {
+  const [files, setFiles] = useState([]);
+  const [log, setLog] = useState([]);
+  const [sent, setSent] = useState("");
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSent(describe(new FormData(event.currentTarget)));
+      }}
+    >
+      <FileUpload
+        aria-label="領収書"
+        name="receipt"
+        accept=".pdf"
+        maxFiles={2}
+        maxFileSize={2048}
+        acceptedFiles={files}
+        onFileChange={({ acceptedFiles, rejectedFiles }) => {
+          setFiles(acceptedFiles);
+          const names = [acceptedFiles, rejectedFiles.map(({ file }) => file)].map((list) =>
+            list.map((file) => file.name).join(),
+          );
+          setLog((all) => [...all, names.join(" | ")]);
+        }}
+      />
+      <button type="button" onClick={() => setFiles((all) => all.slice(1))}>
+        先頭を外す
+      </button>
+      <button type="submit">送信</button>
+      <p role="status">{sent}</p>
+      <p data-testid="changes">{log.join(" / ")}</p>
+    </form>
+  );
+}
+
 /** <form action>。React は、送信が終わるとフォームをリセットする */
 export function Action() {
   const [sent, setSent] = useState([]);

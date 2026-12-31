@@ -2,10 +2,10 @@
 import "@design-css/styles/combobox.css";
 import { mount } from "#lib";
 import { expect, test } from "vitest";
-import { server, userEvent } from "vitest/browser";
+import { page, server, userEvent } from "vitest/browser";
 import { button } from "../field/actions";
 import { input, option, options, search, state } from "./actions";
-import { Basic } from "./scenes";
+import { Basic, Person } from "./scenes";
 
 test("よみがなで絞り込み、Enter で選択する", async () => {
   mount(Basic);
@@ -38,4 +38,17 @@ test("Tab で、強調している候補を選択して、次の欄に移る", a
   await userEvent.keyboard(tab);
   await expect.poll(() => state()).toEqual(["鈴木", false]);
   await expect.element(button("次")).toHaveFocus();
+});
+
+test("Safari の標準の Tab でも、強調している候補を選択して、次の入力欄に移る", async () => {
+  mount(() => (
+    <div>
+      <Person />
+      <input aria-label="備考" />
+    </div>
+  ));
+  await search("すず", "鈴木");
+  await userEvent.keyboard("{Tab}");
+  await expect.poll(() => state()).toEqual(["鈴木", false]);
+  await expect.element(page.getByLabelText("備考")).toHaveFocus();
 });
