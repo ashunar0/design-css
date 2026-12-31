@@ -1,7 +1,8 @@
 /** @jsxImportSource hono/jsx */
 // packages/react/src/components/table/table.tsx から作ったファイル。直接編集しない（pnpm build:hono）
 import { computed } from "hono/jsx/signal";
-import { useEffect, useMemo, useRef } from "hono/jsx";
+import { useMemo, useRef } from "hono/jsx";
+import { useEffect } from "../../../lib/effects";
 import type { ComponentProps } from "../../../jsx";
 import { pressOnce, type emphases } from "@design-css/core/internal";
 import { read, useValue, type MaybeSignal } from "../../../lib/state";
