@@ -31,6 +31,25 @@ export const App = () => (
   </main>
 );
 
+/** 開いたまま、コンポーネントごと外せる Dialog */
+export function Removable() {
+  const [isShown, setIsShown] = useState(true);
+  return (
+    <main>
+      {isShown && (
+        <Dialog.Root defaultOpen>
+          <Dialog.Content>
+            <Dialog.Title>外側</Dialog.Title>
+            <Button onClick={() => setIsShown(false)}>外す</Button>
+          </Dialog.Content>
+        </Dialog.Root>
+      )}
+      <Button>外のボタン</Button>
+      <Toaster />
+    </main>
+  );
+}
+
 /** Toaster をあとから置き、外せる画面 */
 export function Late() {
   const [isShown, setIsShown] = useState(false);

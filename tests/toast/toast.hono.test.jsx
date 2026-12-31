@@ -25,8 +25,11 @@ test("題名などに渡した要素の中のコンポーネントが、状態�
     action: { label: <i>要素のボタン</i> },
     duration: Infinity,
   });
-  await button("回数 0").click();
-  await button("回数 1").click();
+  await expect.element(button("回数 0")).toBeVisible();
+  // マウスを乗せると通知を描き直し、状態を持てるようになってしまうので、乗せずに押す
+  button("回数 0").element().click();
+  await expect.element(button("回数 1")).toBeVisible();
+  button("回数 1").element().click();
   // 通知が増えて描き直しても、状態が残る
   await show("次の通知");
   await expect.element(button("回数 2")).toBeVisible();
