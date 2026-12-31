@@ -16,7 +16,7 @@ const applyDesign = (css) => {
 const all = (selector) => [...document.querySelectorAll(selector)];
 const nameOf = ({ dataset }) => [dataset.scope, dataset.part].join("/");
 
-// 8545733: iPhone の Safari は、文字が 16px 未満の欄にフォーカスすると、画面を拡大したまま戻さない
+// iPhone の Safari は、文字が 16px 未満の欄にフォーカスすると、画面を拡大したまま戻さない
 test("タッチ端末では、入力欄と Select の文字を 16px 以上にする", async () => {
   applyDesign(hisui);
   mount(Inputs);
@@ -59,7 +59,7 @@ function pressableSize(target) {
   return Math.min(length(1, 0), length(0, 1));
 }
 
-// 8545733: 小さいボタンやチェックボックスは、押せる範囲が狭く、すばやく 2 回押すと画面が拡大された
+// 小さいボタンやチェックボックスは、押せる範囲が狭く、すばやく 2 回押すと画面が拡大された
 test.each([
   ["hisui", hisui],
   ["kohaku", kohaku],

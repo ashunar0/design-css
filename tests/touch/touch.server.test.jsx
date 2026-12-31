@@ -3,7 +3,7 @@ import { toHtml } from "#server";
 import { expect, test } from "vitest";
 import { Fields } from "./scenes";
 
-// 8545733: 数字と日付の欄で、入力した文字が自動修正された
+// 数字と日付の欄で、入力した文字が自動修正された
 test("数字と日付の欄では、自動修正をしない", () => {
   const inputs = toHtml(Fields).match(/<input [^>]*type="text"[^>]*>/g);
   expect(inputs).toHaveLength(2);
