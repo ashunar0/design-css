@@ -5,7 +5,7 @@ import { mount } from "#lib";
 import { toaster } from "#ui/toast";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { App } from "./scenes";
+import { App, Removable } from "./scenes";
 import {
   button,
   close,
@@ -56,5 +56,23 @@ test("マウスを乗せたまま Dialog に移しても、離れると時間が
   await settled("乗せた通知");
   expect(isPaused()).toBe(true);
   await moveAway();
+  await expect.poll(titles).toEqual([]);
+});
+
+// 中にフォーカスがあるまま移すと blur が届かず、離れたあとも消えなくなった（Firefox と WebKit）
+test("中にフォーカスがあるまま Dialog を外しても、フォーカスが離れると時間が進んで消える", async () => {
+  mount(Removable);
+  await moveAway();
+  const id = await show("操作中の通知");
+  expect(placeOf(toast("操作中の通知").element())).toBe("外側");
+  close("操作中の通知").element().focus();
+  const isPaused = () => toaster.getVisibleToasts()[0]?.paused;
+  await expect.poll(isPaused).toBe(true);
+  // 止まっている間は、表示時間を短くしても消えない
+  toaster.update(id, { title: "操作中の通知", duration: 300 });
+  button("外す").element().click();
+  await expect.poll(dialogs).toEqual([]);
+  // React は、元のフォーカスを通知の中に戻す。戻った間は、時間が止まったままでよい
+  button("外のボタン").element().focus();
   await expect.poll(titles).toEqual([]);
 });

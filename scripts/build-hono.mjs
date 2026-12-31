@@ -60,6 +60,7 @@ export async function buildHono(entry = ENTRY) {
     const code = toHono(source, file, {
       types: pathTo(target, `${HONO}/jsx.ts`),
       state: pathTo(target, `${HONO}/lib/state.ts`),
+      effects: pathTo(target, `${HONO}/lib/effects.ts`),
       resolve: (from) => {
         const imported = locate(join(dirname(file), from));
         if (files.get(imported).written) return pathTo(target, handwritten(imported));
