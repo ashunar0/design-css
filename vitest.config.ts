@@ -67,7 +67,12 @@ const npmDependencies = (folder: string, from: string): string[] => {
   });
 };
 
-/** 本物のブラウザ。*.test.jsx は Chromium だけ、*.all.test.jsx は 3 つで動かす */
+const provider = { actionTimeout: 15_000 };
+
+/**
+ * 本物のブラウザ。*.test.jsx は Chromium だけ、*.all.test.jsx は 3 つ、*.touch.test.jsx はタッチ端末の Chromium で動かす。
+ * タッチは、途中で元に戻しても、Linux では (hover: none) が true のまま残るので、ほかのテストとページを分ける
+ */
 const inBrowser = (name: Library) => ({
   ...shared(name),
   // すべての依存を先に変換する。途中で見つかると、ページが読み込み直され、テストが失敗する
@@ -88,14 +93,31 @@ const inBrowser = (name: Library) => ({
       enabled: true,
       headless: true,
       screenshotFailures: false,
-      provider: playwright({ actionTimeout: 15_000 }),
+      provider: playwright(provider),
       commands: { serverHtml },
       viewport: { width: 1280, height: 900 },
-      instances: browsers.map((browser) => ({
-        browser: browser as "chromium",
-        include: browser === "chromium" ? ["tests/**/*.test.jsx"] : ["tests/**/*.all.test.jsx"],
-        exclude: [onlyOther(name), "tests/**/*.{dom,server}.test.jsx"],
-      })),
+      instances: [
+        ...browsers.map((browser) => ({
+          browser: browser as "chromium",
+          include: browser === "chromium" ? ["tests/**/*.test.jsx"] : ["tests/**/*.all.test.jsx"],
+          exclude: [onlyOther(name), "tests/**/*.{dom,server,touch}.test.jsx"],
+        })),
+        ...(browsers.includes("chromium")
+          ? [
+              {
+                browser: "chromium" as const,
+                // release-check.yml は、名前の最後の (chromium) で選ぶ
+                name: `${name} touch (chromium)`,
+                // 上の provider とは合わさらず、置き換わる
+                provider: playwright({ ...provider, contextOptions: { hasTouch: true } }),
+                include: ["tests/**/*.touch.test.jsx"],
+                exclude: [onlyOther(name)],
+                // ほかのテストが終わってから動かす。同時に動かすと、ほかのテストが使えるページが減る
+                sequence: { groupOrder: 1 },
+              },
+            ]
+          : []),
+      ],
     },
   },
 });

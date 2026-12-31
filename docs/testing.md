@@ -13,6 +13,7 @@
 | `*.server.test.jsx` | Node.js | サーバーで作る HTML、属性 | `tests/tabs/tabs.server.test.jsx` |
 | `*.dom.test.jsx` | happy-dom | 状態の土台、描き直しの回数 | `tests/state/` |
 | `*.test.jsx` | Chromium | フォーカス、キー、マウス、位置、CSS、開閉、日本語の変換 | `tests/tabs/tabs.test.jsx` |
+| `*.touch.test.jsx` | タッチ端末の Chromium | `(pointer: coarse)` か `(hover: none)` の CSS | `tests/touch/touch.react.touch.test.jsx` |
 | `*.all.test.jsx` | Chromium・Firefox・WebKit | 基本の操作、ブラウザで差が出たもの | `tests/tabs/tabs.all.test.jsx` |
 
 `tabs.hono.dom.test.jsx` のように `hono` か `react` を挟むと、片方だけで実行する。CSS は共通なので、CSS だけの確認は React 版だけで行う。
@@ -50,7 +51,7 @@
 | 日本語の変換 | `tests/lib/composition.js` | Chromium。Safari のキーを再現する `pressLikeSafari` だけは 3 つ |
 | タイムゾーンと今の時刻 | `tests/lib/device.js` の `setClock`。Node.js では `tests/lib/node-clock.js` | Chromium |
 | ハイコントラスト表示、動きを減らす設定 | `tests/lib/device.js` の `emulateMedia` | Chromium |
-| タッチ | `tests/lib/device.js` の `emulateTouch`、`putFinger` | Chromium |
+| 指で押す | `tests/lib/device.js` の `putFinger`。タッチ端末の CSS も必要なら、`*.touch.test.jsx` に書く | Chromium |
 | 画面の幅 | `page.viewport(390, 844)` | 3 つ |
 | クリップボード | 同時に動くページで共有されるので、`writeText` を差し替える | 3 つ |
 
@@ -65,6 +66,7 @@ WebKit でも、Safari と同じく、ボタンを押したときにフォーカ
 - **同時に動かす数は 4。** 標準の数では、負荷が高いときに Firefox が接続の時間切れで動かないことがあった
 - **時間切れは標準より長い。** 操作は 15 秒、`expect.poll` は 10 秒、テスト 1 件は 60 秒
 - **依存をすべて先に変換する。** 実行の途中で新しい依存が見つかると、ページが読み込み直され、テストが失敗する。`packages/*/package.json` から一覧を作るので、パッケージを足しても設定の変更は要らない
+- **タッチ端末のテストは、ページを分ける。** テストの途中でタッチを有効にすると、元に戻しても、Linux では `(hover: none)` が true のまま残り、あとのテストに影響した
 - **コンポーネントごとの CSS は、`tests/lib/css-entries.ts` で JavaScript の import に展開する。** Vitest は CSS の `@import` の先をたどらないので、展開しないと、`button.css` を変えても Dialog のテストが選ばれない
 
 `packages/core` のファイルは、React 版と Hono 版が `internal.ts` からまとめて読み込む。1 つ変えると、関係のないコンポーネントを含む約 560 件が動く（Chromium で 48 秒）。

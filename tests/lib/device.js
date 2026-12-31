@@ -23,16 +23,10 @@ export async function setClock(timezoneId, now) {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date(now) });
 }
 
-/** タッチ端末にする。(pointer: coarse) と (hover: none) に当てはまる。画面の幅は page.viewport で変える */
-export async function emulateTouch() {
-  onTestFinished(() => cdp().send("Emulation.setTouchEmulationEnabled", { enabled: false }));
-  await cdp().send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
-}
-
 const touch = (type, touchPoints) => cdp().send("Input.dispatchTouchEvent", { type, touchPoints });
 
 /**
- * 画面の (x, y) に指を置き、離す関数を返す。emulateTouch がなくても動く。
+ * 画面の (x, y) に指を置き、離す関数を返す。*.touch.test.jsx でなくても動く。
  * 長押しにするには、離す前に必要な時間を空ける
  */
 export async function putFinger(x, y) {
