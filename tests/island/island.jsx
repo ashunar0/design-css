@@ -1,4 +1,5 @@
 // サーバーで描いてから、ブラウザで描き直すアイランドの見本。Hono 版だけで使う。状態は signal で持つ
+/* oxlint-disable react/immutability -- Hono の signal は、value に代入して変える */
 import { signal } from "hono/jsx/signal";
 import { Button } from "#ui/button";
 import { Dialog } from "#ui/dialog";

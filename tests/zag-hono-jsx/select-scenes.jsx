@@ -1,4 +1,5 @@
 // zag-hono-jsx の例（packages/zag-hono-jsx/example/）を使う見本。Hono 版だけで使う
+/* oxlint-disable react/immutability -- Hono の signal は、value に代入して変える */
 import { signal } from "hono/jsx/signal";
 import { Select } from "../../packages/zag-hono-jsx/example/select";
 
