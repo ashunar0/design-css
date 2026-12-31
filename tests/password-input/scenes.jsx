@@ -1,6 +1,6 @@
 // PasswordInput の見本。React 版と Hono 版の両方で使う
 import { PasswordInput } from "#ui/password-input";
-import { Form } from "../field/form";
+import { autoComplete, Form } from "../field/form";
 
 export const Login = () => (
   <Form>
@@ -23,6 +23,6 @@ export const Nested = () => (
 export const States = () => (
   <div>
     <PasswordInput id="standard" />
-    <PasswordInput id="new" autoComplete="new-password" autocomplete="new-password" disabled />
+    <PasswordInput id="new" {...autoComplete("new-password")} disabled />
   </div>
 );
