@@ -10,14 +10,26 @@ const path = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 const browsers = (process.env.BROWSERS ?? "chromium,firefox,webkit").split(",");
 
 const libraries = {
-  react: { ui: "packages/react/src/components", jsx: "react", other: "hono" },
-  hono: { ui: "packages/hono/src/generated/components", jsx: "hono/jsx", other: "react" },
+  react: {
+    ui: "packages/react/src/components",
+    lib: "packages/react/src/lib",
+    presence: "packages/react/src/lib/use-presence",
+    jsx: "react",
+    other: "hono",
+  },
+  hono: {
+    ui: "packages/hono/src/generated/components",
+    lib: "packages/hono/src/lib",
+    presence: "packages/hono/src/generated/lib/use-presence",
+    jsx: "hono/jsx",
+    other: "react",
+  },
 };
 type Library = keyof typeof libraries;
 
 /** React 版と Hono 版の違い。#ui がコンポーネント、#jsx が useState など、#lib が描画の方法 */
 const shared = (name: Library) => {
-  const { ui, jsx } = libraries[name];
+  const { ui, lib, presence, jsx } = libraries[name];
   return {
     plugins: name === "hono" ? [cssEntries, countRenders] : [cssEntries],
     oxc: { jsx: { runtime: "automatic" as const, importSource: jsx } },
@@ -27,6 +39,10 @@ const shared = (name: Library) => {
         "#lib": path(`tests/lib/${name}.js`),
         "#server": path(`tests/lib/${name}-server.js`),
         "#jsx": jsx,
+        // コンポーネントの土台。tests/state/ だけで使う
+        "#state": path(`${lib}/state`),
+        "#zag": path(`${lib}/zag`),
+        "#presence": path(presence),
       },
     },
   };
