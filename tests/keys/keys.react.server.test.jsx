@@ -3,7 +3,7 @@ import { toHtml } from "#server";
 import { Combobox } from "#ui/combobox";
 import { Menu } from "#ui/menu";
 import { Select, createListCollection } from "#ui/select";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 const names = ["佐藤", "鈴木"];
 const collection = createListCollection({ items: names });
@@ -13,7 +13,7 @@ const inMenu = (children) => (
   </Menu.Root>
 );
 
-// 9cc7d5b: 「key を含む props を展開している」と警告された。警告は、テストの失敗になる
+// 9cc7d5b: 「key を含む props を展開している」と警告された。同じ警告は 1 回だけなので、失敗するのは最初の 1 件になる
 test.each([
   ["Menu.Item", () => inMenu(names.map((name) => <Menu.Item key={name} value={name} />))],
   [
@@ -50,5 +50,8 @@ test.each([
       )),
   ],
 ])("%s に key を付けても、警告が出ない", (_, Scene) => {
+  const error = vi.spyOn(console, "error").mockReturnValue();
+  onTestFinished(() => error.mockRestore());
   expect(toHtml(Scene)).toContain("data-scope");
+  expect(error.mock.calls).toEqual([]);
 });
