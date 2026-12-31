@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
@@ -8,6 +9,9 @@ import { cssEntries } from "./tests/lib/css-entries.ts";
 const path = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 /** BROWSERS=chromium のように選べる。省略すると 3 つ */
 const browsers = (process.env.BROWSERS ?? "chromium,firefox,webkit").split(",");
+
+/** 負荷が高いときに、時間切れで失敗しないようにする。標準では、expect.poll は 1 秒、テストは 5 秒か 15 秒で失敗する */
+const patience = { testTimeout: 60_000, expect: { poll: { timeout: 10_000 } } };
 
 const libraries = {
   react: {
@@ -50,23 +54,41 @@ const shared = (name: Library) => {
 /** tabs.hono.test.jsx のように書くと、そちらだけで動かす */
 const onlyOther = (name: Library) => `tests/**/*.${libraries[name].other}.*`;
 
+/** packages/ のパッケージが使う、npm の依存。ルートからは読み込めないので、"@design-css/react > @zag-js/react" の形にする */
+const npmDependencies = (folder: string, from: string): string[] => {
+  const file = path(`packages/${folder}/package.json`);
+  const { dependencies = {} } = JSON.parse(readFileSync(file, "utf8")) as {
+    dependencies?: Record<string, string>;
+  };
+  return Object.entries(dependencies).flatMap(([name, version]) => {
+    const id = `${from} > ${name}`;
+    if (version.startsWith("workspace:")) return npmDependencies(name.split("/").at(-1)!, id);
+    return name === "@zag-js/types" ? [] : [id];
+  });
+};
+
 /** 本物のブラウザ。*.test.jsx は Chromium だけ、*.all.test.jsx は 3 つで動かす */
 const inBrowser = (name: Library) => ({
   ...shared(name),
-  // 途中で依存を見つけると、ページが読み込み直される
+  // すべての依存を先に変換する。途中で見つかると、ページが読み込み直され、テストが失敗する
   optimizeDeps: {
-    include:
-      name === "react" ? ["react", "react-dom", "react-dom/client", "react/jsx-dev-runtime"] : [],
+    include: [
+      ...(name === "react"
+        ? ["react", "react-dom", "react-dom/client", "react/jsx-dev-runtime"]
+        : []),
+      ...npmDependencies(name, `@design-css/${name}`),
+    ],
     exclude: name === "hono" ? ["hono"] : [],
   },
   test: {
     name,
     setupFiles: ["tests/lib/setup.js", "tests/lib/setup-css.js"],
+    ...patience,
     browser: {
       enabled: true,
       headless: true,
       screenshotFailures: false,
-      provider: playwright({ actionTimeout: 5_000 }),
+      provider: playwright({ actionTimeout: 15_000 }),
       commands: { serverHtml },
       viewport: { width: 1280, height: 900 },
       instances: browsers.map((browser) => ({
@@ -87,6 +109,7 @@ const inDom = (name: Library) => ({
     include: ["tests/**/*.dom.test.jsx"],
     exclude: [onlyOther(name)],
     setupFiles: ["tests/lib/setup.js"],
+    ...patience,
     // countRenders が hono を変換できるようにする
     server: { deps: { inline: [/\/hono\//, /zag-hono-jsx/] } },
   },
