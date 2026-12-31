@@ -29,6 +29,12 @@ test("条件に合わない値は、ブラウザの検証でエラーにする�
   await expect.poll(message).toBe("200 以下の数字を入力してください。");
 });
 
+test("単位を押すと、入力欄にフォーカスが移る", async () => {
+  mount(Controlled);
+  await page.getByText("円").click();
+  await expect.element(field).toHaveFocus();
+});
+
 test("途中の桁を足している間は、表示を書き換えずに値を渡す", async () => {
   mount(Controlled);
   await field.click();

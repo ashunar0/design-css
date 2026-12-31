@@ -56,6 +56,17 @@ test("入力の途中は値を変えず、Enter か欄を離れたときに確�
   await expect.poll(state).toEqual(["2027/01/05", "2027-01-05"]);
 });
 
+test("途中に文字を入れても、カーソルが末尾に動かない", async () => {
+  mount(Controlled);
+  const field = input("請求日");
+  await field.click();
+  field.element().setSelectionRange(3, 3);
+  await userEvent.keyboard("x");
+  await expect.element(field).toHaveValue("202x6/12/28");
+  for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+  expect(field.element().selectionStart).toBe(4);
+});
+
 test("すべて消すとすぐに解除する。使う側が値を変えると、入力の途中の文字を消す", async () => {
   mount(Controlled);
   await input("請求日").fill("");

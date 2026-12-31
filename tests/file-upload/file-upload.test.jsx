@@ -76,6 +76,18 @@ test("リセットするとすべて消え、続けて選択できる", async ()
   await expect.poll(state).toEqual([["a.pdf"], [], ["a.pdf"]]);
 });
 
+test("必須の欄が空のままでは送信できず、選択すると送信できる", async () => {
+  mount(Action);
+  await button("送信").click();
+  await expect.element(page.getByLabelText("領収書")).toHaveFocus();
+  expect(input().validity.valueMissing).toBe(true);
+  await upload(file("a.pdf"));
+  await expect.poll(state).toEqual([["a.pdf"], [], ["a.pdf"]]);
+  await button("送信").click();
+  // 空のまま送信していれば、先頭に空の記録が残る
+  await expect.poll(output).toBe("a.pdf(10)");
+});
+
 test("form action で 2 回送信しても、ファイルが残る", async () => {
   mount(Action);
   await upload(file("a.pdf"));
