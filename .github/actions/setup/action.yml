@@ -1,0 +1,24 @@
+name: 準備
+description: pnpm と Node.js を入れ、依存をインストールする。先に actions/checkout が必要
+inputs:
+  browser:
+    description: テストに使うブラウザ（chromium・firefox・webkit）。省略すると入れない
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+      with:
+        version: 12
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .node-version
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    # ブラウザはキャッシュしない。Playwright によると、復元の時間がダウンロードと変わらない
+    - if: inputs.browser != ''
+      run: pnpm exec playwright install --with-deps --only-shell "$BROWSER"
+      shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
