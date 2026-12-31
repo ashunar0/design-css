@@ -238,7 +238,7 @@ Linux の WebKit は、Safari と動作が違う。WebKit のソースコード�
 
 - **ブラウザはキャッシュしない。** Playwright の推奨に合わせる。必要なブラウザだけを `playwright install --with-deps chromium` のように入れる
 - 入れる時間を計測して 1 分の目標に響くなら、Playwright のバージョンをキーにして `~/.cache/ms-playwright`（macOS は `~/Library/Caches/ms-playwright`）をキャッシュする。その場合も、Linux では `playwright install-deps` が毎回必要
-- Chromium は `--only-shell` を付けると、画面のある Chromium を省ける。Vitest がそれだけで動くかは未確認
+- Chromium は `--only-shell` を付けると、画面のある Chromium を省ける。手元の Mac にはこれしか入っておらず、Vitest はそれだけで動いた
 - pnpm のパッケージは、`actions/setup-node` の `cache: pnpm` でキャッシュする
 
 ### `--changed` の注意点

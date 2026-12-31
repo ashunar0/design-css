@@ -1,0 +1,49 @@
+# 普段のチェック。main に push するたびに、変更に関係するテストだけを Chromium と Node.js で動かす。
+# 3 つのブラウザでの全部のテストは、公開の前に release-check.yml で動かす
+name: CI
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read # 前回成功したコミットを調べる
+
+# 新しい push があれば、古い実行を止める。前回成功したコミットと比べるので、止めた分の変更も次の実行に含まれる
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm check
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # 前回成功したコミットと比べる
+      - uses: ./.github/actions/setup
+        with:
+          browser: chromium
+      # 直前の push と比べると、失敗したあとに関係のない変更を push したとき、失敗したテストが選ばれない
+      - name: 前回成功したコミットからの変更をテストする
+        run: |
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty') || base=
+          if [ -n "$base" ] && git merge-base --is-ancestor "$base" HEAD; then
+            echo "$base からの変更に関係するテストを動かす"
+            pnpm exec vitest run --changed "$base"
+          else
+            echo "比べるコミットがないので、全部のテストを動かす"
+            pnpm exec vitest run
+          fi
+        env:
+          BROWSERS: chromium
+          GH_TOKEN: ${{ github.token }}
