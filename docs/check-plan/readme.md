@@ -49,7 +49,7 @@ oxlint の指摘を外す場合は、`oxlint-disable-next-line 規則 -- 理由`
 | `package.json` | 移し終わった `check:*` を消す。残すのは `check`、`check:css`・`check:deps`・`check:entries`・`check:hono`・`check:readme`、`check:jsdom`、`check:install` |
 | `docs/release.md` の手順 2 | 「3 つのブラウザのチェックも行う」を `pnpm test` に置き換える。GitHub Actions を使う場合は `list-fixes.md` の案に従う |
 
-## 先に決めること
+## 確認すること
 
-- **Node.js のバージョン。** この Mac の標準は 20.19.6 で、そのままでは `pnpm test` が動かない。README の「22.22.2 以上」は満たしていない。リポジトリに `.node-version`（24 系）を置くか、標準のバージョンを上げる必要がある。
+- **Node.js のバージョン。** ルートに `.node-version`（24.22.1）を置いた。vite-plus が読んで切り替えるので、`~/.vite-plus/bin` が PATH の先頭にあれば、そのまま `pnpm test` が動く。
 - `pnpm test:changed` を Chromium だけにすること。GitHub Actions の普段の実行（`list-fixes.md`）と合わせた。

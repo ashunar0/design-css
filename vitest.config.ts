@@ -123,11 +123,15 @@ const onServer = (name: Library) => ({
     environment: "node",
     include: ["tests/**/*.server.test.jsx"],
     exclude: [onlyOther(name)],
+    // React 版と Hono 版の HTML を比べるテストが、負荷の高いときに標準の 5 秒を超えた
+    ...patience,
   },
 });
 
 export default defineConfig({
   test: {
+    // 標準の数では、6 つのブラウザと Node.js が同時に動き、Firefox が接続の時間切れで動かないことがある
+    maxWorkers: 4,
     // --changed のときに、全部を動かすファイル。標準の指定は置き換わるので、必要なものをすべて書く
     forceRerunTriggers: [
       "**/package.json",
@@ -136,7 +140,7 @@ export default defineConfig({
       "**/packages/styles/entries/*.css",
     ],
     projects: [
-      { test: { name: "node", environment: "node", include: ["tests/**/*.node.test.{ts,js}"] } },
+      { test: { name: "node", include: ["tests/**/*.node.test.{ts,js}"], ...patience } },
       onServer("react"),
       onServer("hono"),
       inDom("react"),
