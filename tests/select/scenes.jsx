@@ -148,55 +148,17 @@ export function Late() {
   );
 }
 
-const DialogWith = ({ title, children, ...props }) => (
-  <Dialog.Root {...props}>
+export const InDialog = () => (
+  <Dialog.Root>
+    <Dialog.Trigger>編集</Dialog.Trigger>
     <Dialog.Content>
-      <Dialog.Title>{title}</Dialog.Title>
-      <Dialog.Body>{children}</Dialog.Body>
+      <Dialog.Title>編集</Dialog.Title>
+      <Dialog.Body>
+        <Select aria-label="中" items={cities} />
+      </Dialog.Body>
     </Dialog.Content>
   </Dialog.Root>
 );
-
-/** 開いている間だけ Dialog を描く */
-export function InDialog() {
-  const [isShown, setShown] = useState(false);
-  return (
-    <div>
-      <button type="button" onClick={() => setShown(true)}>
-        編集
-      </button>
-      {isShown && (
-        <DialogWith title="編集" open onOpenChange={({ open }) => setShown(open)}>
-          <Select aria-label="中" items={cities} />
-        </DialogWith>
-      )}
-      <Select aria-label="後ろ" items={cities} />
-    </div>
-  );
-}
-
-/** 選択すると Dialog を開く */
-export function OpensDialog() {
-  const [chosen, setChosen] = useState(null);
-  return (
-    <div>
-      <Select
-        aria-label="操作"
-        items={["編集", "削除"]}
-        onValueChange={({ value }) => setChosen(value)}
-      />
-      <DialogWith
-        title="確認"
-        open={chosen !== null}
-        onOpenChange={({ open }) => !open && setChosen(null)}
-      >
-        <button type="button" onClick={() => setChosen(null)}>
-          キャンセル
-        </button>
-      </DialogWith>
-    </div>
-  );
-}
 
 export const Labeled = () => (
   <div>

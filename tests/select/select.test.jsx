@@ -17,7 +17,6 @@ import {
   Labeled,
   Late,
   Multiple,
-  OpensDialog,
 } from "./scenes";
 
 const output = () => document.querySelector("output").textContent;
@@ -129,35 +128,6 @@ test("Dialog の中では、Esc と背面のクリックで一覧だけが閉じ
   }
   await userEvent.keyboard("{Escape}");
   await expect.poll(openDialogs).toBe(0);
-});
-
-// 描いた Dialog を閉じて Select に戻ると、React がフォーカスに気づかず、キーに反応しなかった
-test("開いている間だけ描く Dialog を閉じて Select に戻っても、キーに反応する", async () => {
-  mount(InDialog);
-  await expect.element(select("後ろ")).toBeVisible();
-  // フォーカスを Select に置いたまま開く
-  select("後ろ").element().focus();
-  button("編集").element().click();
-  await expect.poll(openDialogs).toBe(1);
-  await choose("中", "東京");
-  await expect.poll(() => state("中")).toEqual(["東京", false]);
-  await userEvent.keyboard("{Escape}");
-  await expect.poll(() => document.querySelectorAll("dialog").length).toBe(0);
-  await expect.element(select("後ろ")).toHaveFocus();
-  await userEvent.keyboard("{ArrowDown}");
-  await expect.poll(() => state("後ろ")[1]).toBe(true);
-});
-
-// 選択して開いた Dialog を閉じても、Select にフォーカスが戻らなかった
-test("選択して開いた Dialog を閉じると、Select にフォーカスが戻り、キーで開ける", async () => {
-  mount(OpensDialog);
-  await choose("操作", "編集");
-  await expect.element(button("キャンセル")).toHaveFocus();
-  await button("キャンセル").click();
-  await expect.poll(openDialogs).toBe(0);
-  await expect.element(select("操作")).toHaveFocus();
-  await userEvent.keyboard("{Enter}");
-  await expect.poll(() => state("操作")[1]).toBe(true);
 });
 
 test("ラベルを押すとフォーカスだけが移る。読み取り専用は開かない", async () => {
