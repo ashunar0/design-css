@@ -124,7 +124,7 @@ oxlint の指摘を外す場合は、`oxlint-disable-next-line 規則 -- 理由`
 | `pnpm test:changed` | 変更に関係するテストだけを、Chromium で実行する | 作業中、コミットの前 |
 | `pnpm test` | すべてのテストを、Chromium・Firefox・WebKit で実行する | 公開の前 |
 | `pnpm check:install` | 公開するファイルを npm・yarn・bun・pnpm でインストールし、README の例をビルドできること。先に `pnpm build:packages --pack` を実行する | 公開の前 |
-| `pnpm shoot` | 確認画面の画像を撮る。変更する前に `pnpm shoot before` で撮っておくと、違いのある画像だけを `.shots/diff.html` に並べる | CSS を変えたとき、公開の前 |
+| `pnpm shoot` | 確認画面をコンポーネントごとに撮影し、変更前の画像と比べる。使い方は[見た目の確認](#見た目の確認) | CSS を変えたとき、公開の前 |
 
 - `pnpm test:changed` は、コミットしていない変更だけを対象にする。コミットした分も含める場合は、`pnpm test:changed main` のように比べる相手を指定する
 - 1 つのコンポーネントだけを実行する場合は、`pnpm test tests/dialog` のように場所を指定する
@@ -132,6 +132,18 @@ oxlint の指摘を外す場合は、`oxlint-disable-next-line 規則 -- 理由`
 - WebKit のテストは macOS で実行する。Linux の WebKit は、ボタンを押したときのフォーカスが Safari と違う
 
 テストは `tests/<コンポーネントの名前>/` に置く。同じファイルを、React 版と Hono 版の両方で実行する。Node.js・happy-dom・ブラウザのどれで実行するかは、ファイルの名前で決まる。詳しくは[テストの書き方](docs/testing.md)を参照。
+
+### 見た目の確認
+
+```bash
+pnpm shoot before   # 変更する前に撮影する
+pnpm shoot          # 変更したあとに撮影し、違いのあるコンポーネントを表示する
+pnpm shoot view     # 違いをブラウザで確認する。終了は Ctrl+C
+```
+
+4 つのデザイン × light・dark × 2 つの幅の、16 の条件で撮影する。`Avatar 16 / 16 条件` は、16 の条件すべてで見た目が変わったことを示す。違いがあってもコマンドは失敗しない。撮影中のエラーと、横のはみ出しがあると失敗する。
+
+比較には [reg-cli](https://github.com/reg-viz/reg-cli)、表示には [shot-viewer](https://github.com/ashunar0/shot-viewer) を使う。`pnpm shoot view` には、shot-viewer の `--port` と `--open` を指定できる。画像と比較の結果は `.shots/` に保存し、コミットしない。
 
 ### 公開前のパッケージの使用
 

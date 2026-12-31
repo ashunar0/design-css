@@ -1,16 +1,29 @@
 // 確認画面を、4 つのデザイン × light・dark × パソコンの幅・390px で撮影する。画像は .shots/ に置く（コミットしない）。
 //   pnpm shoot before   変更する前に撮影する
-//   pnpm shoot          撮影する。変更前の画像があれば比べて、違いのある画像だけを .shots/diff.html に並べる
+//   pnpm shoot          撮影する。変更前の画像があれば reg-cli で比べて、違いのあるコンポーネントを表示する
+//   pnpm shoot view     違いを shot-viewer で表示する。--port と --open を指定できる
+import { spawnSync } from "node:child_process";
+import { once } from "node:events";
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { chromium } from "playwright";
+import { compare } from "reg-cli";
 import { createServer } from "vite";
-import { compareShots } from "./lib/compare-shots.mjs";
 
 const BEFORE = ".shots/before";
-const AFTER = ".shots/demo";
-const OUT = process.argv[2] === "before" ? BEFORE : AFTER;
-// 見本を減らしたときに、前に撮影した画像が残らないようにする
-rmSync(OUT, { recursive: true, force: true });
+const AFTER = ".shots/after";
+const DIFF = ".shots/diff";
+const REPORT = ".shots/reg.json";
+
+const [mode, ...options] = process.argv.slice(2);
+if (mode === "view") {
+  const { error, status } = spawnSync("shot-viewer", [REPORT, ...options], { stdio: "inherit" });
+  if (error) console.error(`shot-viewer を起動できません: ${error.message}`);
+  process.exit(status ?? 1);
+}
+
+const OUT = mode === "before" ? BEFORE : AFTER;
+// 見本を減らしたときに、前に撮影した画像が残らないようにする。前の比較の結果も、撮り直すと画像と合わなくなる
+for (const path of [OUT, DIFF, REPORT]) rmSync(path, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const server = await createServer({ server: { port: 0 }, logLevel: "error" });
@@ -60,7 +73,10 @@ const settle = (page) =>
     await frame();
   });
 
-async function open(name, { width, design, theme }, query) {
+/** 画像の名前は「コンポーネント--デザイン-テーマ-幅」。reg-cli で比べた結果を、コンポーネントごとに見る */
+async function open({ width, design, theme }, query) {
+  const condition = `${design}-${theme}-${width}`;
+  const name = `${query} ${condition}`;
   const page = await contexts[width].newPage();
   page.on("console", (message) => {
     if (!["error", "warning"].includes(message.type())) return;
@@ -71,9 +87,9 @@ async function open(name, { width, design, theme }, query) {
     failed = true;
     console.error(`${name}: ${error}`);
   });
-  const capture = async (file, options) => {
+  const capture = async (title, options) => {
     await settle(page);
-    await page.screenshot({ path: `${OUT}/${name}${file}.png`, ...options });
+    await page.screenshot({ path: `${OUT}/${title}--${condition}.png`, ...options });
   };
   await page.goto(`${base}?page=${query}&design=${design}&theme=${theme}`);
   // 開閉の途中の描画が残ると、位置が 1px ずれることがある
@@ -81,7 +97,7 @@ async function open(name, { width, design, theme }, query) {
     content: "* { --ui-duration-fast: 0ms !important; --ui-duration-md: 0ms !important; }",
   });
   await page.evaluate(() => document.fonts.ready);
-  await capture("", { fullPage: true });
+  await settle(page);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
@@ -95,7 +111,24 @@ async function open(name, { width, design, theme }, query) {
 /** 部品の一覧 */
 async function shootParts(job) {
   const { theme } = job;
-  const { page, capture } = await open(`${job.design}-${theme}-${job.width}`, job, "parts");
+  const { page, capture } = await open(job, "parts");
+  // 高さの端数を切り上げる。端数があると、あるコンポーネントの高さを変えたときに、
+  // その下のコンポーネントも描画の位置が 1px ずれて、違いとして見つかる
+  await page.locator("header.header, main > section").evaluateAll((elements) => {
+    for (const element of elements) {
+      element.style.boxSizing = "border-box";
+      element.style.minHeight = `${Math.ceil(element.getBoundingClientRect().height)}px`;
+    }
+  });
+  // コンポーネントごとに 1 枚。全体を 1 枚にすると、縦に長くて違いを見つけにくい
+  const sections = await page.locator("main > section").evaluateAll((elements) =>
+    elements.map((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      const title = element.querySelector("h2").textContent.replaceAll(/[^\p{L}\p{N}]+/gu, "-");
+      return { title, clip: { x, y: y + scrollY, width, height } };
+    }),
+  );
+  for (const { title, clip } of sections) await capture(title, { fullPage: true, clip });
   // 開いている一覧・Popover・Tooltip の数。Toast の入れ物は常に開いているので数えない
   const opened = (count) =>
     page.waitForFunction(
@@ -112,14 +145,14 @@ async function shootParts(job) {
 
   // 候補の一覧
   for (const [label, file] of [
-    ["口座（グループ）", "select"],
-    ["入金先（グループ別）", "combobox"],
+    ["口座（グループ）", "Select.開いた状態"],
+    ["入金先（グループ別）", "Combobox.開いた状態"],
   ]) {
     const field = page.getByRole("combobox", { name: label });
     await scrollTo(field);
     await field.click();
     await opened(1);
-    await capture(`-${file}`);
+    await capture(file);
     await page.keyboard.press("Escape");
     await opened(0);
   }
@@ -128,13 +161,13 @@ async function shootParts(job) {
   await button("請求期間 カレンダーを開く").click();
   await opened(1);
   await page.locator("[data-focus]:focus").waitFor();
-  await capture("-calendar");
+  await capture("DatePicker.開いた状態");
   await page.keyboard.press("Escape");
   await opened(0);
   // Menu は、入れ子の Menu まで開く。2 つ目は画面と別のテーマの範囲
   for (const [label, file] of [
-    ["請求書の操作", "menu"],
-    [`${other} の操作`, "menu-theme"],
+    ["請求書の操作", "Menu.開いた状態"],
+    [`${other} の操作`, "Menu.別のテーマ"],
   ]) {
     await scrollTo(button(label));
     await button(label).click();
@@ -145,28 +178,28 @@ async function shootParts(job) {
       await page.keyboard.press(key);
     }
     await opened(2);
-    await capture(`-${file}`);
+    await capture(file);
     while ((await page.locator('[role="menu"]:popover-open').count()) > 0) {
       await page.keyboard.press("Escape");
       await settle(page);
     }
   }
   for (const [label, file] of [
-    ["締め日の説明", "popover"],
-    ["絞り込み", "popover-form"],
-    [`${other} の絞り込み`, "popover-theme"],
+    ["締め日の説明", "Popover.開いた状態"],
+    ["絞り込み", "Popover.入力欄あり"],
+    [`${other} の絞り込み`, "Popover.別のテーマ"],
   ]) {
     await scrollTo(button(label));
     await button(label).click();
     await opened(1);
-    await capture(`-${file}`);
+    await capture(file);
     await page.keyboard.press("Escape");
     await opened(0);
   }
   for (const [label, file] of [
-    ["編集", "tooltip"],
-    ["再計算", "tooltip-long"],
-    [`${other} の編集`, "tooltip-theme"],
+    ["編集", "Tooltip.表示"],
+    ["再計算", "Tooltip.長い文"],
+    [`${other} の編集`, "Tooltip.別のテーマ"],
   ]) {
     // 同じ名前のボタンが、ほかの見本にもある
     const trigger = page
@@ -175,23 +208,18 @@ async function shootParts(job) {
     await scrollTo(trigger);
     await trigger.hover();
     await opened(1);
-    await capture(`-${file}`);
+    await capture(file);
     await page.mouse.move(0, 0);
     await opened(0);
   }
-  for (const [index, title] of [
-    "通知設定を編集",
-    "請求書を削除",
-    "取引先を編集",
-    "利用規約を表示",
-  ].entries()) {
+  for (const title of ["通知設定を編集", "請求書を削除", "取引先を編集", "利用規約を表示"]) {
     const dialog = page.locator("dialog[open]");
     await page.getByRole("button", { name: title }).click();
     await dialog.waitFor();
-    await capture(`-dialog${index + 1}`);
+    await capture(`Dialog.${title}`);
     if (title === "利用規約を表示") {
       await dialog.evaluate((element) => element.scrollTo(0, 300));
-      await capture(`-dialog${index + 1}-scrolled`);
+      await capture(`Dialog.${title}（スクロール後）`);
     }
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "detached" });
@@ -208,17 +236,14 @@ async function shootParts(job) {
       document.querySelectorAll('[data-scope="toast"][data-part="root"][data-mounted]').length ===
       3,
   );
-  await capture("-toast");
+  await capture("Toast.表示");
   await page.close();
 }
 
 /** 見本の画面。条件を指定して行を選択した状態と、入力エラーのある編集の画面 */
 async function shootInvoices(job) {
-  const { page, capture } = await open(
-    `invoices-${job.design}-${job.theme}-${job.width}`,
-    job,
-    "invoices",
-  );
+  const { page, capture } = await open(job, "invoices");
+  await capture("請求書", { fullPage: true });
   const choose = async (label, options) => {
     await page.getByRole("combobox", { name: label }).click();
     for (const option of options) await page.getByRole("option", { name: option }).click();
@@ -233,7 +258,7 @@ async function shootInvoices(job) {
     await page.evaluate(() => window.scrollTo(0, 0));
   };
   await reset();
-  await capture("-filter", { fullPage: true });
+  await capture("請求書.条件を指定", { fullPage: true });
   await page
     .getByRole("button", { name: /の操作$/ })
     .first()
@@ -243,8 +268,47 @@ async function shootInvoices(job) {
   await page.getByRole("button", { name: "保存" }).click();
   await page.getByText("1 以上の整数を入力してください。").waitFor();
   await reset();
-  await capture("-edit");
+  await capture("請求書.編集");
   await page.close();
+}
+
+/** 変更前の画像と比べ、違いのあるコンポーネントと、違いのある条件の数を表示する */
+async function report() {
+  const [result] = await once(
+    compare({
+      actualDir: AFTER,
+      expectedDir: BEFORE,
+      diffDir: DIFF,
+      json: REPORT,
+      // 変更がなくても、数画素の色がわずかに変わることがある
+      matchingThreshold: 0.05,
+      thresholdPixel: 10,
+    }),
+    "complete",
+  );
+  const { failedItems, newItems, deletedItems, passedItems } = result;
+  const changed = [...failedItems, ...newItems, ...deletedItems];
+  const count = (files) => {
+    const counts = new Map();
+    for (const file of files) {
+      const [title] = file.split("--");
+      counts.set(title, (counts.get(title) ?? 0) + 1);
+    }
+    return counts;
+  };
+  const totals = count([...changed, ...passedItems]);
+  const added = count(newItems);
+  const deleted = count(deletedItems);
+  const lines = [...count(changed)].sort().map(([title, number]) => {
+    const notes = [];
+    if (added.has(title)) notes.push(`追加 ${added.get(title)}`);
+    if (deleted.has(title)) notes.push(`削除 ${deleted.get(title)}`);
+    const note = notes.length > 0 ? `（${notes.join("、")}）` : "";
+    return `  ${title} ${number} / ${totals.get(title)} 条件${note}`;
+  });
+  if (lines.length === 0) return console.log("変更前との違いはありません");
+  console.log(`違いのあるコンポーネント（${totals.size} 件のうち ${lines.length} 件）`);
+  console.log([...lines, "pnpm shoot view で、違いを確認できます"].join("\n"));
 }
 
 // 同時に開くページは 4 つまで
@@ -255,13 +319,7 @@ await Promise.all(
 );
 
 console.log(failed ? "問題があります" : `${OUT} に保存しました`);
-if (OUT === AFTER && existsSync(BEFORE)) {
-  const html = ".shots/diff.html";
-  const page = await contexts[1280].newPage();
-  const { total, changed } = await compareShots(page, BEFORE, AFTER, html);
-  console.log(`${total} 枚のうち、違いのある画像は ${changed.length} 枚です`);
-  if (changed.length > 0) console.log([...changed, `${html} で確認できます`].join("\n"));
-}
+if (OUT === AFTER && existsSync(BEFORE)) await report();
 
 await Promise.all(Object.values(contexts).map((context) => context.browser().close()));
 await server.close();
