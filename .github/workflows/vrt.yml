@@ -1,5 +1,5 @@
 # 見た目の確認。main への push と PR のたびに確認画面を撮影し、main の画像と比べた結果を https://vrt.ashunar0.dev に送る。
-# 差分があっても成功になる。差分は、コミットの状態のリンクから確認する
+# 差分があっても、このワークフローは成功になる。コミットの状態 shot-viewer は送信先のサーバーが付け、差分のある PR では、承認するまで失敗になる
 name: VRT
 on:
   push:
@@ -9,7 +9,6 @@ on:
 permissions:
   contents: read
   id-token: write # 画像を送るときの認証
-  statuses: write # コミットの状態に、結果へのリンクを付ける
 
 # PR では、新しい push があれば古い実行を止める。
 # main の画像は以降の比較元になるので、コミットごとにグループを分けて、すべて最後まで動かす
@@ -34,5 +33,3 @@ jobs:
       # しきい値は scripts/shoot.mjs と同じ値にする
       - name: main の画像と比べて、結果を送る
         run: pnpm exec shot-viewer ci .shots/after --server https://vrt.ashunar0.dev --matching-threshold 0.05 --threshold-pixel 10
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
