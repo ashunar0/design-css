@@ -37,7 +37,7 @@
 
 - 全コンポーネントをまとめた `@design-css/react` や `@design-css/hono` は読み込まない。どのコンポーネントを変えても、そのテストが選ばれるため。
 - CSS は、使う側と同じ `@design-css/styles/〇〇.css` を読み込む。Vitest の `--changed` は CSS の `@import` の先をたどらないので、`tests/lib/css-entries.ts` で JavaScript の import に展開している。
-- console のエラーと警告は、テストの失敗になる（`tests/lib/setup.js`）。
+- コンソールのエラーと警告は、すべての環境でテストの失敗になる（`tests/lib/setup.js`）。ファイルを読み込むときの出力は、最初のテストの失敗になる。
 - サーバーの HTML から動き始めるテストは、`commands.serverHtml(ファイル, 名前)` で HTML を作り、`mount(見本, html)` に渡す。
 - Hono 版の後始末に `render(null)` を使わない。コンポーネントの後始末が動かず、次のテストにイベントの登録が残る。`mount` は対応済み。
 
