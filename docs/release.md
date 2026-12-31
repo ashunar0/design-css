@@ -45,7 +45,7 @@ main で、コミットしていない変更がない状態から始める。
 
    3 つのブラウザのテストは GitHub Actions で動かす。main を push してから、Actions の画面で「公開前のチェック」を実行し、すべて成功することを確認する。
 
-3. 中身を確認する。`dist`・CSS・`package.json`・`README.md`・`LICENSE` 以外があれば、公開しない
+3. 中身を確認する。`dist`・CSS・`package.json`・`README.md`・`LICENSE` と、`styles`・`react`・`hono` の `THIRD_PARTY_LICENSES`（アイコンの形に使った Lucide のライセンス）以外があれば、公開しない
 
    ```bash
    for file in packages/.tarballs/*.tgz; do echo "$file"; tar tzf "$file"; done

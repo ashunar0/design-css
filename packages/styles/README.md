@@ -122,4 +122,4 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 
 ## ライセンス
 
-MIT
+MIT。アイコンの形は [Lucide](https://lucide.dev) のもので、ISC License と MIT License（[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES)）。

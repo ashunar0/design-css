@@ -23,7 +23,8 @@
   "files": [
     "*.css",
     "components",
-    "entries"
+    "entries",
+    "THIRD_PARTY_LICENSES"
   ],
   "type": "module",
   "sideEffects": [

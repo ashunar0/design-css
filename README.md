@@ -151,4 +151,4 @@ pnpm shoot view     # 違いをブラウザで確認する。終了は Ctrl+C
 
 ## ライセンス
 
-[MIT](LICENSE)。`examples/design-css/designs/` の `DESIGN.md` は、[google-labs-code/design.md](https://github.com/google-labs-code/design.md) のもので、Apache License 2.0（[LICENSE](examples/design-css/designs/LICENSE)）。
+[MIT](LICENSE)。アイコンの形は [Lucide](https://lucide.dev) のもので、ISC License と MIT License（[THIRD_PARTY_LICENSES](packages/styles/THIRD_PARTY_LICENSES)）。`examples/design-css/designs/` の `DESIGN.md` は、[google-labs-code/design.md](https://github.com/google-labs-code/design.md) のもので、Apache License 2.0（[LICENSE](examples/design-css/designs/LICENSE)）。

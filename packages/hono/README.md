@@ -332,4 +332,4 @@ export function MessageList({ messages, canLoad, loadNext }: Props) {
 
 ## ライセンス
 
-MIT
+MIT。アイコンの形は [Lucide](https://lucide.dev) のもので、ISC License と MIT License（[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES)）。

@@ -24,7 +24,8 @@
     "directory": "packages/hono"
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_LICENSES"
   ],
   "type": "module",
   "sideEffects": false,
