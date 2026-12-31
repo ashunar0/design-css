@@ -288,9 +288,12 @@ test("Dialog の中では、Esc と背面のクリックでカレンダーだけ
   mount(InDialog);
   await button("日付の変更").click();
   await open("変更後の日付");
+  const openedAt = performance.now();
   await userEvent.keyboard("{Escape}");
   await closed();
   await open("変更後の日付");
+  // Dialog は、開いてから 0.5 秒の間、ダブルクリックの 2 回目とみなして背面のクリックを無視する。それが終わってから押す
+  await expect.poll(() => performance.now() - openedAt).toBeGreaterThan(500);
   await userEvent.click(document.body, { position: { x: 5, y: 5 }, force: true });
   await closed();
   await open("変更後の日付");
