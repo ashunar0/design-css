@@ -1,5 +1,5 @@
 // signal をそのまま渡せる属性の型の確認。動かさず、pnpm typecheck で調べる。
-// 見本（parts/*.jsx）では、型の間違いが見つからない
+// テストは JavaScript なので、型の間違いが見つからない
 import { computed, signal } from "hono/jsx/signal";
 import type { ComponentProps } from "../../packages/hono/src/jsx";
 import type { Button, Dialog, Field, Input, Link, NumberInput, Textarea } from "@design-css/hono";

@@ -200,12 +200,6 @@ importers:
       hono:
         specifier: ^5.0.6
         version: 5.0.6
-      playwright:
-        specifier: 1.64.0
-        version: 1.64.0
-      vite:
-        specifier: ^8.4.6
-        version: 8.4.6(@types/node@26.6.12)
 
 packages:
 
