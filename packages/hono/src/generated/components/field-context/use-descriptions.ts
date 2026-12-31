@@ -1,5 +1,6 @@
 // packages/react/src/components/field-context/use-descriptions.ts から作ったファイル。直接編集しない（pnpm build:hono）
-import { useCallback, useSyncExternalStore } from "hono/jsx";
+import { useCallback } from "hono/jsx";
+import { useSyncExternalStore } from "../../../lib/effects";
 import { useComputed, useValue, useWatch } from "../../../lib/state";
 import { joinIds } from "@design-css/core/internal";
 

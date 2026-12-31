@@ -2,7 +2,8 @@
 // packages/react/src/components/file-upload/file-upload.tsx から作ったファイル。直接編集しない（pnpm build:hono）
 import { computed } from "hono/jsx/signal";
 import { Dynamic } from "../../../lib/state";
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef } from "hono/jsx";
+import { createContext, useContext, useId, useLayoutEffect, useRef } from "hono/jsx";
+import { useEffect } from "../../../lib/effects";
 import type { ComponentProps, DragEvent, ReactNode, RefObject, SyntheticEvent } from "../../../jsx";
 import {
   read,

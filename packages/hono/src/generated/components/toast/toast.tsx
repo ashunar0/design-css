@@ -3,7 +3,8 @@
 import { computed } from "hono/jsx/signal";
 import { Dynamic } from "../../../lib/state";
 import * as toast from "@zag-js/toast";
-import { useState, useSyncExternalStore } from "hono/jsx";
+import { useState } from "hono/jsx";
+import { useSyncExternalStore } from "../../../lib/effects";
 import type { ReactNode } from "../../../jsx";
 import { createPortal } from "hono/jsx/dom";
 import { read, useComputed, useWatch, type MaybeSignal } from "../../../lib/state";
