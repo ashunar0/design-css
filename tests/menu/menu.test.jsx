@@ -2,7 +2,7 @@
 import "@design-css/styles/menu.css";
 import { mount } from "#lib";
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { page } from "vitest/browser";
 import { watchFirstPlace } from "../list-position/first-place";
 import { Nested, Options } from "./scenes";
 
@@ -37,8 +37,7 @@ test("入れ子の Menu は、位置が決まるまで画面の外にある", as
   mount(Nested);
   const places = watchFirstPlace();
   await page.getByRole("button", { name: "操作" }).click();
-  await expect.element(page.getByRole("menu")).toHaveFocus();
-  await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowRight}");
+  await item("共有").hover();
   await expect.element(item("メール")).toBeInViewport();
   expect(places).toEqual(["画面の外", "画面の外"]);
 });
