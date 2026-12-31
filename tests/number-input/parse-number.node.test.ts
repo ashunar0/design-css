@@ -58,6 +58,7 @@ test.each([
   ["１２．５０％", "12.5", "12.5", "%"],
   [".25", "0.25", "0.25"],
   ["-1234.5", "-1234.5", "-1,234.5"],
+  ["1234567.5", "1234567.5", "1,234,567.5"],
 ])("マイナスと小数の「%s」を %s と読み取る", (text, value, shown, unit = "円") => {
   expect(parseNumber(text, { unit, allowNegative: true })).toBe(value);
   if (value) expect(formatNumber(value)).toBe(shown);
