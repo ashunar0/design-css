@@ -4,6 +4,8 @@ import "@design-css/styles/dialog.css";
 import { mount } from "#lib";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { pressLikeSafari } from "../lib/composition.js";
+import { setClock } from "../lib/device.js";
 import {
   button,
   calendar,
@@ -69,9 +71,7 @@ test("Safari で変換を確定する Enter では、入力を確定しない", 
   mount(Single);
   const field = input("支払期限");
   await field.fill("2027年");
-  field
-    .element()
-    .dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", keyCode: 229, bubbles: true }));
+  pressLikeSafari(field.element());
   await userEvent.keyboard("1");
   await expect.element(field).toHaveValue("2027年1");
   await userEvent.keyboard("{Enter}");
@@ -97,6 +97,17 @@ test("英語の環境でも、見出し、曜日、日の名前を日本語で�
   await button("次の月").click();
   await expect.poll(title).toBe("2027年1月");
   expect([live.isConnected, live.textContent]).toEqual([true, "2027年1月"]);
+});
+
+// Zag.js の標準は UTC なので、タイムゾーンを渡さないと、日本の朝は前の日を今日とする
+test("日本の 0:30 に開いても、今日の印とフォーカスが正しい日に付き、選択した日がずれない", async () => {
+  await setClock("Asia/Tokyo", "2026-12-29T00:30:00+09:00");
+  mount(Empty);
+  await open("支払期限");
+  const marked = [...calendar().querySelectorAll("[data-today]")].map((e) => e.dataset.value);
+  expect([marked, focused()]).toEqual([["2026-12-29"], "2026-12-29"]);
+  await select("2026-12-29");
+  await expect.element(input("支払期限")).toHaveValue("2026/12/29");
 });
 
 test("入力した直後に開くと、入力した日の月を表示する", async () => {

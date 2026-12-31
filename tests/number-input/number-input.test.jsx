@@ -3,6 +3,7 @@ import "@design-css/styles/number-input.css";
 import { mount } from "#lib";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { compose, confirm, pressLikeSafari } from "../lib/composition.js";
 import { Action, Controlled, Form, Limited, Refused, WithoutValidation } from "./scenes";
 
 const field = page.getByRole("textbox");
@@ -57,13 +58,24 @@ test("読めない間は値を渡さずエラーにし、欄を離れると元�
 test("Safari で変換を確定する Enter では、入力を終えない", async () => {
   mount(Controlled);
   await field.fill("せん");
-  field
-    .element()
-    .dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", keyCode: 229, bubbles: true }));
+  pressLikeSafari(field.element());
   await userEvent.keyboard("x");
   await expect.poll(state).toEqual(["せんx", "180000", unread]);
   await userEvent.keyboard("{Enter}");
   await expect.poll(state).toEqual(["180,000", "180000", ""]);
+});
+
+test("日本語の変換中は値を渡さず、確定すると渡す", async () => {
+  mount(Controlled);
+  await field.fill("");
+  await compose("１２");
+  await expect.poll(state).toEqual(["１２", "", unread]);
+  await compose("１２３");
+  await expect.poll(state).toEqual(["１２３", "", unread]);
+  await confirm("１２３");
+  await expect.poll(state).toEqual(["１２３", "123", ""]);
+  leave();
+  await expect.poll(state).toEqual(["123", "123", ""]);
 });
 
 test("使う側が別の値にすると、入力の途中の文字を消し、フォーカスは残す", async () => {

@@ -1,11 +1,7 @@
 // 入力した文字の読み取りと、今日の日付。DOM を使わないので、Node.js だけで動かす
-import { afterEach, expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import { formatDate, parseDate, today } from "../../packages/core/src/date-picker/parse-date";
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllEnvs();
-});
+import { setClock } from "../lib/node-clock.js";
 
 test.each([
   ["2026/11/05", "2026/11/05"],
@@ -21,7 +17,7 @@ test.each([
   ["１／５", "2026/01/05"],
   ["2028/2/29", "2028/02/29"],
 ])("「%s」を %s と読み取る", (text, expected) => {
-  vi.setSystemTime("2026-06-15T00:00:00Z");
+  setClock("Asia/Tokyo", "2026-06-15T09:00:00+09:00");
   expect(formatDate(parseDate(text))).toBe(expected);
 });
 
@@ -49,8 +45,7 @@ test.each([
   ["Pacific/Pago_Pago", "2026-12-29T10:00:00Z", "2026-12-28"], // UTC-11
   ["America/Santiago", "2026-09-06T12:00:00Z", "2026-09-06"], // 夏時間の開始で 0:00 がない日
 ])("%s では、端末の時計での日付を今日とし、省いた年を補う", (timeZone, now, expected) => {
-  vi.stubEnv("TZ", timeZone);
-  vi.setSystemTime(now);
+  setClock(timeZone, now);
   expect(today()).toBe(expected);
   expect(parseDate("3/1")).toBe(`${expected.slice(0, 4)}-03-01`);
 });
