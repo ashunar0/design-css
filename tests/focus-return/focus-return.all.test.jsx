@@ -17,7 +17,7 @@ const close = async () => {
   await expect.poll(() => document.querySelector("dialog[open]:modal")).toBeNull();
 };
 
-// e959061: open だけで開くと、Safari で押したボタンに戻らなかった
+// open だけで開くと、Safari で押したボタンに戻らなかった
 test("open だけで開いた Dialog を閉じると、押したボタンに戻る", async () => {
   mount(Sources);
   await button("編集").click();
@@ -25,8 +25,8 @@ test("open だけで開いた Dialog を閉じると、押したボタンに戻�
   await expect.element(button("編集")).toHaveFocus();
 });
 
-// f9092e9: Menu の項目から開くと、閉じたあとにフォーカスがページの先頭に戻った
-// 0a454a2: Popover や Select から開いた場合も、開いたボタンに戻らなかった
+// Menu の項目から開くと、閉じたあとにフォーカスがページの先頭に戻った
+// Popover や Select から開いた場合も、開いたボタンに戻らなかった
 test.each([
   ["Menu の項目", "button", "操作", page.getByRole("menuitem", { name: "操作から編集" })],
   ["Popover の中のボタン", "button", "詳細", button("詳細から編集")],
@@ -41,7 +41,7 @@ test.each([
   await expect.element(opener).toHaveFocus();
 });
 
-// fa89223: 待つ間に入力欄へ移っても、閉じるとボタンに戻っていた
+// 待つ間に入力欄へ移っても、閉じるとボタンに戻っていた
 test("通信を待つ間に何もしなければ、押したボタンに戻る", async () => {
   mount(AfterFetch);
   await button("取得して編集").click();
@@ -73,8 +73,8 @@ test("ボタンを押してもフォーカスが動かない iPhone で、入力
   await expect.element(input).toHaveFocus();
 });
 
-// c58259b: 保存や削除で開いたボタンが消えると、フォーカスが失われた
-// a0e343e: 閉じたあとにボタンが消えた場合も、フォーカスが失われた
+// 保存や削除で開いたボタンが消えると、フォーカスが失われた
+// 閉じたあとにボタンが消えた場合も、フォーカスが失われた
 test("押したボタンが消えると、returnFocusTo に移る", async () => {
   mount(Rows);
   const heading = page.getByRole("heading", { name: "取引先" });
@@ -101,7 +101,7 @@ test("押したボタンが消えても、ほかに移したフォーカスは�
   await expect.element(button("運輸")).toHaveFocus();
 });
 
-// a0e343e: Safari は、ボタンの外側のフォーカスできる要素にフォーカスを置く。閉じるとそこに戻っていた
+// Safari は、ボタンの外側のフォーカスできる要素にフォーカスを置く。閉じるとそこに戻っていた
 test("フォーカスできる要素の中のボタンから開いても、ボタンに戻る", async () => {
   mount(InsideFocusable);
   await button("編集").click();

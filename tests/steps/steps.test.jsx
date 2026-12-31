@@ -37,7 +37,7 @@ test("段階を押して移動でき、取り消しと、使う側が断った�
   document.body.replaceChildren();
   mount(Refused);
   (await trigger("内容確認").findElement()).focus();
-  // c7de97f: Enter を押し続けると、押している間ずっと実行されていた。1 回だけ知らせる
+  // Enter を押し続けると、押している間ずっと実行されていた。1 回だけ知らせる
   await userEvent.keyboard("{Enter>6/}");
   await expect.poll(log).toBe("1");
   expect(content()).toBe("最初の中身");

@@ -54,7 +54,7 @@ test("読めない間は値を渡さずエラーにし、欄を離れると元�
   await expect.poll(state).toEqual(["", "", ""]);
 });
 
-// 5f26fd2: Safari は、変換を確定する Enter を isComposing が false、keyCode が 229 で送る。入力の途中の文字が元の値に戻っていた
+// Safari は、変換を確定する Enter を isComposing が false、keyCode が 229 で送る。入力の途中の文字が元の値に戻っていた
 test("Safari で変換を確定する Enter では、入力を終えない", async () => {
   mount(Controlled);
   await field.fill("せん");

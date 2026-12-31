@@ -5,7 +5,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { Shared } from "./scenes";
 
-// 79d648c: 一覧のスクロールなどで基準のボタンが隠れると、Chromium で Popover も見えなくなった
+// 一覧のスクロールなどで基準のボタンが隠れると、Chromium で Popover も見えなくなった
 test("基準のボタンが隠れても、表示したままにする", async () => {
   mount(Shared);
   const button = page.getByRole("button", { name: "左" });

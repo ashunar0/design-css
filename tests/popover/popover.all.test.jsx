@@ -38,7 +38,7 @@ test("Tab で外へ移ると閉じ、移った先にフォーカスが残る", a
   await expect.element(button("次のボタン")).toHaveFocus();
 });
 
-// 0a454a2・14629a7: 開いている間だけ描画した Popover を閉じると、押したボタンに戻らなかった
+// 開いている間だけ描画した Popover を閉じると、押したボタンに戻らなかった
 test("開いている間だけ描画した Popover を閉じると、押したボタンに戻る", async () => {
   mount(Shared);
   await button("左").click();

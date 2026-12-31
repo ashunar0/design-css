@@ -5,7 +5,7 @@ import { expect, test } from "vitest";
 import { file, state, upload } from "./files";
 import { Form } from "./scenes";
 
-// 32265b8: Firefox は、:has() の判定をファイルを足したあとも変えないので、一覧がドロップする場所に重なっていた
+// Firefox は、:has() の判定をファイルを足したあとも変えないので、一覧がドロップする場所に重なっていた
 test("ドロップする場所、一覧、理由、後ろのボタンが、重ならずに上から並ぶ", async () => {
   mount(Form);
   const expectStacked = (count) => {

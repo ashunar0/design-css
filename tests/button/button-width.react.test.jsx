@@ -6,7 +6,7 @@ import { Button } from "#ui/button";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 
-// 79d648c: 長い文と並べた狭い行で、ボタンが縮み、文字が折り返していた
+// 長い文と並べた狭い行で、ボタンが縮み、文字が折り返していた
 test("幅の足りない行に置いても、縮まず、文字が折り返さない", async () => {
   mount(() => (
     <div>

@@ -29,7 +29,7 @@ test("クリックで開いて選択し、Esc で閉じる", async () => {
   await expect.poll(() => state()).toEqual(["鈴木", false]);
 });
 
-// 5c01acc: Mac の Option+Tab で離れると、候補を選択せず、入力した文字が消えた
+// Mac の Option+Tab で離れると、候補を選択せず、入力した文字が消えた
 test("Tab で、強調している候補を選択して、次の欄に移る", async () => {
   mount(Basic);
   // Mac の Safari は、標準では Option+Tab でボタンに移る

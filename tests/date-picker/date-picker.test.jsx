@@ -66,7 +66,7 @@ test("すべて消すとすぐに解除する。使う側が値を変えると�
   await expect.poll(() => [shown("請求日"), output()]).toEqual(["2027/03/05", "2027-03-05"]);
 });
 
-// 5f26fd2: Safari は、変換を確定する Enter を isComposing が false、keyCode が 229 で送る。入力の途中の文字が元の値に戻っていた
+// Safari は、変換を確定する Enter を isComposing が false、keyCode が 229 で送る。入力の途中の文字が元の値に戻っていた
 test("Safari で変換を確定する Enter では、入力を確定しない", async () => {
   mount(Single);
   const field = input("支払期限");
@@ -92,7 +92,7 @@ test("英語の環境でも、見出し、曜日、日の名前を日本語で�
   await expect.element(day("2026-12-29")).toHaveAccessibleName("2026年12月29日火曜日、今日");
   await expect.element(calendar().querySelector("table")).toHaveAccessibleName("2026年12月");
 
-  // daca17d: 月を移っても読み上げなかった。要素を作り直すと、読み上げないことがある
+  // 月を移っても読み上げなかった。要素を作り直すと、読み上げないことがある
   const live = calendar().querySelector('[aria-live="polite"]');
   await button("次の月").click();
   await expect.poll(title).toBe("2027年1月");
@@ -283,7 +283,7 @@ test("リセットで最初の値に戻る。必須の欄が空のときと、�
     .toBe(`${first} / issued=2026-12-03&period=2026-12-20&period=2026-12-31`);
 });
 
-// ad50b12: 背面を押すと Dialog まで閉じて、入力した内容が消えていた
+// 背面を押すと Dialog まで閉じて、入力した内容が消えていた
 test("Dialog の中では、Esc と背面のクリックでカレンダーだけが閉じる", async () => {
   mount(InDialog);
   await button("日付の変更").click();

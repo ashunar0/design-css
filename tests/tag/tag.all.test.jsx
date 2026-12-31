@@ -18,7 +18,7 @@ test("外すと、次、前、指定した要素の順にフォーカスが移�
   const reset = page.getByRole("button", { name: "元に戻す" });
   await expect.element(reset).toHaveFocus();
 
-  // c7de97f: Enter を押し続けると、フォーカスが移った先の Tag まで続けて外れていた。1 つだけ外す
+  // Enter を押し続けると、フォーカスが移った先の Tag まで続けて外れていた。1 つだけ外す
   await userEvent.keyboard("{Enter}");
   (await remove("下書き").findElement()).focus();
   await userEvent.keyboard("{Enter>6/}");

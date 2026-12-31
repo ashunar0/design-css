@@ -20,7 +20,7 @@ const press = async (locator, keys) => {
   await userEvent.keyboard(keys);
 };
 
-// c7de97f: 押し続けると何度も実行され、開いた先のボタンまで実行された
+// 押し続けると何度も実行され、開いた先のボタンまで実行された
 test("Enter を押し続けても、1 回だけ実行する。複数行の入力欄は改行を続ける", async () => {
   mount(Buttons);
   await press(button("計算"), "{Enter>6/}");
@@ -58,7 +58,7 @@ test("Combobox の候補を長押しで選択しても、フォームを送信�
   expect(counts()).toEqual({});
 });
 
-// 1d6fe5d: 開いた直後に Enter を押すと、次の項目が選択されたり、フォームが送信されたりした
+// 開いた直後に Enter を押すと、次の項目が選択されたり、フォームが送信されたりした
 test("Menu を開いた直後の Enter で、最初の項目を実行する", async () => {
   mount(Openers);
   const release = holdFrames();

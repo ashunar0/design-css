@@ -16,8 +16,8 @@ const open = async () => {
 /** 背面のクリックや Android の「戻る」でブラウザが送るイベント */
 const requestClose = () => dialog().dispatchEvent(new Event("cancel", { cancelable: true }));
 
-// eaec8e4: 押した時刻ではなく処理した時刻で判定していて、処理が詰まると閉じた
-// 2c0ec96: 開いた直後の Chromium は、背面を押した pointerdown を html に届けることがあり、閉じた
+// 押した時刻ではなく処理した時刻で判定していて、処理が詰まると閉じた
+// 開いた直後の Chromium は、背面を押した pointerdown を html に届けることがあり、閉じた
 test.each([
   ["開いて 0.1 秒後に押し、処理が遅れた場合は閉じない", { pressed: 100, handled: 900 }, true],
   ["開いて 0.7 秒後に押した場合は閉じる", { pressed: 700, handled: 900 }, false],
@@ -43,7 +43,7 @@ const empty = { x: 1200, y: 450 };
 const mouse = (type) =>
   cdp().send("Input.dispatchMouseEvent", { type, ...empty, button: "left", clickCount: 1 });
 
-// 2c0ec96: 押してから離すまでの間に開くと、離したときに閉じた
+// 押してから離すまでの間に開くと、離したときに閉じた
 test("マウスで押している間に開いても、離したときに閉じない", async () => {
   mount(Corner);
   await mouse("mousePressed");

@@ -69,7 +69,7 @@ test("タッチと、無効の間は表示しない。表示中に無効にす�
   expect(state.open).toBe(false);
 });
 
-// c831d2f: Safari で日本語の変換を取り消す Esc で消えた
+// Safari で日本語の変換を取り消す Esc で消えた
 test("Esc で消える。日本語の変換を取り消す Esc では消えない", () => {
   const { state, enter } = create();
   enter();
