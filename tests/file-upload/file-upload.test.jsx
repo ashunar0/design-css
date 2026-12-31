@@ -1,7 +1,7 @@
 // FileUpload の、自分たちで書いた動き。React 版と Hono 版に、同じ内容をそれぞれ確認する
 import "@design-css/styles/file-upload.css";
 import { mount } from "#lib";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { details, file, input, names, state, upload } from "./files";
 import { Action, Disabled, Form, Refused } from "./scenes";
@@ -35,13 +35,15 @@ test("受け付けない理由を読み上げる場所に表示し、1 件ずつ
   await expect.poll(state).toEqual([["a.pdf"], ["c.pdf"], ["a.pdf"]]);
 });
 
-test("選択の画面をキャンセルすると元のまま残り、同じ名前で中身の違うファイルも選択できる", async () => {
+test("ボタンで選択の画面を開き、キャンセルすると元のまま残り、同じ名前で中身の違うファイルも選択できる", async () => {
   mount(Form);
   await upload(file("a.pdf"));
   await expect.poll(state).toEqual([["a.pdf"], [], ["a.pdf"]]);
   // 画面は開かずに、開いた直後と、閉じたあとの中身を見る。空にしないと、同じ名前のファイルで change が発火しない
-  input().addEventListener("click", (event) => event.preventDefault(), { once: true });
-  input().click();
+  const onClick = vi.fn((event) => event.preventDefault());
+  input().addEventListener("click", onClick, { once: true });
+  await page.getByText("ファイルを選択").click();
+  expect(onClick).toHaveBeenCalledOnce();
   expect(state()).toEqual([["a.pdf"], [], []]);
   input().dispatchEvent(new Event("cancel", { bubbles: true }));
   expect(state()).toEqual([["a.pdf"], [], ["a.pdf"]]);
