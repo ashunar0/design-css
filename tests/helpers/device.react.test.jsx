@@ -7,7 +7,8 @@ const matches = (...queries) => queries.map((query) => matchMedia(query).matches
 const media = () => matches("(forced-colors: active)", "(prefers-reduced-motion: reduce)");
 const touch = () => matches("(pointer: coarse)", "(hover: none)");
 const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
-const original = { zone: zone(), year: new Date().getFullYear() };
+// マウスのない環境（GitHub Actions など）では、(hover: none) が最初から true になる
+const original = { touch: touch(), zone: zone(), year: new Date().getFullYear() };
 
 test("端末の設定を変える", async () => {
   await emulateMedia({ "forced-colors": "active", "prefers-reduced-motion": "reduce" });
@@ -21,8 +22,9 @@ test("端末の設定を変える", async () => {
 
 test("前のテストの設定が残らない", async () => {
   await expect.poll(media).toEqual([false, false]);
-  await expect.poll(touch).toEqual([false, false]);
-  expect({ zone: zone(), year: new Date().getFullYear() }).toEqual(original);
+  await expect
+    .poll(() => ({ touch: touch(), zone: zone(), year: new Date().getFullYear() }))
+    .toEqual(original);
 });
 
 test("狭い画面でも、指を置いた場所に届く", async () => {
