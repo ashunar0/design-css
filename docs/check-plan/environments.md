@@ -115,7 +115,7 @@ pnpm exec vitest run --project=hono-dom   # 環境を絞る
 
 1. **同時に動かす数を 4 にする（`maxWorkers: 4`）。** 標準では、使えるコアより多くのブラウザと Node.js を同時に動かすので、互いに遅くなる。Select など 117 件の実行時間の合計は、標準の 178〜221 秒が 121 秒になった。`--changed` での効果と、GitHub Actions での適切な数は計測していない。
 2. **Node.js のテストも、時間切れを 60 秒にする。** 38a8f85 で延ばしたのはブラウザと happy-dom だけで、サーバーのテストは 5 秒のまま。`same-html` が 3 回失敗した。短くはならないが、負荷による失敗を防ぐ。
-3. **focus-return の Firefox を減らせるか検討する。** 11 件を React 版と Hono 版の両方で、3 ブラウザで動かしている。Firefox の分は、読み込みを含めて延べ 49 秒。コメントにある不具合は Safari のものが多い。担当の list-overlays が判断する。
+3. **focus-return の Firefox を減らせるか検討する。** 11 件を React 版と Hono 版の両方で、3 ブラウザで動かしている。Firefox の分は、読み込みを含めて延べ 53 秒。コメントにある不具合は Safari のものが多い。担当の list-overlays が判断する。
 4. **core の読み込みを分ける。** core を変更したときに動くテストを減らす。次の手順で計測してから決める。
 
 採用しない案:
