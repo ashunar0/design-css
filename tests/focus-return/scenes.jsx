@@ -52,11 +52,6 @@ export function Sources() {
         placeholder="選択"
         onValueChange={open}
       />
-      <Combobox
-        items={["佐藤", "鈴木"]}
-        aria-label="担当者"
-        onValueChange={({ value }) => value.length > 0 && open()}
-      />
       {isOpen && <Edit onOpenChange={() => setIsOpen(false)} />}
     </main>
   );
@@ -70,6 +65,24 @@ export function AfterFetch() {
     <main>
       <Button onClick={() => (fetching.finish = () => setIsOpen(true))}>取得して編集</Button>
       <Input aria-label="番号" />
+      {isOpen && <Edit onOpenChange={() => setIsOpen(false)} />}
+    </main>
+  );
+}
+
+/** 選択して一覧が閉じ、フォーカスが欄に戻ったあとで開く */
+export function AfterSelect() {
+  const [isOpen, setIsOpen] = useState(false);
+  const save = () => (fetching.finish = () => setIsOpen(true));
+  return (
+    <main>
+      <Select
+        items={["承認", "差し戻し"]}
+        aria-label="処理"
+        placeholder="選択"
+        onValueChange={save}
+      />
+      <Combobox items={["佐藤", "鈴木"]} aria-label="担当者" onValueChange={save} />
       {isOpen && <Edit onOpenChange={() => setIsOpen(false)} />}
     </main>
   );
