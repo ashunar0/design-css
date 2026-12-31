@@ -145,6 +145,8 @@ pnpm shoot view     # 違いをブラウザで確認する。終了は Ctrl+C
 
 比較には [reg-cli](https://github.com/reg-viz/reg-cli)、表示には [shot-viewer](https://github.com/ashunar0/shot-viewer) を使う。`pnpm shoot view` には、shot-viewer の `--port` と `--open` を指定できる。画像と比較の結果は `.shots/` に保存し、コミットしない。
 
+PR と main への push では、GitHub Actions が同じ条件で撮影し、main の画像（PR では、main から分岐した時点のもの）と比べる。差分は、コミットの状態にある `shot-viewer` のリンクから確認できる。リンク先を開けるのは asahi だけ。承認の画面は未実装で、差分があっても状態は成功になる。
+
 ### 公開前のパッケージの使用
 
 `pnpm build:packages --pack` で、npm に公開するのと同じファイルを `packages/.tarballs/` に作る。アプリの `pnpm-workspace.yaml` の `overrides` に、そのファイルの場所を書いてインストールする。書き方は [examples/design-css](examples/design-css/pnpm-workspace.yaml) と [examples/design-css-hono](examples/design-css-hono/pnpm-workspace.yaml) を参照。
