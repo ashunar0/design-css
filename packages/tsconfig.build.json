@@ -2,6 +2,8 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "noEmit": false,
+    // ルートの設定では vitest.config.ts のために true にしている。noEmit が false だと、true のままではエラーになる
+    "allowImportingTsExtensions": false,
     "declaration": true,
     "types": [],
     "paths": {

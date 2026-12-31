@@ -43,7 +43,7 @@ main で、コミットしていない変更がない状態から始める。
    pnpm check:install
    ```
 
-   前回の公開からコンポーネントのコードを変えた場合は、3 つのブラウザのチェックも行う。
+   3 つのブラウザのテストは GitHub Actions で動かす。main を push してから、Actions の画面で「公開前のチェック」を実行し、すべて成功することを確認する。
 
 3. 中身を確認する。`dist`・CSS・`package.json`・`README.md`・`LICENSE` 以外があれば、公開しない
 
