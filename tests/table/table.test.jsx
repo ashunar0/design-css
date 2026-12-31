@@ -52,6 +52,20 @@ test("描き直しても、測った位置とスクロールの位置が変わ�
   expect(pins()).toEqual(twoColumns());
 });
 
+// Hono は、style が別のオブジェクトになるたびに、計測した値も消す
+test("途中で高さを制限し、そのあと描き直しても、測った位置が残る", async () => {
+  mount(Changing);
+  await measured();
+  await page.getByRole("button", { name: "高さを制限" }).click();
+  await expect.poll(() => root().style.maxHeight).toBe("8rem");
+  await measured();
+  const styles = root().style.cssText;
+  await page.getByRole("button", { name: "描き直し 0" }).click();
+  await expect.element(page.getByRole("button", { name: "描き直し 1" })).toBeVisible();
+  expect(root().style.cssText).toBe(styles);
+  expect(pins()).toEqual(twoColumns());
+});
+
 test("縦と横にスクロールすると、見出し、固定した列、ほかのセルの順に手前に表示する", async () => {
   mount(Limited);
   await measured();

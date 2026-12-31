@@ -7,8 +7,8 @@ import "@design-css/styles/popover.css";
 import "@design-css/styles/select.css";
 import "@design-css/styles/tag.css";
 import { mount } from "#lib";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { expect, onTestFinished, test } from "vitest";
+import { cdp, page, userEvent } from "vitest/browser";
 import { holdFrames } from "./hold-frames";
 import { Buttons, Openers } from "./scenes";
 
@@ -19,6 +19,17 @@ const press = async (locator, keys) => {
   locator.element().focus();
   await userEvent.keyboard(keys);
 };
+
+// userEvent.keyboard は、もう一度呼ぶと先にキーを離すので、押したまま待てない
+const enter = (type, autoRepeat = false) =>
+  cdp().send("Input.dispatchKeyEvent", {
+    type,
+    autoRepeat,
+    key: "Enter",
+    code: "Enter",
+    windowsVirtualKeyCode: 13,
+    text: type === "keyDown" ? "\r" : undefined,
+  });
 
 // c7de97f: 押し続けると何度も実行され、開いた先のボタンまで実行された
 test("Enter を押し続けても、1 回だけ実行する。複数行の入力欄は改行を続ける", async () => {
@@ -45,6 +56,26 @@ test.each([
   await press(trigger, keys);
   await expect.element(content).toBeVisible();
   expect(counts()).toEqual({});
+});
+
+test.each(["Dialog", "Popover"])("%s を閉じるボタンを押し続けても、開き直さない", async (name) => {
+  mount(Openers);
+  await button(name).click();
+  await expect.element(button(`${name} を閉じる`)).toBeVisible();
+  const closed = new Promise((resolve) => {
+    const onToggle = (event) => event.newState === "closed" && resolve();
+    addEventListener("toggle", onToggle, true);
+    onTestFinished(() => removeEventListener("toggle", onToggle, true));
+  });
+  button(`${name} を閉じる`).element().focus();
+  onTestFinished(() => enter("keyUp"));
+  await enter("keyDown");
+  // 実際のキーボードは、押し始めてから繰り返すまでに間がある
+  await closed;
+  await expect.element(button(name)).toHaveFocus();
+  for (let count = 0; count < 10; count++) await enter("keyDown", true);
+  for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+  expect(document.querySelectorAll("dialog[open], dialog:popover-open")).toHaveLength(0);
 });
 
 test("Combobox の候補を長押しで選択しても、フォームを送信しない", async () => {

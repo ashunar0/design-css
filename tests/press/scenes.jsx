@@ -70,6 +70,7 @@ export const Openers = () => (
           <Dialog.Trigger>Dialog</Dialog.Trigger>
           <Dialog.Content aria-label="Dialog の中身">
             <button onClick={count("実行")}>実行</button>
+            <Dialog.CloseTrigger>Dialog を閉じる</Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Root>
         <Dialog.Root role="alertdialog">
@@ -83,6 +84,7 @@ export const Openers = () => (
           <Popover.Trigger>Popover</Popover.Trigger>
           <Popover.Content aria-label="Popover の中身">
             <button onClick={count("実行")}>実行</button>
+            <Popover.CloseTrigger>Popover を閉じる</Popover.CloseTrigger>
           </Popover.Content>
         </Popover.Root>
         <Menu.Root>

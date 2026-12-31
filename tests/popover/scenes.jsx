@@ -16,6 +16,22 @@ export const Basic = () => (
   </main>
 );
 
+/** 中に、閉じるボタンとリンクがある */
+export const Closable = () => (
+  <main>
+    <Popover.Root positioning={below}>
+      <Popover.Trigger>条件</Popover.Trigger>
+      <Popover.Content aria-label="条件の中身">
+        <input aria-label="取引先" />
+        <Popover.CloseTrigger>適用</Popover.CloseTrigger>
+        <Popover.CloseTrigger asChild>
+          <a href="#list">一覧へ</a>
+        </Popover.CloseTrigger>
+      </Popover.Content>
+    </Popover.Root>
+  </main>
+);
+
 /** 閉じる操作を断る */
 export function Refused() {
   const [open, setOpen] = useState(false);
