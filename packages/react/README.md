@@ -30,6 +30,8 @@ npm install @design-css/react @design-css/styles react react-dom
 @import "@design-css/styles/page.css";
 ```
 
+   `page.css` は省略できる。ページの背景・文字と、アプリで書いたリンクやボタンのフォーカスの枠を、`design.css` の値にする。
+
    Tailwind CSS 4 を使う場合は、次の順に書く。`tailwind.css` を読み込むと、`text-fg-muted`・`bg-surface`・`rounded-md` など、`design.css` の値を使うクラスが追加される。
 
 ```css
@@ -128,6 +130,93 @@ export function App() {
 - 5 秒で消える。`duration` にミリ秒で指定すると変えられる。`loading` は自動では消えない
 - 画面の下部にメニューを固定している場合は、`:root` に `--ui-toast-offset-bottom: 5rem` のように書き、下端からの距離を変える。標準は `1rem`
 
+### Dialog のフォーカスと中身の扱い
+
+`Dialog.Root` に指定する。
+
+| 名前 | 標準 | 内容 |
+|---|---|---|
+| `initialFocusTo` | 最初の操作できる要素。`role="alertdialog"` では閉じるボタン | 開いたときにフォーカスを移す要素の ref |
+| `returnFocusTo` | なし | 閉じたときに、開いたボタンがなくなっているか無効になっている場合に、フォーカスを移す要素の ref。保存や削除で、開いたボタンのある行が消える画面で指定する |
+| `unmountOnExit` | `false` | 閉じている間は中身を描画しない。開くたびに、入力欄が最初の値に戻る |
+
+```tsx
+// src/edit-office.tsx
+import { useRef } from "react";
+import { Button, Dialog, Input } from "@design-css/react";
+
+export function Offices() {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <h1 ref={headingRef} tabIndex={-1}>拠点</h1>
+      <Dialog.Root initialFocusTo={inputRef} returnFocusTo={headingRef} unmountOnExit>
+        <Dialog.Trigger asChild>
+          <Button>編集</Button>
+        </Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.CloseButton />
+          <Dialog.Title>拠点の編集</Dialog.Title>
+          <Dialog.Body>
+            <Input ref={inputRef} aria-label="拠点名" defaultValue="東京本社" />
+          </Dialog.Body>
+        </Dialog.Content>
+      </Dialog.Root>
+    </>
+  );
+}
+```
+
+見出しのように、標準ではフォーカスできない要素を渡す場合は、`tabIndex={-1}` を付ける。
+
+### 複数のボタンでの Popover の共用
+
+一覧の行ごとに `Popover` を置かず、1 つだけを押したボタンの近くに表示する場合は、`Popover.Trigger` を置かずに、`Popover.Root` の `anchor` に押したボタンを渡す。要素のほか、ref も渡せる。閉じると、フォーカスはそのボタンに戻る。
+
+```tsx
+// src/reactions.tsx
+import { useState } from "react";
+import { Button, Popover } from "@design-css/react";
+
+export function Reactions({ messages }: { messages: string[] }) {
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  return (
+    <>
+      {messages.map((message) => (
+        <Button key={message} onClick={(event) => setAnchor(event.currentTarget)}>
+          {message}にリアクション
+        </Button>
+      ))}
+      {anchor && (
+        <Popover.Root open onOpenChange={({ open }) => !open && setAnchor(null)} anchor={anchor}>
+          <Popover.Content aria-label="リアクションの選択">
+            <Button onClick={() => setAnchor(null)}>確認済み</Button>
+          </Popover.Content>
+        </Popover.Root>
+      )}
+    </>
+  );
+}
+```
+
+### ほかのライブラリの入力欄
+
+ほかのライブラリが描画する `<input>` に `data-scope="input"` と `data-part="root"` を付けると、`Input` と同じ見た目になる。
+
+```tsx
+// src/emoji-search.tsx
+export function EmojiSearch() {
+  // ライブラリのコンポーネントにも、同じ属性を渡す
+  return <input type="search" aria-label="絵文字を検索" data-scope="input" data-part="root" data-size="sm" />;
+}
+```
+
+- `<input>` を囲む要素ではなく、`<input>` 自体に付ける。囲む要素に付けると、フォーカスの枠が表示されない
+- 大きさは `data-size`（`xs`・`sm`・`md`・`lg`）、エラーは `aria-invalid="true"` で指定する
+- 変わるのは見た目だけ。`Field` のラベルやエラー文とは結び付かない
+- この属性を変更する場合は、互換性のない変更として、バージョンの 2 番目の数字を上げる（0.1.x → 0.2.0）
+
 ## 関数
 
 `@design-css/react/functions` には、コンポーネントを使わない画面でも使える関数と hooks がある。
@@ -145,19 +234,64 @@ export function CopyButton({ text }: { text: string }) {
 }
 ```
 
-| 用途 | 名前 |
-|---|---|
-| 日本語入力の変換中の判定 | `isComposing` |
-| エラーのある欄へのフォーカスの移動 | `focusFirstInvalid` |
-| クリップボードへのコピー | `useCopy` |
-| 二重送信の防止 | `useSubmitGuard` |
-| 保存していない変更の警告 | `useLeaveWarning` |
-| `localStorage`・`sessionStorage` の読み書き | `readStorage`、`writeStorage` |
-| 表示中の見出しの取得 | `useCurrentHeading` |
-| 要素が画面に入ったことの検知 | `useVisible` |
-| キーボードショートカット | `useHotkey` |
+| 書き方 | 用途 | 戻り値 |
+|---|---|---|
+| `isComposing(event)` | 日本語入力の変換中の判定。`onKeyDown` のイベントを渡す | 変換中なら `true` |
+| `focusFirstInvalid(container)` | エラーのある欄へのフォーカスの移動。`<form>` など、欄を囲む要素を渡す。`aria-invalid="true"` の付いた最初の欄に移る。エラーの状態を更新した直後に呼べる | なし |
+| `useCopy(timeout?)` | クリップボードへのコピー。`timeout` は、結果を表示する時間（ミリ秒）。標準は `1500` | `{ state, copy }`。`state` は `"idle"`・`"copied"`・`"failed"`。`copy(text)` は、コピーできたかどうかを Promise で返す |
+| `useSubmitGuard()` | 二重送信の防止。`run(処理)` の処理が終わるまで、次の `run` を無視する | `{ isPending, run }`。`run` は、処理の結果を Promise で返す。無視した場合は `undefined` |
+| `useLeaveWarning(isDirty)` | 保存していない変更の警告。`isDirty` が `true` の間、ページを離れる前に確認を表示する | 警告を解除する関数。保存した直後に `location` で移動する場合は、移動の前に呼ぶ |
+| `readStorage(area, key)` | `localStorage`・`sessionStorage` の読み取り。`area` は `"local"` か `"session"` | 文字列。値がない場合と、使えない場合は `null` |
+| `writeStorage(area, key, value)` | 同じ場所への保存。`value` は文字列。`null` を渡すと削除する | 保存できたかどうか（`true`・`false`） |
+| `useCurrentHeading(find, options?)` | 表示中の見出しの取得。`find` は、見出しの要素を上から順に返す関数 | 見出しの要素。見出しがない場合は `undefined` |
+| `useVisible(ref, isWatching, onVisible, options?)` | 要素が画面に近づいたことの検知。一覧の続きの読み込みに使う。読み込み中と失敗したあとは、`isWatching` を `false` にする | なし |
+| `useHotkey(keys, run)` | キーボードショートカット。`keys` は `"mod+k"`・`"mod+shift+p"`・`"/"` など。`mod` は、Mac では ⌘、ほかでは Ctrl | なし |
 
-hooks を使わない `createCopy`・`createSubmitGuard`・`warnBeforeLeave`・`trackHeading`・`watchVisible`・`onHotkey` も、同じ場所から読み込める。使い方は `@design-css/core` の README にある。
+`options` には、次の値を指定できる。
+
+| 関数 | 名前 | 標準 | 内容 |
+|---|---|---|---|
+| `useVisible` | `root` | ページ全体 | スクロールする要素の ref。一覧だけがスクロールする場合は必ず指定する。指定しないと、`margin` が無視される |
+| | `margin` | `800` | 画面に入る何 px 手前で `onVisible` を呼ぶか |
+| `useCurrentHeading` | `root` | ページ全体 | スクロールする要素の ref |
+| | `line` | `96` | 上端から何 px までに来た見出しを、表示中とみなすか。固定したヘッダーの高さより大きくする |
+| | `key` | なし | ページの内容が変わったときに変わる値。変わると、見出しを探し直す |
+
+```tsx
+// src/message-list.tsx
+import { useRef } from "react";
+import { useVisible } from "@design-css/react/functions";
+
+type Props = { messages: string[]; canLoad: boolean; loadNext: () => void };
+
+export function MessageList({ messages, canLoad, loadNext }: Props) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  // canLoad は、続きがあり、読み込み中でも失敗したあとでもないときに true にする
+  useVisible(endRef, canLoad, loadNext, { root: scrollRef, margin: 400 });
+  return (
+    <div ref={scrollRef} style={{ height: "20rem", overflow: "auto" }}>
+      {messages.map((message) => (
+        <p key={message}>{message}</p>
+      ))}
+      <div ref={endRef} />
+    </div>
+  );
+}
+```
+
+### hooks を使わない関数
+
+コンポーネントの外で使う場合は、同じ場所から次の関数を読み込む。`root`・`margin`・`line` の意味と標準の値は hooks と同じ。`root` には、ref ではなく要素を渡す。
+
+| 書き方 | 用途 | 戻り値 |
+|---|---|---|
+| `createCopy(onChange, timeout?)` | クリップボードへのコピー。`onChange` に `"idle"`・`"copied"`・`"failed"` を渡す。`timeout` は、結果を表示する時間（ミリ秒）。標準は `1500` | `{ copy, dispose }`。`copy(text)` は、コピーできたかどうかを Promise で返す。画面から消すときに `dispose()` を呼ぶ |
+| `createSubmitGuard(onChange)` | 二重送信の防止。始まりと終わりに、`onChange` に `true`・`false` を渡す | `run`。`run(処理)` は、処理の結果を Promise で返す。前の処理が終わる前に呼ぶと、実行せずに `undefined` を返す |
+| `warnBeforeLeave()` | 保存していない変更の警告。呼んでから解除するまで、ページを離れる前に確認を表示する | 解除する関数 |
+| `trackHeading(headings, onChange, { root, line }?)` | 表示中の見出しの取得。`headings` は、見出しの要素を上から順に並べた配列。変わるたびに、`onChange` に見出しの要素を渡す | 終了する関数 |
+| `watchVisible(element, onVisible, { root, margin }?)` | 要素が画面に近づいたことの検知。見えている間は 1 回だけ呼ぶ。続きを読み込んだら、終了して呼び直す | 終了する関数 |
+| `onHotkey(keys, run)` | キーボードショートカット。`keys` は `"mod+k"`・`"mod+shift+p"`・`"/"` など。`mod` は、Mac では ⌘、ほかでは Ctrl | 解除する関数 |
 
 ## 注意点
 

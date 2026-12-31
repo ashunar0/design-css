@@ -20,6 +20,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
+import { exampleOptions, writeExamples } from "./lib/readme.mjs";
 
 const NPM = "https://registry.npmjs.org";
 const run = promisify(execFile);
@@ -136,29 +137,11 @@ function createApp(name, folder) {
     devDependencies: { ...dev, ...pick("typescript", "vite") },
   });
   write("tsconfig.json", {
-    compilerOptions: {
-      target: "es2023",
-      lib: ["ES2023", "DOM", "DOM.Iterable"],
-      module: "esnext",
-      moduleResolution: "bundler",
-      types: ["vite/client"],
-      strict: true,
-      exactOptionalPropertyTypes: true,
-      noUncheckedIndexedAccess: true,
-      noUnusedLocals: true,
-      noEmit: true,
-      ...(jsx && { jsx: "react-jsx", jsxImportSource: jsx }),
-    },
+    compilerOptions: exampleOptions(jsx),
     include: ["src"],
   });
-  // README のコードのうち、先頭の行が「// src/main.tsx」の形のものを、そのファイルに書き出す
-  const files = [
-    ...readFileSync(`packages/${name}/README.md`, "utf8").matchAll(
-      /^```\w+\n(?:\/\/|\/\*) (src\/[\w.-]+)[^\n]*\n[\s\S]*?^```/gm,
-    ),
-  ];
-  for (const [block, path] of files) write(path, block.replace(/^```\w+\n|```$/g, ""));
-  const main = files.map(([, path]) => path).find((path) => /main\.tsx?$/.test(path));
+  const { paths } = writeExamples(name, folder);
+  const main = paths.find((path) => /main\.tsx?$/.test(path));
   if (!main) throw new Error(`packages/${name}/README.md に src/main のコードがない`);
   write(
     "index.html",
