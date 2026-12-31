@@ -1,16 +1,10 @@
 // 確認画面を、4 つのデザイン × light・dark × パソコンの幅・390px で撮影する。画像は .shots/ に置く（コミットしない）。
-//   pnpm shoot before   変更する前に撮影する
-//   pnpm shoot          撮影する。変更前の画像があれば比べて、違いのある画像だけを .shots/diff.html に並べる
-import { existsSync, mkdirSync, rmSync } from "node:fs";
+//   pnpm shoot
+import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import { createServer } from "vite";
-import { compareShots } from "./lib/compare-shots.mjs";
 
-const BEFORE = ".shots/before";
-const AFTER = ".shots/demo";
-const OUT = process.argv[2] === "before" ? BEFORE : AFTER;
-// 見本を減らしたときに、前に撮影した画像が残らないようにする
-rmSync(OUT, { recursive: true, force: true });
+const OUT = ".shots/demo";
 mkdirSync(OUT, { recursive: true });
 
 const server = await createServer({ server: { port: 0 }, logLevel: "error" });
@@ -238,10 +232,4 @@ await Promise.all(
 await Promise.all(Object.values(contexts).map((context) => context.browser().close()));
 await server.close();
 console.log(failed ? "問題があります" : `${OUT} に保存しました`);
-if (OUT === AFTER && existsSync(BEFORE)) {
-  const page = ".shots/diff.html";
-  const { total, changed } = compareShots(BEFORE, AFTER, page);
-  console.log(`${total} 枚のうち、違いのある画像は ${changed.length} 枚です`);
-  if (changed.length > 0) console.log([...changed, `${page} で確認できます`].join("\n"));
-}
 process.exit(failed ? 1 : 0);
