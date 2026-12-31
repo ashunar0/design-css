@@ -7,7 +7,8 @@ import { samples } from "./samples";
 
 const path = (name) => fileURLToPath(new URL(`../../${name}`, import.meta.url));
 
-test("サーバーの HTML が、React 版と Hono 版で同じ", async () => {
+// Hono 版の全コンポーネントを変換するので、負荷が高いと 5 秒を超える
+test("サーバーの HTML が、React 版と Hono 版で同じ", { timeout: 60_000 }, async () => {
   // このテストは React 版の設定で動くので、Hono 版は、別の設定で読み込む
   const { module: hono } = await runnerImport(path("tests/html/samples.js"), {
     configFile: false,

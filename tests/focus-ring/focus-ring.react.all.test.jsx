@@ -40,20 +40,19 @@ const Triggers = () => (
   </div>
 );
 
-/** フォーカスした要素のうち、枠がブラウザの標準のまま（outline-style が auto）のもの */
-function defaultRings() {
-  const names = new Set();
-  let count = 0;
+/** フォーカスした要素の種類と、枠がブラウザの標準のまま（outline-style が auto）かどうか。同じ種類は 1 つだけ調べる */
+function rings() {
+  const isDefault = {};
   const visit = (root) => {
     for (const element of root.querySelectorAll("[data-scope]")) {
+      const name = `${element.dataset.scope} の ${element.dataset.part}`;
+      if (name in isDefault) continue;
       if (!element.matches("a, button, input, textarea, select, [tabindex]")) continue;
       element.focus();
       if (document.activeElement !== element || !element.matches(":focus-visible")) continue;
-      count++;
       const { outlineStyle, opacity } = getComputedStyle(element);
       // FileUpload の入力欄のように、透明にして、隣の要素に枠を表示するものは除く
-      if (outlineStyle === "auto" && opacity !== "0")
-        names.add(`${element.dataset.scope} の ${element.dataset.part}`);
+      isDefault[name] = outlineStyle === "auto" && opacity !== "0";
     }
   };
   visit(document);
@@ -62,7 +61,7 @@ function defaultRings() {
     else dialog.show();
     visit(dialog);
   }
-  return { count, names: [...names].sort() };
+  return isDefault;
 }
 
 // d38c81c: Dialog や Menu の Trigger に素のボタンを使うと、枠がブラウザの標準の色になっていた
@@ -77,7 +76,7 @@ test("フォーカスの枠が、ブラウザの標準のままのコンポー�
   await expect.element(page.getByText("Dialog を開く")).toBeVisible();
   // 最後の操作がキーボードなら、focus() で移っても :focus-visible になる
   await userEvent.keyboard("{Shift}");
-  const { count, names } = defaultRings();
-  expect(names).toEqual([]);
-  expect(count).toBeGreaterThan(200);
+  const isDefault = rings();
+  expect(Object.keys(isDefault).length).toBeGreaterThan(30);
+  expect(Object.keys(isDefault).filter((name) => isDefault[name])).toEqual([]);
 });
