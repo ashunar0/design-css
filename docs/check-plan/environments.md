@@ -73,17 +73,21 @@ pnpm exec vitest run --project=hono-dom   # 環境を絞る
 
 目標の 5 分以内には、4 にすれば収まる見込み。
 
-### `--changed`（Chromium だけ、同時に動かす数は標準）
+### `--changed`（Chromium だけ）
+
+全員のテストがそろったあと（28af33f）、1 ファイルずつ変えて 1 回計測した。同時に動かす数は 4、速いコアも使う設定、ロードアベレージ 9〜13。
 
 | 変更したファイル | 件数 | 時間 |
 |---|---|---|
-| React 版の `tabs.tsx` | 7 | 9 秒 |
-| Hono 版の `select.tsx` | 74 | 37 秒 |
-| React 版の `select.tsx` | 82 | 141 秒（1 件失敗） |
-| React 版の `button.tsx` | 148 | 160 秒（1 件失敗） |
-| core の `tabs-behavior.ts` | 448 | 176 秒（3 件失敗） |
+| React 版の `tabs.tsx` | 18 | 7 秒 |
+| React 版の `select.tsx` | 100 | 12 秒 |
+| Hono 版の `select.tsx` | 83 | 14 秒 |
+| React 版の `button.tsx` | 174 | 28 秒 |
+| core の `tabs-behavior.ts` | 563 | 48 秒 |
 
-目標の 1 分以内に収まらないものがある。失敗の原因はすべて時間切れ。core は、Tabs の処理を変えただけで、Chromium で動かす 646 件のうち 448 件が動く。
+すべて目標の 1 分以内。どれにも 1〜2 件の失敗があるが、時間切れではない（PasswordInput の `autocomplete` の警告と、`tests/layers`）。
+
+React 版と Hono 版は、core のファイルをすべて `@design-css/core/internal` から読み込む。そのため、`internal.ts` に含まれるどのファイルを変えても、少なくとも同じ 563 件が動く。1 分以内なので、読み込みは分けない。
 
 ### 時間のかかるテスト（全体を 4 で動かしたとき）
 
@@ -114,35 +118,15 @@ pnpm exec vitest run --project=hono-dom   # 環境を絞る
 
 ### 短くする案
 
-1. **同時に動かす数を 4 にする（ab041d2 で設定済み）。** 標準では、使えるコアより多くのブラウザと Node.js を同時に動かすので、互いに遅くなる。Select など 117 件の実行時間の合計は、標準の 178〜221 秒が 121 秒になった。`--changed` での効果と、GitHub Actions での適切な数は計測していない。
+1. **同時に動かす数を 4 にする（ab041d2 で設定済み）。** 標準では、使えるコアより多くのブラウザと Node.js を同時に動かすので、互いに遅くなる。Select など 117 件の実行時間の合計は、標準の 178〜221 秒が 121 秒になった。GitHub Actions での適切な数は計測していない。
 2. **Node.js のテストも、時間切れを 60 秒にする（ab041d2 で設定済み）。** 標準の 5 秒では、`same-html` が 3 回失敗した。短くはならないが、負荷による失敗を防ぐ。
 3. **focus-return の Firefox を減らせるか検討する。** 11 件を React 版と Hono 版の両方で、3 ブラウザで動かしている。Firefox の分は、読み込みを含めて延べ 53 秒。コメントにある不具合は Safari のものが多い。担当の list-overlays が判断する。
-4. **core の読み込みを分ける。** core を変更したときに動くテストを減らす。次の手順で計測してから決める。
-
 採用しない案:
 
 - **動きを減らす設定**: 標準の数で動かすと、Select などの合計が約半分になった。しかし、全体を 4 で動かすと短くならず、アニメーションのテストが失敗する。
 - **`isolate: false`**: ブラウザを使わない 254 件が 32 秒から 21 秒になった。テストの間で状態が残り、順番によって結果が変わるおそれがあるので、時間が足りないときだけ検討する。
 - **待ち方の変更**: 固定の時間で待つ箇所はほとんどなく、最長で 0.25 秒。
 - **ファイルの分割**: 一番長い date-picker でも 38 秒で、全体の時間を決めていない。
-
-### core の読み込みを分けるかを決めるための計測手順
-
-全員のテストがそろい、ほかの作業が止まってから行う。
-
-1. 未コミットの変更がないことを確認する。
-2. 使うコンポーネントが少ない `packages/core/src/tabs/tabs-behavior.ts` と、多い `packages/core/src/lib/split-props.ts` を、1 つずつ次のように計測する。
-
-   ```bash
-   f=packages/core/src/tabs/tabs-behavior.ts
-   echo '// 計測' >> $f
-   BROWSERS=chromium pnpm vitest list --changed --filesOnly | wc -l   # ファイルの数
-   ~/.local/share/ui-base-swap/slot.sh pnpm test:changed              # 件数と時間
-   git restore $f
-   ```
-
-3. `@design-css/core/internal` の読み込みを、使うファイルへの直接の読み込みに一時的に変え、同じ計測をする。今は React 版と Hono 版の 54 ファイルが `internal` を読み込んでいる。
-4. `tabs-behavior.ts` の件数と時間が大きく減り、1 分以内に収まるなら、分ける。
 
 ## `--changed` の確認結果
 
