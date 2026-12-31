@@ -39,12 +39,14 @@ const jobs = [shootParts, shootInvoices].flatMap((shoot) =>
   ),
 );
 
+const HEIGHT = 844;
+
 // 1 つのブラウザに集めると撮影が順番待ちになるので、幅ごとに分ける。
 // コンテキストは使い回し、読み込んだファイルのキャッシュを効かせる
 const contexts = {};
 for (const width of [1280, 390]) {
   const browser = await chromium.launch();
-  contexts[width] = await browser.newContext({ viewport: { width, height: 844 } });
+  contexts[width] = await browser.newContext({ viewport: { width, height: HEIGHT } });
   // カレンダーの「今日」の印が、撮影した日によって変わらないようにする
   await contexts[width].clock.setFixedTime("2026-12-28T09:00:00+09:00");
 }
@@ -91,6 +93,14 @@ async function open({ width, design, theme }, query) {
     await settle(page);
     await page.screenshot({ path: `${OUT}/${title}--${condition}.png`, ...options });
   };
+  // 画面に収まらない範囲を撮ると、Chromium が撮影の間だけ画面を広げ、重なった要素が描画されないことがある。
+  // 同じ画像が続くこともあり、撮り直しても防げない。先に画面をページ全体の高さにして、撮影中に広げさせない
+  const fitToPage = async (run) => {
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewportSize({ width, height });
+    await run();
+    await page.setViewportSize({ width, height: HEIGHT });
+  };
   await page.goto(`${base}?page=${query}&design=${design}&theme=${theme}`);
   // 開閉の途中の描画が残ると、位置が 1px ずれることがある
   await page.addStyleTag({
@@ -105,13 +115,13 @@ async function open({ width, design, theme }, query) {
     failed = true;
     console.error(`${name}: 横に ${overflow}px はみ出しています`);
   }
-  return { page, capture };
+  return { page, capture, fitToPage };
 }
 
 /** 部品の一覧 */
 async function shootParts(job) {
   const { theme } = job;
-  const { page, capture } = await open(job, "parts");
+  const { page, capture, fitToPage } = await open(job, "parts");
   // 高さの端数を切り上げる。端数があると、あるコンポーネントの高さを変えたときに、
   // その下のコンポーネントも描画の位置が 1px ずれて、違いとして見つかる
   await page.locator("header.header, main > section").evaluateAll((elements) => {
@@ -121,14 +131,16 @@ async function shootParts(job) {
     }
   });
   // コンポーネントごとに 1 枚。全体を 1 枚にすると、縦に長くて違いを見つけにくい
-  const sections = await page.locator("main > section").evaluateAll((elements) =>
-    elements.map((element) => {
-      const { x, y, width, height } = element.getBoundingClientRect();
-      const title = element.querySelector("h2").textContent.replaceAll(/[^\p{L}\p{N}]+/gu, "-");
-      return { title, clip: { x, y: y + scrollY, width, height } };
-    }),
-  );
-  for (const { title, clip } of sections) await capture(title, { fullPage: true, clip });
+  await fitToPage(async () => {
+    const sections = await page.locator("main > section").evaluateAll((elements) =>
+      elements.map((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        const title = element.querySelector("h2").textContent.replaceAll(/[^\p{L}\p{N}]+/gu, "-");
+        return { title, clip: { x, y: y + scrollY, width, height } };
+      }),
+    );
+    for (const { title, clip } of sections) await capture(title, { fullPage: true, clip });
+  });
   // 開いている一覧・Popover・Tooltip の数。Toast の入れ物は常に開いているので数えない
   const opened = (count) =>
     page.waitForFunction(
@@ -242,8 +254,8 @@ async function shootParts(job) {
 
 /** 見本の画面。条件を指定して行を選択した状態と、入力エラーのある編集の画面 */
 async function shootInvoices(job) {
-  const { page, capture } = await open(job, "invoices");
-  await capture("請求書", { fullPage: true });
+  const { page, capture, fitToPage } = await open(job, "invoices");
+  await fitToPage(() => capture("請求書", { fullPage: true }));
   const choose = async (label, options) => {
     await page.getByRole("combobox", { name: label }).click();
     for (const option of options) await page.getByRole("option", { name: option }).click();
@@ -258,7 +270,7 @@ async function shootInvoices(job) {
     await page.evaluate(() => window.scrollTo(0, 0));
   };
   await reset();
-  await capture("請求書.条件を指定", { fullPage: true });
+  await fitToPage(() => capture("請求書.条件を指定", { fullPage: true }));
   await page
     .getByRole("button", { name: /の操作$/ })
     .first()
