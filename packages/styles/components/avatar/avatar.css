@@ -14,7 +14,7 @@
     width: var(--_avatar-size);
     height: var(--_avatar-size);
     overflow: hidden;
-    border-radius: var(--_avatar-size);
+    border-radius: var(--ui-spacing);
     background-color: var(--ui-color-surface-sunken);
     /* 40px で 15px。大きさに比例させる */
     font-size: calc(var(--_avatar-size) * 0.375);
