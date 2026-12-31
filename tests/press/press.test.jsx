@@ -7,8 +7,9 @@ import "@design-css/styles/popover.css";
 import "@design-css/styles/select.css";
 import "@design-css/styles/tag.css";
 import { mount } from "#lib";
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { holdFrames } from "./hold-frames";
 import { Buttons, Openers } from "./scenes";
 
 const button = (name) => page.getByRole("button", { name, exact: true });
@@ -56,25 +57,6 @@ test("Combobox の候補を長押しで選択しても、フォームを送信�
   await expect.element(combobox("Combobox")).toHaveValue("編集者");
   expect(counts()).toEqual({});
 });
-
-/** 負荷が高いときと同じく、次のフレームを遅らせる。戻り値の関数で、遅らせた分を動かす */
-function holdFrames() {
-  const frames = new Map();
-  const { requestAnimationFrame } = window;
-  vi.spyOn(window, "requestAnimationFrame").mockImplementation((run) => {
-    const id = -1 - frames.size;
-    frames.set(id, run);
-    return id;
-  });
-  const cancel = vi
-    .spyOn(window, "cancelAnimationFrame")
-    .mockImplementation((id) => void frames.set(id, () => {}));
-  return () => {
-    window.requestAnimationFrame.mockRestore();
-    cancel.mockRestore();
-    requestAnimationFrame((time) => frames.forEach((run) => run(time)));
-  };
-}
 
 // 1d6fe5d: 開いた直後に Enter を押すと、次の項目が選択されたり、フォームが送信されたりした
 test("Menu を開いた直後の Enter で、最初の項目を実行する", async () => {
