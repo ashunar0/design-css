@@ -36,7 +36,7 @@
   | `#server` | `tests/lib/react-server.js` の `toHtml` | `tests/lib/hono-server.js` の `toHtml` |
 
 - 全コンポーネントをまとめた `@design-css/react` や `@design-css/hono` は読み込まない。どのコンポーネントを変えても、そのテストが選ばれるため。
-- CSS は `packages/styles/components/〇〇/〇〇.css` を直接読み込む。`@import` の先の変更は `--changed` で選ばれない。
+- CSS は、使う側と同じ `@design-css/styles/〇〇.css` を読み込む。Vitest の `--changed` は CSS の `@import` の先をたどらないので、`tests/lib/css-entries.ts` で JavaScript の import に展開している。
 - console のエラーと警告は、テストの失敗になる（`tests/lib/setup.js`）。
 - サーバーの HTML から動き始めるテストは、`commands.serverHtml(ファイル, 名前)` で HTML を作り、`mount(見本, html)` に渡す。
 - Hono 版の後始末に `render(null)` を使わない。コンポーネントの後始末が動かず、次のテストにイベントの登録が残る。`mount` は対応済み。
@@ -64,7 +64,9 @@ pnpm exec vitest run --project=hono-dom   # 環境を絞る
 | core の `parse-number.ts` | Node.js のテストと、**関係のない Tabs** |
 | `components/tabs/tabs.css` | Tabs のブラウザのテスト |
 | `components/dialog/dialog.css` | なし（Dialog のテストがまだないため。Tabs が選ばれないのは正しい） |
-| `defaults.css` などの共通の CSS | 全部（設定で指定した） |
+| `button.css`・`popup.css`・`options.css` など、ほかのコンポーネントも使う CSS | それを使うコンポーネントのブラウザのテスト（Dialog・Combobox・Popover の一時的なテストで確認） |
+| `defaults.css`・`part.css`・`missing-base.css` | ブラウザのテスト全部。CSS を読み込まない Node.js と happy-dom は選ばれない |
+| `packages/styles/entries/` の CSS、`pnpm-lock.yaml` | 全部（設定で指定した） |
 | `scripts/lib/to-hono.mjs` | 変換のテスト。生成したファイルが変われば、Hono 版のテストも選ばれる |
 | `vitest.config.ts`、`package.json` | 全部 |
 
