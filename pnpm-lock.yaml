@@ -75,8 +75,8 @@ importers:
         specifier: 0.19.0
         version: 0.19.0
       shot-viewer:
-        specifier: 0.2.0
-        version: 0.2.0(reg-cli@0.19.0)
+        specifier: 0.3.0
+        version: 0.3.0(reg-cli@0.19.0)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -1205,8 +1205,8 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
-  shot-viewer@0.2.0:
-    resolution: {integrity: sha512-C26ckzber2RZQShIAakdlF+WkBenp+2WXXlgEhNJtcB6cdIm48IkbITqv30yPqhaPuO01QZF/hTQQw/l7OaR3Q==}
+  shot-viewer@0.3.0:
+    resolution: {integrity: sha512-w6yZKGsFLRfHI2ip4k533ZwwTUiyINS7+mz9dAVjMZjM9dWBhhSHLXrrwnbmpAezI3+TKhxiSLsxhZtGc8Pvig==}
     engines: {node: '>=20.19.6'}
     hasBin: true
     peerDependencies:
@@ -2201,7 +2201,7 @@ snapshots:
 
   scheduler@0.28.0: {}
 
-  shot-viewer@0.2.0(reg-cli@0.19.0):
+  shot-viewer@0.3.0(reg-cli@0.19.0):
     optionalDependencies:
       reg-cli: 0.19.0
 

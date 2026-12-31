@@ -145,7 +145,7 @@ pnpm shoot view     # 違いをブラウザで確認する。終了は Ctrl+C
 
 比較には [reg-cli](https://github.com/reg-viz/reg-cli)、表示には [shot-viewer](https://github.com/ashunar0/shot-viewer) を使う。`pnpm shoot view` には、shot-viewer の `--port` と `--open` を指定できる。画像と比較の結果は `.shots/` に保存し、コミットしない。
 
-PR と main への push では、GitHub Actions が同じ条件で撮影し、main の画像（PR では、main から分岐した時点のもの）と比べる。差分は、コミットの状態にある `shot-viewer` のリンクから確認できる。リンク先を開けるのは asahi だけ。承認の画面は未実装で、差分があっても状態は成功になる。
+PR と main への push では、GitHub Actions が同じ条件で撮影し、main の画像（PR では、main から分岐した時点のもの）と比べる。差分のある PR は、承認するまで、コミットの状態の `shot-viewer` が失敗になる。`shot-viewer` のリンク先の画面で「確認を開始」を押し、差分を確認して承認する。リンク先を開けるのは asahi だけ。失敗のままでもマージはできる。main では、未確認の差分があっても成功になる。
 
 ### 公開前のパッケージの使用
 
