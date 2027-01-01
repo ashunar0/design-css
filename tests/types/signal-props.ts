@@ -13,6 +13,8 @@ export const accepted = [
   { value: text, readonly: on } satisfies ComponentProps<typeof Textarea>,
   { value: text, required: on } satisfies ComponentProps<typeof Field.Input>,
   { value: text } satisfies ComponentProps<typeof Field.Textarea>,
+  { defaultValue: "最初", size: "sm" } satisfies ComponentProps<typeof Textarea>,
+  { defaultValue: "最初" } satisfies ComponentProps<typeof Field.Textarea>,
   { value: text, disabled: on } satisfies ComponentProps<typeof NumberInput>,
   { loading: on, disabled: on, title: maybeText, class: text } satisfies ComponentProps<
     typeof Button

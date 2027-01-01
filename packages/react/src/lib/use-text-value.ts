@@ -3,3 +3,9 @@
  * React は自分で戻すので、ここでは何もしない。Hono は戻さないので、packages/hono/src/lib/use-text-value.ts で戻す
  */
 export const useTextValue = <P extends object>(props: P): P => props;
+
+/**
+ * <textarea> の props。React は、サーバーの HTML で値を中身の文字にするので、ここでは何もしない。
+ * Hono は属性にするので、packages/hono/src/lib/use-text-value.ts で中身に移す
+ */
+export const textareaProps = <P extends object>(props: P): P => props;

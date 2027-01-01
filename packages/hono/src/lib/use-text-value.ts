@@ -68,3 +68,16 @@ export function useTextValue<P extends object>(input: P): P {
     },
   } as P;
 }
+
+/**
+ * <textarea> の props。サーバーの HTML では、値を中身の文字にする。
+ * Hono は value を属性にするので、そのままではブラウザで空欄になる
+ */
+export function textareaProps<P extends object>(input: P): P {
+  if (typeof document !== "undefined") return input;
+  const { value, ...props } = input as TextProps;
+  const text = read(value);
+  if (text === undefined || text === null) return input;
+  // HTML では、<textarea> の直後の改行が 1 つ無視される
+  return { ...props, children: String(text).replace(/^\n/, "\n\n") } as P;
+}

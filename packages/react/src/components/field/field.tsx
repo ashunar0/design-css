@@ -2,7 +2,7 @@
 
 import { useContext, useId, type ComponentProps } from "react";
 import { read, useAttribute, useComputed, type MaybeSignal } from "../../lib/state";
-import { useTextValue } from "../../lib/use-text-value";
+import { textareaProps, useTextValue } from "../../lib/use-text-value";
 import {
   FieldContext,
   useFieldControlProps,
@@ -168,7 +168,12 @@ function Input({ size, icon, ...rest }: InputProps) {
 // props も見た目も単体の Textarea と同じ
 function Textarea({ size, ...rest }: TextareaProps) {
   return (
-    <textarea data-size={size} {...useTextControl(rest)} data-scope="field" data-part="textarea" />
+    <textarea
+      data-size={size}
+      {...textareaProps(useTextControl(rest))}
+      data-scope="field"
+      data-part="textarea"
+    />
   );
 }
 
