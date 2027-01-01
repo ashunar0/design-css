@@ -33,3 +33,28 @@ export const Names = () => (
     <Avatar name="山田" aria-label="山田 太郎" />
   </div>
 );
+
+/**
+ * 画面の外の画像。data: の画像は遅延の対象にならないブラウザがあるので、ファイルを読み込む。
+ * 同じページで読み込み済みの画像は、遅延せずに表示されるので、見本ごとに URL を変える
+ */
+const lazy = (key) => (
+  <div>
+    <div style={{ height: "20000px" }} />
+    <Avatar
+      name="佐藤"
+      loading="lazy"
+      src={`/tests/avatar/photo.svg?lazy-${key}`}
+      data-testid="lazy"
+    />
+    <Avatar
+      name="鈴木"
+      loading="lazy"
+      src={`/tests/avatar/photo.txt?${key}`}
+      data-testid="broken"
+    />
+    <Avatar name="高橋" src={`/tests/avatar/photo.svg?${key}`} data-testid="standard" />
+  </div>
+);
+export const LazyInBrowser = () => lazy("browser");
+export const LazyFromServer = () => lazy("server");

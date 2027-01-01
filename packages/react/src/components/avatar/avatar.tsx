@@ -12,13 +12,15 @@ export type AvatarProps = Omit<ComponentProps<"span">, "children"> & {
   /** 画像の URL */
   src?: MaybeSignal<string | undefined>;
   size?: AvatarSize;
+  /** "lazy" にすると、画面に近づくまで画像を読み込まない。それまでは、名前の先頭の 1 文字を表示する */
+  loading?: "lazy" | "eager";
 };
 
 /**
  * 利用者の画像。名前を隣に書く前提で、標準では読み上げない。
  * 名前がない場所に単独で置く場合は、aria-label に名前を渡す
  */
-export function Avatar({ name, src: srcProp, size, ...props }: AvatarProps) {
+export function Avatar({ name, src: srcProp, size, loading, ...props }: AvatarProps) {
   const src = () => read(srcProp);
   const [result, setResult] = useValue<{ src: string; loaded: boolean } | undefined>(undefined);
   const loaded = () => (result()?.src === src() ? result()?.loaded : undefined);
@@ -27,6 +29,8 @@ export function Avatar({ name, src: srcProp, size, ...props }: AvatarProps) {
   const image = (url: string) => (
     <img
       key={url}
+      // src より先に書く。Safari は、src を付けた時点で遅延の指定がないと、すぐに読み込む
+      loading={loading}
       src={url}
       alt=""
       ref={(element) => {

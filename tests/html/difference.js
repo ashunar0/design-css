@@ -5,6 +5,7 @@
  * - 自動で付く id: 出てきた順の番号にする
  * - 属性の順番と、名前の大文字と小文字
  * - 中身のない style と、style の空白と、最後のセミコロン
+ * - React だけが足す、画像を先に読み込むための <link>
  */
 function tokens(html) {
   const ids = [];
@@ -19,6 +20,7 @@ function tokens(html) {
   };
   return html
     .replace(/<!--.*?-->/g, "")
+    .replace(/<link rel="preload" as="image"[^>]*>/g, "")
     .match(/<[^>]+>|[^<]+/g)
     .map((token) => {
       if (!token.startsWith("<")) return token;

@@ -31,6 +31,9 @@ export function AvatarSection() {
           佐藤 花子
         </div>
       </Item>
+      <Item title='loading="lazy"'>
+        <Avatar name="山田 太郎" src={photo} loading="lazy" />
+      </Item>
       <Item title="名前の文字">
         <div className="row">
           {["Smith", "𠮷田 次郎", " 高橋", "🍊みかん", ""].map((name) => (
