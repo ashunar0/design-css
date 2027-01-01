@@ -47,8 +47,18 @@ const contexts = {};
 for (const width of [1280, 390]) {
   const browser = await chromium.launch();
   contexts[width] = await browser.newContext({ viewport: { width, height: HEIGHT } });
-  // カレンダーの「今日」の印が、撮影した日によって変わらないようにする
-  await contexts[width].clock.setFixedTime("2026-12-28T09:00:00+09:00");
+  // カレンダーの「今日」の印が、撮影した日によって変わらないように、Date だけを固定する。
+  // Playwright の clock は requestAnimationFrame も置き換えるので、画面の処理とクリックの順番が保証されなくなる
+  await contexts[width].addInitScript((now) => {
+    globalThis.Date = class extends Date {
+      constructor(...args) {
+        super(...(args.length > 0 ? args : [now]));
+      }
+      static now() {
+        return now;
+      }
+    };
+  }, Date.parse("2026-12-28T09:00:00+09:00"));
 }
 
 // 描画が済み、動いているものが止まるまで待つ。スピナーのように終わらない動きは、毎回同じ画像になるように、決まった時点で止める
@@ -89,9 +99,11 @@ async function open({ width, design, theme }, query) {
     failed = true;
     console.error(`${name}: ${error}`);
   });
+  const screenshot = (title, options) =>
+    page.screenshot({ path: `${OUT}/${title}--${condition}.png`, ...options });
   const capture = async (title, options) => {
     await settle(page);
-    await page.screenshot({ path: `${OUT}/${title}--${condition}.png`, ...options });
+    await screenshot(title, options);
   };
   // 画面に収まらない範囲を撮ると、Chromium が撮影の間だけ画面を広げ、重なった要素が描画されないことがある。
   // 同じ画像が続くこともあり、撮り直しても防げない。先に画面をページ全体の高さにして、撮影中に広げさせない
@@ -115,13 +127,13 @@ async function open({ width, design, theme }, query) {
     failed = true;
     console.error(`${name}: 横に ${overflow}px はみ出しています`);
   }
-  return { page, capture, fitToPage };
+  return { page, capture, screenshot, fitToPage };
 }
 
 /** 部品の一覧 */
 async function shootParts(job) {
   const { theme } = job;
-  const { page, capture, fitToPage } = await open(job, "parts");
+  const { page, capture, screenshot, fitToPage } = await open(job, "parts");
   // 高さの端数を切り上げる。端数があると、あるコンポーネントの高さを変えたときに、
   // その下のコンポーネントも描画の位置が 1px ずれて、違いとして見つかる
   await page.locator("header.header, main > section").evaluateAll((elements) => {
@@ -139,7 +151,9 @@ async function shootParts(job) {
         return { title, clip: { x, y: y + scrollY, width, height } };
       }),
     );
-    for (const { title, clip } of sections) await capture(title, { fullPage: true, clip });
+    // 縦に長い画面は描画に時間がかかる。撮影の間に画面は変わらないので、待つのは最初の 1 回だけにする
+    await settle(page);
+    for (const { title, clip } of sections) await screenshot(title, { fullPage: true, clip });
   });
   // 開いている一覧・Popover・Tooltip の数。Toast の入れ物は常に開いているので数えない
   const opened = (count) =>
@@ -257,9 +271,12 @@ async function shootInvoices(job) {
   const { page, capture, fitToPage } = await open(job, "invoices");
   await fitToPage(() => capture("請求書", { fullPage: true }));
   const choose = async (label, options) => {
-    await page.getByRole("combobox", { name: label }).click();
+    const field = page.getByRole("combobox", { name: label });
+    await field.click();
     for (const option of options) await page.getByRole("option", { name: option }).click();
     await page.keyboard.press("Escape");
+    // フォーカスは、閉じた次のフレームで欄に戻る。その前に次の欄を押すと、あとから戻ってフォーカスを奪う
+    await field.and(page.locator('[aria-expanded="false"]:focus')).waitFor();
   };
   await choose("ステータス", ["承認待ち", "入金済み"]);
   await choose("取引先", [/建設/, /商事/]);
