@@ -2,7 +2,7 @@
 
 import { useContext, useId, type ComponentProps } from "react";
 import { read, useAttribute, useComputed, type MaybeSignal } from "../../lib/state";
-import { textareaProps, useTextValue } from "../../lib/use-text-value";
+import { useTextareaProps, useTextValue } from "../../lib/use-text-value";
 import {
   FieldContext,
   useFieldControlProps,
@@ -176,7 +176,7 @@ function Textarea({ size, ...rest }: TextareaProps) {
   return (
     <textarea
       data-size={size}
-      {...textareaProps(useTextControl(rest))}
+      {...useTextareaProps(useTextControl(rest))}
       data-scope="field"
       data-part="textarea"
     />

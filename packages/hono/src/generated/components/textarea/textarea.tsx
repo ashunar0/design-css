@@ -3,7 +3,7 @@
 import { computed } from "hono/jsx/signal";
 import type { ComponentProps } from "../../../jsx";
 import { read, type MaybeSignal } from "../../../lib/state";
-import { textareaProps, useTextValue } from "../../../lib/use-text-value";
+import { useTextareaProps, useTextValue } from "../../../lib/use-text-value";
 import type { InputSize } from "../input";
 
 // 見た目は input.css と textarea.css が当てる。ここは属性を出すだけ
@@ -19,7 +19,7 @@ function Textarea({ size, invalid, "aria-invalid": ariaInvalid, ...props }: Text
     <textarea
       aria-invalid={computed(() => read(invalid) ? "true" : read(ariaInvalid))}
       data-size={size}
-      {...textareaProps(useTextValue(props))}
+      {...useTextareaProps(useTextValue(props))}
       data-scope="textarea"
       data-part="root"
     />

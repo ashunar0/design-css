@@ -1,5 +1,8 @@
 // packages/react/src/lib/use-text-value.ts の Hono 用。React は自分で値を戻すので、手で書いている
-import { useLayoutEffect, useRef } from "hono/jsx";
+import { composeRefs } from "@design-css/core/internal";
+import { useLayoutEffect, useMemo, useRef } from "hono/jsx";
+import { computed } from "hono/jsx/signal";
+import { isSignal } from "zag-hono-jsx/signal";
 import { read } from "./state";
 
 type Control = HTMLInputElement | HTMLTextAreaElement;
@@ -69,15 +72,49 @@ export function useTextValue<P extends object>(input: P): P {
   } as P;
 }
 
+/** <textarea> に表示する文字。HTML の解析でもブラウザの value でも改行は \n になるので、先にそろえる */
+const toText = (value: unknown) => String(value ?? "").replace(/\r\n?/g, "\n");
+
 /**
- * <textarea> の props。サーバーの HTML では、値を中身の文字にする。
- * Hono は value を属性にするので、そのままではブラウザで空欄になる
+ * <textarea> の props。値を、サーバーでもブラウザでも中身の文字にする。
+ * - Hono は、サーバーでは value を属性にするので、そのままでは JavaScript が動くまで空欄になる
+ * - 片方だけで中身にすると、サーバーの HTML を引き継いで動き始めるときに、違いとして文字が消される
+ * - ブラウザで value も渡すと、Hono が中身を置き換え、渡した中身と二重になる。そこで、変わった値はここで書く
  */
-export function textareaProps<P extends object>(input: P): P {
-  if (typeof document !== "undefined") return input;
-  const { value, ...props } = input as TextProps;
-  const text = read(value);
-  if (text === undefined || text === null) return input;
-  // HTML では、<textarea> の直後の改行が 1 つ無視される
-  return { ...props, children: String(text).replace(/^\n/, "\n\n") } as P;
+export function useTextareaProps<P extends object>(input: P): P {
+  const { value, ref, ...props } = input as TextProps & {
+    ref?: Parameters<typeof composeRefs>[number];
+  };
+  const control = useRef<HTMLTextAreaElement>(null);
+  const controlRef = useMemo(() => composeRefs(control, ref), [ref]);
+  const last = useRef(value);
+  useLayoutEffect(() => {
+    if (value === undefined) return;
+    // 最初の値は中身の文字で表示される。ここで書くと、動き始める前に入力した文字が消える
+    let isShown = last.current === value;
+    last.current = value;
+    const write = (next: unknown) => {
+      const text = toText(next);
+      // 同じ文字でも書くと、カーソルが動き、変換が途中で終わる
+      if (!isShown && control.current && control.current.value !== text)
+        control.current.value = text;
+      isShown = false;
+    };
+    if (isSignal(value)) return value.subscribe(write);
+    write(value);
+  }, [value]);
+
+  // value を外しても、Input と同じように、表示していた文字を残す
+  const current = value === undefined ? last.current : value;
+  // computed は hooks と同じく、いつも同じ数だけ呼ぶ
+  const text = computed(() => toText(read(current)));
+  if (current === undefined) return input;
+  const children =
+    typeof document === "undefined"
+      ? // HTML では、<textarea> の直後の改行が 1 つ無視される
+        text.value.replace(/^\n/, "\n\n")
+      : isSignal(current)
+        ? text
+        : toText(current);
+  return { ...props, ref: controlRef, children } as P;
 }
