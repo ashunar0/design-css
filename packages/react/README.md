@@ -213,7 +213,7 @@ export function EmojiSearch() {
 ```
 
 - `<input>` を囲む要素ではなく、`<input>` 自体に付ける。囲む要素に付けると、フォーカスの枠が表示されない
-- 大きさは `data-size`（`xs`・`sm`・`md`・`lg`）、エラーは `aria-invalid="true"` で指定する
+- 大きさは `data-size`（`xs`・`sm`・`md`・`lg`）、エラーは `aria-invalid="true"`、下線だけの形は `data-flushed=""` で指定する
 - 変わるのは見た目だけ。`Field` のラベルやエラー文とは結び付かない
 - `styles.css` ではなく、`base.css` とコンポーネントごとの CSS を読み込んでいる場合は、`@design-css/styles/input.css` も読み込む
 - この属性を変更する場合は、互換性のない変更として、バージョンの 2 番目の数字を上げる（0.1.x → 0.2.0）

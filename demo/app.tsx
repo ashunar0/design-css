@@ -442,6 +442,39 @@ function InputSection() {
           />
         </div>
       </Item>
+      <Item title="flushed">
+        <div className="fields">
+          {inputSizes.map((size) => (
+            <Input
+              key={size}
+              flushed
+              size={size}
+              aria-label={`下線の部署（${size}）`}
+              defaultValue={`営業部 ${size}`}
+            />
+          ))}
+          <Input flushed aria-label="下線の取引先名（未入力）" placeholder="例: 株式会社サンプル" />
+          <Input
+            flushed
+            icon={<SearchIcon />}
+            aria-label="下線の検索"
+            placeholder="取引先名で検索"
+          />
+          <Input flushed disabled aria-label="下線の契約番号（無効）" defaultValue="C-20481" />
+          <Input
+            flushed
+            readOnly
+            aria-label="下線の契約番号（読み取り専用）"
+            defaultValue="C-20481"
+          />
+          <Input flushed invalid aria-label="下線のメールアドレス" defaultValue="tanaka@" />
+          <Field.Root invalid>
+            <Field.Label>下線の氏名</Field.Label>
+            <Field.Input flushed />
+            <Field.ErrorText>氏名を入力してください。</Field.ErrorText>
+          </Field.Root>
+        </div>
+      </Item>
     </section>
   );
 }

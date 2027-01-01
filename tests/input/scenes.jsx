@@ -136,3 +136,28 @@ export function TextareaForm() {
     </Form>
   );
 }
+
+const lines = {
+  Input: (props) => <Input {...props} />,
+  "Input（アイコン）": (props) => <Input icon={<svg />} {...props} />,
+  "Field.Input": (props) => (
+    <Field.Root>
+      <Field.Input {...props} />
+    </Field.Root>
+  ),
+  PasswordInput: (props) => <PasswordInput {...props} />,
+};
+/** 下線だけの入力欄。states は、名前と props */
+export const Lines = ({ states = { 標準: {} } }) => (
+  <div>
+    {Object.entries(lines).flatMap(([name, render]) =>
+      Object.entries(states).map(([state, props]) => (
+        <div key={`${name} ${state}`}>
+          {render({ "aria-label": `${name} ${state}`, flushed: true, ...props })}
+        </div>
+      )),
+    )}
+  </div>
+);
+/** サーバーの HTML の比較に使う */
+export const Flushed = () => <Lines />;

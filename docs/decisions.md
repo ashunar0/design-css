@@ -21,6 +21,8 @@
 | Dialog を開いたときのフォーカス | 最初の操作できる要素に移す。`Dialog.Root` の `initialFocusTo` で変えられる | × を置いた Dialog でも、すぐに入力できる |
 | Dialog を閉じたときの中身 | 標準では残す。`Dialog.Root` に `unmountOnExit` を指定すると、閉じるアニメーションが終わってから消す | 開くたびに、入力欄を最初の値に戻せる |
 | 入力欄の読み取り専用 | 枠を点線にする | 入力できる欄と見分けられる |
+| 下線だけの入力欄 | `Input`・`Field.Input`・`PasswordInput` の `flushed` で指定する。フォーカスは、輪の代わりに下線の太さと色で示す。文字の位置は変えない | 輪で囲むと、なくした枠がまた表示される。エラーの欄では色が変わらないので、太さでも示す |
+| 下線だけの入力欄の無効 | 背景を付ける | 下線だけでは、未入力のときに入力できる欄と見分けられない |
 | エラーの文の読み上げ | `Field.ErrorText` は、エラーがない間も空のまま置いておく。RadioGroup と Checkbox.Group では、各選択肢にも結び付ける | Safari は、文と一緒に追加した要素を読み上げない。iOS の VoiceOver は、グループの説明を読み上げない |
 | `<form action>` のあとの値 | 使う側が値を持つ Checkbox・Switch・RadioGroup は、値のとおりに表示する。NumberInput・DatePicker・Combobox・Select・FileUpload は、入力した値を残す | React は送信が終わるたびにフォームをリセットする。失敗したときに、入力した値が消えるのを防ぐ |
 | 無効な入力欄のラベルと補足文 | 薄くしない | 何の欄か読める |

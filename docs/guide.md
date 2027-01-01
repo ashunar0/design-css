@@ -210,6 +210,32 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - 送信するファイル名は変えない。Mac で付けた名前は、濁点が分かれた文字のことがある。サーバーで検索や比較に使う場合は、`name.normalize("NFC")` でそろえる
 - フォルダのドロップには対応していない。中のファイルは追加されない
 
+## 下線だけの入力欄
+
+`Input`・`Field.Input`・`PasswordInput` に `flushed` を指定すると、枠と背景がなくなり、下線だけになる。
+
+```tsx
+<Field.Root>
+  <Field.Label>メールアドレス</Field.Label>
+  <Field.Input flushed type="email" name="email" />
+</Field.Root>
+<PasswordInput flushed aria-label="パスワード" />
+```
+
+- フォーカスすると、下線が 2 倍の太さになり、`--ui-color-ring` の色に変わる。エラーのある欄では `--ui-color-invalid` の色のまま太くなる
+- 無効の欄には、ほかの入力欄と同じ背景（`--ui-input-disabled-bg`）を付ける
+- `Textarea` や `Select` など、ほかの入力欄にはない
+
+フォーカス中の下線の色だけを変える場合は、`@layer ui.design` に次のように書く。
+
+```css
+@layer ui.design {
+  [data-flushed]:is(:focus-visible, :has(> [data-part="input"]:focus-visible)):not([aria-invalid="true"], [data-invalid]) {
+    border-color: var(--ui-color-fg-soft);
+  }
+}
+```
+
 ## Table の行の高さ
 
 ```tsx

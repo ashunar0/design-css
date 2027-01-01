@@ -11,6 +11,8 @@ import type { InputSize } from "../input";
 // 枠の見た目は input.css、中の並びは password-input.css
 export type PasswordInputProps = Omit<ComponentProps<"input">, "size" | "type"> & {
   size?: InputSize;
+  /** 枠をなくし、下線だけにする */
+  flushed?: boolean;
   invalid?: MaybeSignal<boolean | undefined>;
   /** 最初の値。value と違い、そのあとの値は部品に任せる */
   defaultValue?: string;
@@ -20,7 +22,7 @@ export type PasswordInputProps = Omit<ComponentProps<"input">, "size" | "type"> 
  * パスワードの入力欄。右端のボタンで、文字の表示を切り替える。
  * 新しいパスワードを決める欄では、autoComplete="new-password" を指定する
  */
-export function PasswordInput({ size, ref, ...inputProps }: PasswordInputProps) {
+export function PasswordInput({ size, flushed, ref, ...inputProps }: PasswordInputProps) {
   const readOnly = useFieldReadOnly(inputProps.readOnly);
   const {
     invalid,
@@ -49,6 +51,7 @@ export function PasswordInput({ size, ref, ...inputProps }: PasswordInputProps) 
   return (
     <div
       data-size={size}
+      data-flushed={flushed ? "" : undefined}
       data-invalid={isInvalid() ? "" : undefined}
       data-disabled={read(props.disabled) ? "" : undefined}
       data-scope="password-input"

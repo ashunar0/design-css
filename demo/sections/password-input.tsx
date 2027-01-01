@@ -66,6 +66,29 @@ export function PasswordInputSection() {
       <Item title="フォーム">
         <LoginForm />
       </Item>
+      <Item title="flushed">
+        <div className="stretch">
+          <PasswordInput flushed aria-label="下線のパスワード" defaultValue="hunter2hunter2" />
+          <PasswordInput
+            flushed
+            disabled
+            aria-label="下線のパスワード（無効）"
+            defaultValue="hunter2hunter2"
+          />
+          <PasswordInput
+            flushed
+            readOnly
+            aria-label="下線のパスワード（読み取り専用）"
+            defaultValue="hunter2hunter2"
+          />
+          <PasswordInput
+            flushed
+            invalid
+            aria-label="下線のパスワード（エラー）"
+            defaultValue="hunter2"
+          />
+        </div>
+      </Item>
     </section>
   );
 }

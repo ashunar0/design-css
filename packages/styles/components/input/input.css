@@ -3,6 +3,7 @@
    Textarea、Select の trigger、Combobox の input（Tag を並べたときは control）、DatePicker・NumberInput・PasswordInput の control、Field の中の入力欄も同じ見た目なので、ここで一緒に当てる
 
    data-size     md（標準） / xs / sm / lg。control には、root と同じ値を付ける
+   data-flushed  下線だけの形。Input・Field の input・PasswordInput の control だけに付く
 
    状態は標準の疑似クラスと属性で見る
      :disabled / [readonly] / :focus-visible / [aria-invalid="true"]
@@ -67,6 +68,17 @@
       --_input-font-size: var(--ui-text-base);
     }
 
+    /* ---- 下線だけの形 ------------------------------------------------------ */
+    &:where([data-flushed]) {
+      --_input-line-width: var(--ui-border-width);
+
+      /* 線を太くした分だけ上を空け、文字の位置を動かさない */
+      padding-block-start: calc(var(--_input-line-width) - var(--ui-border-width));
+      border-width: 0 0 var(--_input-line-width);
+      border-radius: 0;
+      background-color: transparent;
+    }
+
     /* ---- state ----------------------------------------------------------- */
     /* 値は読めるので文字は薄くせず、枠だけ点線にする。フォーカスでき、送信もされる */
     &:where(
@@ -88,6 +100,16 @@
     &:where(:focus-visible, [data-part="control"]:has(> [data-part="input"]:focus-visible)) {
       outline: var(--_input-ring-width) solid var(--_input-ring);
       outline-offset: var(--ui-input-ring-offset);
+    }
+    /* 輪の代わりに、下線を太くして輪の色にする。透明にした輪は、ハイコントラスト表示では見える */
+    &:where([data-flushed]):where(
+        :focus-visible,
+        [data-part="control"]:has(> [data-part="input"]:focus-visible)
+      ) {
+      --_input-line-width: calc(var(--ui-border-width) * 2);
+
+      border-color: var(--_input-ring);
+      outline-color: transparent;
     }
     /* Safari は、無効な入力欄の文字を -webkit-text-fill-color で薄くする */
     &:where(:disabled, [data-part="control"][data-disabled]) {
@@ -138,6 +160,11 @@
       &:where([aria-invalid="true"], [data-part="control"][data-invalid]) {
         border-width: calc(var(--ui-border-width) * 2);
       }
+      &:where([data-flushed]):where([aria-invalid="true"], [data-invalid]) {
+        --_input-line-width: calc(var(--ui-border-width) * 2);
+
+        border-width: 0 0 var(--_input-line-width);
+      }
       &:where(:disabled, [data-part="control"][data-disabled]) {
         border-color: GrayText;
         color: GrayText;
@@ -183,6 +210,10 @@
     align-items: center;
     color: var(--ui-color-fg-muted);
     pointer-events: none;
+  }
+  /* 下線だけの形には、左の枠線がない */
+  [data-scope="input"][data-part="icon"]:where(:has(+ [data-flushed])) {
+    inset-inline-start: var(--_input-icon-inset);
   }
   /* Icon で包んでいない svg も同じ大きさにする */
   [data-scope="input"][data-part="icon"] > :where(svg) {

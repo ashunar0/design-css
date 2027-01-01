@@ -11,6 +11,8 @@ export type InputSize = "xs" | "sm" | "md" | "lg";
 
 export type InputProps = Omit<ComponentProps<"input">, "size"> & {
   size?: InputSize;
+  /** 枠をなくし、下線だけにする */
+  flushed?: boolean;
   invalid?: MaybeSignal<boolean | undefined>;
   /** 最初の値。value と違い、そのあとの値は部品に任せる */
   defaultValue?: string | number;
@@ -18,11 +20,19 @@ export type InputProps = Omit<ComponentProps<"input">, "size"> & {
   icon?: ReactNode;
 };
 
-function Input({ size, invalid, icon, "aria-invalid": ariaInvalid, ...props }: InputProps) {
+function Input({
+  size,
+  flushed,
+  invalid,
+  icon,
+  "aria-invalid": ariaInvalid,
+  ...props
+}: InputProps) {
   const input = (
     <input
       aria-invalid={computed(() => read(invalid) ? "true" : read(ariaInvalid))}
       data-size={size}
+      data-flushed={flushed ? "" : undefined}
       {...useTextValue(props)}
       data-scope="input"
       data-part="root"

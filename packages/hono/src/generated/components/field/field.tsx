@@ -161,9 +161,15 @@ function useTextControl<
 }
 
 // props も見た目も単体の Input と同じ
-function Input({ size, icon, ...rest }: InputProps) {
+function Input({ size, flushed, icon, ...rest }: InputProps) {
   const input = (
-    <input data-size={size} {...useTextControl(rest)} data-scope="field" data-part="input" />
+    <input
+      data-size={size}
+      data-flushed={flag(flushed)}
+      {...useTextControl(rest)}
+      data-scope="field"
+      data-part="input"
+    />
   );
   return withIcon(input, icon, size);
 }
