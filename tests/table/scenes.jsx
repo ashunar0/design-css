@@ -1,5 +1,6 @@
 // Table の見本。React 版と Hono 版の両方で使う
 import { useState } from "#jsx";
+import { Button } from "#ui/button";
 import { Table } from "#ui/table";
 
 const rows = [
@@ -126,6 +127,46 @@ export const Empty = () => (
     </Table.Header>
     <Table.Body>
       <Table.Empty colSpan={4}>該当する請求書はありません</Table.Empty>
+    </Table.Body>
+  </Table.Root>
+);
+
+/** 行の高さを詰めた表。中に、標準の大きさの表を置く */
+export const Small = () => (
+  <Table.Root aria-label="外側" size="sm">
+    <Table.Header>
+      <Table.Row>
+        <Table.Head>番号</Table.Head>
+        <Table.SortableHead direction="asc">期限</Table.SortableHead>
+      </Table.Row>
+    </Table.Header>
+    <Table.Body>
+      <Table.Row>
+        <Table.RowHeader>INV-1</Table.RowHeader>
+        <Table.Cell>2026/12/28</Table.Cell>
+      </Table.Row>
+      <Table.Row>
+        <Table.RowHeader>INV-2</Table.RowHeader>
+        <Table.Cell>
+          <Button size="xs">編集</Button>
+        </Table.Cell>
+      </Table.Row>
+      <Table.Row>
+        <Table.Cell colSpan={2}>
+          <Table.Root aria-label="内側">
+            <Table.Header>
+              <Table.Row>
+                <Table.Head>明細</Table.Head>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>1 月分</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table.Root>
+        </Table.Cell>
+      </Table.Row>
     </Table.Body>
   </Table.Root>
 );

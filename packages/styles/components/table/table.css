@@ -4,6 +4,7 @@
    data-emphasis       指定がなければ、デザインの --ui-table-emphasis
      plain    行の間の線だけ
      outline  全体を枠で囲み、面の色を付ける。見出しに淡い背景を付ける
+   data-size           md（標準） / sm。行と見出しの高さだけが変わる
    data-sticky-header  見出しの行を固定する。高さは maxHeight で指定する
    data-pinned         固定する列の数（1〜3）。左端から数える。2 列目からの位置は table.tsx が測って入れる
    data-scrolled       横にスクロールしている
@@ -24,10 +25,21 @@
     --_table-head-bg: transparent;
     --_table-line: var(--ui-color-border-muted);
 
+    /* 大きさ。中に置いた表に影響しないように、root ごとに決める */
+    --_table-row-height: calc(var(--ui-spacing) * 12);
+    --_table-head-height: calc(var(--ui-spacing) * 10);
+    --_table-cell-padding-y: var(--ui-spacing);
+
     overflow: auto;
     border: var(--_table-border-width) solid var(--ui-color-border);
     border-radius: var(--_table-radius);
     background-color: var(--_table-bg);
+  }
+  [data-scope="table"][data-part="root"]:where([data-size="sm"]) {
+    --_table-row-height: calc(var(--ui-spacing) * 9);
+    --_table-head-height: calc(var(--ui-spacing) * 8);
+    /* xs のボタンを置いても、行の高さが変わらない余白 */
+    --_table-cell-padding-y: calc(var(--ui-spacing) * 0.75);
   }
   /* 固定した見出しの下を行が通るので、背景を付ける */
   [data-scope="table"][data-part="root"]:where([data-sticky-header]) {
@@ -69,8 +81,8 @@
 
   /* 表のセルでは、height は最小の高さになる。ボタンや 2 行の文字が入っても、行の高さがそろう */
   [data-scope="table"]:is([data-part="head"], [data-part="cell"]) {
-    height: calc(var(--ui-spacing) * 12);
-    padding: var(--ui-spacing) calc(var(--ui-spacing) * 3);
+    height: var(--_table-row-height);
+    padding: var(--_table-cell-padding-y) calc(var(--ui-spacing) * 3);
     border: 0 solid var(--_table-line);
     /* 行の見出しの <th> の、ブラウザの標準の太字と中央寄せを消す */
     font-weight: inherit;
@@ -78,7 +90,7 @@
     vertical-align: middle;
   }
   [data-scope="table"][data-part="head"] {
-    height: calc(var(--ui-spacing) * 10);
+    height: var(--_table-head-height);
     padding-block: 0;
     border-color: var(--ui-color-border);
     border-bottom-width: var(--ui-border-width);

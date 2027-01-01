@@ -8,11 +8,16 @@ import { read, useValue, type MaybeSignal } from "../../lib/state";
 /** 指定しなければ、デザインの --ui-table-emphasis の種類になる */
 export type TableEmphasis = (typeof emphases.table)[number];
 
+/** sm は、行と見出しの高さを詰める */
+export type TableSize = "sm" | "md";
+
 // 真偽の属性は、真なら空文字で付け、偽なら付けない
 const flag = (value: boolean | undefined) => (value ? "" : undefined);
 
 type RootProps = ComponentProps<"table"> & {
   emphasis?: TableEmphasis;
+  /** 標準は md */
+  size?: TableSize;
   /** 指定すると、この高さを超えた分を表の中でスクロールし、見出しの行を固定する */
   maxHeight?: string;
   /**
@@ -43,7 +48,7 @@ function revealFocused(root: HTMLElement, target: Element) {
 }
 
 /** はみ出したときにスクロールする div で <table> を囲む。props は <table> に渡す。名前は aria-label で付ける */
-function Root({ emphasis, maxHeight, pinnedColumns, ...props }: RootProps) {
+function Root({ emphasis, size, maxHeight, pinnedColumns, ...props }: RootProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useValue(false);
   const [scrolled, setScrolled] = useValue(false);
@@ -101,6 +106,7 @@ function Root({ emphasis, maxHeight, pinnedColumns, ...props }: RootProps) {
       aria-label={scrollable() ? props["aria-label"] : undefined}
       aria-labelledby={scrollable() ? props["aria-labelledby"] : undefined}
       data-emphasis={emphasis}
+      data-size={size}
       data-sticky-header={flag(maxHeight !== undefined)}
       data-pinned={pinnable() ? pinnedColumns : undefined}
       data-scrolled={flag(scrolled())}

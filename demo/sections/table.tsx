@@ -261,6 +261,14 @@ export function TableSection() {
           </Table.Body>
         </Table.Root>
       </Item>
+      <Item title='size="sm"'>
+        <BasicTable aria-label="請求書（sm）" size="sm" />
+      </Item>
+      <Item title='size="sm"（列の固定、outline）'>
+        <div className="narrow-table">
+          <PinnedTable aria-label="請求書（sm、列の固定）" size="sm" emphasis="outline" />
+        </div>
+      </Item>
     </section>
   );
 }

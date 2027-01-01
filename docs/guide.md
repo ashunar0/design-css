@@ -210,6 +210,14 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - 送信するファイル名は変えない。Mac で付けた名前は、濁点が分かれた文字のことがある。サーバーで検索や比較に使う場合は、`name.normalize("NFC")` でそろえる
 - フォルダのドロップには対応していない。中のファイルは追加されない
 
+## Table の行の高さ
+
+```tsx
+<Table.Root size="sm">
+```
+
+`sm` は、行を 48px から 36px、見出しを 40px から 32px に詰める。文字の大きさと左右の余白は変わらない。枠線の太さが 1px のデザインでは、`xs` のボタンを置いても行の高さは変わらない。
+
 ## Table の列の固定
 
 ```tsx
