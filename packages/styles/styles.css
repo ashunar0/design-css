@@ -60,6 +60,7 @@
 @import "./components/tag/tag.css";
 @import "./components/pagination/pagination.css";
 @import "./components/progress/progress.css";
+@import "./components/slider/slider.css";
 @import "./components/steps/steps.css";
 @import "./components/breadcrumbs/breadcrumbs.css";
 @import "./components/description-list/description-list.css";

@@ -61,6 +61,7 @@ import { ToggleGroupSection } from "./sections/toggle-group";
 import { FieldsetSection } from "./sections/fieldset";
 import { AffixSection } from "./sections/affix";
 import { TimeInputSection } from "./sections/time-input";
+import { SliderSection } from "./sections/slider";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1193,6 +1194,7 @@ export function App({
             <FieldsetSection />
             <AffixSection />
             <TimeInputSection />
+            <SliderSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

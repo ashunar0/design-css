@@ -1,0 +1,203 @@
+/* Slider — root / label / value-text / control / input（透明な <input type="range">） / thumb / marks / mark / mark-label
+
+   data-disabled・data-invalid  root に付く
+
+   tsx が style に書く位置（0〜1）
+     --_slider-start・--_slider-end  選択した範囲の両端
+     --_slider-from・--_slider-to    input が受け持つ範囲
+     --_slider-position              thumb と mark の位置
+   つまみの中心は、ブラウザの <input type="range"> と同じく、両端から半径の分だけ内側を動く
+
+   label と value-text は線の上に並べる。label がなければ、value-text は線の右に置く */
+
+@layer ui.components {
+  [data-scope="slider"][data-part="root"] {
+    --_slider-thumb: calc(var(--ui-spacing) * 4);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ui-spacing) calc(var(--ui-spacing) * 3);
+    align-items: center;
+    min-width: 0;
+  }
+  [data-scope="slider"][data-part="label"] {
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+  }
+  [data-scope="slider"][data-part="value-text"] {
+    grid-column: 2;
+    /* 数字の桁数で、線の長さが変わりにくいようにする */
+    min-width: calc(var(--ui-spacing) * 10);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    color: var(--ui-color-fg-muted);
+  }
+
+  /* 高さは、指で押せる大きさ。線は真ん中に描く */
+  [data-scope="slider"][data-part="control"] {
+    --_slider-start: 0;
+    --_slider-end: 0;
+
+    position: relative;
+    grid-column: 1 / -1;
+    height: calc(var(--ui-spacing) * 6);
+  }
+  [data-scope="slider"][data-part="control"]::before,
+  [data-scope="slider"][data-part="control"]::after {
+    content: "";
+    position: absolute;
+    top: calc(100% / 2 - var(--ui-spacing) * 0.75);
+    height: calc(var(--ui-spacing) * 1.5);
+    border-radius: var(--ui-radius-sm);
+  }
+  [data-scope="slider"][data-part="control"]::before {
+    inset-inline: 0;
+    background-color: var(--ui-color-surface-sunken);
+  }
+  [data-scope="slider"][data-part="control"]::after {
+    left: calc(var(--_slider-start) * 100%);
+    right: calc((1 - var(--_slider-end)) * 100%);
+    background-color: var(--ui-checked-bg);
+  }
+
+  /* ---- 操作を受け取る透明な input ------------------------------------------ */
+  [data-scope="slider"][data-part="input"] {
+    --_slider-from: -1;
+    --_slider-to: 2;
+    --_slider-clip-start: calc(
+      var(--_slider-from) * (100% - var(--_slider-thumb)) + var(--_slider-thumb) / 2
+    );
+    --_slider-clip-end: calc(
+      (1 - var(--_slider-to)) * (100% - var(--_slider-thumb)) + var(--_slider-thumb) / 2
+    );
+
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    clip-path: inset(0 var(--_slider-clip-end) 0 var(--_slider-clip-start));
+  }
+  /* つまみの大きさは、描いているものとそろえる。違うと、つかんだときに値が変わる */
+  [data-scope="slider"][data-part="input"]::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--_slider-thumb);
+    height: var(--_slider-thumb);
+  }
+  [data-scope="slider"][data-part="input"]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--_slider-thumb);
+    height: var(--_slider-thumb);
+    border: 0;
+  }
+  [data-scope="slider"][data-part="input"]:where([aria-readonly="true"]) {
+    cursor: default;
+  }
+  [data-scope="slider"][data-part="input"]:where(:disabled) {
+    cursor: not-allowed;
+  }
+
+  /* ---- 画面に表示するつまみ ------------------------------------------------ */
+  [data-scope="slider"][data-part="thumb"] {
+    --_slider-position: 0;
+
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 1;
+    top: calc(100% / 2 - var(--_slider-thumb) / 2);
+    left: calc(var(--_slider-position) * (100% - var(--_slider-thumb)));
+    width: var(--_slider-thumb);
+    height: var(--_slider-thumb);
+    border: calc(var(--ui-border-width) * 2) solid var(--ui-checked-bg);
+    border-radius: calc(var(--_slider-thumb) / 2);
+    background-color: var(--ui-color-surface);
+    pointer-events: none;
+  }
+  /* 重なったときは、操作しているほうを手前に表示する */
+  [data-scope="slider"][data-part="input"]:where(:focus, :active)
+    + [data-scope="slider"][data-part="thumb"] {
+    z-index: 2;
+  }
+  [data-scope="slider"][data-part="input"]:where(:focus-visible)
+    + [data-scope="slider"][data-part="thumb"] {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+  :where([data-scope="slider"][data-part="root"][data-invalid])
+    [data-scope="slider"][data-part="thumb"] {
+    border-color: var(--ui-color-invalid);
+  }
+  /* 読み取り専用は、入力欄と同じく点線で示す */
+  [data-scope="slider"][data-part="input"]:where([aria-readonly="true"])
+    + [data-scope="slider"][data-part="thumb"] {
+    border-style: dashed;
+  }
+  :where([data-scope="slider"][data-part="root"][data-disabled])
+    > :is([data-scope="slider"][data-part="control"], [data-scope="slider"][data-part="marks"]) {
+    opacity: var(--ui-disabled-opacity);
+  }
+
+  /* ---- 目盛り -------------------------------------------------------------- */
+  [data-scope="slider"][data-part="marks"] {
+    position: relative;
+    grid-column: 1 / -1;
+    height: calc(var(--ui-spacing) * 6);
+    font-size: var(--ui-text-xs);
+    line-height: var(--ui-leading-ui);
+    font-variant-numeric: tabular-nums;
+    color: var(--ui-color-fg-muted);
+  }
+  [data-scope="slider"][data-part="mark"] {
+    --_slider-position: 0;
+
+    position: absolute;
+    top: 0;
+    left: calc(var(--_slider-position) * (100% - var(--_slider-thumb)) + var(--_slider-thumb) / 2);
+    height: var(--ui-spacing);
+    border-inline-start: var(--ui-border-width) solid var(--ui-input-border);
+  }
+  /* 両端の文字が、線の外にはみ出さないようにする */
+  [data-scope="slider"][data-part="mark-label"] {
+    position: absolute;
+    top: calc(var(--ui-spacing) * 1.5);
+    left: calc((var(--_slider-position) - 0.5) * var(--_slider-thumb));
+    white-space: nowrap;
+    transform: translateX(calc(var(--_slider-position) * 100% * -1));
+  }
+
+  /* label がなければ、線と目盛りを value-text の左に置く */
+  :where(
+      [data-scope="slider"][data-part="root"]:has(> [data-part="value-text"]):not(
+          :has(> [data-part="label"])
+        )
+    )
+    > :is([data-scope="slider"][data-part="control"], [data-scope="slider"][data-part="marks"]) {
+    grid-column: 1;
+  }
+  :where(
+      [data-scope="slider"][data-part="root"]:has(> [data-part="value-text"]):not(
+          :has(> [data-part="label"])
+        )
+    )
+    > [data-scope="slider"][data-part="control"] {
+    grid-row: 1;
+  }
+
+  /* ハイコントラスト表示では背景色がなくなるので、線の範囲を枠で示し、選択した範囲をシステムの色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="slider"][data-part="control"]::before {
+      outline: var(--ui-border-width) solid CanvasText;
+    }
+    [data-scope="slider"][data-part="control"]::after {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
+}

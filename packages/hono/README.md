@@ -1,6 +1,6 @@
 # @design-css/hono
 
-`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、54 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、55 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。状態は `hono/jsx/signal` の signal で扱う。React で使う場合は `@design-css/react` をインストールする。
 
@@ -112,7 +112,7 @@ export function Confirm() {
 | 用途 | コンポーネント |
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
-| 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Select`、`Combobox`、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
+| 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Slider`（[おおよその値の選択](#おおよその値の選択)）、`Select`、`Combobox`、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
@@ -466,6 +466,46 @@ export function StartTime() {
 ```
 
 値は `"09:30"` の形の文字列で、未入力は `""`。`min`・`max` の外の時刻も値として渡し、欄をエラーにする。受け付ける書き方と、日付と一緒に入力する方法は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#時刻の入力)にある。
+
+### おおよその値の選択
+
+`Slider` は、つまみを動かして値を選択する。`value` に 2 つ渡すと、下限と上限を選択できる。
+
+```tsx
+// src/price-range.tsx
+import { useState } from "hono/jsx";
+import { Slider } from "@design-css/hono";
+
+export function PriceRange({ onSearch }: { onSearch: (range: number[]) => void }) {
+  const [range, setRange] = useState([20000, 80000]);
+  return (
+    <Slider
+      label="価格帯"
+      showValue
+      max={100000}
+      step={1000}
+      marks={[0, 50000, 100000]}
+      formatOptions={{ style: "currency", currency: "JPY" }}
+      value={range}
+      onValueChange={(details) => setRange(details.value)}
+      onValueChangeEnd={(details) => onSearch(details.value)}
+    />
+  );
+}
+```
+
+| 名前 | 標準 | 内容 |
+|---|---|---|
+| `value`・`defaultValue` | `[min]` | 値の配列。1 つの値は `[50]`、範囲は `[20, 80]` |
+| `onValueChange` | なし | 動かしている間も、値が変わるたびに `{ value }` を受け取る |
+| `onValueChangeEnd` | なし | 動かし終わったときに `{ value }` を受け取る。検索や保存に使う |
+| `min`・`max`・`step` | `0`・`100`・`1` | 選択できる値 |
+| `label`・`showValue` | なし | 線の上の名前と、今の値。`Field` の中では、名前に `Field.Label` を使う |
+| `marks` | なし | 目盛りの値の配列。文字を変える場合は `{ value, label }` を渡す |
+| `formatOptions` | なし | 数字の形。`Intl.NumberFormat` に渡す。読み上げにも使う |
+| `name` | なし | フォームで送信する名前。範囲は、同じ名前で下限と上限を順に送信する |
+
+正確な数字が必要な場合は `NumberInput` を使う。
 
 ### 通知
 
