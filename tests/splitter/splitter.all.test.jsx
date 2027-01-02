@@ -75,6 +75,8 @@ async function drag(from, to, y) {
     );
     await new Promise(requestAnimationFrame);
   };
+  // 直接送ったイベントには実際のポインターがなく、例外になる
+  handle().element().setPointerCapture = () => {};
   await send("pointermove", from, 0);
   await send("pointerdown", from, 1);
   for (let step = 1; step <= 10; step++)
