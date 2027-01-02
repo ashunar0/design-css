@@ -5,6 +5,7 @@ import { useId, useRef } from "hono/jsx";
 import type { ComponentProps } from "../../../jsx";
 import { isComposing } from "@design-css/core/functions";
 import { read, useControllable, useValue, useWatch, type MaybeSignal } from "../../../lib/state";
+import { useCustomValidity } from "../../lib/use-custom-validity";
 import { useFormReset } from "../../../lib/use-form-reset";
 import { useFieldControlProps, useFieldReadOnly } from "../field-context";
 import type { InputSize } from "../input";
@@ -117,7 +118,7 @@ export function NumberInput({
           allowNegative,
           fractionDigits,
         });
-  useWatch(message, (text) => inputRef.current?.setCustomValidity(text));
+  useCustomValidity(() => inputRef.current, message);
 
   const [initialValue] = useValue(() => value());
   useFormReset(

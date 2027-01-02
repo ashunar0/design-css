@@ -13,6 +13,7 @@ import {
   useWatch,
   type MaybeSignal,
 } from "../../../lib/state";
+import { useCustomValidity } from "../../lib/use-custom-validity";
 import { useFormReset } from "../../../lib/use-form-reset";
 import { usePresence } from "../../lib/use-presence";
 import { Part, useMachine, type PartProps } from "../../../lib/zag";
@@ -359,15 +360,14 @@ function Input({
 
   // 開始日より前の終了日は、入れ替えずに残す。そのまま送信されないよう、ブラウザの検証でエラーにする
   const inputRef = useRef<HTMLInputElement | null>(null);
-  useWatch(
+  useCustomValidity(
+    () => inputRef.current,
     () => {
       const [start, end] = value();
-      return index === 1 && !!start && !!end && start > end;
+      return index === 1 && !!start && !!end && start > end
+        ? "終了日には、開始日以降の日付を入力してください。"
+        : "";
     },
-    (isReversed) =>
-      inputRef.current?.setCustomValidity(
-        isReversed ? "終了日には、開始日以降の日付を入力してください。" : "",
-      ),
   );
 
   return (

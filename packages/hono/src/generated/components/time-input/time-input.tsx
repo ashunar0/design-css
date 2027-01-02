@@ -6,6 +6,7 @@ import type { ComponentProps } from "../../../jsx";
 import { isComposing } from "@design-css/core/functions";
 import { checkTime, isIsoTime, parseTime } from "@design-css/core/internal";
 import { read, useControllable, useValue, useWatch, type MaybeSignal } from "../../../lib/state";
+import { useCustomValidity } from "../../lib/use-custom-validity";
 import { useFormReset } from "../../../lib/use-form-reset";
 import { useFieldControlProps, useFieldReadOnly } from "../field-context";
 import type { InputSize } from "../input";
@@ -80,7 +81,7 @@ export function TimeInput({
       ? "時刻を入力してください。"
       : checkTime(time, { min: read(min), max: read(max) });
   };
-  useWatch(message, (text) => inputRef.current?.setCustomValidity(text));
+  useCustomValidity(() => inputRef.current, message);
 
   const [initialValue] = useValue(() => value());
   useFormReset(
