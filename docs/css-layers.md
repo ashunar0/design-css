@@ -56,7 +56,7 @@
 
 ### `design.css` とコンポーネントの CSS の分担（2027-01-02）
 
-`design.css` には値を、各コンポーネントの CSS には値の使い方を書く。デザインの違いは、この 2 つで完結させることを目標にする。
+`design.css` には値を、各コンポーネントの CSS には値の使い方を書く。デザインの違いは、この 2 つで完結させる。コンポーネントの CSS は、design-css の標準と、デザインごとの `button.css` などの両方を指す。
 
 - kohaku は、元の見た目と細部まで同じでなくてよい。hisui と kohaku の `adjustments.css` は、なくす方向で整理する。まとめて変更する前に、なくした状態の kohaku の画面をあさひに見せる
 - 光るボタンやすりガラスのカードのような演出は、仕組みにしない。必要なデザインだけが、普通の CSS を書く
@@ -74,6 +74,13 @@ Tabs・Alert・Table の種類は、コンポーネントごとに `emphasis` �
 
 コンポーネント全般に共通するトークンは `design.css` に置き、そうでないものはコンポーネントごとに定義する。hisui や kohaku が値を変えているかどうかではなく、世の中のコンポーネント全般で共通かどうかで判断する。
 
+| 場所 | 書くこと |
+|---|---|
+| design-css のコンポーネントの CSS | 標準の見た目 |
+| デザインの `design.css`（必須） | 全般に共通するトークン |
+| デザインの `button.css` など（省略可） | そのコンポーネントで、標準から変えるところだけ |
+
+- hisui の今の見た目は、`date-picker.css` などを作って保てる。`adjustments.css` の中身も、必要な分だけをコンポーネントごとのファイルに移す
 - 前に作った「hisui か kohaku が変えていれば残す」という条件は使わない。[仕分けの案](#仕分けの案)は、この基準で作り直した
 
 ## shadcn/ui との違い
@@ -205,7 +212,7 @@ B の条件の案は、次の 2 つを両方満たすこと。
 
 影響:
 
-- 63 個の値は、全デザインで同じになる。hisui は、そのうち 13 個で標準と違う値を使っている: `input-radius`、`icon-button-size-*`（5）、`input-ring-offset`、`switch-thumb`、`input-disabled-*`（3）、`item-indicator`、`date-radius`。hisui の値のほうがよいものは、標準のほうを変える
+- hisui は、63 個のうち 13 個で標準と違う値を使っている。今の見た目を保つ場合は、コンポーネントごとの CSS に移す: `input-radius`、`icon-button-size-*`（5）、`input-ring-offset`、`switch-thumb`、`input-disabled-*`（3）、`item-indicator`、`date-radius`
 - 比較した 4 つのライブラリも、ボタンの余白のような値はテーマの共通の変数に並べず、主にコンポーネントの側で定義している（[比較](css-layers-comparison.md)）
 
 ### 論点 2: 「主な操作」と「選択中」の色
