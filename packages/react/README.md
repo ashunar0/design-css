@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、42 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、43 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -92,7 +92,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon` |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
-| レイアウト・補助 | `AppShell`、`VisuallyHidden` |
+| レイアウト・補助 | `AppShell`、`Separator`（区切り線）、`VisuallyHidden` |
 
 `Dialog`・`Field`・`Select` のように複数の要素からなるものは、`Dialog.Root`・`Dialog.Content` のような形で組み合わせる。指定できる props は、型定義で確認できる。
 

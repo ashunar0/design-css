@@ -229,6 +229,14 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 
 - 長い英単語や URL は、途中で折り返す。`page.css` を読み込んでいなくても同じ
 
+## 区切り線
+
+`Separator` は横の線を引く。`orientation="vertical"` では縦の線になり、横に並べた要素（`display: flex` の中）の間に置く。
+
+- 前後の余白はない。並べる側の `gap` などで指定する
+- 標準では読み上げない。見出しがなく、線だけで内容が分かれる場合は、`decorative={false}` を指定する
+- Menu の中では `Menu.Separator` を使う
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
