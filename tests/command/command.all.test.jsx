@@ -109,8 +109,5 @@ test("リンクの項目は、Enter で移動する", async () => {
   await expect.poll(active).toBe("設定");
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => decodeURIComponent(location.hash)).toBe("#設定");
-  // このライブラリの Link を渡した項目も、数に入る
-  await userEvent.keyboard("{ArrowDown}{Enter}");
-  await expect.poll(() => decodeURIComponent(location.hash)).toBe("#ヘルプ");
   history.replaceState(null, "", " ");
 });

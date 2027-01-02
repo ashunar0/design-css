@@ -83,6 +83,10 @@ createRoot(document.getElementById("root")!).render(<App />);
 
 `design.css` の書き方と、一部のコンポーネントだけ見た目を変える方法は、`@design-css/styles` の README にある。
 
+### `asChild` の見た目
+
+`asChild` を指定すると、要素を追加せず、子の要素に動作と属性を渡す。子に `@design-css/react` のコンポーネントを渡した場合、見た目は子のものになる。`Menu.Item`・`Command.Item`・`TreeView.Item` などの項目をリンクにする場合は、`<a>` かルーターの `Link` を渡す。このライブラリの `Link` を渡すと、項目の余白や、カーソルの位置を示す背景が付かない。
+
 ## コンポーネント
 
 | 用途 | コンポーネント |

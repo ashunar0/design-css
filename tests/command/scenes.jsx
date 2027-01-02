@@ -2,7 +2,6 @@
 import { useState } from "#jsx";
 import { Command } from "#ui/command";
 import { Dialog } from "#ui/dialog";
-import { Link } from "#ui/link";
 
 export const ITEMS = [
   { label: "経費を申請", value: "new", kana: "けいひをしんせい", group: "操作", keys: ["⌘", "N"] },
@@ -105,9 +104,6 @@ export const Links = () => (
           <a href={`#${name}`}>{name}</a>
         </Command.Item>
       ))}
-      <Command.Item value="ヘルプ" asChild>
-        <Link href="#ヘルプ">ヘルプ</Link>
-      </Command.Item>
     </Command.List>
     <Command.Empty />
   </Command.Root>

@@ -403,7 +403,7 @@ const [id, setId] = useState<string | null>(null);
 />
 ```
 
-項目をリンクにする場合は、`Command.Root` から組み立てる。絞り込みも自分で行う。子には `<a>` かルーターの `Link` を渡す。このライブラリの `Link` を渡すと、文中のリンクの見た目になる。
+項目をリンクにする場合は、`Command.Root` から組み立てる。絞り込みも自分で行う。子には `<a>` かルーターの `Link` を渡す。
 
 ```tsx
 <Command.Root inputValue={query} onInputValueChange={({ inputValue }) => setQuery(inputValue)}>
