@@ -68,6 +68,7 @@ import { ContextMenuSection } from "./sections/context-menu";
 import { HoverCardSection } from "./sections/hover-card";
 import { CommandSection } from "./sections/command";
 import { SplitterSection } from "./sections/splitter";
+import { TreeViewSection } from "./sections/tree-view";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1207,6 +1208,7 @@ export function App({
             <ContextMenuSection />
             <CommandSection />
             <SplitterSection />
+            <TreeViewSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

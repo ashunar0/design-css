@@ -462,6 +462,74 @@ const isOpen = size[0] !== 0;
 - ドラッグ中のマウスカーソルは、Zag.js が `<style>` を追加して変える。CSP で `<style>` を制限している場合は、`nonce` を渡す
 - スマートフォンの幅では、左右に分けると狭い。縦に並べるか、片方だけを表示する
 
+## 階層の表示の読み込みと組み立て
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+子を後から読み込む場合は、`children` に空の配列を渡し、`loadChildren` を指定する。開いたときに 1 回だけ呼ばれ、読み込みが終わると開く。失敗すると閉じたままになり、もう一度開くと呼び直す。
+
+```tsx
+<TreeView
+  items={[{ label: "営業部", value: "sales", children: [] }]}
+  aria-label="部署"
+  loadChildren={(item, { signal }) => fetchTeams(item.value, signal)}
+  onLoadChildrenError={() => toaster.create({ title: "読み込めませんでした", type: "error" })}
+/>
+```
+
+項目をリンクにする場合や、名前を変更できるようにする場合は、`TreeView.Root` から組み立てる。階層をたどるコンポーネントを 1 つ書き、自分自身を呼び出す。
+
+```tsx
+type Page = { id: string; title: string; children?: Page[] };
+
+const collection = createTreeCollection<Page>({
+  nodeToValue: (page) => page.id,
+  nodeToString: (page) => page.title,
+  rootNode: { id: "", title: "", children: pages },
+});
+
+function PageNode({ node, indexPath }: { node: Page; indexPath: number[] }) {
+  return (
+    <TreeView.NodeProvider node={node} indexPath={indexPath}>
+      {node.children ? (
+        <TreeView.Branch>
+          <TreeView.BranchControl>
+            <TreeView.BranchIndicator />
+            <TreeView.BranchText>{node.title}</TreeView.BranchText>
+          </TreeView.BranchControl>
+          <TreeView.BranchContent>
+            <TreeView.BranchIndentGuide />
+            {node.children.map((child, index) => (
+              <PageNode key={child.id} node={child} indexPath={[...indexPath, index]} />
+            ))}
+          </TreeView.BranchContent>
+        </TreeView.Branch>
+      ) : (
+        <TreeView.Item asChild>
+          <a href={`/pages/${node.id}`}>
+            <TreeView.ItemText>{node.title}</TreeView.ItemText>
+          </a>
+        </TreeView.Item>
+      )}
+    </TreeView.NodeProvider>
+  );
+}
+
+<TreeView.Root collection={collection}>
+  <TreeView.Tree aria-label="ページ">
+    {pages.map((page, index) => (
+      <PageNode key={page.id} node={page} indexPath={[index]} />
+    ))}
+  </TreeView.Tree>
+</TreeView.Root>;
+```
+
+- 名前を変更できるようにする場合は、`Item` と `BranchControl` の中に `TreeView.NodeRenameInput` を置き、`Root` に `canRename` と `onRenameComplete` を渡す。F2 で変更を始め、Enter で確定し、Esc でキャンセルする
+- F2 は画面からわからず、タッチでは押せない。`TreeView.Context` の `startRenaming` を、メニューなどからも呼べるようにする
+- 行を押すと、選択と同時に開閉する。選択だけにする場合は、`expandOnClick={false}` を指定する。開閉は → と ← でできる
+- 文字を入力すると、その文字で始まる項目に移る。日本語の名前には、キーボードの文字と一致しないので移れない
+- 一覧の高さを決める場合は、`TreeView.Root` を囲む要素ではなく、`TreeView.Tree` に `style` で指定する
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

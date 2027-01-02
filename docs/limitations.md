@@ -35,6 +35,8 @@ JSX の型は同じなので、古いバージョンでも型の確認は通る�
 - ページ全体のスクロールに合わせた、Table の見出しの固定。`maxHeight` を指定した場合だけ固定できる
 - Table の列の最小幅の指定。`Table.Head` の `style` に `minWidth` を書く
 - FileUpload へのフォルダのドロップ
+- TreeView で、文字を入力して日本語の名前の項目に移る操作
+- TreeView の複数選択で、Shift で選択した範囲から、無効な項目を除くこと。受け取った側で除く
 - jsdom での、Dialog・Drawer・候補の一覧を開く操作のテスト。ブラウザでテストする
 - サーバーで描画した HTML では、JavaScript が動くまで、Checkbox の補足文が Checkbox の名前に含まれる
 

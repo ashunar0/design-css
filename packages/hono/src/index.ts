@@ -58,4 +58,5 @@ export * from "./generated/components/toast";
 export * from "./generated/components/toggle";
 export * from "./generated/components/toggle-group";
 export * from "./generated/components/tooltip";
+export * from "./generated/components/tree-view";
 export * from "./generated/components/visually-hidden";

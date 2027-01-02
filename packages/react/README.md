@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、60 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、61 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -90,7 +90,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`PinInput`（[認証コードの入力](#認証コードの入力)）、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Slider`（[おおよその値の選択](#おおよその値の選択)）、`Select`、`Combobox`、`TagsInput`（[自由に入力するタグ](#自由に入力するタグ)）、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`HoverCard`（[リンク先の情報の表示](#リンク先の情報の表示)）、`Menu`（[右クリックのメニュー](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#右クリックのメニュー)）、`Command`（[コマンドパレット](#コマンドパレット)）、`Toaster`（[通知](#通知)） |
-| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
+| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`TreeView`（[階層の表示](#階層の表示)）、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`Splitter`（[領域の分割](#領域の分割)）、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |
 
@@ -636,6 +636,46 @@ export function InvoiceView() {
 - 上下に分割する場合は、`orientation="vertical"` を指定する
 
 大きさの保存と、領域を隠す書き方は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#領域の大きさの保存と非表示)にある。
+
+### 階層の表示
+
+`TreeView` は、フォルダや勘定科目などの階層を、開閉しながら選択する。
+
+```tsx
+// src/account-tree.tsx
+import { useState } from "react";
+import { TreeView } from "@design-css/react";
+
+const items = [
+  {
+    label: "経費",
+    value: "expense",
+    children: [
+      { label: "旅費交通費", value: "travel" },
+      { label: "消耗品費", value: "supplies" },
+    ],
+  },
+  { label: "廃止した科目", value: "old", disabled: true },
+];
+
+export function AccountTree() {
+  const [selected, setSelected] = useState<string[]>([]);
+  return (
+    <TreeView
+      items={items}
+      aria-label="勘定科目"
+      defaultExpandedValue={["expense"]}
+      selectedValue={selected}
+      onSelectionChange={({ selectedValue }) => setSelected(selectedValue)}
+    />
+  );
+}
+```
+
+- 複数選択する場合は、`selectionMode="multiple"` を指定する
+- `children` に空の配列を渡した項目も、開閉できる。`loadChildren` を渡すと、開いたときに読み込める
+
+読み込み、項目をリンクにする書き方、名前の変更（`createTreeCollection` でデータを作り、`TreeView.Root` から組み立てる）は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#階層の表示の読み込みと組み立て)にある。
 
 ### 通知
 

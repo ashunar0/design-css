@@ -131,6 +131,9 @@ importers:
       '@zag-js/toast':
         specifier: 1.49.2
         version: 1.49.2
+      '@zag-js/tree-view':
+        specifier: 1.49.2
+        version: 1.49.2
       '@zag-js/types':
         specifier: 1.49.2
         version: 1.49.2
@@ -177,6 +180,9 @@ importers:
         specifier: 1.49.2
         version: 1.49.2
       '@zag-js/toast':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/tree-view':
         specifier: 1.49.2
         version: 1.49.2
       '@zag-js/types':
@@ -879,6 +885,9 @@ packages:
 
   '@zag-js/toast@1.49.2':
     resolution: {integrity: sha512-T0ecvfeiSN+iYhoZYzlwZtWNe2kQ1ieYJAdxxlos0muIALO2CqEv9xZsfsFMC9M5fVWBPVhQ/YPJCpDc+HJXQA==}
+
+  '@zag-js/tree-view@1.49.2':
+    resolution: {integrity: sha512-2VVnKk2moSXOX6Mtd8b4o+DNOPPDEtfCxBeX2p7h3IRAHRCF3xPDaFOZTEihwijtaIlmKnAWTHufNKXdll7S0A==}
 
   '@zag-js/types@1.49.2':
     resolution: {integrity: sha512-GaoYo1DjxHpf5VFM0Suh3t1g+ZQ7a8lV94lm+syg4KLyDMPD4npPYTIRV6EIeLJKG4lVOniY44f+th5NDu8EYQ==}
@@ -1905,6 +1914,15 @@ snapshots:
       '@zag-js/anatomy': 1.49.2
       '@zag-js/core': 1.49.2
       '@zag-js/dismissable': 1.49.2
+      '@zag-js/dom-query': 1.49.2
+      '@zag-js/types': 1.49.2
+      '@zag-js/utils': 1.49.2
+
+  '@zag-js/tree-view@1.49.2':
+    dependencies:
+      '@zag-js/anatomy': 1.49.2
+      '@zag-js/collection': 1.49.2
+      '@zag-js/core': 1.49.2
       '@zag-js/dom-query': 1.49.2
       '@zag-js/types': 1.49.2
       '@zag-js/utils': 1.49.2
