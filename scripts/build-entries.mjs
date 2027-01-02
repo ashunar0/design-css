@@ -77,7 +77,7 @@ const entriesOf = (library) => {
         );
         // 別の方法でも求めて、漏れを見つける。読み込んだフォルダと同じ名前の CSS は、必ず要る
         for (const file of files) {
-          const folder = /\/components\/([\w-]+)\//.exec(file)?.[1];
+          const folder = /\/src\/(?:generated\/)?components\/([\w-]+)\//.exec(file)?.[1];
           const own = `./components/${folder}/${folder}.css`;
           if (sheets.has(own) && !needed.includes(own))
             problems.push(`${library} の ${from} に必要な ${own} が漏れる`);

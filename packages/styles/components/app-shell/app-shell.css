@@ -1,6 +1,8 @@
 /* AppShell — root > sidebar / main / panel。それぞれの中に header / body
    sidebarDrawer を指定すると、sidebar の中に sidebar-content（<dialog>）が入る
 
+   背面と、Toast を置く入れ物は dialog-base.css
+
    data-narrow-only  （sidebar-trigger / sidebar-close-trigger）狭い画面だけに表示する
 
    画面の高さに固定し、body がそれぞれの中でスクロールする。header の高さは共通なので、下の線がそろう。
@@ -151,40 +153,10 @@
       visibility: visible;
     }
   }
-  [data-scope="app-shell"][data-part="sidebar-content"]::backdrop {
-    background-color: var(--ui-color-overlay);
-    opacity: 0;
-    transition:
-      opacity var(--ui-duration-fast) var(--ui-ease),
-      display var(--ui-duration-fast) allow-discrete,
-      overlay var(--ui-duration-fast) allow-discrete;
-  }
-  [data-scope="app-shell"][data-part="sidebar-content"]:where([open])::backdrop {
-    opacity: 1;
-    transition-duration: var(--ui-duration-md);
-  }
-  /* 開くアニメーションの始点 */
-  @starting-style {
-    [data-scope="app-shell"][data-part="sidebar-content"]:where([open])::backdrop {
-      opacity: 0;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    [data-scope="app-shell"][data-part="sidebar-content"],
-    [data-scope="app-shell"][data-part="sidebar-content"]::backdrop {
+    [data-scope="app-shell"][data-part="sidebar-content"] {
       transition: none;
     }
-  }
-  /* 開いている間、背面をスクロールさせない。幅は dialog-behavior.ts が入れる */
-  :root:has([data-scope="app-shell"][data-part="sidebar-content"]:modal) {
-    overflow: hidden;
-    padding-right: var(--ui-dialog-scrollbar-width, 0);
-  }
-  /* Toast を置く入れ物 */
-  [data-scope="app-shell"][data-part="layer"] {
-    position: fixed;
-    top: 0;
-    left: 0;
   }
   [data-scope="app-shell"]:is(
       [data-part="sidebar-trigger"],
