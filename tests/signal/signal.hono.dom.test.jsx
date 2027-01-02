@@ -5,6 +5,7 @@ import { Alert } from "#ui/alert";
 import { Avatar } from "#ui/avatar";
 import { Badge } from "#ui/badge";
 import { Button } from "#ui/button";
+import { Command } from "#ui/command";
 import { Fieldset } from "#ui/fieldset";
 import { FileUpload } from "#ui/file-upload";
 import { Menu } from "#ui/menu";
@@ -14,12 +15,14 @@ import { Progress } from "#ui/progress";
 import { SegmentGroup } from "#ui/segment-group";
 import { Sidebar } from "#ui/sidebar";
 import { Slider } from "#ui/slider";
+import { Splitter } from "#ui/splitter";
 import { Steps } from "#ui/steps";
 import { TagsInput } from "#ui/tags-input";
 import { TimeInput } from "#ui/time-input";
 import { Timeline } from "#ui/timeline";
 import { Toggle } from "#ui/toggle";
 import { ToggleGroup } from "#ui/toggle-group";
+import { TreeView } from "#ui/tree-view";
 import { signal } from "hono/jsx/signal";
 import { expect, onTestFinished, test, vi } from "vitest";
 import { change } from "./change";
@@ -291,4 +294,67 @@ test("Menu の項目の checked・value・disabled", async () => {
   await change(() => (checked.value = true), state, [["枠線", "名前順"], []]);
   await change(() => (value.value = "date"), state, [["枠線", "日付順"], []]);
   await change(() => (disabled.value = true), state, [["枠線", "日付順"], ["枠線"]]);
+});
+
+test("Command の検索する文字と loading", async () => {
+  const [inputValue, loading] = [signal(""), signal(false)];
+  mount(() => (
+    <Command
+      aria-label="コマンド"
+      items={[
+        { label: "申請", value: "new" },
+        { label: "承認", value: "approve" },
+      ]}
+      inputValue={inputValue}
+      onInputValueChange={(details) => (inputValue.value = details.inputValue)}
+      loading={loading}
+    />
+  ));
+  const state = () => [
+    document.querySelector("input").value,
+    document.querySelectorAll('[role="option"]').length,
+  ];
+  await expect.poll(state).toEqual(["", 2]);
+  inputValue.value = "承";
+  await expect.poll(state).toEqual(["承", 1]);
+  const busy = () => document.querySelector("[aria-busy='true']") !== null;
+  expect(busy()).toBe(false);
+  await change(() => (loading.value = true), busy, true, ["Spinner", "VisuallyHidden"]);
+});
+
+test("Splitter の size と disabled", async () => {
+  const [size, disabled] = [signal([40, 60]), signal(false)];
+  mount(() => (
+    <Splitter.Root panels={[{ id: "a" }, { id: "b" }]} size={size}>
+      <Splitter.Panel id="a">左</Splitter.Panel>
+      <Splitter.ResizeTrigger id="a:b" disabled={disabled} />
+      <Splitter.Panel id="b">右</Splitter.Panel>
+    </Splitter.Root>
+  ));
+  const state = () => attributes('[role="separator"]', "aria-valuenow", "data-disabled");
+  await expect.poll(state).toEqual(["40", null]);
+  await change(() => (size.value = [70, 30]), state, ["70", null]);
+  await change(() => (disabled.value = true), state, ["70", ""]);
+});
+
+test("TreeView の開閉・選択・項目", async () => {
+  const [expanded, selected] = [signal([]), signal([])];
+  const items = signal([
+    { label: "経費", value: "a", children: [{ label: "交通費", value: "b" }] },
+    { label: "雑費", value: "c" },
+  ]);
+  mount(() => (
+    <TreeView aria-label="科目" items={items} expandedValue={expanded} selectedValue={selected} />
+  ));
+  const state = () => [
+    ...attributes('[data-part="branch-control"]', "aria-expanded"),
+    all('[aria-selected="true"]').map((e) => e.textContent),
+  ];
+  await expect.poll(state).toEqual(["false", []]);
+  await change(() => (expanded.value = ["a"]), state, ["true", []]);
+  await change(() => (selected.value = ["b"]), state, ["true", ["交通費"]]);
+  items.value = [...items.value, { label: "売上", value: "d" }];
+  await expect
+    .poll(() => all('[role="treeitem"]').map((e) => e.textContent))
+    .toEqual(["経費", "交通費", "雑費", "売上"]);
 });

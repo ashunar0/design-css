@@ -1,16 +1,20 @@
 // signal で開閉や名前を変えても、コンポーネントを描き直さない。最前面への表示は happy-dom で再現できない
 import "@design-css/styles/accordion.css";
+import "@design-css/styles/app-shell.css";
 import "@design-css/styles/collapsible.css";
 import "@design-css/styles/dialog.css";
 import "@design-css/styles/drawer.css";
+import "@design-css/styles/hover-card.css";
 import "@design-css/styles/popover.css";
 import "@design-css/styles/toast.css";
 import "@design-css/styles/tooltip.css";
 import { mount } from "#lib";
 import { Accordion } from "#ui/accordion";
+import { AppShell } from "#ui/app-shell";
 import { Collapsible } from "#ui/collapsible";
 import { Dialog } from "#ui/dialog";
 import { Drawer } from "#ui/drawer";
+import { HoverCard } from "#ui/hover-card";
 import { Popover } from "#ui/popover";
 import { Toaster, toaster } from "#ui/toast";
 import { Tooltip } from "#ui/tooltip";
@@ -144,4 +148,40 @@ test("Accordion の value", async () => {
   await change(() => (value.value = ["B"]), state, [false, true]);
   await change(() => page.getByText("見出し A").click(), state, [true, false]);
   expect(value.value).toEqual(["A"]);
+});
+
+test("HoverCard の開閉", async () => {
+  const [open, props] = control();
+  mount(() => (
+    <HoverCard.Root {...props}>
+      <HoverCard.Trigger href="#">取引先</HoverCard.Trigger>
+      <HoverCard.Content>詳細</HoverCard.Content>
+    </HoverCard.Root>
+  ));
+  const shown = () => document.querySelectorAll(":popover-open").length;
+  await change(() => (open.value = true), shown, 1);
+  await change(() => userEvent.keyboard("{Escape}"), shown, 0);
+  expect(open.value).toBe(false);
+});
+
+test("AppShell のサイドバーの開閉", async () => {
+  await page.viewport(390, 800);
+  onTestFinished(() => page.viewport(1280, 900));
+  const [open, props] = control();
+  mount(() => (
+    <AppShell.Root sidebarDrawer sidebarOpen={props.open} onSidebarOpenChange={props.onOpenChange}>
+      <AppShell.Sidebar>
+        <AppShell.SidebarCloseTrigger>閉じる</AppShell.SidebarCloseTrigger>
+      </AppShell.Sidebar>
+      <AppShell.SidebarTrigger>メニュー</AppShell.SidebarTrigger>
+    </AppShell.Root>
+  ));
+  const state = () => {
+    const content = document.querySelector("dialog");
+    return [content.open, content.getAttribute("role"), content.getAttribute("aria-label")];
+  };
+  await expect.poll(state).toEqual([false, "none", null]);
+  await change(() => (open.value = true), state, [true, null, "メニュー"]);
+  await change(() => page.getByText("閉じる").click(), state, [false, "none", null]);
+  expect(open.value).toBe(false);
 });

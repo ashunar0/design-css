@@ -1,6 +1,8 @@
 // 表示した直後（次のフレームの前）に消しても、エラーにならず、後片付けも済むこと。
 // Hono の useEffect は次のフレームに予約され、消しても取り消されないので、packages/hono/src/lib/effects.ts で止めている
+import { Accordion } from "#ui/accordion";
 import { Actions } from "#ui/actions";
+import { Affix } from "#ui/affix";
 import { Alert } from "#ui/alert";
 import { AppShell } from "#ui/app-shell";
 import { Avatar } from "#ui/avatar";
@@ -9,39 +11,55 @@ import { Breadcrumbs } from "#ui/breadcrumbs";
 import { Button } from "#ui/button";
 import { Card } from "#ui/card";
 import { Checkbox } from "#ui/checkbox";
+import { Clipboard } from "#ui/clipboard";
+import { Collapsible } from "#ui/collapsible";
 import { Combobox } from "#ui/combobox";
+import { Command } from "#ui/command";
 import { DatePicker } from "#ui/date-picker";
 import { DescriptionList } from "#ui/description-list";
 import { Dialog } from "#ui/dialog";
+import { Drawer } from "#ui/drawer";
+import { Empty } from "#ui/empty";
 import { Field } from "#ui/field";
+import { Fieldset } from "#ui/fieldset";
 import { FileUpload } from "#ui/file-upload";
+import { Heading } from "#ui/heading";
+import { HoverCard } from "#ui/hover-card";
 import { Icon } from "#ui/icon";
 import { IconButton } from "#ui/icon-button";
 import { Input } from "#ui/input";
+import { Kbd } from "#ui/kbd";
 import { Link } from "#ui/link";
 import { Menu } from "#ui/menu";
-import { PinInput } from "#ui/pin-input";
-import { Slider } from "#ui/slider";
-import { TagsInput } from "#ui/tags-input";
-import { TimeInput } from "#ui/time-input";
 import { NumberInput } from "#ui/number-input";
 import { Pagination } from "#ui/pagination";
 import { PasswordInput } from "#ui/password-input";
+import { PinInput } from "#ui/pin-input";
 import { Popover } from "#ui/popover";
 import { Progress } from "#ui/progress";
 import { RadioGroup } from "#ui/radio-group";
+import { SegmentGroup } from "#ui/segment-group";
 import { Select } from "#ui/select";
+import { Separator } from "#ui/separator";
 import { Sidebar } from "#ui/sidebar";
+import { Skeleton } from "#ui/skeleton";
+import { Slider } from "#ui/slider";
 import { Spinner } from "#ui/spinner";
+import { Splitter } from "#ui/splitter";
 import { Steps } from "#ui/steps";
 import { Switch } from "#ui/switch";
 import { Table } from "#ui/table";
 import { Tabs } from "#ui/tabs";
 import { Tag } from "#ui/tag";
+import { TagsInput } from "#ui/tags-input";
 import { Textarea } from "#ui/textarea";
+import { TimeInput } from "#ui/time-input";
 import { Timeline } from "#ui/timeline";
 import { Toaster } from "#ui/toast";
+import { Toggle } from "#ui/toggle";
+import { ToggleGroup } from "#ui/toggle-group";
 import { Tooltip } from "#ui/tooltip";
+import { TreeView } from "#ui/tree-view";
 import { VisuallyHidden } from "#ui/visually-hidden";
 import { useLayoutEffect, useState } from "#jsx";
 import { mount } from "#lib";
@@ -53,11 +71,30 @@ const image = new File(["<svg xmlns='http://www.w3.org/2000/svg'/>"], "a.svg", {
 
 /** すべてのコンポーネント。開閉するものは、開いた状態にする */
 const scenes = {
+  Accordion: () => (
+    <Accordion.Root defaultValue={["a"]}>
+      <Accordion.Item value="a">
+        <Accordion.ItemTrigger>承認経路</Accordion.ItemTrigger>
+        <Accordion.ItemContent>部長</Accordion.ItemContent>
+      </Accordion.Item>
+    </Accordion.Root>
+  ),
   Actions: () => <Actions>操作</Actions>,
+  Affix: () => (
+    <Affix after="円">
+      <Input aria-label="金額" />
+    </Affix>
+  ),
   Alert: () => <Alert title="お知らせ" />,
   AppShell: () => (
     <AppShell.Root>
       <AppShell.Main>本文</AppShell.Main>
+    </AppShell.Root>
+  ),
+  "AppShell の sidebarDrawer": () => (
+    <AppShell.Root sidebarDrawer sidebarOpen>
+      <AppShell.Sidebar>メニュー</AppShell.Sidebar>
+      <AppShell.SidebarTrigger>開く</AppShell.SidebarTrigger>
     </AppShell.Root>
   ),
   Avatar: () => <Avatar name="山田" src="data:image/png,x" />,
@@ -183,12 +220,73 @@ const scenes = {
       <Timeline.Item>承認</Timeline.Item>
     </Timeline>
   ),
-  Toaster: () => <Toaster />,
+  Toast: () => <Toaster />,
   Tooltip: () => (
     <Tooltip.Root>
       <Tooltip.Trigger>日付</Tooltip.Trigger>
       <Tooltip.Content>最終更新</Tooltip.Content>
     </Tooltip.Root>
+  ),
+  Clipboard: () => <Clipboard value="コード" />,
+  Collapsible: () => (
+    <Collapsible.Root defaultOpen>
+      <Collapsible.Trigger>詳細</Collapsible.Trigger>
+      <Collapsible.Content>内容</Collapsible.Content>
+    </Collapsible.Root>
+  ),
+  Command: () => (
+    <Command aria-label="コマンド" items={[{ label: "申請", value: "new" }]} loading />
+  ),
+  Drawer: () => (
+    <Drawer.Root defaultOpen>
+      <Drawer.Content>
+        <Drawer.Title>編集</Drawer.Title>
+      </Drawer.Content>
+    </Drawer.Root>
+  ),
+  Empty: () => (
+    <Empty.Root>
+      <Empty.Title>データがありません</Empty.Title>
+    </Empty.Root>
+  ),
+  Fieldset: () => (
+    <Fieldset.Root invalid>
+      <Fieldset.Legend>住所</Fieldset.Legend>
+      <Fieldset.ErrorText>入力してください</Fieldset.ErrorText>
+    </Fieldset.Root>
+  ),
+  Heading: () => <Heading>請求書</Heading>,
+  HoverCard: () => (
+    <HoverCard.Root defaultOpen>
+      <HoverCard.Trigger href="#">取引先</HoverCard.Trigger>
+      <HoverCard.Content>詳細</HoverCard.Content>
+    </HoverCard.Root>
+  ),
+  Kbd: () => <Kbd>⌘</Kbd>,
+  SegmentGroup: () => (
+    <SegmentGroup aria-label="表示" items={[{ label: "日", value: "day" }]} defaultValue="day" />
+  ),
+  Separator: () => <Separator />,
+  Skeleton: () => <Skeleton />,
+  Splitter: () => (
+    <Splitter.Root panels={[{ id: "a" }, { id: "b" }]} defaultSize={[40, 60]}>
+      <Splitter.Panel id="a">左</Splitter.Panel>
+      <Splitter.ResizeTrigger id="a:b" />
+      <Splitter.Panel id="b">右</Splitter.Panel>
+    </Splitter.Root>
+  ),
+  Toggle: () => <Toggle defaultPressed>太字</Toggle>,
+  ToggleGroup: () => (
+    <ToggleGroup.Root aria-label="書式" defaultValue={["bold"]}>
+      <ToggleGroup.Item value="bold">太字</ToggleGroup.Item>
+    </ToggleGroup.Root>
+  ),
+  TreeView: () => (
+    <TreeView
+      aria-label="科目"
+      items={[{ label: "経費", value: "a", children: [{ label: "交通費", value: "b" }] }]}
+      defaultExpandedValue={["a"]}
+    />
   ),
   VisuallyHidden: () => <VisuallyHidden>説明</VisuallyHidden>,
 };
@@ -203,6 +301,17 @@ async function showBriefly(scene) {
   await expect.poll(() => element.textContent).toBe("消した");
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 }
+
+// ほかのコンポーネントから使うだけのフォルダ
+const INTERNAL = "dialog-base disclosure field-context popup radio-base top-layer".split(" ");
+
+test("見本に、すべてのコンポーネントがある", () => {
+  const folders = Object.keys(import.meta.glob("../../packages/react/src/components/*/index.ts"))
+    .map((path) => path.split("/").at(-2))
+    .filter((name) => !INTERNAL.includes(name));
+  const names = Object.keys(scenes).map((name) => name.replaceAll(/\B[A-Z]/g, "-$&").toLowerCase());
+  expect(folders.filter((name) => !names.includes(name))).toEqual([]);
+});
 
 test("どのコンポーネントも、表示した直後に消してエラーにならない", async () => {
   const errors = [];
