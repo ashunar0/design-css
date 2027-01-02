@@ -79,6 +79,11 @@
     /* キーで移動したときに、上下の端に余白を残す */
     scroll-padding-block: var(--ui-spacing);
   }
+  /* 読み上げソフトなどで一覧に移ったとき。端まで広がっているので、輪は内側に描く */
+  [data-scope="command"][data-part="list"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
   /* リンクにした項目 */
   [data-scope="command"][data-part="item"]:where(a) {
     color: inherit;
