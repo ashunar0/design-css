@@ -29,6 +29,13 @@
 - 理由: 手元の 5 つのデザインすべてで、主な操作の色と `accent` が同じになり、2 つに分ける意味がなくなった。shadcn/ui・Mantine・daisyUI も `primary` と呼ぶ。shadcn/ui の `accent` はホバーの背景などに使う色なので、今の名前だと混同しやすい
 - 使う側の書き方が変わるので、次に公開するときは 2 番目の数字を上げる
 
+### 選択中の色（2027-01-02）
+
+`--ui-checked-bg` と `--ui-checked-fg` をなくし、Checkbox・Radio・Switch・Slider・Progress・Steps・Timeline・Toggle・DatePicker・Tabs の線は、プライマリーカラーの塗りとその上の文字の色を直接使う。
+
+- 理由: 名前は Checkbox 用でも、実際の役割はプライマリーカラーだった。ボタンと選択中で色を分けているデザインは、手元の 5 つにない
+- 未決: `--ui-checked-border`。確認用の `sample.css` だけが、プライマリーカラーと違う色にしている
+
 ## shadcn/ui との違い
 
 「意味で名付けた色の変数を書き換えると、全体の見た目が変わる」という部分は同じ。違うのは、変数にしている範囲。
