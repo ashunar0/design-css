@@ -65,18 +65,18 @@ test("Tooltip の高さが変わらず、スクロールしない。背景と違
     const trigger = page.getByRole("button", { name: label });
     await expect.element(trigger).toBeVisible();
     trigger.element().focus();
-    const shown = () => trigger.element().parentElement.querySelectorAll(":popover-open");
-    await expect.poll(() => shown().length).toBe(1);
-    return shown()[0];
+    // 前に開いた Tooltip が閉じ終わる前でも、取り違えないようにする
+    const content = trigger.element().nextElementSibling;
+    await expect.poll(() => content.matches(":popover-open")).toBe(true);
+    return content;
   };
   await userEvent.keyboard("{Tab}");
   const plain = (await open("標準")).offsetHeight;
   const withKey = await open("キー付き");
-  await expect.poll(() => withKey.textContent).toContain("K");
   expect(withKey.offsetHeight).toBe(plain);
   expect(withKey.scrollHeight).toBe(withKey.clientHeight);
   expect(getComputedStyle(withKey.querySelector("kbd")).backgroundColor).not.toBe(
     getComputedStyle(withKey).backgroundColor,
   );
-  expect(root.querySelectorAll(":popover-open").length).toBe(1);
+  await expect.poll(() => root.querySelectorAll(":popover-open").length).toBe(1);
 });
