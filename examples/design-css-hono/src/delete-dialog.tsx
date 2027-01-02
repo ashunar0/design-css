@@ -22,7 +22,7 @@ export function DeleteDialog({ office, onDelete, returnFocusTo, children }: Prop
         </Dialog.Description>
         <Dialog.Footer>
           <Dialog.CloseTrigger asChild>
-            <Button emphasis="outline">キャンセル</Button>
+            <Button variant="outline">キャンセル</Button>
           </Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild>
             <Button tone="danger" onClick={onDelete}>

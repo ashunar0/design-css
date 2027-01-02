@@ -1,8 +1,17 @@
 /* Paws & Paths の Button。
+   - 角丸と左右の余白を、button-primary に合わせる
    - solid のホバーを、button-primary-hover の背景と文字の組にする
    - 背景か枠のあるボタンは、ホバーで少し浮かせて影を広げる */
 
 @layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-button-radius: 1rem; /* rounded.lg。本文には 12px とあるが、トークンの値を優先 */
+    --ui-button-padding-x-sm: 1rem; /* 推測 */
+    --ui-button-padding-x-md: 1.5rem; /* button-primary の padding（24px）を左右の余白とみなす */
+    --ui-button-padding-x-lg: 2rem; /* 推測 */
+  }
+
   /* 影と位置の変化にも動きを付ける。色の指定は基盤と同じ */
   [data-scope="button"][data-part="root"] {
     transition-property:
@@ -12,8 +21,8 @@
   /* タッチ端末では、タップしたあとにホバーが残るので、押している間だけにする */
   @media (hover: hover) {
     [data-scope="button"][data-part="root"]:is(
-        [data-emphasis="solid"],
-        [data-emphasis="outline"]
+        [data-variant="solid"],
+        [data-variant="outline"]
       ):hover {
       box-shadow: 0 8px 24px rgb(133 83 0 / 0.16);
 
@@ -21,8 +30,8 @@
         translate: 0 -2px;
       }
     }
-    [data-scope="button"][data-part="root"][data-emphasis="solid"]:is(
-        [data-tone="accent"],
+    [data-scope="button"][data-part="root"][data-variant="solid"]:is(
+        [data-tone="primary"],
         :not([data-tone])
       ):hover {
       background-color: #f59e0b; /* primary-container */
@@ -30,8 +39,8 @@
     }
   }
   @media (hover: none) {
-    [data-scope="button"][data-part="root"][data-emphasis="solid"]:is(
-        [data-tone="accent"],
+    [data-scope="button"][data-part="root"][data-variant="solid"]:is(
+        [data-tone="primary"],
         :not([data-tone])
       ):active {
       background-color: #f59e0b;

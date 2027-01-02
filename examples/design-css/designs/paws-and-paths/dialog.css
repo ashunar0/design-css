@@ -1,0 +1,8 @@
+/* Paws & Paths の Dialog。見出しを title-lg にする */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-dialog-title-size: var(--ui-text-xl); /* title-lg */
+  }
+}

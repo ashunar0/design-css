@@ -62,7 +62,7 @@ export function Offices() {
                       )
                     }
                   >
-                    <Button size="sm" emphasis="outline" aria-label={`${office.name}を編集`}>
+                    <Button size="sm" variant="outline" aria-label={`${office.name}を編集`}>
                       編集
                     </Button>
                   </EditDialog>
@@ -75,7 +75,7 @@ export function Offices() {
                   >
                     <Button
                       size="sm"
-                      emphasis="ghost"
+                      variant="ghost"
                       tone="danger"
                       disabled={office.head}
                       aria-label={`${office.name}を削除`}

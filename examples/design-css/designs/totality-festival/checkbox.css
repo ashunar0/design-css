@@ -1,0 +1,8 @@
+/* Totality Festival の Checkbox。角丸を rounded.DEFAULT にする */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-check-radius: 0.25rem; /* rounded.DEFAULT。推測 */
+  }
+}

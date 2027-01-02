@@ -82,7 +82,7 @@ export function EditDialog({ title, office, onSave, children }: Props) {
           </Dialog.Body>
           <Dialog.Footer>
             <Dialog.CloseTrigger asChild>
-              <Button emphasis="outline" disabled={saving}>
+              <Button variant="outline" disabled={saving}>
                 キャンセル
               </Button>
             </Dialog.CloseTrigger>

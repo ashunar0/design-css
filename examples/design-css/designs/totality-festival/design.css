@@ -23,12 +23,12 @@
   --ui-color-border: rgb(255 255 255 / 0.1); /* パネルの縁（白の 10%） */
   --ui-color-border-strong: #999077; /* outline */
 
-  /* アクセント（accent）。primary */
-  --ui-color-accent-subtle: #3a3000; /* on-primary。推測 */
-  --ui-color-accent-border: #544600; /* on-primary-fixed-variant。推測 */
-  --ui-color-accent-fg: #ffe16d; /* primary-fixed。推測 */
-  --ui-color-accent-solid: #fff6df; /* primary */
-  --ui-color-accent-solid-fg: #3a3000; /* on-primary */
+  /* プライマリーカラー（primary） */
+  --ui-color-primary-subtle: #3a3000; /* on-primary。推測 */
+  --ui-color-primary-border: #544600; /* on-primary-fixed-variant。推測 */
+  --ui-color-primary-fg: #ffe16d; /* primary-fixed。推測 */
+  --ui-color-primary-solid: #fff6df; /* primary */
+  --ui-color-primary-solid-fg: #3a3000; /* on-primary */
 
   /* 成功（success）。DESIGN.md に緑がないため、すべて推測 */
   --ui-color-success-subtle: #0f5223;
@@ -80,38 +80,19 @@
   --ui-color-overlay: rgb(13 14 19 / 0.7); /* surface-container-lowest。濃さは推測 */
   --ui-color-danger-text: #ffb4ab; /* error */
   --ui-color-link: #bdf4ff; /* secondary */
-  --ui-color-accent-solid-hover: #ffe16d; /* primary-fixed（button-primary-hover） */
-  --ui-input-bg: #0d0e13; /* surface-container-lowest */
-  --ui-input-border: #999077; /* outline。推測。outline-variant では、欄の範囲が見えにくい */
+  --ui-color-primary-solid-hover: #ffe16d; /* primary-fixed（button-primary-hover） */
+  --ui-color-input-bg: #0d0e13; /* surface-container-lowest */
+  --ui-color-input: #999077; /* outline。推測。outline-variant では、欄の範囲が見えにくい */
 
   /* 文字組み */
   --ui-leading-ui: 1.43; /* label-md（14px / 20px） */
   --ui-leading-heading: 1.25; /* headline-md（32px / 40px） */
   --ui-leading-body: 1.5; /* body-md（16px / 24px） */
 
-  /* 形 */
-  --ui-check-radius: 0.25rem; /* rounded.DEFAULT。推測 */
-
-  /* 大きさ。md の 48px と 12px だけが指定。ほかは比率を合わせた推測 */
+  /* 大きさ。md の 48px だけが指定。ほかは比率を合わせた推測 */
   --ui-control-height-xs: 2rem;
   --ui-control-height-sm: 2.5rem;
   --ui-control-height-md: 3rem;
   --ui-control-height-lg: 3.5rem;
   --ui-control-height-xl: 4rem;
-  --ui-button-padding-x-sm: 0.625rem;
-  --ui-button-padding-x-md: 0.75rem;
-  --ui-button-padding-x-lg: 1rem;
-  --ui-button-padding-x-xl: 1.25rem;
-
-  /* Button。outline を button-secondary に合わせる */
-  --ui-button-outline-bg: transparent;
-  --ui-button-outline-border: #bdf4ff; /* secondary */
-  --ui-button-tint-hover: rgb(0 227 253 / 0.1);
-
-  /* Switch。オンの背景が明るいので、つまみを暗くする。推測 */
-  --ui-switch-off-bg: #999077;
-  --ui-switch-thumb: #121318;
-
-  /* Dialog */
-  --ui-dialog-title-size: var(--ui-text-2xl); /* 推測。DESIGN.md の最小の見出しは 32px */
 }

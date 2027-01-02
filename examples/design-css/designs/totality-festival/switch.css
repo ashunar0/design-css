@@ -1,0 +1,9 @@
+/* Totality Festival の Switch。オンの背景が明るいので、つまみを暗くする */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-switch-off-bg: #999077; /* 推測 */
+    --ui-switch-thumb: #121318; /* 推測 */
+  }
+}

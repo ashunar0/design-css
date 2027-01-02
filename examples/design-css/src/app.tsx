@@ -52,7 +52,7 @@ function Switcher<T>({ label, options, value, onChange }: SwitcherProps<T>) {
         <Button
           key={option.name}
           size="sm"
-          emphasis={option.value === value ? "subtle" : "ghost"}
+          variant={option.value === value ? "subtle" : "ghost"}
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
         >
