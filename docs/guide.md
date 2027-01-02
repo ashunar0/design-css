@@ -210,6 +210,25 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - 送信するファイル名は変えない。Mac で付けた名前は、濁点が分かれた文字のことがある。サーバーで検索や比較に使う場合は、`name.normalize("NFC")` でそろえる
 - フォルダのドロップには対応していない。中のファイルは追加されない
 
+## 見出しの大きさとレベル
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+- レベルを指定しない場合は、`size` に合わせて `h1`・`h2`・`h3` になる。見た目のために `size` を変えると、レベルも変わる。レベルを変えない場合は `asChild` を使う
+- レベルの順番が正しいかどうかは確認しない。`h1` がないページや、`h2` の次が `h4` になっているページでも、警告は表示されない
+- 文字の大きさは `--ui-heading-size-sm`・`--ui-heading-size-md`・`--ui-heading-size-lg`、行間は `--ui-leading-heading`、太さは `--ui-font-semibold` で決まる。行間は Card と Dialog の見出しにも、太さは Alert などの見出しや選択中の項目にも使われる
+- Heading だけ太さを変える場合は、`@layer ui.design` に次のように書く
+
+```css
+@layer ui.design {
+  [data-scope="heading"][data-part="root"] {
+    font-weight: 700;
+  }
+}
+```
+
+- 長い英単語や URL は、途中で折り返す。`page.css` を読み込んでいなくても同じ
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

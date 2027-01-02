@@ -161,6 +161,11 @@
     --ui-icon-button-icon-size-lg: 1.25rem; /* アイコンだけのボタンのアイコン lg */
     --ui-icon-button-icon-size-xl: 1.5rem; /* アイコンだけのボタンのアイコン xl */
 
+    /* Heading */
+    --ui-heading-size-sm: var(--ui-text-base); /* 小見出しの文字の大きさ */
+    --ui-heading-size-md: var(--ui-text-xl); /* セクションの見出しの文字の大きさ */
+    --ui-heading-size-lg: var(--ui-text-2xl); /* ページの見出しの文字の大きさ */
+
     /* Checkbox */
     --ui-checked-border: var(--ui-checked-bg); /* 選択中の枠線 */
     --ui-check-bg-hover: var(--ui-color-surface); /* 未選択のホバーの背景 */

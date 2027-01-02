@@ -15,6 +15,7 @@ export * from "./generated/components/dialog";
 export * from "./generated/components/drawer";
 export * from "./generated/components/field";
 export * from "./generated/components/file-upload";
+export * from "./generated/components/heading";
 export * from "./generated/components/icon";
 export * from "./generated/components/icon-button";
 export * from "./generated/components/input";

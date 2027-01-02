@@ -140,6 +140,11 @@
   --ui-icon-button-icon-size-md: 1.25rem; /* アイコンだけのボタンのアイコン md */
   --ui-icon-button-icon-size-lg: 1.375rem; /* アイコンだけのボタンのアイコン lg */
 
+  /* Heading */
+  --ui-heading-size-sm: var(--ui-text-sm); /* 小見出しの文字の大きさ */
+  --ui-heading-size-md: var(--ui-text-base); /* セクションの見出しの文字の大きさ */
+  --ui-heading-size-lg: var(--ui-text-xl); /* ページの見出しの文字の大きさ */
+
   /* Checkbox */
   --ui-check-bg-hover: var(--ui-color-hover); /* 未選択のホバーの背景 */
 

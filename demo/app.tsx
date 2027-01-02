@@ -47,6 +47,7 @@ import { FormResetSection } from "./sections/form-reset";
 import { ShortFormSection } from "./sections/short-form";
 import { AvatarSection } from "./sections/avatar";
 import { CardSection } from "./sections/card";
+import { HeadingSection } from "./sections/heading";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1164,6 +1165,7 @@ export function App({
             <TimelineSection />
             <BadgeSection />
             <AvatarSection />
+            <HeadingSection />
             <CardSection />
             <AppShellSection />
             <FormResetSection />

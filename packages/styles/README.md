@@ -74,7 +74,7 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 ```
 
 - 雛形にある 42 項目は必須。色・書体・角丸・影を指定する
-- 省略できる項目が 127 ある。文字の大きさ、余白、ホバーの色など。名前と標準値は、このパッケージの `defaults.css` にある。ほかに、次の 3 つも指定できる
+- 省略できる項目が 130 ある。文字の大きさ、余白、ホバーの色など。名前と標準値は、このパッケージの `defaults.css` にある。ほかに、次の 3 つも指定できる
 
   | 名前 | 標準値 | 内容 |
   |---|---|---|
@@ -111,7 +111,7 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 - `Breadcrumbs`: `data-scope` は `breadcrumb`、ファイル名は `breadcrumbs.css`
 - `IconButton`: `data-scope` は `button`、ファイル名は `icon-button.css`
 
-`actions`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`combobox`、`date-picker`、`description-list`、`dialog`、`drawer`、`field`、`file-upload`、`icon`、`icon-button`、`input`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`popover`、`progress`、`radio-group`、`select`、`sidebar`、`spinner`、`steps`、`switch`、`table`、`tabs`、`tag`、`textarea`、`timeline`、`toast`、`tooltip`、`visually-hidden`
+`actions`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`combobox`、`date-picker`、`description-list`、`dialog`、`drawer`、`field`、`file-upload`、`heading`、`icon`、`icon-button`、`input`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`popover`、`progress`、`radio-group`、`select`、`sidebar`、`spinner`、`steps`、`switch`、`table`、`tabs`、`tag`、`textarea`、`timeline`、`toast`、`tooltip`、`visually-hidden`
 
 ## 対応ブラウザ
 

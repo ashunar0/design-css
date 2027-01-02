@@ -1,0 +1,23 @@
+/* Heading — <h2 data-scope="heading" data-part="root">。h1〜h6 のどれにも付けられる
+
+   data-size  md（標準） / sm / lg
+
+   見出しの前後の間隔は、置く場所によって違うので、使う側が決める */
+
+@layer ui.components {
+  [data-scope="heading"][data-part="root"] {
+    margin: 0;
+    font-size: var(--ui-heading-size-md);
+    line-height: var(--ui-leading-heading);
+    font-weight: var(--ui-font-semibold);
+    color: var(--ui-color-fg);
+    /* page.css がなくても、長い英単語や URL がはみ出さないようにする */
+    overflow-wrap: anywhere;
+  }
+  [data-scope="heading"][data-part="root"]:where([data-size="sm"]) {
+    font-size: var(--ui-heading-size-sm);
+  }
+  [data-scope="heading"][data-part="root"]:where([data-size="lg"]) {
+    font-size: var(--ui-heading-size-lg);
+  }
+}

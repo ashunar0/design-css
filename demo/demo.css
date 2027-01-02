@@ -132,6 +132,21 @@ html {
   align-items: start;
 }
 
+.heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+/* 見出しの前を広く、後を狭く空ける */
+.heading-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.heading-page > [data-scope="heading"]:not(:first-child) {
+  margin-top: 1.25rem;
+}
 .dialog-body {
   margin: 1rem 0 0;
 }

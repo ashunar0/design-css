@@ -14,6 +14,7 @@ export * from "./components/dialog";
 export * from "./components/drawer";
 export * from "./components/field";
 export * from "./components/file-upload";
+export * from "./components/heading";
 export * from "./components/icon";
 export * from "./components/icon-button";
 export * from "./components/input";

@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、40 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、41 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -90,7 +90,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
-| 情報の表示 | `Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Icon` |
+| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Icon` |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`VisuallyHidden` |
 
@@ -102,6 +102,40 @@ createRoot(document.getElementById("root")!).render(<App />);
 |---|---|
 | `createListCollection` | `Select.Root` の `collection` に渡す候補の一覧を作る。複数選択や、候補のグループ分けをする場合に使う |
 | `useComboboxCollection` | `Combobox.Root` に渡す候補の一覧を作り、入力した文字で絞り込む。サーバーで検索する場合は使わない |
+
+### 見出し
+
+ページ・セクション・小見出しの 3 段階の大きさを `size` で指定する。見出しのレベルは、大きさに合わせて決まる。
+
+| `size` | 用途 | 標準の大きさ | レベル |
+|---|---|---|---|
+| `lg` | ページ | 24px | `h1` |
+| `md`（標準） | セクション | 20px | `h2` |
+| `sm` | 小見出し | 16px | `h3` |
+
+```tsx
+// src/expenses-page.tsx
+import { Card, Heading } from "@design-css/react";
+
+export function ExpensesPage() {
+  return (
+    <main>
+      <Heading size="lg">経費申請</Heading>
+      <Heading>承認待ちの申請</Heading>
+      <Card.Root>
+        <Card.Title>大阪支社との打ち合わせ</Card.Title>
+      </Card.Root>
+      <Heading size="sm" asChild>
+        <h2>お知らせ</h2>
+      </Heading>
+    </main>
+  );
+}
+```
+
+- 大きさを変えずにレベルを変える場合は、`asChild` を指定し、`h1` から `h6` までの要素を子に渡す
+- 前後の余白はない。置く場所に合わせて、使う側で指定する
+- `Card`・`Dialog`・`Drawer`・`Popover`・`Alert` の中では、`Card.Title` など、それぞれの `Title` を使う
 
 ### 通知
 
