@@ -21,7 +21,7 @@ import { useControllable, type MaybeSignal } from "../../lib/state";
 
 // 素の button と role で作る。見た目は tabs.css、キーボード操作は tabs-behavior.ts。
 // ここは、選択中の値を持つことと、HTML を出すことだけをする
-/** 指定しなければ、デザインの --ui-tabs-emphasis の種類になる */
+/** 標準は subtle */
 export type TabsEmphasis = (typeof emphases.tabs)[number];
 
 type TabsContextValue = TabsConfig & {

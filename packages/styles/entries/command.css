@@ -6,5 +6,6 @@
 @import "../components/visually-hidden/visually-hidden.css";
 @import "../components/spinner/spinner.css";
 @import "../components/kbd/kbd.css";
+@import "../components/input/input.css";
 @import "../components/options.css";
 @import "../components/command/command.css";

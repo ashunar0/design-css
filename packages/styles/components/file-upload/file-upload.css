@@ -42,7 +42,7 @@
     gap: calc(var(--ui-spacing) * 3);
     min-height: calc(var(--ui-spacing) * 32);
     padding: calc(var(--ui-spacing) * 6) calc(var(--ui-spacing) * 4);
-    border: var(--ui-border-width) dashed var(--ui-input-border);
+    border: var(--ui-border-width) dashed var(--ui-color-input);
     border-radius: var(--ui-input-radius);
     background-color: var(--ui-color-surface);
     font-size: var(--ui-text-sm);

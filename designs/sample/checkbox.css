@@ -1,0 +1,16 @@
+/* 見本の checkbox。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-check-size: 1.375rem;
+  }
+  /* 選択中も、枠線の色を変えない。エラーのときは赤のまま。Radio も同じ */
+  [data-scope="checkbox"][data-part="control"]:is(:checked, :indeterminate):not(
+      [aria-invalid="true"]
+    ),
+  [data-scope="radio-group"][data-part="root"]:not([aria-invalid="true"])
+    [data-part="item-control"]:checked {
+    border-color: var(--ui-color-border);
+  }
+}

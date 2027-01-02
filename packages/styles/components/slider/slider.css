@@ -60,7 +60,7 @@
   [data-scope="slider"][data-part="control"]::after {
     left: calc(var(--_slider-start) * 100%);
     right: calc((1 - var(--_slider-end)) * 100%);
-    background-color: var(--ui-checked-bg);
+    background-color: var(--ui-color-primary-solid);
   }
 
   /* ---- 操作を受け取る透明な input ------------------------------------------ */
@@ -115,7 +115,7 @@
     left: calc(var(--_slider-position) * (100% - var(--_slider-thumb)));
     width: var(--_slider-thumb);
     height: var(--_slider-thumb);
-    border: calc(var(--ui-border-width) * 2) solid var(--ui-checked-bg);
+    border: calc(var(--ui-border-width) * 2) solid var(--ui-color-primary-solid);
     border-radius: calc(var(--_slider-thumb) / 2);
     background-color: var(--ui-color-surface);
     pointer-events: none;
@@ -161,7 +161,7 @@
     top: 0;
     left: calc(var(--_slider-position) * (100% - var(--_slider-thumb)) + var(--_slider-thumb) / 2);
     height: var(--ui-spacing);
-    border-inline-start: var(--ui-border-width) solid var(--ui-input-border);
+    border-inline-start: var(--ui-border-width) solid var(--ui-color-input);
   }
   /* 両端の文字が、線の外にはみ出さないようにする。基準が目盛りの枠線の内側なので、その分を戻す */
   [data-scope="slider"][data-part="mark-label"] {

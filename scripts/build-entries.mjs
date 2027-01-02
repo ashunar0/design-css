@@ -72,9 +72,13 @@ const entriesOf = (library) => {
       .map((from) => {
         const files = [...reach(resolve(dirname(index), from, "index.ts"))];
         const scopes = new Set(files.flatMap((file) => [...inspected.get(file).scopes]));
-        const needed = paths.filter(
-          (path) => !base.includes(path) && sheets.get(path).matches(scopes),
+        const wanted = new Set(
+          paths.filter((path) => !base.includes(path) && sheets.get(path).matches(scopes)),
         );
+        // Set は、回している間に足したものも順番が来る
+        for (const path of wanted)
+          for (const dependency of sheets.get(path).dependencies()) wanted.add(dependency);
+        const needed = paths.filter((path) => wanted.has(path));
         // 別の方法でも求めて、漏れを見つける。読み込んだフォルダと同じ名前の CSS は、必ず要る
         for (const file of files) {
           const folder = /\/src\/(?:generated\/)?components\/([\w-]+)\//.exec(file)?.[1];

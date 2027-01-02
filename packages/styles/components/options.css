@@ -35,6 +35,7 @@
     [data-scope="menu"],
     [data-scope="date-picker"]
   )[data-part="content"] {
+    --_options-radius: var(--ui-radius-md);
     --_item-padding-x: calc(var(--ui-input-padding-x-md) - var(--ui-spacing));
     /* 中に置いた Icon の大きさ（icon.css が読む） */
     --_icon-size: var(--ui-icon-size-md);
@@ -46,7 +47,7 @@
     overflow: auto;
     overscroll-behavior: contain;
     border: var(--ui-border-width) solid var(--ui-color-border);
-    border-radius: var(--ui-radius-md);
+    border-radius: var(--_options-radius);
     background-color: var(--ui-color-surface);
     box-shadow: var(--ui-shadow-floating);
     outline: none;
@@ -106,7 +107,11 @@
     min-height: var(--ui-control-height-sm);
     /* 左右は、標準の大きさの入力欄と文字の位置がそろう余白 */
     padding: var(--ui-spacing) var(--_item-padding-x);
-    border-radius: var(--ui-radius-sm);
+    /* 一覧の角丸から枠線と余白を引いて、内側の角を外側に沿わせる */
+    border-radius: max(
+      var(--ui-radius-sm),
+      var(--_options-radius) - var(--ui-border-width) - var(--ui-spacing)
+    );
     outline: none;
     cursor: pointer;
     user-select: none;
@@ -143,7 +148,7 @@
     justify-content: center;
     width: var(--_icon-size);
     height: var(--_icon-size);
-    color: var(--ui-item-indicator);
+    color: var(--ui-color-primary-text);
   }
   /* 中身がなければチェックを描く。Lucide の Check と同じ形 */
   :is(

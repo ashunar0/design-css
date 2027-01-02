@@ -1,4 +1,4 @@
-// デザインの CSS で標準を選べるコンポーネントと、その種類の名前。ここだけに書く
+// 見た目の種類を選べるコンポーネントと、その種類の名前。先頭が標準。ここだけに書く
 export const emphases = {
   alert: ["surface", "outline"],
   table: ["plain", "outline"],

@@ -23,7 +23,7 @@
     /* 長い名前は折り返す。1 行のときだけ、両端が半円になる */
     min-height: calc(var(--ui-spacing) * 6);
     padding-inline: calc(var(--ui-spacing) * 2.5);
-    border: var(--ui-border-width) solid var(--ui-input-border);
+    border: var(--ui-border-width) solid var(--ui-color-input);
     border-radius: calc(var(--ui-spacing) * 3);
     background-color: var(--ui-color-surface);
     font-size: var(--ui-text-sm);

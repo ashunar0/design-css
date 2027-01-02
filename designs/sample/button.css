@@ -1,0 +1,13 @@
+/* 見本の button。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-button-border-width: var(--ui-border-width);
+    --ui-button-outline-border: var(--ui-color-border);
+  }
+  /* 塗りのボタンにも枠線を付ける */
+  [data-scope="button"][data-part="root"]:is([data-emphasis="solid"], [data-emphasis="subtle"]) {
+    border-color: var(--ui-color-border);
+  }
+}

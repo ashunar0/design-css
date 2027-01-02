@@ -3,5 +3,6 @@
 @layer ui.defaults, ui.base, ui.shared, ui.components, ui.design;
 
 @import "../missing-base.css";
+@import "../components/input/input.css";
 @import "../components/options.css";
 @import "../components/menu/menu.css";

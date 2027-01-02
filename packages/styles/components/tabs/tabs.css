@@ -1,7 +1,7 @@
 /* Tabs — root / list / indicator / trigger（<button role="tab">） / content
 
-   data-emphasis  root に付ける。指定がなければ、デザインの --ui-tabs-emphasis
-     subtle  沈んだ面の上で、選択中のタブを四角い面で示す
+   data-emphasis  root に付ける
+     subtle  標準。沈んだ面の上で、選択中のタブを四角い面で示す
      plain   選択中のタブに下線を引く（縦に並べるときは、右側に線を引く）
 
    状態は標準の属性で見る
@@ -13,9 +13,6 @@
 @layer ui.components {
   /* 種類の名前を root に入れ、中の部品がスタイルクエリで読む。入れ子の Tabs は自分の root の値を読む */
   [data-scope="tabs"][data-part="root"] {
-    --_tabs-emphasis: var(--ui-tabs-emphasis);
-  }
-  [data-scope="tabs"][data-part="root"]:where([data-emphasis="subtle"]) {
     --_tabs-emphasis: subtle;
   }
   [data-scope="tabs"][data-part="root"]:where([data-emphasis="plain"]) {
@@ -50,8 +47,9 @@
     left: anchor(--_tabs-selected left);
     width: anchor-size(--_tabs-selected width);
     height: anchor-size(--_tabs-selected height);
-    border-radius: var(--ui-radius-md);
-    background-color: var(--ui-tab-selected-bg);
+    /* list の角丸から余白を引いて、内側の角を外側に沿わせる */
+    border-radius: max(var(--ui-radius-sm), var(--ui-radius-lg) - var(--ui-spacing));
+    background-color: var(--ui-color-surface);
     box-shadow: var(--ui-shadow-thumb);
     transition-property: left, top, width, height;
     transition-duration: var(--ui-duration-md);
@@ -70,7 +68,7 @@
   }
 
   [data-scope="tabs"][data-part="trigger"] {
-    --_tabs-selected-fg: var(--ui-tab-selected-fg);
+    --_tabs-selected-fg: var(--ui-color-fg);
     /* 中に置いた Icon の大きさ（icon.css が読む） */
     --_icon-size: var(--ui-icon-size-md);
 
@@ -86,7 +84,8 @@
     margin: 0;
     padding: 0 calc(var(--ui-spacing) * 3);
     border: 0;
-    border-radius: var(--ui-radius-md);
+    /* list の角丸から余白を引いて、内側の角を外側に沿わせる */
+    border-radius: max(var(--ui-radius-sm), var(--ui-radius-lg) - var(--ui-spacing));
     background: none;
     font-size: var(--ui-text-sm);
     line-height: var(--ui-leading-ui);
@@ -127,9 +126,9 @@
     [data-scope="tabs"][data-part="indicator"] {
       top: auto;
       bottom: 0;
-      height: var(--ui-tab-indicator-width);
+      height: calc(var(--ui-border-width) * 2);
       border-radius: 0;
-      background-color: var(--ui-tab-indicator);
+      background-color: var(--ui-color-primary-solid);
       box-shadow: none;
     }
     :where([data-scope="tabs"][data-part="list"][aria-orientation="vertical"])
@@ -138,7 +137,7 @@
       right: 0;
       bottom: auto;
       left: auto;
-      width: var(--ui-tab-indicator-width);
+      width: calc(var(--ui-border-width) * 2);
       height: anchor-size(--_tabs-selected height);
     }
   }
@@ -180,19 +179,19 @@
       display: none;
     }
     [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
-      background-color: var(--ui-tab-selected-bg);
+      background-color: var(--ui-color-surface);
       box-shadow: var(--ui-shadow-thumb);
     }
     @container style(--_tabs-emphasis: plain) {
       [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
-        background: linear-gradient(var(--ui-tab-indicator), var(--ui-tab-indicator)) bottom / 100%
-          var(--ui-tab-indicator-width) no-repeat;
+        background: linear-gradient(var(--ui-color-primary-solid), var(--ui-color-primary-solid))
+          bottom / 100% calc(var(--ui-border-width) * 2) no-repeat;
         box-shadow: none;
       }
       :where([data-scope="tabs"][data-part="list"][aria-orientation="vertical"])
         > [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
         background-position: right;
-        background-size: var(--ui-tab-indicator-width) 100%;
+        background-size: calc(var(--ui-border-width) * 2) 100%;
       }
     }
   }

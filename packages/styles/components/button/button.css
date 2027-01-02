@@ -1,6 +1,6 @@
 /* Button — <button data-scope="button" data-part="root">（ページを移動する場合は <a>）
 
-   data-tone      指定なし（デザインが決める標準の色） / neutral / accent / success / danger / warning / info
+   data-tone      指定なし（solid はプライマリーカラー、ほかは neutral と同じ） / neutral / primary / success / danger / warning / info
    data-emphasis  solid / subtle / outline / surface / ghost / plain。
                   部品は常に付ける。指定がなければ、Button は solid、IconButton は ghost
    data-size      md（標準） / xs / sm / lg / xl
@@ -13,11 +13,38 @@
    --_ で始まる変数は、この CSS の中だけで使う */
 
 @layer ui.components {
+  :root,
+  [data-theme] {
+    --ui-button-radius: var(--ui-radius-md); /* Pagination と Toggle も使う */
+    --ui-button-padding-x-xs: calc(var(--ui-spacing) * 2);
+    --ui-button-padding-x-sm: calc(var(--ui-spacing) * 3);
+    --ui-button-padding-x-md: calc(var(--ui-spacing) * 4);
+    --ui-button-padding-x-lg: calc(var(--ui-spacing) * 6);
+    --ui-button-padding-x-xl: calc(var(--ui-spacing) * 8);
+    --ui-button-border-width: 0px; /* outline・surface 以外の枠線の太さ。単位が必要 */
+    --ui-button-outline-bg: var(
+      --ui-color-surface
+    ); /* outline の背景（tone なし・neutral）。Toggle も使う */
+    --ui-button-outline-border: initial; /* outline の枠線の色。initial なら tone ごとの色、指定すると全 tone で同じ色 */
+    --ui-button-tint-hover: initial; /* outline・ghost のホバーの背景。initial の扱いは同上 */
+    --ui-button-ghost-fg: var(--ui-color-fg); /* ghost の文字（tone なし・neutral） */
+    --ui-icon-button-size-xs: var(--ui-control-height-xs); /* アイコンだけのボタンの大きさ */
+    --ui-icon-button-size-sm: var(--ui-control-height-sm);
+    --ui-icon-button-size-md: var(--ui-control-height-md);
+    --ui-icon-button-size-lg: var(--ui-control-height-lg);
+    --ui-icon-button-size-xl: var(--ui-control-height-xl);
+    --ui-icon-button-icon-size-xs: var(--ui-icon-size-sm); /* その中のアイコンの大きさ */
+    --ui-icon-button-icon-size-sm: var(--ui-icon-size-sm);
+    --ui-icon-button-icon-size-md: var(--ui-icon-size-md);
+    --ui-icon-button-icon-size-lg: var(--ui-icon-size-lg);
+    --ui-icon-button-icon-size-xl: var(--ui-icon-size-xl);
+  }
+
   [data-scope="button"][data-part="root"] {
     /* tone が決める色 */
-    --_button-solid-bg: var(--ui-button-bg);
-    --_button-solid-bg-hover: var(--ui-button-bg-hover);
-    --_button-solid-fg: var(--ui-button-fg);
+    --_button-solid-bg: var(--ui-color-primary-solid);
+    --_button-solid-bg-hover: var(--ui-color-primary-solid-hover);
+    --_button-solid-fg: var(--ui-color-primary-solid-fg);
     --_button-subtle-fg: var(--ui-color-fg);
     /* 背景のないボタンの文字。tone がなければ emphasis ごとの色にするので、未設定にしておく */
     --_button-text: initial;
@@ -33,7 +60,7 @@
     --_button-fg: var(--_button-solid-fg);
     --_button-fg-hover: var(--_button-fg);
     --_button-border-width: var(--ui-button-border-width);
-    --_button-border: var(--ui-button-border);
+    --_button-border: transparent;
 
     /* size が決める大きさ */
     --_button-height: var(--ui-control-height-md);
@@ -73,17 +100,17 @@
     --_button-solid-bg-hover: var(--ui-color-fg-soft);
     --_button-solid-fg: var(--ui-color-bg);
   }
-  [data-scope="button"][data-part="root"]:where([data-tone="accent"]) {
-    --_button-solid-bg: var(--ui-color-accent-solid);
-    --_button-solid-bg-hover: var(--ui-color-accent-solid-hover);
-    --_button-solid-fg: var(--ui-color-accent-solid-fg);
-    --_button-subtle-fg: var(--ui-color-accent-fg);
-    --_button-text: var(--ui-color-accent-text);
-    --_button-subtle-bg: var(--ui-color-accent-subtle);
-    --_button-subtle-bg-hover: var(--ui-color-accent-border);
-    --_button-tone-border: var(--ui-color-accent-border);
+  [data-scope="button"][data-part="root"]:where([data-tone="primary"]) {
+    --_button-solid-bg: var(--ui-color-primary-solid);
+    --_button-solid-bg-hover: var(--ui-color-primary-solid-hover);
+    --_button-solid-fg: var(--ui-color-primary-solid-fg);
+    --_button-subtle-fg: var(--ui-color-primary-fg);
+    --_button-text: var(--ui-color-primary-text);
+    --_button-subtle-bg: var(--ui-color-primary-subtle);
+    --_button-subtle-bg-hover: var(--ui-color-primary-border);
+    --_button-tone-border: var(--ui-color-primary-border);
     --_button-outline-bg: transparent;
-    --_button-tint-hover: var(--ui-color-accent-subtle);
+    --_button-tint-hover: var(--ui-color-primary-subtle);
   }
   [data-scope="button"][data-part="root"]:where([data-tone="success"]) {
     --_button-solid-bg: var(--ui-color-success-solid);

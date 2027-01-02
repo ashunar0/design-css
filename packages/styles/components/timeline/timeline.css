@@ -22,7 +22,7 @@
     );
     --_timeline-border: var(--ui-color-border-strong);
     --_timeline-bg: transparent;
-    --_timeline-fg: var(--ui-checked-border);
+    --_timeline-fg: var(--ui-color-primary-text);
     --_timeline-line: var(--ui-color-border-strong);
 
     position: relative;
@@ -40,13 +40,13 @@
 
   /* ---- state ------------------------------------------------------------- */
   [data-scope="timeline"][data-part="item"]:where([data-state="done"]) {
-    --_timeline-border: var(--ui-checked-border);
-    --_timeline-bg: var(--ui-checked-bg);
-    --_timeline-fg: var(--ui-checked-fg);
-    --_timeline-line: var(--ui-checked-border);
+    --_timeline-border: var(--ui-color-primary-text);
+    --_timeline-bg: var(--ui-color-primary-solid);
+    --_timeline-fg: var(--ui-color-primary-solid-fg);
+    --_timeline-line: var(--ui-color-primary-text);
   }
   [data-scope="timeline"][data-part="item"]:where([data-state="current"]) {
-    --_timeline-border: var(--ui-checked-border);
+    --_timeline-border: var(--ui-color-primary-text);
   }
   [data-scope="timeline"][data-part="item"]:where([data-state="rejected"]) {
     /* 塗りの色は、暗い面の上で見えにくいことがある */

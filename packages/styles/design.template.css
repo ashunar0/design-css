@@ -22,12 +22,12 @@
   --ui-color-border: #e0e0e0; /* 枠線・区切り線 */
   --ui-color-border-strong: #808080; /* 濃い枠線（Checkbox など） */
 
-  /* アクセント（accent） */
-  --ui-color-accent-subtle: #eaf1ff; /* 淡い背景 */
-  --ui-color-accent-border: #b9d0ff; /* 淡い背景に合う枠線 */
-  --ui-color-accent-fg: #1d4ed8; /* 淡い背景の上の文字 */
-  --ui-color-accent-solid: #2563eb; /* 塗り */
-  --ui-color-accent-solid-fg: #ffffff; /* 塗りの上の文字 */
+  /* プライマリーカラー（primary） */
+  --ui-color-primary-subtle: #eaf1ff; /* 淡い背景 */
+  --ui-color-primary-border: #b9d0ff; /* 淡い背景に合う枠線 */
+  --ui-color-primary-fg: #1d4ed8; /* 淡い背景の上の文字 */
+  --ui-color-primary-solid: #2563eb; /* 塗り */
+  --ui-color-primary-solid-fg: #ffffff; /* 塗りの上の文字 */
 
   /* 成功（success） */
   --ui-color-success-subtle: #e8f7ee; /* 淡い背景 */
@@ -87,9 +87,9 @@
   --ui-color-fg-subtle: #787878;
   --ui-color-border: #3b3b3b;
   --ui-color-border-strong: #8f8f8f;
-  --ui-color-accent-subtle: #14254d;
-  --ui-color-accent-border: #1f3c80;
-  --ui-color-accent-fg: #8db4ff;
+  --ui-color-primary-subtle: #14254d;
+  --ui-color-primary-border: #1f3c80;
+  --ui-color-primary-fg: #8db4ff;
   --ui-color-success-subtle: #0d2e1b;
   --ui-color-success-border: #175232;
   --ui-color-success-fg: #6fd69a;

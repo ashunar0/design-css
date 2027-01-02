@@ -4,7 +4,7 @@ import type { ComponentProps } from "../../../jsx";
 import type { MaybeSignal } from "../../../lib/state";
 
 // 見た目は badge.css が data-* 属性に当てる。ここは属性を出すだけ
-export type BadgeTone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
+export type BadgeTone = "neutral" | "primary" | "success" | "danger" | "warning" | "info";
 export type BadgeEmphasis = "subtle" | "solid" | "outline";
 export type BadgeSize = "sm" | "md" | "lg";
 

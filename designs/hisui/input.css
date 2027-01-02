@@ -1,0 +1,12 @@
+/* hisui の input。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-input-radius: var(--ui-radius-sm);
+    --ui-input-ring-offset: 0px;
+    --ui-input-disabled-opacity: var(--ui-disabled-opacity);
+    --ui-input-disabled-bg: var(--ui-color-surface);
+    --ui-input-disabled-fg: var(--ui-color-fg);
+  }
+}

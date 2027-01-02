@@ -36,7 +36,7 @@
   [data-scope="progress"][data-part="range"] {
     height: 100%;
     border-radius: inherit;
-    background-color: var(--ui-checked-bg);
+    background-color: var(--ui-color-primary-solid);
     transition: width var(--ui-duration-md) var(--ui-ease);
   }
 
@@ -60,7 +60,8 @@
   :where([data-scope="progress"][data-part="root"][data-state="indeterminate"])
     [data-scope="progress"][data-part="range"] {
     width: calc(100% * 0.4);
-    animation: ui-progress-slide calc(var(--ui-spinner-duration) * 1.2) var(--ui-ease) infinite;
+    /* check-css: allow 1 回の動きの時間。デザインの値ではない */
+    animation: ui-progress-slide 1.2s var(--ui-ease) infinite;
   }
   @keyframes ui-progress-slide {
     from {
@@ -79,8 +80,8 @@
     :where([data-scope="progress"][data-part="root"][data-state="indeterminate"])
       [data-scope="progress"][data-part="range"] {
       width: 100%;
-      animation: ui-progress-fade var(--ui-spinner-duration-reduced) var(--ui-ease) infinite
-        alternate;
+      /* check-css: allow 1 回の動きの時間。デザインの値ではない */
+      animation: ui-progress-fade 2.4s var(--ui-ease) infinite alternate;
     }
   }
   @keyframes ui-progress-fade {

@@ -840,7 +840,7 @@ export function ContentsDrawer({ pages, current }: Props) {
 ```
 
 - リンクを `Drawer.CloseTrigger asChild` で囲むと、押したときに閉じる
-- 左右の幅は `--ui-drawer-width`（標準は `24rem`）で決まる。1 つだけ変える場合は、`Drawer.Content` の `className` で指定する。狭い画面では、背面が 56px 見える幅に縮む
+- 左右の幅は `24rem`。変える場合は、`Drawer.Content` の `className` に `w-120` などを指定する。狭い画面では、背面が 56px 見える幅に縮む
 - フォームにする場合は、`Drawer.Body` と `Drawer.Footer` を 1 つの `<form>` で囲む
 
 ### 複数のボタンでの Popover の共用

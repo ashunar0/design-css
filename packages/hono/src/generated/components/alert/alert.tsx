@@ -7,8 +7,8 @@ import type { emphases } from "@design-css/core/internal";
 // 見た目は alert.css が data-* 属性に当てる。ここは属性を出すだけ
 type DivProps = ComponentProps<"div">;
 
-export type AlertTone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
-/** 指定しなければ、デザインの --ui-alert-emphasis の種類になる */
+export type AlertTone = "neutral" | "primary" | "success" | "danger" | "warning" | "info";
+/** 標準は surface */
 export type AlertEmphasis = (typeof emphases.alert)[number];
 
 type RootProps = DivProps & {

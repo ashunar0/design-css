@@ -86,7 +86,7 @@ import { FocusInvalidSection } from "./sections/focus-invalid";
 import { RadioGroupSection } from "./sections/radio-group";
 import { SwitchSection } from "./sections/switch";
 
-const tones: ButtonTone[] = ["neutral", "accent", "success", "danger", "warning", "info"];
+const tones: ButtonTone[] = ["neutral", "primary", "success", "danger", "warning", "info"];
 const emphases: ButtonEmphasis[] = ["solid", "subtle", "outline", "surface", "ghost", "plain"];
 const sizes: ButtonSize[] = ["xs", "sm", "md", "lg", "xl"];
 
@@ -674,7 +674,7 @@ function TabsSection() {
 
 const alertTones: [AlertTone, string, string][] = [
   ["neutral", "メンテナンスのお知らせ", "1 月 10 日の午前 2 時から 4 時まで利用できません。"],
-  ["accent", "新機能を追加しました", "請求書を一括で送信できるようになりました。"],
+  ["primary", "新機能を追加しました", "請求書を一括で送信できるようになりました。"],
   ["success", "請求書を送信しました", "送信の結果は変更履歴で確認できます。"],
   ["danger", "支払いを確認できませんでした", "3 日以内に確認できない場合、サービスを停止します。"],
   ["warning", "契約の終了日が近づいています", "終了日は 1 月 31 日です。"],

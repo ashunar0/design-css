@@ -1,0 +1,8 @@
+/* hisui の sidebar。標準と違うところだけを書く */
+
+@layer ui.design {
+  /* 現在のページは、背景だけで示す */
+  [data-scope="sidebar"][data-part="menu-button"][aria-current="page"] {
+    color: inherit;
+  }
+}

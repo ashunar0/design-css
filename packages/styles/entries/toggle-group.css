@@ -3,5 +3,6 @@
 @layer ui.defaults, ui.base, ui.shared, ui.components, ui.design;
 
 @import "../missing-base.css";
+@import "../components/button/button.css";
 @import "../components/toggle/toggle.css";
 @import "../components/toggle-group/toggle-group.css";

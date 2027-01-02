@@ -65,8 +65,8 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 ```css
 :root,
 [data-theme] {
-  --ui-color-accent-solid: #0f766e; /* 塗りのボタンなど */
-  --ui-color-accent-solid-fg: #ffffff; /* その上の文字 */
+  --ui-color-primary-solid: #0f766e; /* プライマリーカラー。塗りのボタン、選択中の Checkbox など */
+  --ui-color-primary-solid-fg: #ffffff; /* その上の文字 */
   --ui-font-sans: "Noto Sans JP", sans-serif;
   --ui-radius-md: 0.5rem; /* ボタン・入力欄・メニューの角丸 */
   /* ほかの項目は雛形を参照 */
@@ -74,7 +74,10 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 ```
 
 - 雛形にある 42 項目は必須。色・書体・角丸・影を指定する
-- 省略できる項目が 130 ある。文字の大きさ、余白、ホバーの色など。名前と標準値は、このパッケージの `defaults.css` にある。ほかに、次の 3 つも指定できる
+- 省略できる項目が 58 ある。文字の大きさ、ボタンや入力欄の高さ、ホバーの色など。名前と標準値は、このパッケージの `defaults.css` にある
+- `design.css` に書くのは、コンポーネント全般に共通する値だけ。ボタンの左右の余白のように、特定のコンポーネントの値は、[コンポーネントごとの CSS](#コンポーネントごとの見た目の変更) に書く
+- 角丸を 0 にする場合も、`0px` のように単位を付ける。内側の角丸を、外側の角丸から余白を引いて計算するため
+- ほかに、次の 3 つも指定できる
 
   | 名前 | 標準値 | 内容 |
   |---|---|---|
@@ -87,7 +90,32 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 
 ## コンポーネントごとの見た目の変更
 
-変数で表せない見た目は、`@layer ui.design` の中に CSS を書いて変える。
+標準と違うところだけを、`button.css` のようなコンポーネントごとのファイルに書き、`design.css` の次に読み込む。`@layer ui.design` の中に書く。
+
+値を変えるだけで済むものには、変数を用意している。色や枠線を直接上書きすると、ホバーや処理中の見た目も変わってしまうことがあるので、変数があれば変数を使う。
+
+```css
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-button-padding-x-md: 1.25rem;
+  }
+}
+```
+
+| ファイル | 変数 |
+|---|---|
+| `button.css` | `--ui-button-radius`、`--ui-button-padding-x-xs`・`--ui-button-padding-x-sm`・`--ui-button-padding-x-md`・`--ui-button-padding-x-lg`・`--ui-button-padding-x-xl`、`--ui-button-border-width`、`--ui-button-outline-bg`、`--ui-button-outline-border`、`--ui-button-tint-hover`、`--ui-button-ghost-fg` |
+| `button.css`（アイコンだけのボタン） | `--ui-icon-button-size-xs`・`--ui-icon-button-size-sm`・`--ui-icon-button-size-md`・`--ui-icon-button-size-lg`・`--ui-icon-button-size-xl`、`--ui-icon-button-icon-size-xs`・`--ui-icon-button-icon-size-sm`・`--ui-icon-button-icon-size-md`・`--ui-icon-button-icon-size-lg`・`--ui-icon-button-icon-size-xl` |
+| `input.css`（すべての入力欄） | `--ui-input-radius`、`--ui-input-padding-x-xs`・`--ui-input-padding-x-sm`・`--ui-input-padding-x-md`・`--ui-input-padding-x-lg`、`--ui-input-ring-offset`、`--ui-input-disabled-bg`・`--ui-input-disabled-fg`・`--ui-input-disabled-opacity` |
+| `checkbox.css`（大きさとホバーは Radio も同じ） | `--ui-check-radius`、`--ui-check-size`、`--ui-check-bg-hover` |
+| `switch.css` | `--ui-switch-width`、`--ui-switch-height`、`--ui-switch-off-bg`、`--ui-switch-thumb` |
+| `dialog.css`（見出しと説明は Drawer も同じ） | `--ui-dialog-title-size`、`--ui-dialog-description-fg`、`--ui-dialog-enter` |
+| `heading.css` | `--ui-heading-size-sm`・`--ui-heading-size-md`・`--ui-heading-size-lg` |
+| `date-picker.css` | `--ui-date-radius` |
+| `pagination.css` | `--ui-pagination-border` |
+
+標準値は、このパッケージの `components/` の CSS の先頭にある。変数で表せない見た目は、プロパティを書いて変える。
 
 ```css
 @layer ui.design {
@@ -117,7 +145,7 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 
 | 機能 | Chrome・Edge | Safari | Firefox | 未対応の場合 |
 |---|---|---|---|---|
-| Alert・Tabs・Table の種類の切り替え | 111 | 18 | 151 | 標準の種類で表示する |
+| Tabs の `plain`（下線の形） | 111 | 18 | 151 | 標準の種類で表示する |
 | Tabs の選択中の印のアニメーション | 131 | 26 | 147 | アニメーションなしで表示する |
 
 ## ライセンス

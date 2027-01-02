@@ -36,10 +36,10 @@
     inset-inline-start: calc((100% + var(--_steps-size)) / 2 + var(--_steps-gap));
     width: calc(100% - var(--_steps-size) - var(--_steps-gap) * 2);
     height: var(--ui-border-width);
-    background-color: var(--ui-input-border);
+    background-color: var(--ui-color-input);
   }
   [data-scope="steps"][data-part="item"]:where([data-complete]:not(:last-child))::after {
-    background-color: var(--ui-checked-border);
+    background-color: var(--ui-color-primary-text);
   }
 
   [data-scope="steps"][data-part="trigger"] {
@@ -82,7 +82,7 @@
     justify-content: center;
     width: var(--_steps-size);
     height: var(--_steps-size);
-    border: var(--ui-border-width) solid var(--ui-input-border);
+    border: var(--ui-border-width) solid var(--ui-color-input);
     border-radius: 100%;
     font-size: var(--ui-text-xs);
     font-weight: var(--ui-font-semibold);
@@ -94,9 +94,9 @@
   :where([data-scope="steps"][data-part="item"]:is([data-complete], [data-current]))
     > *
     > [data-scope="steps"][data-part="indicator"] {
-    border-color: var(--ui-checked-border);
-    background-color: var(--ui-checked-bg);
-    color: var(--ui-checked-fg);
+    border-color: var(--ui-color-primary-solid);
+    background-color: var(--ui-color-primary-solid);
+    color: var(--ui-color-primary-solid-fg);
   }
   /* 完了した段階は、番号をチェックに替える。Lucide の Check と同じ形 */
   :where([data-scope="steps"][data-part="item"][data-complete])

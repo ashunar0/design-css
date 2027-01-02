@@ -11,6 +11,21 @@
      枠を付けた control では、Zag.js が付ける data-invalid・data-disabled と、中の input の状態を見る */
 
 @layer ui.shared {
+  :root,
+  [data-theme] {
+    --ui-input-radius: var(--ui-radius-md);
+    --ui-input-padding-x-xs: calc(var(--ui-spacing) * 2);
+    --ui-input-padding-x-sm: calc(var(--ui-spacing) * 2.5);
+    --ui-input-padding-x-md: calc(var(--ui-spacing) * 3);
+    --ui-input-padding-x-lg: calc(var(--ui-spacing) * 4);
+    --ui-input-ring-offset: calc(
+      var(--ui-border-width) * -1
+    ); /* フォーカスの輪の距離。標準では枠線に重ねる */
+    --ui-input-disabled-bg: var(--ui-color-surface-muted); /* 無効の背景 */
+    --ui-input-disabled-fg: var(--ui-color-fg-muted); /* 無効の文字 */
+    --ui-input-disabled-opacity: 1; /* 無効の不透明度 */
+  }
+
   :is(
     [data-scope="input"][data-part="root"],
     [data-scope="textarea"][data-part="root"],
@@ -29,7 +44,7 @@
     --_input-padding-x: var(--ui-input-padding-x-md);
     --_input-font-size: var(--ui-text-sm);
     --_input-ring: var(--ui-color-ring);
-    --_input-ring-width: var(--ui-input-ring-width);
+    --_input-ring-width: var(--ui-ring-width);
 
     /* ブラウザの標準の見た目を消す。iOS は、角丸や内側の影を付ける */
     appearance: none;
@@ -41,16 +56,16 @@
     padding: 0 var(--_input-padding-x);
     font-size: var(--_input-font-size);
     line-height: var(--ui-leading-ui);
-    border: var(--ui-border-width) solid var(--ui-input-border);
+    border: var(--ui-border-width) solid var(--ui-color-input);
     border-radius: var(--ui-input-radius);
-    background-color: var(--ui-input-bg);
+    background-color: var(--ui-color-input-bg);
     color: var(--ui-color-fg);
     transition-property: background-color, border-color;
     transition-duration: var(--ui-duration-fast);
     transition-timing-function: var(--ui-ease);
 
     &::placeholder {
-      color: var(--ui-placeholder);
+      color: var(--ui-color-placeholder);
       opacity: 1;
     }
 
@@ -94,7 +109,7 @@
       /* 輪と枠が同じ色になるので、輪が枠の外に、枠線 1 本分より多く出る太さにする。
          枠に重ねるデザイン（輪の距離がマイナス）では、重なった分だけ見えなくなるため */
       --_input-ring-width: max(
-        var(--ui-input-ring-width),
+        var(--ui-ring-width),
         calc(var(--ui-border-width) - var(--ui-input-ring-offset))
       );
       border-color: var(--ui-color-invalid);

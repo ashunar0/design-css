@@ -78,7 +78,7 @@ React 版を書くときは、次の 3 つを守る。変換のときには見�
 
 ## デザインの CSS
 
-雛形は `@design-css/styles/design.template.css` として公開する。`designs/` の `hisui.css`・`kohaku.css`・`sample.css` は、確認画面とチェックだけで使い、公開するパッケージには入れない。
+雛形は `@design-css/styles/design.template.css` として公開する。`designs/` のデザインは、確認画面とチェックだけで使い、公開するパッケージには入れない。
 
 ## 公開前の動作確認
 

@@ -71,12 +71,26 @@ const elementOf = (target) => {
   return `${read("data-scope")} ${read("data-part")} ${/::[\w-]+/.exec(target)?.[0] ?? ""}`.trim();
 };
 
+/** コンポーネントの値を定義するルール */
+const isDefinition = (rule) => /^:root,\s*\[data-theme\]$/.test(rule.selector ?? "");
+
 /** @returns styles.css が読み込むファイルと、その中のルール */
 export function readSheets(dir, stylesCss) {
   const sheets = new Map();
+  /** コンポーネントの値（--ui-button-radius など）→ 定義しているファイル */
+  const owners = new Map();
   for (const [, path] of stylesCss.matchAll(/^@import "(.+)";$/gm)) {
     const rules = [];
-    postcss.parse(readFileSync(join(dir, path), "utf8")).walkRules((rule) => {
+    const uses = new Set();
+    const root = postcss.parse(readFileSync(join(dir, path), "utf8"));
+    if (path.startsWith("./components/"))
+      root.walkDecls((decl) => {
+        if (isDefinition(decl.parent) && decl.prop.startsWith("--ui-")) owners.set(decl.prop, path);
+        for (const [, name] of decl.value.matchAll(/var\(\s*(--ui-[\w-]+)/g)) uses.add(name);
+      });
+    root.walkRules((rule) => {
+      // 値の定義には data-scope の条件がない。どの画面に必要かは、ほかのルールで決める
+      if (path.startsWith("./components/") && isDefinition(rule)) return;
       let layer;
       let selector = rule.selector;
       for (let up = rule.parent; up; up = up.parent) {
@@ -89,6 +103,8 @@ export function readSheets(dir, stylesCss) {
     });
     sheets.set(path, {
       rules,
+      /** ほかのファイルで定義した値を使っているとき、そのファイル */
+      dependencies: () => [...uses].map((name) => owners.get(name)).filter((e) => e && e !== path),
       /** scopes だけがある画面に、このファイルのルールが当てはまる要素がありうるか */
       matches: (scopes) =>
         rules.some(({ branches }) => branches.some((e) => e.every((scope) => scopes.has(scope)))),

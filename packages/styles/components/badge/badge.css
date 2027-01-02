@@ -1,6 +1,6 @@
 /* Badge — <span data-scope="badge" data-part="root">
 
-   data-tone      neutral（標準） / accent / success / danger / warning / info
+   data-tone      neutral（標準） / primary / success / danger / warning / info
    data-emphasis  subtle / solid / outline。部品は常に付ける。指定がなければ subtle
    data-size      md（標準） / sm / lg
 
@@ -41,13 +41,13 @@
   }
 
   /* ---- tone -------------------------------------------------------------- */
-  [data-scope="badge"][data-part="root"]:where([data-tone="accent"]) {
-    --_badge-solid-bg: var(--ui-color-accent-solid);
-    --_badge-solid-fg: var(--ui-color-accent-solid-fg);
-    --_badge-subtle-bg: var(--ui-color-accent-subtle);
-    --_badge-subtle-fg: var(--ui-color-accent-fg);
-    --_badge-text: var(--ui-color-accent-text);
-    --_badge-tone-border: var(--ui-color-accent-border);
+  [data-scope="badge"][data-part="root"]:where([data-tone="primary"]) {
+    --_badge-solid-bg: var(--ui-color-primary-solid);
+    --_badge-solid-fg: var(--ui-color-primary-solid-fg);
+    --_badge-subtle-bg: var(--ui-color-primary-subtle);
+    --_badge-subtle-fg: var(--ui-color-primary-fg);
+    --_badge-text: var(--ui-color-primary-text);
+    --_badge-tone-border: var(--ui-color-primary-border);
   }
   [data-scope="badge"][data-part="root"]:where([data-tone="success"]) {
     --_badge-solid-bg: var(--ui-color-success-solid);

@@ -1,0 +1,9 @@
+/* 見本の dialog。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-dialog-enter: translateY(1.5rem);
+    --ui-dialog-title-size: var(--ui-text-xl);
+  }
+}

@@ -71,7 +71,7 @@
       [data-selected]
     ) {
     background-color: var(--ui-color-selected);
-    color: var(--ui-item-indicator);
+    color: var(--ui-color-primary-text);
   }
   [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]):where(
       [data-disabled]

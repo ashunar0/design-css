@@ -579,7 +579,7 @@ const [isCollapsed, setIsCollapsed] = useState(false);
 - `placement="bottom"` は画面の幅いっぱいに表示する。PC で幅を狭くする場合は、`Drawer.Content` の `className` に `max-w-lg` などを指定する。中央に表示される
 - 画面の端に接する辺には、iPhone のノッチやホームバーの分の余白を足す。使うには、ページの `<meta name="viewport">` に `viewport-fit=cover` を指定する
 - 中に置いた `Sidebar.Content` は、項目の文字の左端が見出しとそろう。余白を書く必要はない
-- 余白、見出しの大きさ、説明の色は、Dialog の変数（`--ui-dialog-padding`・`--ui-dialog-title-size`・`--ui-dialog-description-fg`）で決まる
+- 余白は Dialog と同じ 24px。見出しの大きさと説明の色も、Dialog と同じ変数（`--ui-dialog-title-size`・`--ui-dialog-description-fg`）で決まる
 
 ## 下線だけの入力欄
 
@@ -682,36 +682,21 @@ Select・Menu・Combobox の候補の一覧と、DatePicker のカレンダー�
 
 ## 見た目の種類
 
-Alert・Tabs・Table は、デザインによって標準の見た目が根本から違う。種類を 2 つずつ用意し、どちらを標準にするかを `design.css` で選ぶ。対応していないブラウザでは、標準の種類で表示する（[対応ブラウザ](limitations.md#対応ブラウザ)）。
+Alert・Tabs・Table には、形の違う種類が 2 つずつある。コンポーネントごとに `emphasis` で指定する。`design.css` では切り替えられない。
 
-| コンポーネント | 変数 | 種類 | 見た目 |
-|---|---|---|---|
-| Alert | `--ui-alert-emphasis` | `surface`（標準） | 背景と枠に tone の色を付ける |
-| | | `outline` | 背景は面の色のまま、アイコンだけに tone の色を付ける |
-| Tabs | `--ui-tabs-emphasis` | `subtle`（標準） | 選択中のタブを四角い面で示す |
-| | | `plain` | 選択中のタブに線を引く |
-| Table | `--ui-table-emphasis` | `plain`（標準） | 行の間の線だけを引く |
-| | | `outline` | 外枠と角丸で囲み、見出しに淡い背景を付ける |
+| コンポーネント | `emphasis` | 見た目 |
+|---|---|---|
+| Alert | `surface`（標準） | 背景と枠に tone の色を付ける |
+| | `outline` | 背景は面の色のまま、アイコンだけに tone の色を付ける |
+| Tabs | `subtle`（標準） | 選択中のタブを四角い面で示す |
+| | `plain` | 選択中のタブに線を引く |
+| Table | `plain`（標準） | 行の間の線だけを引く |
+| | `outline` | 外枠と角丸で囲み、見出しに淡い背景を付ける |
 
-`design.css` には種類の名前を書く。
-
-```css
-:root {
-  --ui-alert-emphasis: outline;
-  --ui-tabs-emphasis: plain;
-  --ui-table-emphasis: outline;
-}
+```tsx
+<Alert.Root emphasis="outline">
+<Tabs.Root emphasis="plain">
 ```
-
-使う側は `<Alert.Root emphasis="surface">`、`<Tabs.Root emphasis="subtle">` のように、コンポーネントごとに別の種類を指定できる。
-
-### 変数を書く場所
-
-`@container style()` は、親の要素の値を調べる。
-
-- `:root` のほか、画面の一部を囲む要素に書くと、その中の Alert・Tabs・Table の標準が変わる
-- Alert と Table は、コンポーネント自身の `style` に変数を書いても変わらない。1 つだけ変える場合は `emphasis` を使う
-- Tabs は `Tabs.Root` の `style` に書いても変わる。種類を使うのが `Tabs.Root` の中のコンポーネントのため
 
 ## 色の名前
 

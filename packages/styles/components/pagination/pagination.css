@@ -5,6 +5,11 @@
    trigger は、中身がないとき（:empty）だけ矢印を描く */
 
 @layer ui.components {
+  :root,
+  [data-theme] {
+    --ui-pagination-border: var(--ui-color-border); /* 番号と矢印のボタンの枠 */
+  }
+
   [data-scope="pagination"][data-part="root"] {
     display: flex;
     flex-wrap: wrap;
@@ -71,9 +76,9 @@
   }
   /* 標準の Button と同じ塗り */
   [data-scope="pagination"][data-part="item"]:where([aria-current="page"]) {
-    --_pagination-border: var(--ui-button-bg);
-    --_pagination-bg: var(--ui-button-bg);
-    --_pagination-fg: var(--ui-button-fg);
+    --_pagination-border: var(--ui-color-primary-solid);
+    --_pagination-bg: var(--ui-color-primary-solid);
+    --_pagination-fg: var(--ui-color-primary-solid-fg);
 
     cursor: default;
   }

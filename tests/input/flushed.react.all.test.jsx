@@ -51,11 +51,9 @@ test.each(["light", "dark"])("線は下だけで、どの状態も見分けら�
   await expect.element(page.getByLabelText("PasswordInput エラー")).toBeVisible();
   const clear = "rgba(0, 0, 0, 0)";
   const base = { sides: "0px 0px 0px", radius: "0px", background: clear };
-  const [border, invalid, ring] = [
-    "--ui-input-border",
-    "--ui-color-invalid",
-    "--ui-color-ring",
-  ].map(color);
+  const [border, invalid, ring] = ["--ui-color-input", "--ui-color-invalid", "--ui-color-ring"].map(
+    color,
+  );
   for (const name of names) {
     expect(look(`${name} 標準`)).toEqual({ ...base, line: "1px solid", color: border });
     expect(look(`${name} 無効`)).toMatchObject({ line: "1px solid", background: "rgb(1, 2, 3)" });
@@ -113,7 +111,7 @@ test("デザインの CSS で、フォーカス中の線の色だけを変えら
   const [soft, invalid, border] = [
     "--ui-color-fg-soft",
     "--ui-color-invalid",
-    "--ui-input-border",
+    "--ui-color-input",
   ].map(color);
   for (const name of names) {
     field(`${name} 標準`).focus();

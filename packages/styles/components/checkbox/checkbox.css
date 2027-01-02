@@ -4,6 +4,11 @@
    印は control の ::before に mask で描く */
 
 @layer ui.components {
+  :root,
+  [data-theme] {
+    --ui-check-radius: var(--ui-radius-sm);
+  }
+
   [data-scope="checkbox"][data-part="control"] {
     border-radius: var(--ui-check-radius);
   }

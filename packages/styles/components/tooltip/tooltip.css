@@ -4,16 +4,16 @@
 
 @layer ui.components {
   [data-scope="tooltip"][data-part="content"] {
-    --_popup-width: var(--ui-tooltip-width);
+    --_popup-width: calc(var(--ui-spacing) * 64);
 
     padding: var(--ui-spacing) calc(var(--ui-spacing) * 2);
     border: 0;
     border-radius: var(--ui-radius-sm);
-    background-color: var(--ui-tooltip-bg);
+    background-color: var(--ui-color-fg);
     font-size: var(--ui-text-xs);
     font-weight: var(--ui-font-medium);
     line-height: var(--ui-leading-ui);
-    color: var(--ui-tooltip-fg);
+    color: var(--ui-color-bg);
   }
 
   /* 見た目は持たないが、キーボードで選択したときの枠だけは、ほかの部品とそろえる */

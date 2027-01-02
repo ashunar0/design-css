@@ -5,7 +5,7 @@
 
 @layer ui.components {
   [data-scope="popover"][data-part="content"] {
-    --_popup-width: var(--ui-popover-width);
+    --_popup-width: calc(var(--ui-spacing) * 80);
 
     /* 標準の anchors-visible だと、基準がスクロールなどで隠れたときに、フォーカスが中にあっても見えなくなる */
     position-visibility: always;

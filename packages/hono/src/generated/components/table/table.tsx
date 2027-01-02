@@ -8,7 +8,7 @@ import { pressOnce, type emphases } from "@design-css/core/internal";
 import { read, useValue, type MaybeSignal } from "../../../lib/state";
 
 // 見た目は table.css。並べ替えやページ送りの計算は持たず、使う側が渡した値を表示する
-/** 指定しなければ、デザインの --ui-table-emphasis の種類になる */
+/** 標準は plain */
 export type TableEmphasis = (typeof emphases.table)[number];
 
 /** sm は、行と見出しの高さを詰める */

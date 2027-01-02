@@ -1,0 +1,8 @@
+/* hisui の switch。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-switch-thumb: var(--ui-color-bg);
+  }
+}

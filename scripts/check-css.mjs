@@ -1,4 +1,5 @@
-// 部品の CSS に値の直書きがないこと、デザインの CSS が変数だけで書かれていることを検査する。
+// 部品の CSS に値の直書きがないこと、デザインの design.css が共通の変数だけで書かれていることを検査する。
+// 部品の値（--ui-button-* など）は、部品の CSS の :root, [data-theme] で定義する
 //   pnpm check:css
 // 例外は、宣言の直前に「check-css: allow 理由」とコメントを書く
 import { readdirSync, readFileSync } from "node:fs";
@@ -80,7 +81,19 @@ const declared = (file) => {
 
 const required = declared(TEMPLATE);
 const optional = declared(DEFAULTS);
-const known = new Set([...required, ...optional, ...UTILITY_VARS]);
+const tokens = new Set([...required, ...optional]);
+/** 部品の CSS の :root, [data-theme] で定義した、その部品の値 */
+const componentValues = new Map();
+const DEFINITION = ":root,\n  [data-theme]";
+const isDefinition = (decl) => decl.prop.startsWith("--ui-") && decl.parent.selector === DEFINITION;
+for (const file of cssFiles(`${STYLES}/components`))
+  parse(file).walkDecls(/^--ui-/, (decl) => {
+    if (!isDefinition(decl)) return;
+    if (tokens.has(decl.prop) || componentValues.has(decl.prop))
+      report(file, decl, `${decl.prop} は、ほかの場所でも定義されています`);
+    componentValues.set(decl.prop, decl.value);
+  });
+const known = new Set([...tokens, ...componentValues.keys(), ...UTILITY_VARS]);
 
 const ancestors = (node) => {
   const list = [];
@@ -100,7 +113,7 @@ const checkEmphasis = (file, node, component, value) => {
       `${component} の種類に ${value} はありません（使える名前: ${names.join("、")}）`,
     );
 };
-const EMPHASIS_VAR = /^--(?:ui-|_)([a-z-]+)-emphasis$/;
+const EMPHASIS_VAR = /^--_([a-z-]+)-emphasis$/;
 const checkEmphasisDecl = (file, decl) => {
   const component = decl.prop.match(EMPHASIS_VAR)?.[1];
   if (!component || decl.value.startsWith("var(")) return;
@@ -129,7 +142,7 @@ function checkValue(file, decl) {
           if (!privateDeclared.has(variable))
             report(file, decl, `${variable} が宣言されていません`);
         } else if (!known.has(variable))
-          report(file, decl, `${variable} は defaults.css にも design.template.css にもありません`);
+          report(file, decl, `${variable} は、共通の変数にも部品の CSS にもありません`);
         return;
       }
       if (COLOR_FUNCTIONS.test(name) || DESIGN_FUNCTIONS.test(name)) bad(`${node.value}()`);
@@ -187,6 +200,7 @@ for (const file of componentFiles) {
     }
   });
   root.walkRules((rule) => {
+    if (rule.selector === DEFINITION) return;
     const scope = rule.selector.match(/data-scope="([\w-]+)"/)?.[1];
     for (const [, value] of rule.selector.matchAll(/\[data-emphasis="([\w-]+)"\]/g))
       checkEmphasis(file, rule, scope, value);
@@ -203,16 +217,18 @@ for (const file of componentFiles) {
       report(file, rule, `${state[0]}  ← 状態や種類の条件は :where() の中に書いてください`);
   });
   root.walkDecls((decl) => {
-    checkValue(file, decl);
+    if (!isDefinition(decl)) checkValue(file, decl);
     checkEmphasisDecl(file, decl);
   });
 }
 
-parse(DEFAULTS).walkDecls((decl) => checkEmphasisDecl(DEFAULTS, decl));
 parse(PAGE_CSS).walkDecls((decl) => checkValue(PAGE_CSS, decl));
 
 /* ---- デザインの CSS ---- */
-const designFiles = [TEMPLATE, ...cssFiles("designs")];
+const designFiles = [
+  TEMPLATE,
+  ...cssFiles("designs").filter((file) => file.endsWith("/design.css")),
+];
 const designSelectors = new Set([
   ":root",
   "[data-theme]",
@@ -229,16 +245,27 @@ for (const file of designFiles) {
   const names = new Set();
   root.walkDecls((decl) => {
     names.add(decl.prop);
-    checkEmphasisDecl(file, decl);
     if (decl.prop === "color-scheme") return;
     if (!decl.prop.startsWith("--"))
       report(file, decl, `${decl.prop} は書けません。変数だけを書いてください`);
-    else if (decl.prop.startsWith("--ui-") && !known.has(decl.prop))
+    else if (componentValues.has(decl.prop))
+      report(file, decl, `${decl.prop} は部品の値です。デザインの button.css などに書いてください`);
+    else if (decl.prop.startsWith("--ui-") && !tokens.has(decl.prop))
       report(file, decl, `${decl.prop} は defaults.css にも design.template.css にもありません`);
   });
   for (const name of required)
     if (!names.has(name)) errors.push(`${file}  必須の ${name} がありません`);
 }
+
+/* ---- デザインの、部品ごとの CSS ---- */
+for (const file of cssFiles("designs").filter((name) => /\/\w[\w-]*\/(?!design\.css$)/.test(name)))
+  parse(file).walkDecls((decl) => {
+    if (tokens.has(decl.prop))
+      report(file, decl, `${decl.prop} は共通の変数です。design.css に書いてください`);
+    for (const [, name] of `${decl.prop}: ${decl.value}`.matchAll(/(--ui-[\w-]+)/g))
+      if (!known.has(name))
+        report(file, decl, `${name} は、共通の変数にも部品の CSS にもありません`);
+  });
 
 /* ---- アイコン・塗りの上の文字と、背景のコントラスト比 ----
    組み合わせは部品の CSS から読む。デザインごとの light と dark で、3 以上あることを確かめる */
@@ -259,7 +286,7 @@ const contrastPairs = {
 // 未着手の丸。Checkbox の枠と同じ色で、変えるなら一緒に変える
 const CONTRAST_EXCEPTIONS = new Set(["--_timeline-border: var(--ui-color-border-strong)"]);
 
-const defaultValues = new Map();
+const defaultValues = new Map(componentValues);
 parse(DEFAULTS).walkDecls(/^--ui-/, (decl) => defaultValues.set(decl.prop, decl.value));
 const themes = designFiles.flatMap((file) => {
   const light = new Map(defaultValues);
@@ -304,7 +331,7 @@ for (const name of Object.keys(contrastPairs))
 const bridged = new Set();
 parse(TAILWIND).walkDecls((decl) => {
   const name = decl.value.match(/^var\((--ui-[\w-]+)\)$/)?.[1];
-  if (!known.has(name)) report(TAILWIND, decl, `${decl.value} は基盤の項目ではありません`);
+  if (!tokens.has(name)) report(TAILWIND, decl, `${decl.value} は基盤の項目ではありません`);
   bridged.add(name);
 });
 for (const name of [...required, ...optional])
@@ -317,5 +344,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `問題はありません（部品の CSS ${componentFiles.length} 件、デザイン ${designFiles.length} 件。必須 ${required.size} 項目、省略可 ${optional.size} 項目）`,
+  `問題はありません（部品の CSS ${componentFiles.length} 件、デザイン ${designFiles.length} 件。必須 ${required.size} 項目、省略可 ${optional.size} 項目、部品の値 ${componentValues.size} 項目）`,
 );

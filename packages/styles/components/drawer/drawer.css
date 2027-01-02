@@ -7,14 +7,14 @@
 @layer ui.components {
   [data-scope="drawer"][data-part="content"] {
     /* 画面の端に接する辺は、iPhone のノッチやホームバーの分だけ余白を足す */
-    --_dialog-top: calc(var(--ui-dialog-padding) + env(safe-area-inset-top, 0px));
-    --_dialog-right: calc(var(--ui-dialog-padding) + env(safe-area-inset-right, 0px));
-    --_dialog-bottom: calc(var(--ui-dialog-padding) + env(safe-area-inset-bottom, 0px));
+    --_dialog-top: calc(var(--_dialog-padding) + env(safe-area-inset-top, 0px));
+    --_dialog-right: calc(var(--_dialog-padding) + env(safe-area-inset-right, 0px));
+    --_dialog-bottom: calc(var(--_dialog-padding) + env(safe-area-inset-bottom, 0px));
     /* 閉じているときの位置。画面の外に隠れる */
     --_drawer-closed: translateX(100%);
 
     inset: 0 0 0 auto;
-    width: var(--ui-drawer-width);
+    width: calc(var(--ui-spacing) * 96);
     /* 狭い画面でも背面を残し、押して閉じられるようにする */
     max-width: calc(100% - var(--ui-spacing) * 14);
     height: auto;
@@ -31,16 +31,16 @@
       overlay var(--ui-duration-fast) allow-discrete;
   }
   [data-scope="drawer"][data-part="content"]:where([data-placement="left"]) {
-    --_dialog-right: var(--ui-dialog-padding);
-    --_dialog-left: calc(var(--ui-dialog-padding) + env(safe-area-inset-left, 0px));
+    --_dialog-right: var(--_dialog-padding);
+    --_dialog-left: calc(var(--_dialog-padding) + env(safe-area-inset-left, 0px));
     --_drawer-closed: translateX(calc(100% * -1));
 
     inset: 0 auto 0 0;
     border-width: 0 var(--ui-border-width) 0 0;
   }
   [data-scope="drawer"][data-part="content"]:where([data-placement="bottom"]) {
-    --_dialog-top: var(--ui-dialog-padding);
-    --_dialog-left: calc(var(--ui-dialog-padding) + env(safe-area-inset-left, 0px));
+    --_dialog-top: var(--_dialog-padding);
+    --_dialog-left: calc(var(--_dialog-padding) + env(safe-area-inset-left, 0px));
     --_drawer-closed: translateY(100%);
 
     inset: auto 0 0;
@@ -145,7 +145,7 @@
   /* 中に置いた Sidebar は、自分の余白を持つ。二重にならないように、文字の左端を見出しとそろえる */
   [data-scope="drawer"]:is([data-part="content"], [data-part="body"])
     > [data-scope="sidebar"][data-part="content"] {
-    margin-inline: max(var(--ui-dialog-padding) * -1, var(--ui-spacing) * -4);
+    margin-inline: max(var(--_dialog-padding) * -1, var(--ui-spacing) * -4);
   }
   [data-scope="drawer"][data-part="body"] > [data-scope="sidebar"][data-part="content"] {
     padding-block: 0;

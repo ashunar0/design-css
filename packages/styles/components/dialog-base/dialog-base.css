@@ -4,12 +4,19 @@
    背面は content の ::backdrop。状態は open 属性と :modal で見る */
 
 @layer ui.shared {
+  :root,
+  [data-theme] {
+    --ui-dialog-title-size: var(--ui-text-base); /* 見出しの文字の大きさ */
+    --ui-dialog-description-fg: var(--ui-color-fg-soft); /* 説明の文字 */
+  }
+
   :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"] {
     /* 内側の余白。Drawer は、画面の端に接する辺で値を変える */
-    --_dialog-top: var(--ui-dialog-padding);
-    --_dialog-right: var(--ui-dialog-padding);
-    --_dialog-bottom: var(--ui-dialog-padding);
-    --_dialog-left: var(--ui-dialog-padding);
+    --_dialog-padding: calc(var(--ui-spacing) * 6);
+    --_dialog-top: var(--_dialog-padding);
+    --_dialog-right: var(--_dialog-padding);
+    --_dialog-bottom: var(--_dialog-padding);
+    --_dialog-left: var(--_dialog-padding);
 
     position: fixed;
     z-index: 50;

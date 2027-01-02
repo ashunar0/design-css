@@ -16,7 +16,7 @@ JSX の型は同じなので、古いバージョンでも型の確認は通る�
 | 機能 | Chrome・Edge | Safari | Firefox | 対応していない場合 |
 |---|---|---|---|---|
 | 候補の一覧、カレンダー（`popover`） | 114 | 17 | 125 | 開けない。日付は直接入力できる |
-| Alert・Tabs・Table の種類の切り替え（`@container style()`） | 111 | 18 | 151 | 標準の種類で表示する |
+| Tabs の `plain`（`@container style()`） | 111 | 18 | 151 | 標準の種類で表示する |
 | Collapsible・Accordion の開閉のアニメーション（`interpolate-size`） | 129 | 非対応 | 非対応 | アニメーションなしで開閉する |
 | Tabs の選択中の印のアニメーション（`anchor-scope`） | 131 | 26 | 147 | アニメーションなしで表示する |
 

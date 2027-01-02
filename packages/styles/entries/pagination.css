@@ -3,4 +3,5 @@
 @layer ui.defaults, ui.base, ui.shared, ui.components, ui.design;
 
 @import "../missing-base.css";
+@import "../components/button/button.css";
 @import "../components/pagination/pagination.css";

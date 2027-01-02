@@ -68,7 +68,7 @@
     white-space: nowrap;
   }
   [data-scope="select"][data-part="trigger"]:where([data-placeholder-shown]:not(:disabled)) {
-    color: var(--ui-placeholder);
+    color: var(--ui-color-placeholder);
   }
 
   /* ---- 矢印と選択解除 ---------------------------------------------------- */

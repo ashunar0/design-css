@@ -12,7 +12,8 @@
     max-width: 100%;
     border-radius: var(--ui-radius-md);
     background-color: var(--ui-color-surface-sunken);
-    animation: ui-skeleton-fade var(--ui-spinner-duration) var(--ui-ease) infinite alternate;
+    /* check-css: allow 1 回の動きの時間。デザインの値ではない */
+    animation: ui-skeleton-fade 1s var(--ui-ease) infinite alternate;
   }
 
   [data-scope="skeleton"][data-part="root"]:where([data-text]) {

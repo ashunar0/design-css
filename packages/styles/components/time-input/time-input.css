@@ -24,7 +24,7 @@
     -webkit-text-fill-color: currentColor;
   }
   [data-scope="time-input"][data-part="input"]::placeholder {
-    color: var(--ui-placeholder);
+    color: var(--ui-color-placeholder);
     opacity: 1;
   }
   [data-scope="time-input"][data-part="input"]:where(:disabled)::placeholder {

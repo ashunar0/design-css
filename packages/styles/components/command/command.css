@@ -7,6 +7,8 @@
 @layer ui.components {
   [data-scope="command"][data-part="root"] {
     --_item-padding-x: calc(var(--ui-spacing) * 2);
+    /* 外側の角丸。項目の角丸の計算に使う（options.css） */
+    --_options-radius: var(--ui-radius-md);
     /* 中に置いた Icon の大きさ（icon.css が読む） */
     --_icon-size: var(--ui-icon-size-md);
 
@@ -15,7 +17,7 @@
     min-width: 0;
     overflow: hidden;
     border: var(--ui-border-width) solid var(--ui-color-border);
-    border-radius: var(--ui-radius-md);
+    border-radius: var(--_options-radius);
     background-color: var(--ui-color-surface);
     font-size: var(--ui-text-sm);
     line-height: var(--ui-leading-ui);
@@ -116,6 +118,11 @@
     ) {
     padding: 0;
     overflow: hidden;
+  }
+  /* Dialog の角丸は、Command や Popover より大きい */
+  [data-scope="dialog"][data-part="content"]:where(:has(> [data-scope="command"]))
+    > [data-scope="command"][data-part="root"] {
+    --_options-radius: var(--ui-radius-lg);
   }
   /* 絞り込むと高さが変わるので、中央ではなく上の位置を固定する */
   [data-scope="dialog"][data-part="content"]:has(> [data-scope="command"]) {

@@ -5,6 +5,13 @@
    見出しの前後の間隔は、置く場所によって違うので、使う側が決める */
 
 @layer ui.components {
+  :root,
+  [data-theme] {
+    --ui-heading-size-sm: var(--ui-text-base); /* 小見出し */
+    --ui-heading-size-md: var(--ui-text-xl); /* セクションの見出し */
+    --ui-heading-size-lg: var(--ui-text-2xl); /* ページの見出し */
+  }
+
   [data-scope="heading"][data-part="root"] {
     margin: 0;
     font-size: var(--ui-heading-size-md);

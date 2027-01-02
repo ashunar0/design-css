@@ -92,7 +92,7 @@ pnpm dev:hono                  # 確認画面（Hono JSX）
 | `packages/hono/` | `@design-css/hono`。`src/generated/` は、React 版から生成する |
 | `packages/core/` | `@design-css/core`。React にも Hono にも依存しない処理 |
 | `packages/zag-hono-jsx/` | Zag.js を Hono JSX で使うためのアダプター |
-| `packages/styles/` | `@design-css/styles`。`design.template.css` が `design.css` の雛形、`defaults.css` が省略できる変数の標準値 |
+| `packages/styles/` | `@design-css/styles`。`design.template.css` が `design.css` の雛形、`defaults.css` が省略できる変数の標準値、`components/` がコンポーネントの CSS |
 | `designs/` | 確認画面とテストで使うデザイン。[hisui](https://github.com/ashunar0/hisui) と [kohaku](https://github.com/ashunar0/kohaku-ui) の色や角丸を写したものと、角丸も影もない見本 |
 | `demo/` | 確認画面 |
 | `examples/` | パッケージをインストールして使うアプリの例 |
@@ -103,12 +103,13 @@ pnpm dev:hono                  # 確認画面（Hono JSX）
 
 - React 版を修正したら、`pnpm build:hono` で Hono 版を作り直し、一緒にコミットする。コンポーネントを追加する場合は、`packages/hono/src/index.ts` に 1 行足してから実行する
 - React に依存しない処理は `packages/core` に置く。`packages/react` に置くと、`pnpm build:hono` がエラーにする
-- コンポーネントの CSS に、色や角丸などの値を直接書かない。必ず `--ui-*` を参照する
-- デザインの CSS（`designs/`）には値だけを書く。セレクタは雛形のままにし、省略できる変数は、標準と違うものだけを書く
+- コンポーネント全般に共通する値は、`design.template.css` と `defaults.css` の変数にする。特定のコンポーネントの値は、そのコンポーネントの CSS に書く。デザインごとに変えるものは、CSS の先頭の `:root, [data-theme]` で変数として定義する
+- コンポーネントの CSS に、色や角丸などの値を直接書かない。`--ui-*` を参照する。余白と幅は `--ui-spacing` の倍数で書く
+- デザインの `design.css`（`designs/hisui/design.css` など）には、共通の変数の値だけを書く。セレクタは雛形のままにし、省略できる変数は、標準と違うものだけを書く。コンポーネントごとの違いは、同じフォルダの `button.css` などに書く
 - レイヤーの順番は `packages/styles/styles.css` だけで宣言する
 - コンポーネントや、その CSS の `data-scope` を変えたら、`pnpm build:entries` で `packages/styles/entries/`（コンポーネントごとに読み込む CSS）を作り直し、一緒にコミットする
 - 違うファイルから、同じ要素の同じプロパティを、同じ詳細度で決めない。コンポーネントごとの CSS を読み込む順番で、見た目が変わる。`pnpm check:entries` で見つける
-- 見た目の種類の名前は `packages/core/src/emphasis.ts` だけに書く。デザインの CSS に書いた名前が間違っていても、ブラウザはエラーにしない。`pnpm check:css` で見つける
+- 見た目の種類の名前は `packages/core/src/emphasis.ts` だけに書く。コンポーネントの CSS に書いた名前が間違っていても、ブラウザはエラーにしない。`pnpm check:css` で見つける
 - コントラスト比も `pnpm check:css` で確認する。Alert・Toast・Timeline のアイコンと、塗りの Button・Badge の文字が、背景に対して 3 以上かを、デザインごとに計算する
 
 ### チェックとテスト

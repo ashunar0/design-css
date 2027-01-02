@@ -79,9 +79,9 @@
 
     /* ---- state ----------------------------------------------------------- */
     &:where([aria-pressed="true"]) {
-      border-color: var(--ui-checked-border);
-      background-color: var(--ui-checked-bg);
-      color: var(--ui-checked-fg);
+      border-color: var(--ui-color-primary-solid);
+      background-color: var(--ui-color-primary-solid);
+      color: var(--ui-color-primary-solid-fg);
     }
     &:where(:focus-visible) {
       outline: var(--ui-ring-width) solid var(--ui-color-ring);

@@ -70,7 +70,7 @@
   [data-scope="sidebar"][data-part="menu-button"]:where([aria-current="page"]) {
     background-color: var(--ui-color-selected);
     font-weight: var(--ui-font-semibold);
-    color: var(--ui-item-indicator);
+    color: var(--ui-color-primary-text);
   }
   [data-scope="sidebar"][data-part="menu-button"]:where(:focus-visible) {
     outline: var(--ui-ring-width) solid var(--ui-color-ring);

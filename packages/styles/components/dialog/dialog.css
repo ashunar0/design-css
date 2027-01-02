@@ -4,10 +4,15 @@
    面、文字、背面、見出しなど、Drawer と共通のものは dialog-base.css */
 
 @layer ui.components {
+  :root,
+  [data-theme] {
+    --ui-dialog-enter: scale(0.96); /* 開く直前の形（transform） */
+  }
+
   [data-scope="dialog"][data-part="content"] {
     inset: 0;
     width: calc(100% - var(--ui-spacing) * 8);
-    max-width: var(--ui-dialog-width);
+    max-width: calc(var(--ui-spacing) * 112);
     height: fit-content;
     max-height: calc(100% - var(--ui-spacing) * 8);
     margin: auto;

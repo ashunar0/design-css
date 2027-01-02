@@ -4,7 +4,7 @@ import { Item } from "../item";
 
 const tones: [BadgeTone, string][] = [
   ["neutral", "下書き"],
-  ["accent", "承認待ち"],
+  ["primary", "承認待ち"],
   ["success", "入金済み"],
   ["danger", "期限超過"],
   ["warning", "一部入金"],

@@ -78,9 +78,9 @@
     width: var(--_pin-input-size);
     min-width: 0;
     height: var(--_pin-input-size);
-    border: var(--ui-border-width) solid var(--ui-input-border);
+    border: var(--ui-border-width) solid var(--ui-color-input);
     border-radius: var(--ui-input-radius);
-    background-color: var(--ui-input-bg);
+    background-color: var(--ui-color-input-bg);
     font-size: var(--_pin-input-font-size);
     line-height: var(--ui-leading-ui);
     font-weight: var(--ui-font-medium);
@@ -105,7 +105,7 @@
   }
   :where([data-scope="pin-input"][data-part="input"]:focus + *)
     > [data-scope="pin-input"][data-part="cell"]:where([data-active]) {
-    outline: var(--ui-input-ring-width) solid var(--_pin-input-ring);
+    outline: var(--ui-ring-width) solid var(--_pin-input-ring);
     outline-offset: var(--ui-input-ring-offset);
   }
   /* 空のマスに表示するカーソル */
@@ -114,7 +114,8 @@
     content: "";
     height: 1em;
     border-inline-start: var(--ui-border-width) solid;
-    animation: ui-pin-input-caret var(--ui-spinner-duration) var(--ui-ease) infinite;
+    /* check-css: allow 点滅の時間。デザインの値ではない */
+    animation: ui-pin-input-caret 1s var(--ui-ease) infinite;
   }
   @keyframes ui-pin-input-caret {
     0%,

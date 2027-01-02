@@ -6,7 +6,7 @@ import { Slot } from "../../lib/slot";
 import { read, type MaybeSignal } from "../../lib/state";
 
 // 見た目は button.css が data-* 属性に当てる。ここは属性を出すだけ
-export type ButtonTone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
+export type ButtonTone = "neutral" | "primary" | "success" | "danger" | "warning" | "info";
 export type ButtonEmphasis = "solid" | "subtle" | "outline" | "surface" | "ghost" | "plain";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 

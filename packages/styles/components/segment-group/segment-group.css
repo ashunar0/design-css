@@ -27,6 +27,8 @@
   [data-scope="segment-group"][data-part="control"] {
     --_segment-height: var(--ui-control-height-md);
     --_segment-inset: var(--ui-spacing);
+    /* control の角丸から余白を引いて、内側の角を外側に沿わせる */
+    --_segment-radius: max(var(--ui-radius-sm), var(--ui-radius-lg) - var(--_segment-inset));
     --_segment-padding-x: calc(var(--ui-spacing) * 3);
     --_segment-font-size: var(--ui-text-sm);
 
@@ -71,8 +73,8 @@
     left: anchor(--_segment-selected left);
     width: anchor-size(--_segment-selected width);
     height: anchor-size(--_segment-selected height);
-    border-radius: var(--ui-radius-md);
-    background-color: var(--ui-tab-selected-bg);
+    border-radius: var(--_segment-radius);
+    background-color: var(--ui-color-surface);
     box-shadow: var(--ui-shadow-thumb);
     transition-property: left, top, width, height;
     transition-duration: var(--ui-duration-md);
@@ -100,7 +102,7 @@
     align-items: center;
     justify-content: center;
     padding: 0 var(--_segment-padding-x);
-    border-radius: var(--ui-radius-md);
+    border-radius: var(--_segment-radius);
     font-size: var(--_segment-font-size);
     line-height: var(--ui-leading-ui);
     font-weight: var(--ui-font-medium);
@@ -139,7 +141,7 @@
   }
   [data-scope="segment-group"][data-part="item"]:where(:has(> :checked)) {
     anchor-name: --_segment-selected;
-    color: var(--ui-tab-selected-fg);
+    color: var(--ui-color-fg);
   }
   [data-scope="segment-group"][data-part="item"]:where(:has(> :disabled)) {
     color: var(--ui-color-fg-muted);
@@ -161,7 +163,7 @@
       display: none;
     }
     [data-scope="segment-group"][data-part="item"]:where(:has(> :checked)) {
-      background-color: var(--ui-tab-selected-bg);
+      background-color: var(--ui-color-surface);
       box-shadow: var(--ui-shadow-thumb);
     }
   }
