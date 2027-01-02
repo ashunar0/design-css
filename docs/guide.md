@@ -237,6 +237,20 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - 標準では読み上げない。見出しがなく、線だけで内容が分かれる場合は、`decorative={false}` を指定する
 - Menu の中では `Menu.Separator` を使う
 
+## キーボードのキーの表示
+
+`Kbd` は、文、Button、Menu の項目、Tooltip の中に置ける。置いた場所の行の高さは変わらない。組み合わせは、キーごとに `Kbd` を分けて並べる。
+
+```tsx
+<Menu.Item value="search">
+  検索 <Kbd>⌘</Kbd> <Kbd>K</Kbd>
+</Menu.Item>
+```
+
+- Menu の項目の中では、右端に寄る
+- キーを押したときの処理は含まない。`useHotkey` を使う
+- Button や Menu の項目の中では、キーも名前の一部として読み上げられる。読み上げない場合は `aria-hidden="true"` を指定し、ボタンの `aria-keyshortcuts` でキーを伝える
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

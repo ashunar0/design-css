@@ -19,6 +19,7 @@ export * from "./generated/components/heading";
 export * from "./generated/components/icon";
 export * from "./generated/components/icon-button";
 export * from "./generated/components/input";
+export * from "./generated/components/kbd";
 export * from "./generated/components/link";
 export * from "./generated/components/menu";
 export * from "./generated/components/number-input";

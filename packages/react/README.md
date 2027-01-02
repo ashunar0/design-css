@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、43 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、44 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -90,7 +90,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
-| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon` |
+| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`Separator`（区切り線）、`VisuallyHidden` |
 

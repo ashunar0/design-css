@@ -1,0 +1,32 @@
+/* Kbd — <kbd data-scope="kbd" data-part="root">
+
+   Tooltip の黒い背景や、塗りのボタンの上でも読めるように、背景と文字の色を自分で持つ */
+
+@layer ui.components {
+  [data-scope="kbd"][data-part="root"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-width: calc(var(--ui-spacing) * 5);
+    height: calc(var(--ui-spacing) * 5);
+    /* 文の中に置いても行の高さを、Tooltip の中に置いても面の高さを変えない */
+    margin-block: calc(var(--ui-spacing) * -1);
+    padding: 0 var(--ui-spacing);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-sm);
+    background-color: var(--ui-color-surface);
+    font-size: var(--ui-text-xs);
+    font-style: normal;
+    font-weight: var(--ui-font-medium);
+    line-height: 1em;
+    white-space: nowrap;
+    color: var(--ui-color-fg-soft);
+  }
+
+  /* Menu の項目では、右端に寄せる。2 つ以上のキーは、1 つ目だけを寄せて続けて並べる */
+  [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"])
+    > [data-scope="kbd"]:where(:not([data-scope="kbd"] + *)) {
+    margin-inline-start: auto;
+  }
+}

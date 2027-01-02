@@ -18,6 +18,7 @@ export * from "./components/heading";
 export * from "./components/icon";
 export * from "./components/icon-button";
 export * from "./components/input";
+export * from "./components/kbd";
 export * from "./components/link";
 export * from "./components/menu";
 export * from "./components/number-input";
