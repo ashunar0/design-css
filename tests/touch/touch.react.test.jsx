@@ -11,8 +11,8 @@ test("タッチ端末でなければ、入力欄と Select の文字を大きく
   applyDesign(hisui);
   mount(Inputs);
   // 7 種類の、xs・sm・md。lg はもともと 16px
-  expect(fields()).toHaveLength(28);
-  expect(smallFields()).toHaveLength(21);
+  expect(fields()).toHaveLength(32);
+  expect(smallFields()).toHaveLength(24);
 });
 
 /** 中心から縦と横に 1px ずつずらして、押せる長さを測る。24px を超える分は測らない */

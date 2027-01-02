@@ -20,6 +20,7 @@ import { IconButton } from "#ui/icon-button";
 import { Input } from "#ui/input";
 import { Link } from "#ui/link";
 import { Menu } from "#ui/menu";
+import { TimeInput } from "#ui/time-input";
 import { NumberInput } from "#ui/number-input";
 import { Pagination } from "#ui/pagination";
 import { PasswordInput } from "#ui/password-input";
@@ -124,6 +125,7 @@ const scenes = {
       </Menu.Content>
     </Menu.Root>
   ),
+  TimeInput: () => <TimeInput aria-label="時刻" defaultValue="09:30" />,
   NumberInput: () => <NumberInput aria-label="金額" defaultValue="1" />,
   Pagination: () => <Pagination.Root aria-label="ページ" count={50} />,
   PasswordInput: () => <PasswordInput aria-label="パスワード" />,

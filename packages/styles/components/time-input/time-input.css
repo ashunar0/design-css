@@ -1,0 +1,33 @@
+/* TimeInput — control（枠） / input
+
+   control の枠と大きさ、状態は input.css が当てる */
+
+@layer ui.components {
+  [data-scope="time-input"][data-part="input"] {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    cursor: inherit;
+  }
+  [data-scope="time-input"][data-part="input"]:where(:disabled) {
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+  }
+  [data-scope="time-input"][data-part="input"]::placeholder {
+    color: var(--ui-placeholder);
+    opacity: 1;
+  }
+  [data-scope="time-input"][data-part="input"]:where(:disabled)::placeholder {
+    color: inherit;
+  }
+}

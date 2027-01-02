@@ -16,7 +16,7 @@ test("タッチ端末の環境で動いている", () => {
 test("入力欄と Select の文字を 16px 以上にする", () => {
   applyDesign(hisui);
   mount(Inputs);
-  expect(fields()).toHaveLength(28);
+  expect(fields()).toHaveLength(32);
   expect(smallFields()).toEqual([]);
 });
 

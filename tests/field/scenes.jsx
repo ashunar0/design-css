@@ -10,6 +10,7 @@ import { PasswordInput } from "#ui/password-input";
 import { RadioGroup } from "#ui/radio-group";
 import { Select } from "#ui/select";
 import { Switch } from "#ui/switch";
+import { TimeInput } from "#ui/time-input";
 import { readOnly } from "./form";
 
 /** Field の中に置く入力欄 */
@@ -18,6 +19,7 @@ export const controls = {
   Textarea: () => <Field.Textarea />,
   PasswordInput: () => <PasswordInput />,
   NumberInput: () => <NumberInput unit="円" />,
+  TimeInput: () => <TimeInput />,
   Checkbox: () => <Checkbox>同意する</Checkbox>,
   Switch: () => <Switch>受け取る</Switch>,
   CheckboxGroup: () => (

@@ -39,6 +39,7 @@
 @import "./components/drawer/drawer.css";
 @import "./components/input/input.css";
 @import "./components/number-input/number-input.css";
+@import "./components/time-input/time-input.css";
 @import "./components/password-input/password-input.css";
 @import "./components/textarea/textarea.css";
 @import "./components/field/field.css";

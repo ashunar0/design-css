@@ -1,6 +1,6 @@
 /* Input — root（<input>） / control（アイコンがあるときだけ、root を囲む） / icon（枠の内側の左）
 
-   Textarea、Select の trigger、Combobox の input（Tag を並べたときは control）、DatePicker・NumberInput・PasswordInput の control、Field の中の入力欄も同じ見た目なので、ここで一緒に当てる
+   Textarea、Select の trigger、Combobox の input（Tag を並べたときは control）、DatePicker・NumberInput・PasswordInput・TimeInput の control、Field の中の入力欄も同じ見た目なので、ここで一緒に当てる
 
    data-size     md（標準） / xs / sm / lg。control には、root と同じ値を付ける
    data-flushed  下線だけの形。Input・Field の input・PasswordInput の control だけに付く
@@ -20,6 +20,7 @@
     [data-scope="date-picker"][data-part="control"],
     [data-scope="number-input"][data-part="control"],
     [data-scope="password-input"][data-part="control"],
+    [data-scope="time-input"][data-part="control"],
     [data-scope="field"][data-part="input"],
     [data-scope="field"][data-part="textarea"]
   ) {
@@ -135,6 +136,7 @@
       [data-scope="date-picker"][data-part="control"],
       [data-scope="number-input"][data-part="control"],
       [data-scope="password-input"][data-part="control"],
+      [data-scope="time-input"][data-part="control"],
       [data-scope="field"][data-part="input"],
       [data-scope="field"][data-part="textarea"]
     ) {
@@ -153,6 +155,7 @@
       [data-scope="date-picker"][data-part="control"],
       [data-scope="number-input"][data-part="control"],
       [data-scope="password-input"][data-part="control"],
+      [data-scope="time-input"][data-part="control"],
       [data-scope="field"][data-part="input"],
       [data-scope="field"][data-part="textarea"]
     ) {

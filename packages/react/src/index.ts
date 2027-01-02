@@ -44,6 +44,7 @@ export * from "./components/table";
 export * from "./components/tabs";
 export * from "./components/tag";
 export * from "./components/textarea";
+export * from "./components/time-input";
 export * from "./components/timeline";
 export * from "./components/toast";
 export * from "./components/toggle";

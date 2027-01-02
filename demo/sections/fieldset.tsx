@@ -15,6 +15,7 @@ import {
   SegmentGroup,
   Select,
   Switch,
+  TimeInput,
 } from "@design-css/react";
 import { Item } from "../item";
 import { DemoDatePicker } from "./date-picker";
@@ -61,6 +62,9 @@ function DisabledSample() {
         </Labeled>
         <Labeled label="振込日">
           <DemoDatePicker defaultValue={["2026-12-28"]} />
+        </Labeled>
+        <Labeled label="時刻">
+          <TimeInput defaultValue="09:30" />
         </Labeled>
         <Labeled label="通帳の写し">
           <FileUpload />

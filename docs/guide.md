@@ -283,6 +283,43 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - 同じデータの並べ方だけを変える場合は `SegmentGroup`、タブごとに違う内容を表示する場合は `Tabs` を使う。`Tabs` は、読み上げソフトに「タブ」と「タブの内容」の対応が伝わる
 - `ToggleGroup` は、選択中の項目をもう一度押すと外れる。必ず 1 つを選択する場合は `SegmentGroup` を使う
 
+## 時刻の入力
+
+`TimeInput` の値は `"09:30"` の形の文字列で、未入力は `""`。
+
+| 入力 | 扱い |
+|---|---|
+| `9:30`、`0930`、`930`、`9時30分`、`9時半` | `"09:30"` になる。全角でもよい |
+| `9`、`9時` | `"09:00"` になる |
+| `午後3時`、`3:00 PM` | `"15:00"` になる |
+| `09:30:00` | 秒が `00` の場合だけ、`"09:30"` になる |
+| `24:00`、`9:60`、`12345` | 時刻として扱わず、元の値に戻す |
+| `min`・`max` の外の時刻 | 値として渡し、エラーにする |
+
+- `onValueChange` は、欄を離れるか Enter を押したときに呼ぶ。入力の途中では呼ばない
+- Enter は、1 回目で時刻を確定し、2 回目でフォームを送信する
+- 30 分ごとのように、決まった時刻から選択する場合は `Select` を使う
+
+日時を一緒に入力する場合は、`Fieldset` の中に `DatePicker` と `TimeInput` を並べる。
+
+```tsx
+<Fieldset.Root>
+  <Fieldset.Legend>公開日時</Fieldset.Legend>
+  <Field.Root>
+    <Field.Label>日付</Field.Label>
+    <DatePicker.Root value={date} onValueChange={(details) => setDate(details.value)}>
+      {/* 中は「日付の入力」と同じ */}
+    </DatePicker.Root>
+  </Field.Root>
+  <Field.Root>
+    <Field.Label>時刻</Field.Label>
+    <TimeInput value={time} onValueChange={(details) => setTime(details.value)} />
+  </Field.Root>
+</Fieldset.Root>
+```
+
+両方を入力した場合だけ、`${date[0]}T${time}` で `"2026-12-28T09:30"` になる。タイムゾーンは含まれないので、サーバーに送る前に `+09:00` などを付ける。
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

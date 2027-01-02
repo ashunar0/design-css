@@ -1,6 +1,6 @@
 # @design-css/hono
 
-`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、52 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、53 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。状態は `hono/jsx/signal` の signal で扱う。React で使う場合は `@design-css/react` をインストールする。
 
@@ -112,7 +112,7 @@ export function Confirm() {
 | 用途 | コンポーネント |
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
-| 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
+| 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Select`、`Combobox`、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
@@ -411,6 +411,34 @@ export function BillingAddress({ isSameAsCompany }: { isSameAsCompany: boolean }
 `disabled` を指定すると、中の入力欄とボタンがすべて無効になり、値を送信しない。中の入力欄に `disabled={false}` を指定しても、無効のままになる。
 
 見出しの横の印、補足文、エラー文は、`Field` と同じ名前のパーツ（`RequiredIndicator`・`HelperText`・`ErrorText`）で表示する。`invalid` と `required` は表示だけを変え、中の入力欄には渡さない。
+
+### 時刻の入力
+
+`TimeInput` は、時刻を文字で入力する。`930`・`9:30`・`9時半` のどれで入力しても、欄を離れると `09:30` になる。
+
+```tsx
+// src/start-time.tsx
+import { useState } from "hono/jsx";
+import { Field, TimeInput } from "@design-css/hono";
+
+export function StartTime() {
+  const [time, setTime] = useState("09:30");
+  return (
+    <Field.Root>
+      <Field.Label>開始時刻</Field.Label>
+      <TimeInput
+        name="startTime"
+        min="09:00"
+        max="18:00"
+        value={time}
+        onValueChange={(details) => setTime(details.value)}
+      />
+    </Field.Root>
+  );
+}
+```
+
+値は `"09:30"` の形の文字列で、未入力は `""`。`min`・`max` の外の時刻も値として渡し、欄をエラーにする。受け付ける書き方と、日付と一緒に入力する方法は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#時刻の入力)にある。
 
 ### 通知
 

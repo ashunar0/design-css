@@ -22,6 +22,7 @@ import { Table } from "#ui/table";
 import { Tabs } from "#ui/tabs";
 import { Tag } from "#ui/tag";
 import { Textarea } from "#ui/textarea";
+import { TimeInput } from "#ui/time-input";
 import { Toggle } from "#ui/toggle";
 import { ToggleGroup } from "#ui/toggle-group";
 
@@ -66,6 +67,7 @@ export const Inputs = () => (
         <Textarea aria-label="備考" size={size} />
         <NumberInput aria-label="金額" size={size} />
         <PasswordInput aria-label="パスワード" size={size} />
+        <TimeInput aria-label="時刻" size={size} />
         <DateField size={size} />
         <Department size={size} />
         <Select aria-label="区分" items={["経費"]} defaultValue="経費" size={size} />

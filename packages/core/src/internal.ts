@@ -16,6 +16,7 @@ export * from "./pagination/get-pages";
 export * from "./popup/hover-behavior";
 export * from "./popup/popup-behavior";
 export * from "./tabs/tabs-behavior";
+export * from "./time-input/parse-time";
 export * from "./toast/toast-behavior";
 export * from "./top-layer/escape-watch";
 export * from "./top-layer/inner-dialogs";
