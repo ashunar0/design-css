@@ -1,0 +1,15 @@
+/* Clipboard — <span data-scope="clipboard" data-part="root">
+
+   data-state  idle / copied / failed
+
+   中のボタンは Button か IconButton の見た目。root は、読み上げ用の文をボタンの近くに収めるためにある */
+
+@layer ui.components {
+  [data-scope="clipboard"][data-part="root"] {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+}

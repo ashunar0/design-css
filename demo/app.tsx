@@ -52,6 +52,7 @@ import { SkeletonSection } from "./sections/skeleton";
 import { SeparatorSection } from "./sections/separator";
 import { KbdSection } from "./sections/kbd";
 import { EmptySection } from "./sections/empty";
+import { ClipboardSection } from "./sections/clipboard";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1175,6 +1176,7 @@ export function App({
             <SeparatorSection />
             <KbdSection />
             <EmptySection />
+            <ClipboardSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

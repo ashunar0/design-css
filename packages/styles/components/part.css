@@ -30,7 +30,7 @@
   /* 一番外側の部品で文字組みを決める。ページの body の指定に頼らない。文字色はページから継承する。
      文字を持つ部品を作ったら、一覧に data-scope を足す。足さないもの:
      - Icon、Kbd、Link、Separator、Skeleton、Spinner、VisuallyHidden: 文の中に置くか、文字を持たない
-     - Actions: 中身の文字は、Button などの部品が決める
+     - Actions、Clipboard: 中身の文字は、Button などの部品が決める
      - Menu、Toast: content などの CSS に直接書く。Select の content も同じ
      - Dialog、Drawer: dialog-base.css に書く
      - Popover、Tooltip: popup.css に書く */

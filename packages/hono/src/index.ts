@@ -8,6 +8,7 @@ export * from "./generated/components/breadcrumbs";
 export * from "./generated/components/button";
 export * from "./generated/components/card";
 export * from "./generated/components/checkbox";
+export * from "./generated/components/clipboard";
 export * from "./generated/components/combobox";
 export * from "./generated/components/date-picker";
 export * from "./generated/components/description-list";

@@ -7,6 +7,7 @@ export * from "./components/breadcrumbs";
 export * from "./components/button";
 export * from "./components/card";
 export * from "./components/checkbox";
+export * from "./components/clipboard";
 export * from "./components/combobox";
 export * from "./components/date-picker";
 export * from "./components/description-list";

@@ -1,6 +1,6 @@
 # @design-css/hono
 
-`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、45 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、46 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。状態は `hono/jsx/signal` の signal で扱う。React で使う場合は `@design-css/react` をインストールする。
 
@@ -111,7 +111,7 @@ export function Confirm() {
 
 | 用途 | コンポーネント |
 |---|---|
-| ボタン・リンク | `Button`、`IconButton`、`Link`、`Actions`（ボタンを並べる行） |
+| ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
@@ -211,6 +211,39 @@ export function NoInvoices({ onClear }: { onClear: () => void }) {
 - `Empty.Icon` を `Empty.Title` の前に置くと、丸い面の中にアイコンを表示する。どのパーツも省略できる
 - Card や Dialog の中など、すでに枠がある場所では、`Empty.Root` に `emphasis="plain"` を指定すると、枠と背景がなくなる
 - 見出しは `h3`。レベルを変える場合は、`Empty.Title` に `asChild` を指定する
+
+### コピーボタン
+
+`Clipboard` は、`value` の文字列をコピーするボタン。押すと、アイコンが 1.5 秒間、コピーできた場合はチェックに、できなかった場合は「!」に変わる。結果は読み上げでも伝わる。
+
+```tsx
+// src/invite-link.tsx
+import { Clipboard, Field } from "@design-css/hono";
+
+export function InviteLink({ url }: { url: string }) {
+  return (
+    <Field.Root>
+      <Field.Label>招待リンク</Field.Label>
+      <Field.Input readonly value={url} />
+      <Clipboard value={url} emphasis="outline">
+        リンクをコピー
+      </Clipboard>
+    </Field.Root>
+  );
+}
+```
+
+| 名前 | 標準 | 内容 |
+|---|---|---|
+| `value` | なし（必須） | コピーする文字列 |
+| `label` | `コピー` | アイコンだけのボタンの名前。文字を渡さない場合に使う。コピーする内容ごとに変える |
+| `copiedLabel` | `コピーしました` | コピーできたときに読み上げる文 |
+| `failedLabel` | `コピーできませんでした` | コピーできなかったときに読み上げる文 |
+| `timeout` | `1500` | 結果のアイコンを表示する時間（ミリ秒） |
+
+- ほかの props は `Button` と同じ。文字を渡さない場合は `IconButton` になる
+- サーバーから取得した文字列をコピーする場合や、結果を通知で表示する場合は、[`useCopy`](#関数) を使う
+- `https` でも `localhost` でもないページでは、ブラウザの制限でコピーできない
 
 ### 通知
 
