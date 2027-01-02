@@ -50,3 +50,14 @@ test("キーボードで表示している間は、マウスの下に別のボ�
   await button("削除").hover({ position: { x: 3, y: 3 } });
   await expect.poll(texts).toEqual(["削除"]);
 });
+
+// 直前に動いた位置から離れた場所に、1 回で移ることがある（すばやく動かしたときや、テストの操作）
+test("キーを押したあとでも、マウスを別の位置から動かして乗せれば表示する", async () => {
+  mount(Basic);
+  await button("削除").hover();
+  await expect.poll(shown).toBe(1);
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(shown).toBe(0);
+  await button("再計算").hover();
+  await expect.poll(shown).toBe(1);
+});

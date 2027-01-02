@@ -18,10 +18,17 @@ let closeShown: (() => void) | null = null;
 // 最後の操作がキーボードか。:focus-visible は使わない。Safari では、Popover などを押して閉じて
 // ボタンにフォーカスが戻ったときも真になり、表示されてしまう
 let usingKeyboard: boolean | null = null;
+// マウスが最後に動いた位置。まだ動いていなければ null
+let pointerAt: { x: number; y: number } | null = null;
 function watchInput() {
   if (usingKeyboard !== null) return;
   usingKeyboard = false;
   window.addEventListener("pointerdown", () => (usingKeyboard = false), true);
+  window.addEventListener(
+    "pointermove",
+    ({ screenX, screenY }) => (pointerAt = { x: screenX, y: screenY }),
+    true,
+  );
   window.addEventListener(
     "keydown",
     (event) => {
@@ -31,6 +38,10 @@ function watchInput() {
     true,
   );
 }
+
+/** enter が、マウスを動かして届いたものか。move は enter のあとに届くので、ここではまだ前の位置が残っている */
+const isMoved = ({ screenX, screenY }: PointerEvent) =>
+  pointerAt !== null && (pointerAt.x !== screenX || pointerAt.y !== screenY);
 
 /** 部品 1 つにつき 1 回だけ呼び、描き直しても同じものを使う */
 export function createHoverBehavior() {
@@ -118,6 +129,7 @@ export function createHoverBehavior() {
     // 出た内容の上にマウスを移せるようにするため（WCAG 1.4.13）。タッチでは表示しない
     onPointerEnter(event: PointerEvent) {
       if (!config || ignores(event) || event.pointerType === "touch") return;
+      if (isMoved(event)) usingKeyboard = false;
       if (usingKeyboard && !config.open) waitForMove(event);
       else openByPointer();
     },
