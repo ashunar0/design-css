@@ -43,7 +43,7 @@
 - 理由: hisui で薄い枠と濃い枠を並べて比べ、あさひが薄いほうを選んだ。kohaku は濃くしているので、デザインごとに選べる必要がある。shadcn/ui も `--input` として `--border` と分けている
 - 入力欄のほか、PinInput・FileUpload・Tag・Slider・Steps の線でも使っている
 - hisui の薄い枠と背景のコントラスト比は、ライトが 1.26、ダークが 1.19。WCAG の目安の 3 には届かない
-- 未決: 変数の名前
+- 名前は `--ui-color-input` にする。shadcn/ui の `--input` と同じで、`--ui-color-border` などの役割の色とも並びがそろう
 
 ## shadcn/ui との違い
 
@@ -99,7 +99,7 @@ design-css の中の順番に問題は見つからなかった。問題がある
 
 - Button は 15 個、入力欄は 12 個、アイコンだけのボタンは 10 個。Card・Badge・Avatar・Tag は 0 個
 - Dialog の余白は変数だが、Card の余白は固定
-- 73 個のうち 20 個は、手元の 5 つのデザイン（hisui、kohaku、確認用の 3 つ）のどれも変えていない（`--ui-tooltip-width`、`--ui-button-padding-x-xs` など。追加したばかりの Heading と Drawer の 4 個を含む）
+- 73 個のうち 17 個は、手元の 5 つのデザイン（hisui、kohaku、確認用の 3 つ）のどれも変えていない（`--ui-tooltip-width`、`--ui-button-padding-x-xs` など。追加したばかりの `--ui-drawer-width` を含む）
 - 一方で、kohaku の `adjustments.css` は 30 以上のコンポーネント、約 110 のルールになった。変数を増やしても、調整はなくなっていない
 
 **2. 名前はコンポーネント専用なのに、別のコンポーネントも使っている**
@@ -154,7 +154,27 @@ B の条件の案は、次の 2 つを両方満たすこと。
 1. 意味で名付けた色や、共通の大きさを変えるだけでは表せない
 2. 2 つ以上のデザインで、実際に値が違う
 
+この条件で今の 73 個を分けた案は、[仕分けの案](#仕分けの案)にまとめた。
+
 おすすめの理由は、**あとから足すのは簡単で、公開した変数を削除すると使う側が壊れる**から。迷ったら作らないほうが安全になる。
+
+#### 仕分けの案
+
+残す条件は「hisui か kohaku が値を変えている、または 2 つ以上のデザインが変えている」。例外として `--ui-button-radius` は、変えているのが確認用の 1 つだけでも残す。丸いボタンは、よくあるデザインのため。`-xs` から `-xl` のように組になっているものは、1 つでも条件を満たせば組ごと残す。
+
+変数名の `--ui-` は省略している。
+
+| 分類 | 個数 | 変数 |
+|---|---|---|
+| プライマリーカラーにまとめて削除 | 6 | `button-bg`・`button-bg-hover`・`button-fg`、`checked-bg`・`checked-fg`（決定済み）、`tab-indicator` |
+| 役割の変数にする | 4 | `input-border` → `color-input`（決定済み）、`input-bg` → `color-input-bg`、`placeholder` → `color-placeholder`、`shadow-thumb`（名前は変えない） |
+| 削除: どのデザインも変えていない | 11 | `dialog-width`・`drawer-width`・`popover-width`・`tooltip-width`・`toast-width`、`dialog-padding`、`spinner-duration`・`spinner-duration-reduced`、`tooltip-bg`・`tooltip-fg`、`check-border` |
+| 削除: 確認用の `sample.css` だけが変えている | 5 | `button-border`、`checked-border`、`tab-selected-bg`・`tab-selected-fg`、`tab-indicator-width` |
+| 残す: 大きさ | 26 | `button-padding-x-*`（5）、`input-padding-x-*`（4）、`icon-button-size-*`（5）、`icon-button-icon-size-*`（5）、`heading-size-*`（3）、`check-size`、`switch-width`・`switch-height`、`dialog-title-size` |
+| 残す: 形・フォーカスの輪・動き | 8 | `button-radius`・`input-radius`・`check-radius`・`date-radius`、`button-border-width`、`input-ring-width`・`input-ring-offset`、`dialog-enter` |
+| 残す: 色・不透明度 | 13 | `button-outline-bg`・`button-outline-border`・`button-tint-hover`・`button-ghost-fg`、`input-disabled-bg`・`input-disabled-fg`・`input-disabled-opacity`、`switch-off-bg`・`switch-thumb`、`check-bg-hover`、`dialog-description-fg`、`item-indicator`、`pagination-border` |
+
+専用の変数は 73 個から 47 個に、全体は 172 個から 150 個に減る。削除する変数の標準値は、コンポーネントの CSS に直接書く。`--ui-drawer-width` は README で案内しているので、`className` で幅を指定する説明に書き換える。
 
 ### 論点 2: 「主な操作」と「選択中」の色
 
