@@ -16,7 +16,7 @@ import {
 import { useFormReset } from "../../../lib/use-form-reset";
 import { usePresence } from "../../lib/use-presence";
 import { Part, useMachine, type PartProps } from "../../../lib/zag";
-import { FieldContext, joinIds } from "../field-context";
+import { FieldContext, joinIds, useFieldDisabled } from "../field-context";
 import type { InputSize } from "../input";
 import { useTopLayer } from "../top-layer";
 import { Calendar } from "./calendar";
@@ -124,7 +124,7 @@ function Root({
   ...props
 }: DatePickerRootProps) {
   const field = useContext(FieldContext);
-  const disabled = useComputed(() => read(disabledProp) ?? field?.disabled());
+  const disabled = useFieldDisabled(disabledProp);
   const readonly = useComputed(() => read(readOnlyProp) ?? field?.readonly());
   const required = useComputed(() => read(requiredProp) ?? field?.required());
   const invalid = useComputed(() => read(invalidProp) ?? field?.invalid());

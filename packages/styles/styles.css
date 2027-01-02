@@ -42,6 +42,7 @@
 @import "./components/password-input/password-input.css";
 @import "./components/textarea/textarea.css";
 @import "./components/field/field.css";
+@import "./components/fieldset/fieldset.css";
 @import "./components/file-upload/file-upload.css";
 @import "./components/options.css";
 @import "./components/select/select.css";

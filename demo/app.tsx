@@ -58,6 +58,7 @@ import { AccordionSection } from "./sections/accordion";
 import { SegmentGroupSection } from "./sections/segment-group";
 import { ToggleSection } from "./sections/toggle";
 import { ToggleGroupSection } from "./sections/toggle-group";
+import { FieldsetSection } from "./sections/fieldset";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1187,6 +1188,7 @@ export function App({
             <SegmentGroupSection />
             <ToggleSection />
             <ToggleGroupSection />
+            <FieldsetSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

@@ -12,6 +12,7 @@ import {
   useControlText,
   useCheckedRef,
   useControlTextProps,
+  useFieldDisabled,
   useFieldReadOnly,
   joinIds,
 } from "../field-context";
@@ -84,7 +85,7 @@ export function RadioRoot({
       if (radio.type === "radio" && radio.name === input.name)
         radio.checked = radio.value === current;
   };
-  const disabled = useComputed(() => read(disabledProp) ?? field?.disabled());
+  const disabled = useFieldDisabled(disabledProp);
   const invalid = useComputed(() => read(invalidProp) ?? field?.invalid());
   const readonly = useFieldReadOnly(readOnlyProp);
   const required = useComputed(() => read(requiredProp) ?? field?.required());

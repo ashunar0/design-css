@@ -3,6 +3,8 @@
    data-optional  label に付けると、「任意」の印を描く。文言は、利用側の CSS の
                   --ui-field-optional-text で変更できる
 
+   Fieldset の legend・印・補足文・エラー文も同じ見た目なので、ここで一緒に当てる
+
    入力欄の見た目は、単体の Input・Textarea と一緒に input.css と textarea.css が当てる */
 
 @layer ui.components {
@@ -16,7 +18,7 @@
     scroll-margin-block: calc(var(--ui-spacing) * 4);
   }
 
-  [data-scope="field"][data-part="label"] {
+  :is([data-scope="field"][data-part="label"], [data-scope="fieldset"][data-part="legend"]) {
     font-size: var(--ui-text-sm);
     line-height: var(--ui-leading-ui);
     font-weight: var(--ui-font-medium);
@@ -24,8 +26,10 @@
   }
 
   /* ---- 必須・任意の印 ---------------------------------------------------- */
-  [data-scope="field"][data-part="required-indicator"],
-  [data-scope="field"][data-part="label"]:where([data-optional])::after {
+  :is([data-scope="field"], [data-scope="fieldset"])[data-part="required-indicator"],
+  :is([data-scope="field"][data-part="label"], [data-scope="fieldset"][data-part="legend"]):where(
+      [data-optional]
+    )::after {
     /* 長いラベルが折り返すときに、印の文字の途中で改行しない */
     display: inline-block;
     margin-inline-start: calc(var(--ui-spacing) * 2);
@@ -33,35 +37,39 @@
     font-size: var(--ui-text-xs);
     border-radius: var(--ui-radius-sm);
   }
-  [data-scope="field"][data-part="required-indicator"] {
+  :is([data-scope="field"], [data-scope="fieldset"])[data-part="required-indicator"] {
     background-color: var(--ui-color-danger-subtle);
     color: var(--ui-color-danger-fg);
   }
-  [data-scope="field"][data-part="label"]:where([data-optional])::after {
+  :is([data-scope="field"][data-part="label"], [data-scope="fieldset"][data-part="legend"]):where(
+      [data-optional]
+    )::after {
     content: var(--ui-field-optional-text, "任意");
     background-color: var(--ui-color-surface-muted);
     color: var(--ui-color-fg-muted);
   }
 
   /* ---- 補足文・エラー文 -------------------------------------------------- */
-  [data-scope="field"][data-part="helper-text"],
-  [data-scope="field"][data-part="error-text"] {
+  :is([data-scope="field"], [data-scope="fieldset"])[data-part="helper-text"],
+  :is([data-scope="field"], [data-scope="fieldset"])[data-part="error-text"] {
     font-size: var(--ui-text-xs);
     line-height: var(--ui-leading-ui);
     color: var(--ui-color-fg-muted);
   }
-  [data-scope="field"][data-part="error-text"] {
+  :is([data-scope="field"], [data-scope="fieldset"])[data-part="error-text"] {
     color: var(--ui-color-danger-text);
   }
   /* エラーがない間は、空のまま置いてある。display: none にすると、表示したときに読み上げられないことがある */
-  [data-scope="field"][data-part="error-text"]:where(:empty) {
+  :is([data-scope="field"], [data-scope="fieldset"])[data-part="error-text"]:where(:empty) {
     position: absolute;
   }
 
   /* ハイコントラスト表示では背景色がなくなるので、印の範囲を枠線で示す */
   @media (forced-colors: active) {
-    [data-scope="field"][data-part="required-indicator"],
-    [data-scope="field"][data-part="label"]:where([data-optional])::after {
+    :is([data-scope="field"], [data-scope="fieldset"])[data-part="required-indicator"],
+    :is([data-scope="field"][data-part="label"], [data-scope="fieldset"][data-part="legend"]):where(
+        [data-optional]
+      )::after {
       border: var(--ui-border-width) solid;
     }
   }

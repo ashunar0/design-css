@@ -1,0 +1,44 @@
+/* Fieldset — root（<fieldset>） / legend（<legend>） / required-indicator / helper-text / error-text
+
+   data-optional  legend に付けると、「任意」の印を描く。文言は Field と同じ --ui-field-optional-text
+
+   legend・印・補足文・エラー文の文字は field.css が当てる。ここは並べ方と、中のラベルの見た目 */
+
+@layer ui.components {
+  /* ブラウザの標準の枠と余白を消す。枠が必要な場合は、Card の中に置く */
+  [data-scope="fieldset"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 4);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* legend は flex の並びに入らず、gap が付かない */
+  [data-scope="fieldset"][data-part="legend"] {
+    max-width: 100%;
+    margin: 0 0 calc(var(--ui-spacing) * 3);
+    padding: 0;
+  }
+  /* 説明する相手に近づける。見出しのすぐ下の補足文は見出しに、それ以外は上の入力欄に付く */
+  [data-scope="fieldset"][data-part="helper-text"],
+  [data-scope="fieldset"][data-part="error-text"] {
+    margin-top: calc(var(--ui-spacing) * -2);
+  }
+  [data-scope="fieldset"][data-part="legend"]
+    + :where([data-scope="fieldset"][data-part="helper-text"]) {
+    margin-top: calc(var(--ui-spacing) * -1);
+  }
+
+  /* 中のラベルは、legend より控えめにして、どちらが全体の見出しかわかるようにする */
+  [data-scope="fieldset"][data-part="root"]
+    :is(
+      [data-scope="field"],
+      [data-scope="radio-group"],
+      [data-scope="segment-group"]
+    )[data-part="label"] {
+    font-weight: var(--ui-font-normal);
+    color: var(--ui-color-fg-soft);
+  }
+}
