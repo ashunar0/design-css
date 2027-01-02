@@ -50,8 +50,7 @@
 デザインごとの違いは `design.css` の変数で表し、アプリごとの調整は Tailwind のクラスで行う。アプリごとの調整のためには、変数を作らない。
 
 - 理由: アプリごとに調整できるように、Tailwind を使いやすくしてある
-- コンポーネント専用の変数を 73 個から 47 個に減らす[仕分け](#仕分けの案)は、まだ案。まとめて変更する前に、減らす変数の一覧をあさひに見せて了承をもらう
-- 仕分けの案で削除する 16 個と `--ui-tab-indicator` は、hisui・kohaku と、手元のアプリ 4 つのどこでも使われていない。プライマリーカラーにまとめる残りの 5 個と、改名する変数は未調査
+- 幅の 5 個など、どのデザインも変えていない 11 個、`sample.css` だけが変えている 5 個と `--ui-tab-indicator` は、hisui・kohaku と、手元のアプリ 4 つのどこでも使われていない。プライマリーカラーにまとめる残りの 5 個と、改名する変数は未調査
 - 確認済み（Chromium。`utilities` レイヤーに置いたクラスで、開いた状態の幅を計測）: Dialog・Popover・HoverCard・Tooltip は `max-w-*`、Drawer・Toast は `w-*` で広げられる。狭くするのは、どれも `max-w-*` でできる
 - 注意: Dialog・Drawer の余白を `p-*` で変えると、× の位置と、Drawer の中の打ち消しの余白は 24px のまま変わらない
 
@@ -70,6 +69,12 @@ Tabs・Alert・Table の種類は、コンポーネントごとに `emphasis` �
 - 影響: 標準の種類を変数で切り替えているのは、kohaku と、twitter・slack・web-app-starter の `design.css`。3 つのアプリの画面で `emphasis` を省略しているのは Alert だけで、twitter が 6、slack が 1、web-app-starter が 3 の計 10 か所。Tabs と Table は使っていない。今の見た目を保つなら、この 10 か所に `emphasis="outline"` を書く
 - kohaku は、examples の Tabs 6・Alert 12・Table 9 か所で省略している。kohaku を使っているアプリは未調査
 - `decisions.md` の、変数の値で種類を切り替える決定を変更することになる
+
+### `design.css` に置く変数の基準（2027-01-02）
+
+コンポーネント全般に共通するトークンは `design.css` に置き、そうでないものはコンポーネントごとに定義する。hisui や kohaku が値を変えているかどうかではなく、世の中のコンポーネント全般で共通かどうかで判断する。
+
+- 前に作った「hisui か kohaku が変えていれば残す」という条件は使わない。[仕分けの案](#仕分けの案)は、この基準で作り直した
 
 ## shadcn/ui との違い
 
@@ -169,7 +174,7 @@ design-css の中の順番に問題は見つからなかった。問題がある
 
 ### 論点 1: コンポーネント専用の変数を作る基準
 
-[変数と Tailwind の分担](#変数と-tailwind-の分担2027-01-02)により、アプリごとの調整のためには作らないことが決定済み。残す条件と仕分けは、B の案で進め、変更の前に了承をもらう。
+[変数と Tailwind の分担](#変数と-tailwind-の分担2027-01-02)と[`design.css` に置く変数の基準](#designcss-に置く変数の基準2027-01-02)で決定済み。下の表は、決まる前の検討の記録。
 
 | 案 | 長所 | 短所 |
 |---|---|---|
@@ -188,25 +193,24 @@ B の条件の案は、次の 2 つを両方満たすこと。
 
 #### 仕分けの案
 
-残す条件は「hisui か kohaku が値を変えている、または 2 つ以上のデザインが変えている」。例外として `--ui-button-radius` は、変えているのが確認用の 1 つだけでも残す。丸いボタンは、よくあるデザインのため。`-xs` から `-xl` のように組になっているものは、1 つでも条件を満たせば組ごと残す。
-
-変数名の `--ui-` は省略している。
+[`design.css` に置く変数の基準](#designcss-に置く変数の基準2027-01-02)で、専用の変数 73 個を分けた。変数名の `--ui-` は省略している。
 
 | 分類 | 個数 | 変数 |
 |---|---|---|
-| プライマリーカラーにまとめて削除 | 6 | `button-bg`・`button-bg-hover`・`button-fg`、`checked-bg`・`checked-fg`（決定済み）、`tab-indicator` |
-| 役割の変数にする | 4 | `input-border` → `color-input`（決定済み）、`input-bg` → `color-input-bg`、`placeholder` → `color-placeholder`、`shadow-thumb`（名前は変えない） |
-| 削除: どのデザインも変えていない | 11 | `dialog-width`・`drawer-width`・`popover-width`・`tooltip-width`・`toast-width`、`dialog-padding`、`spinner-duration`・`spinner-duration-reduced`、`tooltip-bg`・`tooltip-fg`、`check-border` |
-| 削除: 確認用の `sample.css` だけが変えている | 5 | `button-border`、`checked-border`、`tab-selected-bg`・`tab-selected-fg`、`tab-indicator-width` |
-| 残す: 大きさ | 26 | `button-padding-x-*`（5）、`input-padding-x-*`（4）、`icon-button-size-*`（5）、`icon-button-icon-size-*`（5）、`heading-size-*`（3）、`check-size`、`switch-width`・`switch-height`、`dialog-title-size` |
-| 残す: 形・フォーカスの輪・動き | 8 | `button-radius`・`input-radius`・`check-radius`・`date-radius`、`button-border-width`、`input-ring-width`・`input-ring-offset`、`dialog-enter` |
-| 残す: 色・不透明度 | 13 | `button-outline-bg`・`button-outline-border`・`button-tint-hover`・`button-ghost-fg`、`input-disabled-bg`・`input-disabled-fg`・`input-disabled-opacity`、`switch-off-bg`・`switch-thumb`、`check-bg-hover`、`dialog-description-fg`、`item-indicator`、`pagination-border` |
+| プライマリーカラーにまとめる | 6 | `button-bg`・`button-bg-hover`・`button-fg`、`checked-bg`・`checked-fg`（決定済み）、`tab-indicator` |
+| 共通のトークンとして `design.css` に残す | 4 | `input-border` → `color-input`（決定済み）、`input-bg` → `color-input-bg`、`placeholder` → `color-placeholder`、`shadow-thumb` |
+| コンポーネントの CSS で定義する | 63 | 残りすべて。ボタンと入力欄の左右の余白、アイコンだけのボタン・Checkbox・Switch の大きさ、各コンポーネントの角丸と幅、Tooltip やタブの色など |
 
-専用の変数は 73 個から 47 個に、全体は 172 個から 150 個に減る。削除する変数の標準値は、コンポーネントの CSS に直接書く。`--ui-drawer-width` は README で案内しているので、`className` で幅を指定する説明に書き換える。
+`design.css` で指定できる変数は、全体で 172 個から 100 個になる（意味の色 56、共通の大きさ・文字・動き 40、上の 4。見た目の種類の 3 個も削除した場合）。
+
+影響:
+
+- 63 個の値は、全デザインで同じになる。hisui は、そのうち 13 個で標準と違う値を使っている: `input-radius`、`icon-button-size-*`（5）、`input-ring-offset`、`switch-thumb`、`input-disabled-*`（3）、`item-indicator`、`date-radius`。hisui の値のほうがよいものは、標準のほうを変える
+- 比較した 4 つのライブラリも、ボタンの余白のような値はテーマの共通の変数に並べず、主にコンポーネントの側で定義している（[比較](css-layers-comparison.md)）
 
 ### 論点 2: 「主な操作」と「選択中」の色
 
-[プライマリーカラー](#プライマリーカラー2027-01-02)で決定済み。`--ui-button-*` と `--ui-checked-*` を残すかは、論点 1 で決める。
+[プライマリーカラー](#プライマリーカラー2027-01-02)で決定済み。`--ui-button-*` の色は、プライマリーカラーにまとめる案。
 
 ### 論点 3: 変数で表せない見た目の書き方
 
