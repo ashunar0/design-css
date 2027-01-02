@@ -11,11 +11,11 @@ import { Empty, Wide } from "./scenes";
 test("固定した列の下を通る列が、透けて見えない", async () => {
   // 画像を比べるので、背景の色をすぐに変え、角を丸めない
   const style = { "--ui-duration-fast": "0s", "--ui-radius-lg": "0", position: "relative" };
-  for (const emphasis of ["plain", "outline"]) {
+  for (const variant of ["plain", "outline"]) {
     document.body.replaceChildren();
     mount(() => (
       <div style={style} data-testid="area">
-        <Wide emphasis={emphasis} />
+        <Wide variant={variant} />
         {/* 固定していない列と、固定した列の端の線を隠す */}
         <div
           data-testid="cover"
@@ -47,7 +47,7 @@ test("固定した列の下を通る列が、透けて見えない", async () =>
         root().scrollTo(left, 0);
         images.push(await page.screenshot({ element: area, base64: true, save: false }));
       }
-      expect(images[0] === images[1], `${emphasis} ${state}`).toBe(true);
+      expect(images[0] === images[1], `${variant} ${state}`).toBe(true);
     }
   }
 });

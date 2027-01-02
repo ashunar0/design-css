@@ -1,6 +1,6 @@
 /* Empty — root / icon / title / description / actions
 
-   data-emphasis  outline（標準。点線の枠と背景） / plain（枠も背景もない） */
+   data-variant  outline（標準。点線の枠と背景） / plain（枠も背景もない） */
 
 @layer ui.components {
   [data-scope="empty"][data-part="root"] {
@@ -17,7 +17,7 @@
     text-align: center;
     overflow-wrap: anywhere;
   }
-  [data-scope="empty"][data-part="root"]:where([data-emphasis="plain"]) {
+  [data-scope="empty"][data-part="root"]:where([data-variant="plain"]) {
     border: 0;
     background-color: transparent;
   }

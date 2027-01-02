@@ -448,7 +448,7 @@ function ShortForm() {
       <Switch name="private">送信する非公開</Switch>
       <div className="row">
         <Button type="submit">短い書き方の送信</Button>
-        <Button type="reset" emphasis="outline">
+        <Button type="reset" variant="outline">
           短い書き方のリセット
         </Button>
       </div>

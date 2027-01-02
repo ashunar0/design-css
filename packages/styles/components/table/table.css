@@ -1,7 +1,7 @@
 /* Table — root（スクロールする div） / table / header / body / footer / row / head / cell / sort-trigger /
            empty（該当なしの行） / empty-text
 
-   data-emphasis
+   data-variant
      plain    標準。行の間の線だけ
      outline  全体を枠で囲み、面の色を付ける。見出しに淡い背景を付ける
    data-size           md（標準） / sm。行と見出しの高さだけが変わる
@@ -51,7 +51,7 @@
   }
 
   /* ---- outline ------------------------------------------------------------- */
-  [data-scope="table"][data-part="root"]:where([data-emphasis="outline"]) {
+  [data-scope="table"][data-part="root"]:where([data-variant="outline"]) {
     --_table-border-width: var(--ui-border-width);
     --_table-radius: var(--ui-radius-lg);
     --_table-bg: var(--ui-color-surface);
@@ -125,7 +125,7 @@
     isolation: isolate;
   }
   [data-scope="table"][data-part="root"]:where([data-pinned]):where(
-      [data-emphasis="outline"],
+      [data-variant="outline"],
       :is([data-scope="dialog"], [data-scope="drawer"], [data-scope="popover"])[data-part="content"]
         *
     ) {

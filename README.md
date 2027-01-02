@@ -109,7 +109,7 @@ pnpm dev:hono                  # 確認画面（Hono JSX）
 - レイヤーの順番は `packages/styles/styles.css` だけで宣言する
 - コンポーネントや、その CSS の `data-scope` を変えたら、`pnpm build:entries` で `packages/styles/entries/`（コンポーネントごとに読み込む CSS）を作り直し、一緒にコミットする
 - 違うファイルから、同じ要素の同じプロパティを、同じ詳細度で決めない。コンポーネントごとの CSS を読み込む順番で、見た目が変わる。`pnpm check:entries` で見つける
-- 見た目の種類の名前は `packages/core/src/emphasis.ts` だけに書く。コンポーネントの CSS に書いた名前が間違っていても、ブラウザはエラーにしない。`pnpm check:css` で見つける
+- 見た目の種類の名前は `packages/core/src/variant.ts` だけに書く。コンポーネントの CSS に書いた名前が間違っていても、ブラウザはエラーにしない。`pnpm check:css` で見つける
 - コントラスト比も `pnpm check:css` で確認する。Alert・Toast・Timeline のアイコンと、塗りの Button・Badge の文字が、背景に対して 3 以上かを、デザインごとに計算する
 
 ### チェックとテスト

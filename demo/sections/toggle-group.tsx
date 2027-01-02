@@ -81,7 +81,7 @@ export function ToggleGroupSection() {
                   <Icon>{more}</Icon>
                 </ToggleGroup.Item>
               </ToggleGroup.Root>
-              <Button size={size} emphasis="outline">
+              <Button size={size} variant="outline">
                 ボタン
               </Button>
             </div>
@@ -111,7 +111,7 @@ export function ToggleGroupSection() {
           <div className="row">
             <Dialog.Root>
               <Dialog.Trigger asChild>
-                <Button emphasis="outline">部署を選択</Button>
+                <Button variant="outline">部署を選択</Button>
               </Dialog.Trigger>
               <Dialog.Content>
                 <Dialog.CloseButton />

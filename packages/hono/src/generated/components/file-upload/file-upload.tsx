@@ -194,13 +194,13 @@ function Dropzone({ onDragOver, onDragLeave, onDrop, ...props }: ComponentProps<
 
 type TriggerProps = Pick<
   ButtonProps,
-  "tone" | "emphasis" | "size" | "class" | "style" | "children"
+  "tone" | "variant" | "size" | "class" | "style" | "children"
 >;
 
 /** ファイルを選択する画面を開く。必ず 1 つ置く。見た目は Button で、フォーカスは重ねた標準の入力欄に当たる */
 function Trigger({
   children = "ファイルを選択",
-  emphasis = "outline",
+  variant = "outline",
   size = "sm",
   ...props
 }: TriggerProps) {
@@ -239,7 +239,7 @@ function Trigger({
         data-scope="file-upload"
         data-part="hidden-input"
       />
-      <Button {...props} emphasis={emphasis} size={size} disabled={computed(() => disabled())} asChild>
+      <Button {...props} variant={variant} size={size} disabled={computed(() => disabled())} asChild>
         <label for={control.id}>{children}</label>
       </Button>
     </span>

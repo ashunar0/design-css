@@ -4,16 +4,16 @@ import type { ComponentProps } from "../../../jsx";
 import { Slot } from "../../lib/slot";
 
 // 見た目は empty.css が data-* 属性に当てる。ここは属性を出すだけ
-export type EmptyEmphasis = "outline" | "plain";
+export type EmptyVariant = "outline" | "plain";
 
 type RootProps = ComponentProps<"div"> & {
   /** 標準は outline（点線の枠）。Card や Table の中など、すでに枠がある場所では plain にする */
-  emphasis?: EmptyEmphasis;
+  variant?: EmptyVariant;
 };
 
 /** データがないときの表示。中身は、どれも省略できる */
-function Root({ emphasis, ...props }: RootProps) {
-  return <div data-emphasis={emphasis} {...props} data-scope="empty" data-part="root" />;
+function Root({ variant, ...props }: RootProps) {
+  return <div data-variant={variant} {...props} data-scope="empty" data-part="root" />;
 }
 
 /** 丸い面に置くアイコン。飾りなので読み上げない */

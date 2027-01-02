@@ -2,24 +2,24 @@
 // packages/react/src/components/alert/alert.tsx から作ったファイル。直接編集しない（pnpm build:hono）
 import type { ComponentProps, ReactNode } from "../../../jsx";
 import type { MaybeSignal } from "../../../lib/state";
-import type { emphases } from "@design-css/core/internal";
+import type { variants } from "@design-css/core/internal";
 
 // 見た目は alert.css が data-* 属性に当てる。ここは属性を出すだけ
 type DivProps = ComponentProps<"div">;
 
 export type AlertTone = "neutral" | "primary" | "success" | "danger" | "warning" | "info";
 /** 標準は surface */
-export type AlertEmphasis = (typeof emphases.alert)[number];
+export type AlertVariant = (typeof variants.alert)[number];
 
 type RootProps = DivProps & {
   tone?: MaybeSignal<AlertTone | undefined>;
-  emphasis?: AlertEmphasis;
+  variant?: AlertVariant;
 };
 
 // role は付けない。読み上げが必要かは、tone ではなく、あとから表示するかどうかで決まる。使う側が付ける
-function Root({ tone, emphasis, ...props }: RootProps) {
+function Root({ tone, variant, ...props }: RootProps) {
   return (
-    <div data-tone={tone} data-emphasis={emphasis} {...props} data-scope="alert" data-part="root" />
+    <div data-tone={tone} data-variant={variant} {...props} data-scope="alert" data-part="root" />
   );
 }
 

@@ -69,7 +69,7 @@ function FormSample() {
       </Field.Root>
       <div>
         <Button type="submit">送信</Button>{" "}
-        <Button type="reset" emphasis="outline">
+        <Button type="reset" variant="outline">
           リセット
         </Button>
       </div>
@@ -99,7 +99,7 @@ export function SegmentGroupSection() {
                 defaultValue="list"
               />
               <Input className="narrow" aria-label={`検索（${size}）`} size={size} />
-              <Button size={size} emphasis="outline">
+              <Button size={size} variant="outline">
                 出力
               </Button>
             </div>
@@ -174,7 +174,7 @@ export function SegmentGroupSection() {
           <div className="row">
             <Dialog.Root>
               <Dialog.Trigger asChild>
-                <Button emphasis="outline">表示を設定</Button>
+                <Button variant="outline">表示を設定</Button>
               </Dialog.Trigger>
               <Dialog.Content>
                 <Dialog.CloseButton />

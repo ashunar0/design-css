@@ -77,7 +77,7 @@ export function CommandSection() {
       <h2>Command</h2>
       <Item title="Dialog の中">
         <div className="row">
-          <Button emphasis="outline" onClick={() => setOpen(true)}>
+          <Button variant="outline" onClick={() => setOpen(true)}>
             コマンドを表示
           </Button>
           <span>選択: {last || "なし"}</span>
@@ -117,7 +117,7 @@ export function CommandSection() {
         <div className="row">
           <Popover.Root positioning={{ placement: "bottom-start" }}>
             <Popover.Trigger asChild>
-              <Button emphasis="outline">ページを移動</Button>
+              <Button variant="outline">ページを移動</Button>
             </Popover.Trigger>
             <Popover.Content aria-label="ページを移動">
               <Command.Root>

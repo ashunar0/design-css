@@ -14,7 +14,7 @@ export function EmptySection() {
           <Empty.Title>該当する請求書がありません</Empty.Title>
           <Empty.Description>検索条件を変更してください。</Empty.Description>
           <Empty.Actions>
-            <Button emphasis="outline">条件をクリア</Button>
+            <Button variant="outline">条件をクリア</Button>
             <Button>新規作成</Button>
           </Empty.Actions>
         </Empty.Root>
@@ -36,8 +36,8 @@ export function EmptySection() {
             申請者、申請日、承認の状態を組み合わせて検索しています。削除された申請と、閲覧の権限がない部署の申請は表示されません。
           </Empty.Description>
           <Empty.Actions>
-            <Button emphasis="outline">検索条件をすべてクリア</Button>
-            <Button emphasis="outline">削除された申請を表示</Button>
+            <Button variant="outline">検索条件をすべてクリア</Button>
+            <Button variant="outline">削除された申請を表示</Button>
             <Button>経費申請を新規作成</Button>
           </Empty.Actions>
         </Empty.Root>
@@ -47,7 +47,7 @@ export function EmptySection() {
           <Card.Header>
             <Card.Title>添付ファイル</Card.Title>
           </Card.Header>
-          <Empty.Root emphasis="plain">
+          <Empty.Root variant="plain">
             <Empty.Icon>
               <Icon>{search}</Icon>
             </Empty.Icon>
@@ -55,7 +55,7 @@ export function EmptySection() {
               <h4>添付ファイルはありません</h4>
             </Empty.Title>
             <Empty.Actions>
-              <Button emphasis="outline">ファイルを追加</Button>
+              <Button variant="outline">ファイルを追加</Button>
             </Empty.Actions>
           </Empty.Root>
         </Card.Root>
@@ -64,7 +64,7 @@ export function EmptySection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">履歴を表示</Button>
+              <Button variant="outline">履歴を表示</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.CloseButton />

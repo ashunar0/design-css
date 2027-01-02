@@ -66,7 +66,7 @@ export function HoverCardSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">承認者を表示</Button>
+              <Button variant="outline">承認者を表示</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>承認者</Dialog.Title>

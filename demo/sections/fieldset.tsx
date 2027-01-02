@@ -83,7 +83,7 @@ function DisabledSample() {
         <Switch>通知する</Switch>
         <Input aria-label="備考" defaultValue="Field の外の入力欄" />
         <div>
-          <Button emphasis="outline">口座を確認</Button>
+          <Button variant="outline">口座を確認</Button>
         </div>
       </Fieldset.Root>
     </div>
@@ -153,7 +153,7 @@ export const FieldsetSection = () => (
         <div>
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">請求先を変更</Button>
+              <Button variant="outline">請求先を変更</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>請求先の変更</Dialog.Title>

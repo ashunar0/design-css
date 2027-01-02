@@ -46,7 +46,7 @@ function FormSample() {
       </Field.Root>
       <div className="row">
         <Button type="submit">送信</Button>
-        <Button type="reset" emphasis="outline">
+        <Button type="reset" variant="outline">
           リセット
         </Button>
       </div>
@@ -111,7 +111,7 @@ export const TagsInputSection = () => (
         <div>
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">キーワードを編集</Button>
+              <Button variant="outline">キーワードを編集</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.CloseButton />

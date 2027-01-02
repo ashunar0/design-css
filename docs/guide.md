@@ -682,9 +682,9 @@ Select・Menu・Combobox の候補の一覧と、DatePicker のカレンダー�
 
 ## 見た目の種類
 
-Alert・Tabs・Table には、形の違う種類が 2 つずつある。コンポーネントごとに `emphasis` で指定する。`design.css` では切り替えられない。
+Alert・Tabs・Table には、形の違う種類が 2 つずつある。コンポーネントごとに `variant` で指定する。`design.css` では切り替えられない。
 
-| コンポーネント | `emphasis` | 見た目 |
+| コンポーネント | `variant` | 見た目 |
 |---|---|---|
 | Alert | `surface`（標準） | 背景と枠に tone の色を付ける |
 | | `outline` | 背景は面の色のまま、アイコンだけに tone の色を付ける |
@@ -694,8 +694,8 @@ Alert・Tabs・Table には、形の違う種類が 2 つずつある。コン�
 | | `outline` | 外枠と角丸で囲み、見出しに淡い背景を付ける |
 
 ```tsx
-<Alert.Root emphasis="outline">
-<Tabs.Root emphasis="plain">
+<Alert.Root variant="outline">
+<Tabs.Root variant="plain">
 ```
 
 ## 色の名前

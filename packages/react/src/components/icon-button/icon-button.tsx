@@ -7,12 +7,12 @@ export type IconButtonProps = Omit<ButtonProps, "aria-label"> & {
   round?: boolean;
 };
 
-/** アイコンだけの正方形のボタン。ツールバーに並べる前提で、emphasis を指定しない場合は ghost になる。見た目は button.css */
-export function IconButton({ label, emphasis = "ghost", round, ...props }: IconButtonProps) {
+/** アイコンだけの正方形のボタン。ツールバーに並べる前提で、variant を指定しない場合は ghost になる。見た目は button.css */
+export function IconButton({ label, variant = "ghost", round, ...props }: IconButtonProps) {
   return (
     <Button
       {...props}
-      emphasis={emphasis}
+      variant={variant}
       // Zag.js の部品の Trigger に asChild で渡すと、英語の aria-label が props で来ることがある。label を優先する
       aria-label={label}
       data-icon=""

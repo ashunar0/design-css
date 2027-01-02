@@ -2,11 +2,11 @@
 
 @layer ui.design {
   /* 選択中を、プライマリーカラーの塗りで示す。SegmentGroup も同じ */
-  [data-scope="tabs"]:not([data-emphasis="plain"]) > [data-part="list"] > [data-part="indicator"],
+  [data-scope="tabs"]:not([data-variant="plain"]) > [data-part="list"] > [data-part="indicator"],
   [data-scope="segment-group"][data-part="control"]::before {
     background-color: var(--ui-color-primary-solid);
   }
-  [data-scope="tabs"]:not([data-emphasis="plain"])
+  [data-scope="tabs"]:not([data-variant="plain"])
     > [data-part="list"]
     > [data-part="trigger"][aria-selected="true"],
   [data-scope="segment-group"][data-part="item"]:has(:checked):not(:has(:disabled)) {

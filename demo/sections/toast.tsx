@@ -13,19 +13,19 @@ export function ToastSection() {
       <Item title="種類">
         <div className="row">
           <Button
-            emphasis="outline"
+            variant="outline"
             onClick={() => toaster.create({ title: "下書きを保存しました" })}
           >
             標準
           </Button>
           <Button
-            emphasis="outline"
+            variant="outline"
             onClick={() => toaster.success({ title: "請求書を送付しました" })}
           >
             成功
           </Button>
           <Button
-            emphasis="outline"
+            variant="outline"
             onClick={() =>
               toaster.error({
                 title: "保存できませんでした",
@@ -36,19 +36,19 @@ export function ToastSection() {
             エラー
           </Button>
           <Button
-            emphasis="outline"
+            variant="outline"
             onClick={() => toaster.warning({ title: "未入力の項目があります" })}
           >
             注意
           </Button>
           <Button
-            emphasis="outline"
+            variant="outline"
             onClick={() => toaster.info({ title: "1月5日にメンテナンスを実施します" })}
           >
             お知らせ
           </Button>
           <Button
-            emphasis="outline"
+            variant="outline"
             onClick={() =>
               toaster.promise(save, {
                 loading: { title: "保存しています" },
@@ -63,7 +63,7 @@ export function ToastSection() {
       <Item title="操作">
         <div className="row">
           <Button
-            emphasis="outline"
+            variant="outline"
             onClick={() =>
               toaster.create({
                 title: "請求書を削除しました",
@@ -82,7 +82,7 @@ export function ToastSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">共有設定</Button>
+              <Button variant="outline">共有設定</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>共有設定</Dialog.Title>

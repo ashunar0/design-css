@@ -139,7 +139,7 @@
 | Menu の項目の中の Kbd | 右端に寄せる | 項目の名前と分かれ、キーの位置が縦にそろう |
 | Empty のパーツ | `Root`・`Icon`・`Title`・`Description`・`Actions` | hisui の Empty と同じ。見出しのレベルは、`Card.Title` と同じく `asChild` で変える |
 | Empty のボタン | `Actions` を使わず、`Empty.Actions` で中央に寄せる | `Actions` は左右に寄せる行で、中央寄せがない。`Card.Footer` や `Dialog.Footer` と同じく、置く場所に合わせた行を持つ |
-| Empty の枠 | 標準は点線の枠。`emphasis="plain"` でなくす | 何もない範囲が、読み込みの失敗ではなく、空の一覧だとわかる。Card の中では枠が二重になる |
+| Empty の枠 | 標準は点線の枠。`variant="plain"` でなくす | 何もない範囲が、読み込みの失敗ではなく、空の一覧だとわかる。Card の中では枠が二重になる |
 | Clipboard の形 | 1 つのコンポーネントにする。`Root`・`Trigger`・`Input` などのパーツには分けない | 読み取り専用の欄は `Input` の `readOnly`、自由な表示は `useCopy` で作れる。同じ役割のものを 2 つ作らない |
 | Clipboard の結果の表示 | アイコンだけを変え、ボタンの文字は変えない。コピーできなかった場合は、Alert のエラーと同じ絵柄にする | 文字を変えると、ボタンの幅が変わって周りがずれる。× は閉じるボタンと見分けられない |
 | Clipboard の結果の読み上げ | ボタンの名前は変えず、`role="status"` の文で伝える | ボタンの名前は、何をするボタンかを示したままにする。もう一度押す場合にも同じ名前で探せる |
@@ -191,8 +191,9 @@
 | Actions と Card のボタン | 右に寄せて並べ、収まらない場合は折り返す | Dialog のボタンと同じ |
 | 横並び・縦並びのコンポーネント（Stack・Group） | 追加しない。Tailwind の `flex` と `gap` で書く | 同じ配置の書き方が 2 通りになるのを防ぐ |
 | Timeline の完了と進行中の色 | Checkbox や Radio の選択中と同じ色にする | 変数を足さずに、どのデザインにも合う |
-| Button・IconButton・Badge の標準の種類 | 使う側が `emphasis` を指定しなくても、`data-emphasis` に実際の値を付ける。Button は `solid`、IconButton は `ghost`、Badge は `subtle` | デザインのコンポーネントごとの CSS で、`[data-emphasis="solid"]` と書くだけで選択できる |
-| Alert・Tabs・Table の標準の種類 | どのデザインでも同じ。変える場合は `emphasis` で指定する。[見た目の種類](guide.md#見た目の種類)を参照 | 種類は値ではなく形の選択なので、`design.css` ではなくコンポーネントの側で決める |
+| Button・IconButton・Badge の標準の種類 | 使う側が `variant` を指定しなくても、`data-variant` に実際の値を付ける。Button は `solid`、IconButton は `ghost`、Badge は `subtle` | デザインのコンポーネントごとの CSS で、`[data-variant="solid"]` と書くだけで選択できる |
+| 見た目の種類と色の props の名前 | 種類は `variant`、色の意味は `tone` に分ける | 1 つにすると「赤い枠線だけのボタン」を指定できない。`variant` は shadcn/ui・MUI・Mantine・Chakra UI など、主な UI ライブラリの多くで使われている |
+| Alert・Tabs・Table の標準の種類 | どのデザインでも同じ。変える場合は `variant` で指定する。[見た目の種類](guide.md#見た目の種類)を参照 | 種類は値ではなく形の選択なので、`design.css` ではなくコンポーネントの側で決める |
 
 長い Dialog には × を置く。× も入力欄もなく、末尾にだけボタンがあると、開いたときにそのボタンへフォーカスが移り、末尾までスクロールした状態で表示される。
 

@@ -26,7 +26,7 @@ function Collapsible() {
   return (
     <div>
       <div className="row">
-        <Button size="sm" emphasis="outline" onClick={() => setSize(isOpen ? [0, 100] : [30, 70])}>
+        <Button size="sm" variant="outline" onClick={() => setSize(isOpen ? [0, 100] : [30, 70])}>
           {isOpen ? "一覧を非表示" : "一覧を表示"}
         </Button>
       </div>
@@ -129,7 +129,7 @@ export function SplitterSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">請求書を比較</Button>
+              <Button variant="outline">請求書を比較</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>請求書の比較</Dialog.Title>

@@ -47,7 +47,7 @@ export function ToggleSection() {
               <Toggle size={size} defaultPressed>
                 オン
               </Toggle>
-              <Button size={size} emphasis="outline">
+              <Button size={size} variant="outline">
                 ボタン
               </Button>
               <Toggle size={size} label={`検索（${size}）`}>
@@ -56,7 +56,7 @@ export function ToggleSection() {
               <Toggle size={size} label={`確認（${size}）`} defaultPressed>
                 <Icon>{check}</Icon>
               </Toggle>
-              <IconButton size={size} label={`検索（${size}）`} emphasis="outline">
+              <IconButton size={size} label={`検索（${size}）`} variant="outline">
                 <Icon>{search}</Icon>
               </IconButton>
             </div>

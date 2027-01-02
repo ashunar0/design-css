@@ -30,7 +30,7 @@ function CommentDialog({ modal }: { modal?: boolean }) {
     <div className="row">
       <Dialog.Root initialFocusTo={inputRef} unmountOnExit modal={modal}>
         <Dialog.Trigger asChild>
-          <Button emphasis="outline">{name}を追加</Button>
+          <Button variant="outline">{name}を追加</Button>
         </Dialog.Trigger>
         <Dialog.Content>
           <Dialog.CloseButton />
@@ -95,7 +95,7 @@ function SlowList() {
             {name}
             <Dialog.Root role="alertdialog" returnFocusTo={headingRef}>
               <Dialog.Trigger asChild>
-                <Button size="sm" emphasis="ghost" aria-label={`${name}を削除`}>
+                <Button size="sm" variant="ghost" aria-label={`${name}を削除`}>
                   削除
                 </Button>
               </Dialog.Trigger>
@@ -103,7 +103,7 @@ function SlowList() {
                 <Dialog.Title>{name}を削除しますか？</Dialog.Title>
                 <Dialog.Footer>
                   <Dialog.CloseTrigger asChild>
-                    <Button emphasis="outline">キャンセル</Button>
+                    <Button variant="outline">キャンセル</Button>
                   </Dialog.CloseTrigger>
                   <Dialog.CloseTrigger asChild>
                     <Button
@@ -144,15 +144,15 @@ function OpenOnly() {
         請求書
       </h4>
       <div className="row">
-        <Button emphasis="outline" onClick={open}>
+        <Button variant="outline" onClick={open}>
           編集
         </Button>
-        <Button emphasis="outline" onClick={() => setTimeout(open, 800)}>
+        <Button variant="outline" onClick={() => setTimeout(open, 800)}>
           取得してから編集
         </Button>
         {hasRow && (
           <Button
-            emphasis="outline"
+            variant="outline"
             onClick={() => {
               open();
               setHasRow(false);
@@ -163,7 +163,7 @@ function OpenOnly() {
         )}
         <Menu.Root onSelect={open}>
           <Menu.Trigger asChild>
-            <Button emphasis="outline">操作</Button>
+            <Button variant="outline">操作</Button>
           </Menu.Trigger>
           <Menu.Content>
             <Menu.Item value="edit">メニューから編集</Menu.Item>
@@ -171,7 +171,7 @@ function OpenOnly() {
         </Menu.Root>
         <Popover.Root>
           <Popover.Trigger asChild>
-            <Button emphasis="outline">請求書の詳細</Button>
+            <Button variant="outline">請求書の詳細</Button>
           </Popover.Trigger>
           <Popover.Content aria-label="請求書の詳細">
             <Button onClick={open}>詳細から編集</Button>
@@ -179,7 +179,7 @@ function OpenOnly() {
         </Popover.Root>
         <Popover.Root open={isPopoverOpen} onOpenChange={({ open }) => setIsPopoverOpen(open)}>
           <Popover.Anchor>
-            <Button emphasis="outline" onClick={() => setIsPopoverOpen(true)}>
+            <Button variant="outline" onClick={() => setIsPopoverOpen(true)}>
               履歴
             </Button>
           </Popover.Anchor>
@@ -187,7 +187,7 @@ function OpenOnly() {
             <Button onClick={open}>履歴から編集</Button>
           </Popover.Content>
         </Popover.Root>
-        <Button emphasis="outline" onClick={(event) => setStatusAnchor(event.currentTarget)}>
+        <Button variant="outline" onClick={(event) => setStatusAnchor(event.currentTarget)}>
           承認の状況
         </Button>
         {statusAnchor && (
@@ -230,7 +230,7 @@ function OpenOnly() {
           <Field.Label>請求書の番号</Field.Label>
           <Field.Input ref={numberRef} />
         </Field.Root>
-        <Button type="submit" emphasis="outline">
+        <Button type="submit" variant="outline">
           番号で開く
         </Button>
       </form>
@@ -239,11 +239,11 @@ function OpenOnly() {
           <Dialog.Content>
             <Dialog.Title>請求書を編集</Dialog.Title>
             <Dialog.Footer>
-              <Button emphasis="outline" onClick={() => setIsInnerOpen(true)}>
+              <Button variant="outline" onClick={() => setIsInnerOpen(true)}>
                 担当者を変更
               </Button>
               <Button
-                emphasis="outline"
+                variant="outline"
                 onClick={() => {
                   flushSync(() => setIsOpen(false));
                   numberRef.current?.focus();

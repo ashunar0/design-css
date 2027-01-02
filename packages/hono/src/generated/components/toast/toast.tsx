@@ -153,7 +153,7 @@ function Item({
       {action ? (
         <div data-scope="toast" data-part="action">
           <Part as="button" zag={() => api().getActionTriggerProps()} asChild>
-            <Button emphasis="outline" size="sm">
+            <Button variant="outline" size="sm">
               {action.label}
             </Button>
           </Part>

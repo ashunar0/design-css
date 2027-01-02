@@ -6,7 +6,7 @@ import { classes } from "../html/router-link";
 export const Buttons = () => (
   <div>
     <Clipboard value="EX-1042" label="番号をコピー" {...classes("own")} id="number" />
-    <Clipboard value="https://example.com" emphasis="outline" size="sm">
+    <Clipboard value="https://example.com" variant="outline" size="sm">
       リンクをコピー
     </Clipboard>
     <Clipboard value="無効" label="無効" disabled />

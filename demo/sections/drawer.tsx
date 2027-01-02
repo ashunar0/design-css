@@ -19,7 +19,7 @@ function Summary() {
   return (
     <Drawer.Root>
       <Drawer.Trigger asChild>
-        <Button emphasis="outline">請求書の概要</Button>
+        <Button variant="outline">請求書の概要</Button>
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.CloseButton />
@@ -74,7 +74,7 @@ function Contents() {
   return (
     <Drawer.Root placement="left">
       <Drawer.Trigger asChild>
-        <Button emphasis="outline">目次を開く</Button>
+        <Button variant="outline">目次を開く</Button>
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.CloseButton />
@@ -110,7 +110,7 @@ function SortOrder() {
   return (
     <Drawer.Root placement="bottom">
       <Drawer.Trigger asChild>
-        <Button emphasis="outline">並び順を変更</Button>
+        <Button variant="outline">並び順を変更</Button>
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.Title>並び順</Drawer.Title>
@@ -127,7 +127,7 @@ function SortOrder() {
         </Drawer.Body>
         <Drawer.Footer>
           <Drawer.CloseTrigger asChild>
-            <Button emphasis="outline">キャンセル</Button>
+            <Button variant="outline">キャンセル</Button>
           </Drawer.CloseTrigger>
           <Drawer.CloseTrigger asChild>
             <Button>適用</Button>
@@ -144,7 +144,7 @@ function History() {
   return (
     <Drawer.Root placement="bottom">
       <Drawer.Trigger asChild>
-        <Button emphasis="outline">変更履歴を表示</Button>
+        <Button variant="outline">変更履歴を表示</Button>
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.CloseButton />
@@ -173,7 +173,7 @@ function Expense() {
   return (
     <Drawer.Root open={open} onOpenChange={(details) => setOpen(details.open)} unmountOnExit>
       <Drawer.Trigger asChild>
-        <Button emphasis="outline">経費を登録</Button>
+        <Button variant="outline">経費を登録</Button>
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.CloseButton />
@@ -217,7 +217,7 @@ function Expense() {
             </Field.Root>
           </Drawer.Body>
           <Drawer.Footer>
-            <Button emphasis="outline" onClick={() => setConfirming(true)}>
+            <Button variant="outline" onClick={() => setConfirming(true)}>
               入力内容を破棄
             </Button>
             <Button type="submit">登録</Button>
@@ -232,7 +232,7 @@ function Expense() {
             <Dialog.Title>入力内容を破棄しますか？</Dialog.Title>
             <Dialog.Footer>
               <Dialog.CloseTrigger asChild>
-                <Button emphasis="outline">キャンセル</Button>
+                <Button variant="outline">キャンセル</Button>
               </Dialog.CloseTrigger>
               <Dialog.CloseTrigger asChild>
                 <Button tone="danger" onClick={() => setOpen(false)}>
@@ -252,7 +252,7 @@ function Policy() {
   return (
     <Drawer.Root>
       <Drawer.Trigger asChild>
-        <Button emphasis="outline">個人情報の取り扱いを表示</Button>
+        <Button variant="outline">個人情報の取り扱いを表示</Button>
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.CloseButton />

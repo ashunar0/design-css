@@ -1,10 +1,10 @@
 /* Badge — <span data-scope="badge" data-part="root">
 
    data-tone      neutral（標準） / primary / success / danger / warning / info
-   data-emphasis  subtle / solid / outline。部品は常に付ける。指定がなければ subtle
+   data-variant  subtle / solid / outline。部品は常に付ける。指定がなければ subtle
    data-size      md（標準） / sm / lg
 
-   tone が決める色を --_badge-* に入れ、emphasis がどの色で塗るかを決める */
+   tone が決める色を --_badge-* に入れ、variant がどの色で塗るかを決める */
 
 @layer ui.components {
   [data-scope="badge"][data-part="root"] {
@@ -16,7 +16,7 @@
     --_badge-text: var(--ui-color-fg-soft);
     --_badge-tone-border: var(--ui-color-border);
 
-    /* emphasis が決める塗り */
+    /* variant が決める塗り */
     --_badge-bg: var(--_badge-subtle-bg);
     --_badge-fg: var(--_badge-subtle-fg);
     --_badge-border: transparent;
@@ -82,12 +82,12 @@
     --_badge-tone-border: var(--ui-color-info-border);
   }
 
-  /* ---- emphasis ---------------------------------------------------------- */
-  [data-scope="badge"][data-part="root"]:where([data-emphasis="solid"]) {
+  /* ---- variant ---------------------------------------------------------- */
+  [data-scope="badge"][data-part="root"]:where([data-variant="solid"]) {
     --_badge-bg: var(--_badge-solid-bg);
     --_badge-fg: var(--_badge-solid-fg);
   }
-  [data-scope="badge"][data-part="root"]:where([data-emphasis="outline"]) {
+  [data-scope="badge"][data-part="root"]:where([data-variant="outline"]) {
     --_badge-bg: transparent;
     --_badge-fg: var(--_badge-text);
     --_badge-border: var(--_badge-tone-border);

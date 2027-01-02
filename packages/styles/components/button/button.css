@@ -1,7 +1,7 @@
 /* Button — <button data-scope="button" data-part="root">（ページを移動する場合は <a>）
 
    data-tone      指定なし（solid はプライマリーカラー、ほかは neutral と同じ） / neutral / primary / success / danger / warning / info
-   data-emphasis  solid / subtle / outline / surface / ghost / plain。
+   data-variant  solid / subtle / outline / surface / ghost / plain。
                   部品は常に付ける。指定がなければ、Button は solid、IconButton は ghost
    data-size      md（標準） / xs / sm / lg / xl
    data-icon      アイコンだけの正方形のボタン。IconButton が付ける
@@ -9,7 +9,7 @@
    data-loading   処理中。中身を透明にして幅を保ち、中央にアイコンを重ねる（::before）。
                   aria-disabled="true" も付くが、薄くしない
 
-   tone が色を --_button-* に入れ、emphasis がどの色で塗るかを決める。組み合わせは書き並べない。
+   tone が色を --_button-* に入れ、variant がどの色で塗るかを決める。組み合わせは書き並べない。
    --_ で始まる変数は、この CSS の中だけで使う */
 
 @layer ui.components {
@@ -46,7 +46,7 @@
     --_button-solid-bg-hover: var(--ui-color-primary-solid-hover);
     --_button-solid-fg: var(--ui-color-primary-solid-fg);
     --_button-subtle-fg: var(--ui-color-fg);
-    /* 背景のないボタンの文字。tone がなければ emphasis ごとの色にするので、未設定にしておく */
+    /* 背景のないボタンの文字。tone がなければ variant ごとの色にするので、未設定にしておく */
     --_button-text: initial;
     --_button-subtle-bg: var(--ui-color-surface-sunken);
     --_button-subtle-bg-hover: var(--ui-color-surface-sunken-hover);
@@ -54,7 +54,7 @@
     --_button-outline-bg: var(--ui-button-outline-bg);
     --_button-tint-hover: var(--ui-color-hover);
 
-    /* emphasis が決める塗り */
+    /* variant が決める塗り */
     --_button-bg: var(--_button-solid-bg);
     --_button-bg-hover: var(--_button-solid-bg-hover);
     --_button-fg: var(--_button-solid-fg);
@@ -161,27 +161,27 @@
     --_button-tint-hover: var(--ui-color-info-subtle);
   }
 
-  /* ---- emphasis -------------------------------------------------------- */
-  [data-scope="button"][data-part="root"]:where([data-emphasis="subtle"]) {
+  /* ---- variant -------------------------------------------------------- */
+  [data-scope="button"][data-part="root"]:where([data-variant="subtle"]) {
     --_button-bg: var(--_button-subtle-bg);
     --_button-bg-hover: var(--_button-subtle-bg-hover);
     --_button-fg: var(--_button-subtle-fg);
   }
-  [data-scope="button"][data-part="root"]:where([data-emphasis="outline"]) {
+  [data-scope="button"][data-part="root"]:where([data-variant="outline"]) {
     --_button-bg: var(--_button-outline-bg);
     --_button-bg-hover: var(--ui-button-tint-hover, var(--_button-tint-hover));
     --_button-fg: var(--_button-text, var(--ui-color-fg));
     --_button-border-width: var(--ui-border-width);
     --_button-border: var(--ui-button-outline-border, var(--_button-tone-border));
   }
-  [data-scope="button"][data-part="root"]:where([data-emphasis="surface"]) {
+  [data-scope="button"][data-part="root"]:where([data-variant="surface"]) {
     --_button-bg: var(--_button-subtle-bg);
     --_button-bg-hover: var(--_button-subtle-bg-hover);
     --_button-fg: var(--_button-subtle-fg);
     --_button-border-width: var(--ui-border-width);
     --_button-border: var(--_button-tone-border);
   }
-  [data-scope="button"][data-part="root"]:where([data-emphasis="ghost"]) {
+  [data-scope="button"][data-part="root"]:where([data-variant="ghost"]) {
     --_button-bg: transparent;
     --_button-bg-hover: var(--ui-button-tint-hover, var(--_button-tint-hover));
     --_button-fg: var(--_button-text, var(--ui-button-ghost-fg));
@@ -189,7 +189,7 @@
     --_button-border: transparent;
   }
   /* plain は背景を塗らず、ホバーで下線を引く */
-  [data-scope="button"][data-part="root"]:where([data-emphasis="plain"]) {
+  [data-scope="button"][data-part="root"]:where([data-variant="plain"]) {
     --_button-bg: transparent;
     --_button-bg-hover: transparent;
     --_button-fg: var(--_button-text, var(--ui-color-fg));
@@ -256,7 +256,7 @@
       background-color: var(--_button-bg-hover);
       color: var(--_button-fg-hover);
     }
-    [data-scope="button"][data-part="root"]:where([data-emphasis="plain"]:hover) {
+    [data-scope="button"][data-part="root"]:where([data-variant="plain"]:hover) {
       text-decoration-line: underline;
     }
   }
@@ -266,7 +266,7 @@
       background-color: var(--_button-bg-hover);
       color: var(--_button-fg-hover);
     }
-    [data-scope="button"][data-part="root"]:where([data-emphasis="plain"]:active) {
+    [data-scope="button"][data-part="root"]:where([data-variant="plain"]:active) {
       text-decoration-line: underline;
     }
   }

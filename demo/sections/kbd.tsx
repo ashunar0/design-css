@@ -30,10 +30,10 @@ export function KbdSection() {
           <Button>
             保存 <Kbd>⌘S</Kbd>
           </Button>
-          <Button emphasis="outline">
+          <Button variant="outline">
             検索 <Kbd>/</Kbd>
           </Button>
-          <Button emphasis="outline" size="xs">
+          <Button variant="outline" size="xs">
             検索 <Kbd>/</Kbd>
           </Button>
         </div>
@@ -49,7 +49,7 @@ export function KbdSection() {
         <div className="row">
           <Menu.Root>
             <Menu.Trigger asChild>
-              <Button emphasis="outline">編集</Button>
+              <Button variant="outline">編集</Button>
             </Menu.Trigger>
             <Menu.Content>
               <Menu.Item value="undo">
@@ -69,7 +69,7 @@ export function KbdSection() {
           </Menu.Root>
           <Tooltip.Root>
             <Tooltip.Trigger asChild>
-              <Button emphasis="outline">全文検索</Button>
+              <Button variant="outline">全文検索</Button>
             </Tooltip.Trigger>
             <Tooltip.Content>
               検索 <Kbd>⌘</Kbd> <Kbd>K</Kbd>

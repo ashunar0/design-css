@@ -24,7 +24,7 @@ function Import() {
           <>
             <p>3 件を取り込みます。</p>
             <Actions>
-              <Button emphasis="outline" onClick={() => setStep(0)}>
+              <Button variant="outline" onClick={() => setStep(0)}>
                 戻る
               </Button>
               <Button onClick={() => setStep(3)}>取り込む</Button>
@@ -34,7 +34,7 @@ function Import() {
       </Steps.Content>
       <Steps.Content index={3} aria-label="取り込み完了">
         <p>3 件を取り込みました。</p>
-        <Button emphasis="outline" onClick={() => setStep(0)}>
+        <Button variant="outline" onClick={() => setStep(0)}>
           続けて取り込む
         </Button>
       </Steps.Content>

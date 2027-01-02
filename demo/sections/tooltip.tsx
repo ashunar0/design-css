@@ -45,7 +45,7 @@ export function TooltipSection() {
           {(["top", "bottom", "left", "right"] as const).map((placement) => (
             <Tooltip.Root key={placement} positioning={{ placement }}>
               <Tooltip.Trigger asChild>
-                <Button emphasis="outline">{placement}</Button>
+                <Button variant="outline">{placement}</Button>
               </Tooltip.Trigger>
               <Tooltip.Content>最終更新: 12月28日</Tooltip.Content>
             </Tooltip.Root>
@@ -56,7 +56,7 @@ export function TooltipSection() {
         <div className="row">
           <Tooltip.Root>
             <Tooltip.Trigger asChild>
-              <Button emphasis="outline">再計算</Button>
+              <Button variant="outline">再計算</Button>
             </Tooltip.Trigger>
             <Tooltip.Content>
               明細の金額をもとに、消費税と合計金額を計算し直します。
@@ -68,7 +68,7 @@ export function TooltipSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">担当者を表示</Button>
+              <Button variant="outline">担当者を表示</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>担当者</Dialog.Title>

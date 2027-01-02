@@ -9,13 +9,13 @@ import { read, type MaybeSignal } from "../../../lib/state";
 
 // 見た目は button.css が data-* 属性に当てる。ここは属性を出すだけ
 export type ButtonTone = "neutral" | "primary" | "success" | "danger" | "warning" | "info";
-export type ButtonEmphasis = "solid" | "subtle" | "outline" | "surface" | "ghost" | "plain";
+export type ButtonVariant = "solid" | "subtle" | "outline" | "surface" | "ghost" | "plain";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
   tone?: MaybeSignal<ButtonTone | undefined>;
   /** 指定しない場合は solid */
-  emphasis?: ButtonEmphasis;
+  variant?: ButtonVariant;
   size?: ButtonSize;
   /** 処理中。くるくるは CSS が描く。aria-disabled を付け、フォーカスを残したまま押せなくする */
   loading?: MaybeSignal<boolean | undefined>;
@@ -28,7 +28,7 @@ const flag = (value: boolean | undefined) => (value ? "" : undefined);
 
 function Button({
   tone,
-  emphasis = "solid",
+  variant = "solid",
   size,
   loading,
   asChild = false,
@@ -58,7 +58,7 @@ function Button({
   return (
     <Comp
       data-tone={tone}
-      data-emphasis={emphasis}
+      data-variant={variant}
       data-size={size}
       data-loading={computed(() => flag(read(loading)))}
       aria-busy={computed(() => read(loading) ? "true" : undefined)}

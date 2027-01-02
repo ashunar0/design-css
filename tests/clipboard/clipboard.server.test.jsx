@@ -6,7 +6,7 @@ import { Buttons } from "./scenes";
 test("文字がなければアイコンだけのボタン、あれば文字のボタンになる", () => {
   const root = parse(Buttons);
   const [icon, text, disabled] = root.querySelectorAll("button");
-  expect([icon.getAttribute("aria-label"), icon.dataset.emphasis, icon.id]).toEqual([
+  expect([icon.getAttribute("aria-label"), icon.dataset.variant, icon.id]).toEqual([
     "番号をコピー",
     "ghost",
     "number",

@@ -70,7 +70,7 @@ function App() {
         </Dialog.Body>
         <Dialog.Footer>
           <Dialog.CloseTrigger asChild>
-            <Button emphasis="outline">キャンセル</Button>
+            <Button variant="outline">キャンセル</Button>
           </Dialog.CloseTrigger>
           <Button>保存</Button>
         </Dialog.Footer>
@@ -209,7 +209,7 @@ export function NoInvoices({ onClear }: { onClear: () => void }) {
 ```
 
 - `Empty.Icon` を `Empty.Title` の前に置くと、丸い面の中にアイコンを表示する。どのパーツも省略できる
-- Card や Dialog の中など、すでに枠がある場所では、`Empty.Root` に `emphasis="plain"` を指定すると、枠と背景がなくなる
+- Card や Dialog の中など、すでに枠がある場所では、`Empty.Root` に `variant="plain"` を指定すると、枠と背景がなくなる
 - 見出しは `h3`。レベルを変える場合は、`Empty.Title` に `asChild` を指定する
 
 ### コピーボタン
@@ -225,7 +225,7 @@ export function InviteLink({ url }: { url: string }) {
     <Field.Root>
       <Field.Label>招待リンク</Field.Label>
       <Field.Input readonly value={url} />
-      <Clipboard value={url} emphasis="outline">
+      <Clipboard value={url} variant="outline">
         リンクをコピー
       </Clipboard>
     </Field.Root>
@@ -837,7 +837,7 @@ export function ContentsDrawer({ pages, current }: Props) {
   return (
     <Drawer.Root placement="left">
       <Drawer.Trigger asChild>
-        <Button emphasis="outline">目次</Button>
+        <Button variant="outline">目次</Button>
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.CloseButton />

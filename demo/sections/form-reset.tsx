@@ -97,7 +97,7 @@ function ControlledForm() {
       <div className="row">
         <Button type="submit">失敗する保存</Button>
         <Button
-          emphasis="outline"
+          variant="outline"
           type="reset"
           // リセットボタンで値も戻すときは、使う側で戻す
           onClick={() => {
@@ -150,7 +150,7 @@ function UncontrolledForm() {
         </Combobox.Root>
       </Field.Root>
       <Input name="note" aria-label="戻る備考" defaultValue="初期値" />
-      <Button type="reset" emphasis="outline" style={{ justifySelf: "start" }}>
+      <Button type="reset" variant="outline" style={{ justifySelf: "start" }}>
         最初の値に戻す
       </Button>
     </form>

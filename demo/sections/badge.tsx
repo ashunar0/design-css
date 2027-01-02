@@ -1,4 +1,4 @@
-import { Badge, Icon, type BadgeEmphasis, type BadgeSize, type BadgeTone } from "@design-css/react";
+import { Badge, Icon, type BadgeVariant, type BadgeSize, type BadgeTone } from "@design-css/react";
 import { check } from "../icons";
 import { Item } from "../item";
 
@@ -15,11 +15,11 @@ export function BadgeSection() {
   return (
     <section id="badge">
       <h2>Badge</h2>
-      {(["subtle", "solid", "outline"] satisfies BadgeEmphasis[]).map((emphasis) => (
-        <Item key={emphasis} title={emphasis}>
+      {(["subtle", "solid", "outline"] satisfies BadgeVariant[]).map((variant) => (
+        <Item key={variant} title={variant}>
           <div className="row">
             {tones.map(([tone, label]) => (
-              <Badge key={tone} tone={tone} emphasis={emphasis}>
+              <Badge key={tone} tone={tone} variant={variant}>
                 {label}
               </Badge>
             ))}

@@ -200,7 +200,7 @@ export function TreeViewSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">移動先を選択</Button>
+              <Button variant="outline">移動先を選択</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>移動先の選択</Dialog.Title>

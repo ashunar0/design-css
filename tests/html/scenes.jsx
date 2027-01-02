@@ -27,7 +27,7 @@ const icon = (
 export const Texts = () => (
   <div>
     <Badge>標準</Badge>
-    <Badge tone="danger" emphasis="outline" size="sm" title="期限切れ" {...classes("own")}>
+    <Badge tone="danger" variant="outline" size="sm" title="期限切れ" {...classes("own")}>
       期限切れ
     </Badge>
     <Spinner />
@@ -59,7 +59,7 @@ export const Texts = () => (
 export const Buttons = () => (
   <Actions align="between">
     <Button>保存</Button>
-    <Button tone="danger" emphasis="outline" size="sm" disabled tabIndex={-1}>
+    <Button tone="danger" variant="outline" size="sm" disabled tabIndex={-1}>
       削除
     </Button>
     <Button type="submit" loading>
@@ -76,7 +76,7 @@ export const Buttons = () => (
 
 export const Alerts = () => (
   <div>
-    <Alert tone="info" emphasis="outline" title={<b>見出し</b>} />
+    <Alert tone="info" variant="outline" title={<b>見出し</b>} />
     <Alert.Root tone="danger">
       <Alert.Icon>{icon}</Alert.Icon>
       <Alert.Title>確認が必要な項目</Alert.Title>

@@ -46,7 +46,7 @@ function FilterPopover({ label }: { label: string }) {
   return (
     <Popover.Root positioning={{ placement: "bottom-start" }}>
       <Popover.Trigger asChild>
-        <Button emphasis="outline">{label}</Button>
+        <Button variant="outline">{label}</Button>
       </Popover.Trigger>
       <Popover.Content>
         <Popover.Title>絞り込み</Popover.Title>
@@ -77,7 +77,7 @@ function HelpPopover({
   return (
     <Popover.Root positioning={{ placement }}>
       <Popover.Trigger asChild>
-        <Button emphasis="outline">{label}</Button>
+        <Button variant="outline">{label}</Button>
       </Popover.Trigger>
       <Popover.Content>
         <Popover.Title>締め日</Popover.Title>
@@ -101,7 +101,7 @@ function AnchorPopover() {
         <Input aria-label="メモ" defaultValue="この欄の下に表示" />
       </Popover.Anchor>
       <Popover.Trigger asChild>
-        <Button emphasis="outline">履歴</Button>
+        <Button variant="outline">履歴</Button>
       </Popover.Trigger>
       <Popover.Content aria-label="履歴">履歴はありません。</Popover.Content>
     </Popover.Root>
@@ -116,7 +116,7 @@ function SharedPopover() {
     // フォーカスできる要素の中にボタンがあると、Safari はクリックでこの要素にフォーカスを置く
     <div className="row" tabIndex={-1}>
       {["1 行目", "2 行目", "3 行目"].map((name) => (
-        <Button key={name} emphasis="outline" onClick={(event) => setAnchor(event.currentTarget)}>
+        <Button key={name} variant="outline" onClick={(event) => setAnchor(event.currentTarget)}>
           {name}にリアクション
         </Button>
       ))}
@@ -130,7 +130,7 @@ function SharedPopover() {
           <Popover.Content aria-label="リアクションを選択" style={{ padding: "0.5rem" }}>
             <Input aria-label="リアクションを検索" />
             <Button
-              emphasis="ghost"
+              variant="ghost"
               onClick={() => {
                 setReaction(`${anchor.textContent}: 確認済み`);
                 setAnchor(null);
@@ -172,7 +172,7 @@ export function PopoverSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">請求書を検索</Button>
+              <Button variant="outline">請求書を検索</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>請求書を検索</Dialog.Title>
@@ -181,7 +181,7 @@ export function PopoverSection() {
               </Dialog.Body>
               <div className="popover-actions">
                 <Dialog.CloseTrigger asChild>
-                  <Button emphasis="outline">キャンセル</Button>
+                  <Button variant="outline">キャンセル</Button>
                 </Dialog.CloseTrigger>
               </div>
             </Dialog.Content>

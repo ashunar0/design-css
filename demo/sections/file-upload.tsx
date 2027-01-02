@@ -46,7 +46,7 @@ function ExpenseForm() {
       </Field.Root>
       <div className="row">
         <Button type="submit">領収書を送信</Button>
-        <Button type="reset" emphasis="outline">
+        <Button type="reset" variant="outline">
           領収書をリセット
         </Button>
       </div>
@@ -104,13 +104,13 @@ export function FileUploadSection() {
       </Item>
       <Item title="組み立てる書き方">
         <FileUpload.Root aria-label="添付する画像" accept="image/*" maxFiles={9}>
-          <FileUpload.Trigger emphasis="subtle">画像を添付</FileUpload.Trigger>
+          <FileUpload.Trigger variant="subtle">画像を添付</FileUpload.Trigger>
           <FileUpload.Context>
             {({ acceptedFiles, clearFiles }) =>
               acceptedFiles.length > 0 && (
                 <div className="row">
                   {acceptedFiles.length} 件を添付
-                  <Button size="sm" emphasis="ghost" onClick={clearFiles}>
+                  <Button size="sm" variant="ghost" onClick={clearFiles}>
                     すべて削除
                   </Button>
                 </div>

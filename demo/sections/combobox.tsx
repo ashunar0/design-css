@@ -144,7 +144,7 @@ function FormSample() {
       <DemoSwitch name="notify" label="メールで通知する" defaultChecked />
       <div className="row">
         <Button type="submit">送信</Button>
-        <Button type="reset" emphasis="outline">
+        <Button type="reset" variant="outline">
           リセット
         </Button>
       </div>
@@ -251,7 +251,7 @@ export function ComboboxSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">担当者を変更</Button>
+              <Button variant="outline">担当者を変更</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>担当者を変更</Dialog.Title>

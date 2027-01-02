@@ -1,7 +1,7 @@
 /* Alert — root / icon / title / description / list（<ul> / <ol>） / actions
 
    data-tone      neutral（標準） / primary / success / danger / warning / info
-   data-emphasis
+   data-variant
      surface  標準。背景と枠に tone の色を付ける
      outline  背景は面の色のまま、アイコンだけに tone の色を付ける
 
@@ -77,7 +77,7 @@
   }
 
   /* ---- outline ------------------------------------------------------------- */
-  [data-scope="alert"][data-part="root"]:where([data-emphasis="outline"]) {
+  [data-scope="alert"][data-part="root"]:where([data-variant="outline"]) {
     --_alert-bg: var(--ui-color-surface);
     --_alert-border: var(--ui-color-border);
     --_alert-fg: var(--ui-color-fg);

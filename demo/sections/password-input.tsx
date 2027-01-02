@@ -18,7 +18,7 @@ function LoginForm() {
       </Field.Root>
       <div className="row">
         <Button type="submit">ログイン</Button>
-        <Button type="reset" emphasis="outline">
+        <Button type="reset" variant="outline">
           リセット
         </Button>
         {result}

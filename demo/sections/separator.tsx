@@ -23,10 +23,10 @@ export function SeparatorSection() {
       </Item>
       <Item title="ボタンの間">
         <div className="row">
-          <Button emphasis="ghost">印刷</Button>
-          <Button emphasis="ghost">CSV を出力</Button>
+          <Button variant="ghost">印刷</Button>
+          <Button variant="ghost">CSV を出力</Button>
           <Separator orientation="vertical" />
-          <Button emphasis="ghost" tone="danger">
+          <Button variant="ghost" tone="danger">
             削除
           </Button>
         </div>

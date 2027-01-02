@@ -74,14 +74,14 @@ export const AffixSection = () => (
     <Item title="ボタンとアイコン">
       <div className="stretch">
         <Labeled label="郵便番号">
-          <Affix before="〒" after={<Button emphasis="outline">住所を検索</Button>}>
+          <Affix before="〒" after={<Button variant="outline">住所を検索</Button>}>
             <Field.Input />
           </Affix>
         </Labeled>
         <Labeled label="API キー">
           <Affix
             after={
-              <IconButton label="確認" emphasis="outline">
+              <IconButton label="確認" variant="outline">
                 <Icon>{check}</Icon>
               </IconButton>
             }
@@ -122,7 +122,7 @@ export const AffixSection = () => (
           <Affix
             before="〒"
             after={
-              <Button emphasis="outline" disabled>
+              <Button variant="outline" disabled>
                 住所を検索
               </Button>
             }

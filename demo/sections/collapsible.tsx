@@ -21,7 +21,7 @@ function Controlled() {
   const [open, setOpen] = useState(true);
   return (
     <div className="stack">
-      <Button emphasis="outline" size="sm" onClick={() => setOpen(!open)}>
+      <Button variant="outline" size="sm" onClick={() => setOpen(!open)}>
         {open ? "補足を非表示" : "補足を表示"}
       </Button>
       <Collapsible.Root open={open} onOpenChange={(details) => setOpen(details.open)}>
@@ -86,7 +86,7 @@ export function CollapsibleSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">申請を検索</Button>
+              <Button variant="outline">申請を検索</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>申請を検索</Dialog.Title>

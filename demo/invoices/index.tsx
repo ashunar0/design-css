@@ -64,7 +64,7 @@ function DeleteDialog({
         <Dialog.Description>取引先も請求書を閲覧できなくなります。</Dialog.Description>
         <Dialog.Footer>
           <Dialog.CloseTrigger asChild>
-            <Button emphasis="outline">キャンセル</Button>
+            <Button variant="outline">キャンセル</Button>
           </Dialog.CloseTrigger>
           <Button tone="danger" onClick={onDelete}>
             削除
@@ -231,7 +231,7 @@ export function InvoicesPage() {
               </Tag.Root>
             ))}
           </Tag.Group>
-          <Button size="sm" emphasis="ghost" onClick={clear}>
+          <Button size="sm" variant="ghost" onClick={clear}>
             条件をクリア
           </Button>
         </div>
@@ -243,7 +243,7 @@ export function InvoicesPage() {
         <div className="bulk">
           <Button
             size="sm"
-            emphasis="outline"
+            variant="outline"
             disabled={selectedDrafts.length === 0}
             onClick={() => {
               send(selectedDrafts);
@@ -255,7 +255,7 @@ export function InvoicesPage() {
           </Button>
           <Button
             size="sm"
-            emphasis="outline"
+            variant="outline"
             tone="danger"
             disabled={selectedRows.length === 0}
             onClick={() => setDeleting(selectedRows)}

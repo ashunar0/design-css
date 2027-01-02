@@ -50,7 +50,7 @@ function Lines() {
       <p>合計 ¥{total.toLocaleString("ja-JP")}</p>
       <div>
         <Button
-          emphasis="outline"
+          variant="outline"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => setPrices(["50000", "70000"])}
         >
@@ -100,7 +100,7 @@ function FormSample({ noValidate }: { noValidate?: boolean }) {
       </Field.Root>
       <div>
         <Button type="submit">送信</Button>{" "}
-        <Button type="reset" emphasis="outline">
+        <Button type="reset" variant="outline">
           リセット
         </Button>
       </div>

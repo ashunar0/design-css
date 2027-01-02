@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import {
-  type emphases,
+  type variants,
   onTabsKeyDown,
   watchTabStop,
   type TabsConfig,
@@ -22,7 +22,7 @@ import { useControllable, type MaybeSignal } from "../../lib/state";
 // 素の button と role で作る。見た目は tabs.css、キーボード操作は tabs-behavior.ts。
 // ここは、選択中の値を持つことと、HTML を出すことだけをする
 /** 標準は subtle */
-export type TabsEmphasis = (typeof emphases.tabs)[number];
+export type TabsVariant = (typeof variants.tabs)[number];
 
 type TabsContextValue = TabsConfig & {
   id: string;
@@ -48,7 +48,7 @@ type RootProps = Omit<ComponentProps<"div">, "defaultValue"> &
     value?: MaybeSignal<string | undefined>;
     defaultValue?: string;
     onValueChange?: (details: { value: string }) => void;
-    emphasis?: TabsEmphasis;
+    variant?: TabsVariant;
   };
 
 function Root({
@@ -57,7 +57,7 @@ function Root({
   onValueChange,
   orientation = "horizontal",
   activationMode = "automatic",
-  emphasis,
+  variant,
   ...props
 }: RootProps) {
   const generatedId = useId();
@@ -76,7 +76,7 @@ function Root({
         activationMode,
       }}
     >
-      <div data-emphasis={emphasis} {...props} data-scope="tabs" data-part="root" />
+      <div data-variant={variant} {...props} data-scope="tabs" data-part="root" />
     </TabsContext.Provider>
   );
 }

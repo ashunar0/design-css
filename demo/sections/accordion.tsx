@@ -64,7 +64,7 @@ export function AccordionSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">ヘルプを表示</Button>
+              <Button variant="outline">ヘルプを表示</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.CloseButton />

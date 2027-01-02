@@ -16,14 +16,14 @@ export const Parts = () => (
     <Empty.Title>該当する請求書がありません</Empty.Title>
     <Empty.Description>検索条件を変更してください。</Empty.Description>
     <Empty.Actions>
-      <Button emphasis="outline">条件をクリア</Button>
+      <Button variant="outline">条件をクリア</Button>
       <Button>新規作成</Button>
     </Empty.Actions>
   </Empty.Root>
 );
 
 export const Plain = () => (
-  <Empty.Root emphasis="plain">
+  <Empty.Root variant="plain">
     <Empty.Title asChild>
       <h4 {...classes("child")}>履歴はありません</h4>
     </Empty.Title>

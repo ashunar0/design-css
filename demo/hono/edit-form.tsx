@@ -157,7 +157,7 @@ export function EditForm() {
       </div>
       <Dialog.Footer>
         <Dialog.CloseTrigger asChild>
-          <Button emphasis="outline" disabled={saving}>
+          <Button variant="outline" disabled={saving}>
             キャンセル
           </Button>
         </Dialog.CloseTrigger>

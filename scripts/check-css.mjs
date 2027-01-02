@@ -8,7 +8,7 @@ import valueParser from "postcss-value-parser";
 import { runnerImport } from "vite";
 import { contrast, resolveColor } from "./lib/contrast.mjs";
 
-const { emphases } = (await runnerImport("./packages/core/src/emphasis.ts")).module;
+const { variants } = (await runnerImport("./packages/core/src/variant.ts")).module;
 
 const STYLES = "packages/styles";
 const ORDER_FILE = `${STYLES}/styles.css`;
@@ -104,8 +104,8 @@ const inMedia = (node, query) =>
   ancestors(node).some((p) => p.name === "media" && p.params.includes(query));
 
 /* 種類の名前。書き間違えても標準の見た目で表示され、画面では気づきにくい */
-const checkEmphasis = (file, node, component, value) => {
-  const names = emphases[component];
+const checkVariant = (file, node, component, value) => {
+  const names = variants[component];
   if (names && !names.includes(value))
     report(
       file,
@@ -113,11 +113,11 @@ const checkEmphasis = (file, node, component, value) => {
       `${component} の種類に ${value} はありません（使える名前: ${names.join("、")}）`,
     );
 };
-const EMPHASIS_VAR = /^--_([a-z-]+)-emphasis$/;
-const checkEmphasisDecl = (file, decl) => {
-  const component = decl.prop.match(EMPHASIS_VAR)?.[1];
+const VARIANT_VAR = /^--_([a-z-]+)-variant$/;
+const checkVariantDecl = (file, decl) => {
+  const component = decl.prop.match(VARIANT_VAR)?.[1];
   if (!component || decl.value.startsWith("var(")) return;
-  checkEmphasis(file, decl, component, decl.value.trim());
+  checkVariant(file, decl, component, decl.value.trim());
 };
 
 /* ---- 部品の CSS ---- */
@@ -195,15 +195,15 @@ for (const file of componentFiles) {
     )) {
       if (!known.has(name) && !privateDeclared.has(name))
         report(file, rule, `${name} が宣言されていません`);
-      const component = name.match(EMPHASIS_VAR)?.[1];
-      if (component) checkEmphasis(file, rule, component, value);
+      const component = name.match(VARIANT_VAR)?.[1];
+      if (component) checkVariant(file, rule, component, value);
     }
   });
   root.walkRules((rule) => {
     if (rule.selector === DEFINITION) return;
     const scope = rule.selector.match(/data-scope="([\w-]+)"/)?.[1];
-    for (const [, value] of rule.selector.matchAll(/\[data-emphasis="([\w-]+)"\]/g))
-      checkEmphasis(file, rule, scope, value);
+    for (const [, value] of rule.selector.matchAll(/\[data-variant="([\w-]+)"\]/g))
+      checkVariant(file, rule, scope, value);
     if (/:hover\b/.test(rule.selector) && !inMedia(rule, "hover: hover"))
       report(file, rule, ":hover は @media (hover: hover) の中に書いてください");
     // 状態や種類の条件を :where() の外に書くと、利用側の CSS で上書きしにくくなる
@@ -218,7 +218,7 @@ for (const file of componentFiles) {
   });
   root.walkDecls((decl) => {
     if (!isDefinition(decl)) checkValue(file, decl);
-    checkEmphasisDecl(file, decl);
+    checkVariantDecl(file, decl);
   });
 }
 

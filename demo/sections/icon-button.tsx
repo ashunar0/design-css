@@ -22,14 +22,14 @@ export function IconButtonSection() {
       <Item title="round">
         <div className="row">
           {sizes.map((size) => (
-            <IconButton key={size} round size={size} emphasis="solid" label={`検索（丸、${size}）`}>
+            <IconButton key={size} round size={size} variant="solid" label={`検索（丸、${size}）`}>
               <Icon>{search}</Icon>
             </IconButton>
           ))}
-          <IconButton round emphasis="outline" label="検索（丸、outline）">
+          <IconButton round variant="outline" label="検索（丸、outline）">
             <Icon>{search}</Icon>
           </IconButton>
-          <IconButton round emphasis="outline" loading label="検索（丸、処理中）">
+          <IconButton round variant="outline" loading label="検索（丸、処理中）">
             <Icon>{search}</Icon>
           </IconButton>
         </div>
@@ -61,7 +61,7 @@ export function IconButtonSection() {
             setQuery("送信しました");
           }}
         >
-          <IconButton type="submit" emphasis="outline" label="検索を実行">
+          <IconButton type="submit" variant="outline" label="検索を実行">
             <Icon>{search}</Icon>
           </IconButton>
           {query}

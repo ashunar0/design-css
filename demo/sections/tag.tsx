@@ -25,7 +25,7 @@ function RemovableTags() {
           </Tag.Root>
         ))}
       </Tag.Group>
-      <Button ref={reset} size="sm" emphasis="ghost" onClick={() => setTags(initial)}>
+      <Button ref={reset} size="sm" variant="ghost" onClick={() => setTags(initial)}>
         条件を元に戻す
       </Button>
     </div>

@@ -4,12 +4,12 @@ import { computed } from "hono/jsx/signal";
 import { useMemo, useRef } from "hono/jsx";
 import { useEffect } from "../../../lib/effects";
 import type { ComponentProps } from "../../../jsx";
-import { pressOnce, type emphases } from "@design-css/core/internal";
+import { pressOnce, type variants } from "@design-css/core/internal";
 import { read, useValue, type MaybeSignal } from "../../../lib/state";
 
 // 見た目は table.css。並べ替えやページ送りの計算は持たず、使う側が渡した値を表示する
 /** 標準は plain */
-export type TableEmphasis = (typeof emphases.table)[number];
+export type TableVariant = (typeof variants.table)[number];
 
 /** sm は、行と見出しの高さを詰める */
 export type TableSize = "sm" | "md";
@@ -18,7 +18,7 @@ export type TableSize = "sm" | "md";
 const flag = (value: boolean | undefined) => (value ? "" : undefined);
 
 type RootProps = ComponentProps<"table"> & {
-  emphasis?: TableEmphasis;
+  variant?: TableVariant;
   /** 標準は md */
   size?: TableSize;
   /** 指定すると、この高さを超えた分を表の中でスクロールし、見出しの行を固定する */
@@ -51,7 +51,7 @@ function revealFocused(root: HTMLElement, target: Element) {
 }
 
 /** はみ出したときにスクロールする div で <table> を囲む。props は <table> に渡す。名前は aria-label で付ける */
-function Root({ emphasis, size, maxHeight, pinnedColumns, ...props }: RootProps) {
+function Root({ variant, size, maxHeight, pinnedColumns, ...props }: RootProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useValue(false);
   const [scrolled, setScrolled] = useValue(false);
@@ -108,7 +108,7 @@ function Root({ emphasis, size, maxHeight, pinnedColumns, ...props }: RootProps)
       role={computed(() => scrollable() ? "group" : undefined)}
       aria-label={computed(() => scrollable() ? props["aria-label"] : undefined)}
       aria-labelledby={computed(() => scrollable() ? props["aria-labelledby"] : undefined)}
-      data-emphasis={emphasis}
+      data-variant={variant}
       data-size={size}
       data-sticky-header={flag(maxHeight !== undefined)}
       data-pinned={computed(() => pinnable() ? pinnedColumns : undefined)}

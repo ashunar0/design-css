@@ -1,6 +1,6 @@
 /* Tabs — root / list / indicator / trigger（<button role="tab">） / content
 
-   data-emphasis  root に付ける
+   data-variant  root に付ける
      subtle  標準。沈んだ面の上で、選択中のタブを四角い面で示す
      plain   選択中のタブに下線を引く（縦に並べるときは、右側に線を引く）
 
@@ -13,10 +13,10 @@
 @layer ui.components {
   /* 種類の名前を root に入れ、中の部品がスタイルクエリで読む。入れ子の Tabs は自分の root の値を読む */
   [data-scope="tabs"][data-part="root"] {
-    --_tabs-emphasis: subtle;
+    --_tabs-variant: subtle;
   }
-  [data-scope="tabs"][data-part="root"]:where([data-emphasis="plain"]) {
-    --_tabs-emphasis: plain;
+  [data-scope="tabs"][data-part="root"]:where([data-variant="plain"]) {
+    --_tabs-variant: plain;
   }
 
   [data-scope="tabs"][data-part="list"] {
@@ -103,7 +103,7 @@
   }
 
   /* ---- plain ------------------------------------------------------------- */
-  @container style(--_tabs-emphasis: plain) {
+  @container style(--_tabs-variant: plain) {
     [data-scope="tabs"][data-part="list"] {
       width: auto;
       padding: 0;
@@ -182,7 +182,7 @@
       background-color: var(--ui-color-surface);
       box-shadow: var(--ui-shadow-thumb);
     }
-    @container style(--_tabs-emphasis: plain) {
+    @container style(--_tabs-variant: plain) {
       [data-scope="tabs"][data-part="trigger"]:where([aria-selected="true"]) {
         background: linear-gradient(var(--ui-color-primary-solid), var(--ui-color-primary-solid))
           bottom / 100% calc(var(--ui-border-width) * 2) no-repeat;

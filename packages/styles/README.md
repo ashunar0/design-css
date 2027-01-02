@@ -122,14 +122,14 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
   [data-scope="button"][data-part="root"] {
     letter-spacing: 0.1em;
   }
-  [data-scope="button"][data-part="root"][data-emphasis="outline"]:hover {
+  [data-scope="button"][data-part="root"][data-variant="outline"]:hover {
     box-shadow: 0 0 24px rgb(0 227 253 / 0.35);
   }
 }
 ```
 
 - コンポーネントの標準の CSS より優先され、`className` に書いた Tailwind CSS のクラスはさらに優先される
-- セレクタには `data-scope`・`data-part`・`data-emphasis` などの属性を使う
+- セレクタには `data-scope`・`data-part`・`data-variant` などの属性を使う
 - `--_` で始まる変数は内部用で、予告なく変わる。`--ui-dialog-scrollbar-width`・`--ui-table-viewport-width`・`--ui-table-pin-2`・`--ui-table-pin-3` も、コンポーネントが値を入れる内部用なので、書き換えない
 
 ## コンポーネント

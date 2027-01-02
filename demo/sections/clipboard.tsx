@@ -19,7 +19,7 @@ function ShareUrl() {
       <Field.Label>共有リンク</Field.Label>
       <div className="row" style={{ flexWrap: "nowrap" }}>
         <Field.Input readOnly defaultValue={url} />
-        <Clipboard value={url} label="共有リンクをコピー" emphasis="outline" />
+        <Clipboard value={url} label="共有リンクをコピー" variant="outline" />
       </div>
     </Field.Root>
   );
@@ -34,17 +34,17 @@ export function ClipboardSection() {
           {sizes.map((size) => (
             <Clipboard key={size} size={size} value={size} label={`${size} をコピー`} />
           ))}
-          <Clipboard value="outline" label="outline をコピー" emphasis="outline" />
+          <Clipboard value="outline" label="outline をコピー" variant="outline" />
           <Clipboard value="disabled" label="無効" disabled />
         </div>
       </Item>
       <Item title="文字あり">
         <div className="row">
           <Clipboard value={url}>リンクをコピー</Clipboard>
-          <Clipboard value={url} emphasis="outline">
+          <Clipboard value={url} variant="outline">
             リンクをコピー
           </Clipboard>
-          <Clipboard value={url} emphasis="ghost" size="xs">
+          <Clipboard value={url} variant="ghost" size="xs">
             リンクをコピー
           </Clipboard>
         </div>
@@ -87,7 +87,7 @@ export function ClipboardSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">招待リンクを発行</Button>
+              <Button variant="outline">招待リンクを発行</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.CloseButton />

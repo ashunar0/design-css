@@ -43,7 +43,7 @@ function Switcher<T extends string>({
         <Button
           key={name}
           size="sm"
-          emphasis={name === value.value ? "solid" : "outline"}
+          variant={name === value.value ? "solid" : "outline"}
           aria-pressed={name === value.value ? "true" : "false"}
           onClick={() => {
             value.value = name;

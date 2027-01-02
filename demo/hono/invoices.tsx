@@ -93,7 +93,7 @@ function Conditions({ searchInput }: { searchInput: RefObject<HTMLInputElement |
       </Tag.Group>
       <Button
         size="sm"
-        emphasis="ghost"
+        variant="ghost"
         onClick={() => {
           state.clearFilters();
           searchInput.current?.focus();
@@ -118,7 +118,7 @@ function Toolbar({ heading }: { heading: FocusTarget }) {
       <div class="bulk">
         <Button
           size="sm"
-          emphasis="outline"
+          variant="outline"
           disabled={computed(() => state.selectedDrafts.value.length === 0)}
           onClick={() => {
             state.send(state.selectedDrafts.value);
@@ -130,7 +130,7 @@ function Toolbar({ heading }: { heading: FocusTarget }) {
         </Button>
         <Button
           size="sm"
-          emphasis="outline"
+          variant="outline"
           tone="danger"
           disabled={computed(() => state.selectedRows.value.length === 0)}
           onClick={() => state.confirmDelete(state.selectedRows.value)}
@@ -139,7 +139,7 @@ function Toolbar({ heading }: { heading: FocusTarget }) {
         </Button>
         <Tooltip.Root>
           <Tooltip.Trigger asChild>
-            <IconButton size="sm" emphasis="outline" label="CSV を出力" onClick={state.exportCsv}>
+            <IconButton size="sm" variant="outline" label="CSV を出力" onClick={state.exportCsv}>
               <Icon>
                 <Download />
               </Icon>
@@ -355,7 +355,7 @@ function DeleteDialog({ heading }: { heading: FocusTarget }) {
         <Dialog.Title>{title}</Dialog.Title>
         <Dialog.Footer>
           <Dialog.CloseTrigger asChild>
-            <Button emphasis="outline">キャンセル</Button>
+            <Button variant="outline">キャンセル</Button>
           </Dialog.CloseTrigger>
           <Button tone="danger" onClick={state.remove}>
             削除

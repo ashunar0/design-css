@@ -52,7 +52,7 @@ function FormSample() {
       </Field.Root>
       <div className="row">
         <Button type="submit">送信</Button>
-        <Button type="reset" emphasis="outline">
+        <Button type="reset" variant="outline">
           リセット
         </Button>
       </div>
@@ -133,7 +133,7 @@ export const SliderSection = () => (
         <div>
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">価格帯を設定</Button>
+              <Button variant="outline">価格帯を設定</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.CloseButton />

@@ -55,7 +55,7 @@ export function HeadingSection() {
             </Card.Header>
             <Card.Body>往復の新幹線と、駅から取引先までのタクシー代です。</Card.Body>
             <Actions>
-              <Button emphasis="outline">差し戻す</Button>
+              <Button variant="outline">差し戻す</Button>
               <Button>承認</Button>
             </Actions>
           </Card.Root>

@@ -4,7 +4,7 @@ export * from "./command/command-behavior";
 export * from "./date-picker/parse-date";
 export * from "./dialog/dialog-behavior";
 export * from "./dialog/focus-fallback";
-export * from "./emphasis";
+export * from "./variant";
 export * from "./field-context/join-ids";
 export * from "./field-context/read-only";
 export * from "./file-upload/file-upload-behavior";

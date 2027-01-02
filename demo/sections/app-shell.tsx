@@ -98,7 +98,7 @@ function Sample({ size, drawer = false }: { size?: "sm"; drawer?: boolean }) {
           <strong style={{ flex: 1 }}>{current}</strong>
           <Button
             size="sm"
-            emphasis="outline"
+            variant="outline"
             aria-expanded={panel}
             onClick={() => setPanel(!panel)}
           >

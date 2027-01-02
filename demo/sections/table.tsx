@@ -221,22 +221,22 @@ export function TableSection() {
         <SortableTable />
       </Item>
       <Item title="plain">
-        <BasicTable aria-label="請求書（plain）" emphasis="plain" />
+        <BasicTable aria-label="請求書（plain）" variant="plain" />
       </Item>
       <Item title="outline">
-        <BasicTable aria-label="請求書（outline）" emphasis="outline" />
+        <BasicTable aria-label="請求書（outline）" variant="outline" />
       </Item>
       <Item title="見出しの固定">
         <BasicTable aria-label="見出しの固定" repeat={3} maxHeight="16rem" />
       </Item>
       <Item title="列の固定（plain）">
         <div className="narrow-table">
-          <PinnedTable aria-label="列の固定（plain）" emphasis="plain" />
+          <PinnedTable aria-label="列の固定（plain）" variant="plain" />
         </div>
       </Item>
       <Item title="列の固定（outline）">
         <div className="narrow-table">
-          <PinnedTable aria-label="列の固定（outline）" emphasis="outline" />
+          <PinnedTable aria-label="列の固定（outline）" variant="outline" />
         </div>
       </Item>
       <Item title="列と見出しの固定">
@@ -266,7 +266,7 @@ export function TableSection() {
       </Item>
       <Item title='size="sm"（列の固定、outline）'>
         <div className="narrow-table">
-          <PinnedTable aria-label="請求書（sm、列の固定）" size="sm" emphasis="outline" />
+          <PinnedTable aria-label="請求書（sm、列の固定）" size="sm" variant="outline" />
         </div>
       </Item>
     </section>

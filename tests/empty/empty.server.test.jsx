@@ -18,7 +18,7 @@ test("パーツと要素", () => {
     ["actions", "DIV"],
   ]);
   const root = parse(Parts).querySelector("#empty");
-  expect([root.className, root.dataset.emphasis]).toEqual(["own", undefined]);
+  expect([root.className, root.dataset.variant]).toEqual(["own", undefined]);
   // アイコンは飾りなので読み上げない
   expect(root.querySelector('[data-part="icon"]').getAttribute("aria-hidden")).toBe("true");
 });

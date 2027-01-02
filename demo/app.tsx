@@ -14,13 +14,13 @@ import {
   Tabs,
   Textarea,
   createListCollection,
-  type AlertEmphasis,
+  type AlertVariant,
   type AlertTone,
-  type ButtonEmphasis,
+  type ButtonVariant,
   type ButtonSize,
   type ButtonTone,
   type InputSize,
-  type TabsEmphasis,
+  type TabsVariant,
 } from "@design-css/react";
 import { PaginationSection } from "./sections/pagination";
 import { PopoverSection } from "./sections/popover";
@@ -87,7 +87,7 @@ import { RadioGroupSection } from "./sections/radio-group";
 import { SwitchSection } from "./sections/switch";
 
 const tones: ButtonTone[] = ["neutral", "primary", "success", "danger", "warning", "info"];
-const emphases: ButtonEmphasis[] = ["solid", "subtle", "outline", "surface", "ghost", "plain"];
+const variants: ButtonVariant[] = ["solid", "subtle", "outline", "surface", "ghost", "plain"];
 const sizes: ButtonSize[] = ["xs", "sm", "md", "lg", "xl"];
 
 // Lucide の Plus / Settings2
@@ -152,7 +152,7 @@ function Switcher<T extends string>({
         <Button
           key={name}
           size="sm"
-          emphasis={name === value ? "solid" : "outline"}
+          variant={name === value ? "solid" : "outline"}
           aria-pressed={name === value}
           onClick={() => onChange(name)}
         >
@@ -173,7 +173,7 @@ function SaveButton() {
   }, [loading]);
   return (
     <div className="row">
-      <Button emphasis="outline">キャンセル</Button>
+      <Button variant="outline">キャンセル</Button>
       <Button loading={loading} onClick={() => setLoading(true)}>
         送信（2 秒）
       </Button>
@@ -185,12 +185,12 @@ function ButtonSection() {
   return (
     <section>
       <h2>Button</h2>
-      {emphases.map((emphasis) => (
-        <Item key={emphasis} title={`emphasis="${emphasis}"`}>
+      {variants.map((variant) => (
+        <Item key={variant} title={`variant="${variant}"`}>
           <div className="row">
-            <Button emphasis={emphasis}>指定なし</Button>
+            <Button variant={variant}>指定なし</Button>
             {tones.map((tone) => (
-              <Button key={tone} emphasis={emphasis} tone={tone}>
+              <Button key={tone} variant={variant} tone={tone}>
                 {tone}
               </Button>
             ))}
@@ -214,8 +214,8 @@ function ButtonSection() {
               <SettingsIcon />
             </IconButton>
           ))}
-          {(["solid", "subtle", "outline", "surface"] as const).map((emphasis) => (
-            <IconButton key={emphasis} emphasis={emphasis} label={`設定（${emphasis}）`}>
+          {(["solid", "subtle", "outline", "surface"] as const).map((variant) => (
+            <IconButton key={variant} variant={variant} label={`設定（${variant}）`}>
               <SettingsIcon />
             </IconButton>
           ))}
@@ -223,9 +223,9 @@ function ButtonSection() {
       </Item>
       <Item title="disabled">
         <div className="row">
-          {emphases.map((emphasis) => (
-            <Button key={emphasis} emphasis={emphasis} disabled>
-              {emphasis}
+          {variants.map((variant) => (
+            <Button key={variant} variant={variant} disabled>
+              {variant}
             </Button>
           ))}
           <IconButton disabled label="設定（無効）">
@@ -235,9 +235,9 @@ function ButtonSection() {
       </Item>
       <Item title="loading">
         <div className="row">
-          {emphases.map((emphasis) => (
-            <Button key={emphasis} emphasis={emphasis} loading>
-              {emphasis}
+          {variants.map((variant) => (
+            <Button key={variant} variant={variant} loading>
+              {variant}
             </Button>
           ))}
           <IconButton loading label="設定（処理中）">
@@ -252,20 +252,20 @@ function ButtonSection() {
             <Button loading>保存</Button>
           </div>
           <div className="stack">
-            <Button emphasis="outline" size="lg">
+            <Button variant="outline" size="lg">
               <PlusIcon />
               取引先を追加
             </Button>
-            <Button emphasis="outline" size="lg" loading>
+            <Button variant="outline" size="lg" loading>
               <PlusIcon />
               取引先を追加
             </Button>
           </div>
           <div className="stack">
-            <IconButton emphasis="outline" label="設定">
+            <IconButton variant="outline" label="設定">
               <SettingsIcon />
             </IconButton>
-            <IconButton emphasis="outline" loading label="設定（切り替え後）">
+            <IconButton variant="outline" loading label="設定（切り替え後）">
               <SettingsIcon />
             </IconButton>
           </div>
@@ -274,10 +274,10 @@ function ButtonSection() {
       </Item>
       <Item title="asChild（リンク）">
         <div className="row">
-          <Button asChild emphasis="outline">
+          <Button asChild variant="outline">
             <a href="#checkbox">Checkbox へ移動</a>
           </Button>
-          <Button asChild emphasis="outline" disabled>
+          <Button asChild variant="outline" disabled>
             <a href="#checkbox">無効</a>
           </Button>
         </div>
@@ -651,21 +651,21 @@ function TabsSection() {
       <Item title="指定なし（デザインの標準）">
         <SampleTabs />
       </Item>
-      {(["subtle", "plain"] satisfies TabsEmphasis[]).map((emphasis) => (
-        <Item key={emphasis} title={`emphasis="${emphasis}"`}>
-          <SampleTabs emphasis={emphasis} />
+      {(["subtle", "plain"] satisfies TabsVariant[]).map((variant) => (
+        <Item key={variant} title={`variant="${variant}"`}>
+          <SampleTabs variant={variant} />
         </Item>
       ))}
       <Item title='orientation="vertical"'>
         <div className="fields">
-          <SampleTabs orientation="vertical" emphasis="subtle" />
-          <SampleTabs orientation="vertical" emphasis="plain" />
+          <SampleTabs orientation="vertical" variant="subtle" />
+          <SampleTabs orientation="vertical" variant="plain" />
         </div>
       </Item>
       <Item title="タブが多い場合">
         <div className="stretch">
-          <SampleTabs names={manyTabs} emphasis="subtle" />
-          <SampleTabs names={manyTabs} emphasis="plain" />
+          <SampleTabs names={manyTabs} variant="subtle" />
+          <SampleTabs names={manyTabs} variant="plain" />
         </div>
       </Item>
     </section>
@@ -681,11 +681,11 @@ const alertTones: [AlertTone, string, string][] = [
   ["info", "承認の依頼が 3 件あります", "期限は 1 月 15 日です。"],
 ];
 
-function AlertList({ emphasis }: { emphasis?: AlertEmphasis }) {
+function AlertList({ variant }: { variant?: AlertVariant }) {
   return (
     <div className="alerts">
       {alertTones.map(([tone, title, text]) => (
-        <Alert.Root key={tone} tone={tone} emphasis={emphasis}>
+        <Alert.Root key={tone} tone={tone} variant={variant}>
           <Alert.Icon />
           <Alert.Title>{title}</Alert.Title>
           <Alert.Description>{text}</Alert.Description>
@@ -702,9 +702,9 @@ function AlertSection() {
       <Item title="指定なし（デザインの標準）">
         <AlertList />
       </Item>
-      {(["surface", "outline"] satisfies AlertEmphasis[]).map((emphasis) => (
-        <Item key={emphasis} title={`emphasis="${emphasis}"`}>
-          <AlertList emphasis={emphasis} />
+      {(["surface", "outline"] satisfies AlertVariant[]).map((variant) => (
+        <Item key={variant} title={`variant="${variant}"`}>
+          <AlertList variant={variant} />
         </Item>
       ))}
       <Item title="List・Actions">
@@ -727,7 +727,7 @@ function AlertSection() {
             <Alert.Description>支払い方法を変更してください。</Alert.Description>
             <Alert.Actions>
               <Button size="sm">支払い方法を変更</Button>
-              <Button size="sm" emphasis="outline">
+              <Button size="sm" variant="outline">
                 詳細を表示
               </Button>
             </Alert.Actions>
@@ -929,7 +929,7 @@ function DemoMenu({ label, disabled }: { label: string; disabled?: boolean }) {
     <div className="row">
       <Menu.Root>
         <Menu.Trigger asChild>
-          <Button emphasis="outline" disabled={disabled}>
+          <Button variant="outline" disabled={disabled}>
             {label}
           </Button>
         </Menu.Trigger>
@@ -1008,7 +1008,7 @@ function DialogSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">通知設定を編集</Button>
+              <Button variant="outline">通知設定を編集</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>通知設定</Dialog.Title>
@@ -1021,7 +1021,7 @@ function DialogSection() {
               </Dialog.Body>
               <Dialog.Footer>
                 <Dialog.CloseTrigger asChild>
-                  <Button emphasis="outline">キャンセル</Button>
+                  <Button variant="outline">キャンセル</Button>
                 </Dialog.CloseTrigger>
                 <Dialog.CloseTrigger asChild>
                   <Button>保存</Button>
@@ -1035,7 +1035,7 @@ function DialogSection() {
         <div className="row">
           <Dialog.Root role="alertdialog">
             <Dialog.Trigger asChild>
-              <Button tone="danger" emphasis="outline">
+              <Button tone="danger" variant="outline">
                 請求書を削除
               </Button>
             </Dialog.Trigger>
@@ -1044,7 +1044,7 @@ function DialogSection() {
               <Dialog.Description>削除した請求書は元に戻せません。</Dialog.Description>
               <Dialog.Footer>
                 <Dialog.CloseTrigger asChild>
-                  <Button emphasis="outline">キャンセル</Button>
+                  <Button variant="outline">キャンセル</Button>
                 </Dialog.CloseTrigger>
                 <Dialog.CloseTrigger asChild>
                   <Button tone="danger">削除</Button>
@@ -1058,7 +1058,7 @@ function DialogSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">取引先を編集</Button>
+              <Button variant="outline">取引先を編集</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.CloseButton />
@@ -1083,7 +1083,7 @@ function DialogSection() {
         <div className="row">
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <Button emphasis="outline">利用規約を表示</Button>
+              <Button variant="outline">利用規約を表示</Button>
             </Dialog.Trigger>
             <Dialog.Content>
               <Dialog.CloseButton />
