@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、59 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、60 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -92,7 +92,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`HoverCard`（[リンク先の情報の表示](#リンク先の情報の表示)）、`Menu`（[右クリックのメニュー](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#右クリックのメニュー)）、`Command`（[コマンドパレット](#コマンドパレット)）、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
-| レイアウト・補助 | `AppShell`、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |
+| レイアウト・補助 | `AppShell`、`Splitter`（[領域の分割](#領域の分割)）、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |
 
 `Dialog`・`Field`・`Select` のように複数の要素からなるものは、`Dialog.Root`・`Dialog.Content` のような形で組み合わせる。指定できる props は、型定義で確認できる。
 
@@ -600,6 +600,42 @@ export function CommandPalette() {
 ```
 
 検索の対象を増やす方法、サーバーでの検索、項目をリンクにする書き方は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#コマンドパレットの検索と項目)にある。
+
+### 領域の分割
+
+`Splitter` は、領域を分割し、境界をドラッグして大きさを変えられるようにする。領域は、左（上）から順に `panels` に書く。
+
+```tsx
+// src/invoice-view.tsx
+import { Splitter } from "@design-css/react";
+
+export function InvoiceView() {
+  return (
+    <div style={{ height: "30rem" }}>
+      <Splitter.Root
+        panels={[
+          { id: "list", minSize: 20 },
+          { id: "detail", minSize: 40 },
+        ]}
+        defaultSize={[30, 70]}
+      >
+        <Splitter.Panel id="list">請求書の一覧</Splitter.Panel>
+        <Splitter.ResizeTrigger id="list:detail" aria-label="一覧の幅">
+          <Splitter.ResizeTriggerIndicator />
+        </Splitter.ResizeTrigger>
+        <Splitter.Panel id="detail">請求書の詳細</Splitter.Panel>
+      </Splitter.Root>
+    </div>
+  );
+}
+```
+
+- 大きさは、数値なら全体に対する割合（%）。`"240px"` や `"20rem"` も指定できる
+- 高さは親に合わせるので、親の要素に高さを指定する
+- 余白とスクロールは、`Panel` の中に置いた要素に付ける
+- 上下に分割する場合は、`orientation="vertical"` を指定する
+
+大きさの保存と、領域を隠す書き方は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#領域の大きさの保存と非表示)にある。
 
 ### 通知
 

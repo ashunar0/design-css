@@ -55,6 +55,7 @@
     "@zag-js/menu": "1.49.2",
     "@zag-js/react": "1.49.2",
     "@zag-js/select": "1.49.2",
+    "@zag-js/splitter": "1.49.2",
     "@zag-js/toast": "1.49.2",
     "@zag-js/types": "1.49.2"
   },

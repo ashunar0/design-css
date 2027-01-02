@@ -44,6 +44,7 @@ export * from "./generated/components/sidebar";
 export * from "./generated/components/skeleton";
 export * from "./generated/components/slider";
 export * from "./generated/components/spinner";
+export * from "./generated/components/splitter";
 export * from "./generated/components/steps";
 export * from "./generated/components/switch";
 export * from "./generated/components/table";

@@ -67,6 +67,7 @@ import { PinInputSection } from "./sections/pin-input";
 import { ContextMenuSection } from "./sections/context-menu";
 import { HoverCardSection } from "./sections/hover-card";
 import { CommandSection } from "./sections/command";
+import { SplitterSection } from "./sections/splitter";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1205,6 +1206,7 @@ export function App({
             <HoverCardSection />
             <ContextMenuSection />
             <CommandSection />
+            <SplitterSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

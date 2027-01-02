@@ -40,6 +40,8 @@ React も Hono も使わないアプリ（Astro など）は、`@design-css/core
 
 Zag.js の状態の管理をコンポーネントにつなぐ処理は、React では公式の `@zag-js/react`、Hono では [`zag-hono-jsx`](zag-hono-jsx.md) を使い、それぞれの `dependencies` に入れる。
 
+Zag.js を使うコンポーネントは、Combobox・DatePicker・Menu・Select・Splitter・Toaster。`@zag-js/*` は、すべて同じバージョンにそろえる。
+
 - **パッケージを React 用と Hono 用に分けた理由**: 1 つのパッケージで `@zag-js/react` に依存すると、Hono だけのアプリにも React がインストールされる
 - **`@zag-js/*` を `peerDependencies` にしない理由**: Zag.js は内側の仕組みで、使う側の書き方には現れない。`peerDependencies` にすると、アプリごとに Zag.js のパッケージを 1 つずつ書き、バージョンをそろえることになる
 - **`@zag-js/react` のコードを取り込まない理由**: 500 行ほどあり、描画の順番や StrictMode に関わる不具合の修正が続いている。更新のたびに写し直すより、公式のパッケージを使うほうが確実

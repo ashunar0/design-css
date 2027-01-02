@@ -1,0 +1,120 @@
+/* Splitter — root / panel / resize-trigger / resize-trigger-indicator
+
+   状態は Zag.js が付ける属性で見る
+     全部             data-orientation（horizontal / vertical）
+     panel            data-hidden（大きさが 0）
+     resize-trigger   data-dragging / data-disabled
+   並べ方と領域の大きさは、Zag.js が style に指定する */
+
+@layer ui.components {
+  [data-scope="splitter"][data-part="root"] {
+    /* 境界の z-index を、ページのほかの要素と比べさせない */
+    isolation: isolate;
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+    color: var(--ui-color-fg);
+  }
+  /* 縦と横を組み合わせるときの、中の Splitter */
+  [data-scope="splitter"][data-part="panel"] > [data-scope="splitter"][data-part="root"] {
+    border: 0;
+    border-radius: 0;
+  }
+  [data-scope="splitter"][data-part="panel"]:where([data-hidden]) {
+    visibility: hidden;
+  }
+
+  /* ---- 境界 -------------------------------------------------------------- */
+  [data-scope="splitter"][data-part="resize-trigger"] {
+    position: relative;
+    /* つかめる範囲（::after）を、隣の領域の中身より手前に置く */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ui-color-border);
+    outline: none;
+    transition: background-color var(--ui-duration-fast) var(--ui-ease);
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-orientation="horizontal"]) {
+    width: var(--ui-border-width);
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-orientation="vertical"]) {
+    height: var(--ui-border-width);
+  }
+  @media (hover: hover) {
+    [data-scope="splitter"][data-part="resize-trigger"]:where(:hover) {
+      background-color: var(--ui-color-fg-muted);
+    }
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-dragging]) {
+    background-color: var(--ui-color-fg);
+  }
+  /* 線が細く、外側の輪は領域に隠れるので、線そのものを輪の色と太さにする */
+  [data-scope="splitter"][data-part="resize-trigger"]:where(:focus-visible) {
+    background-color: var(--ui-color-ring);
+    box-shadow: 0 0 0 calc(var(--ui-ring-width) / 2) var(--ui-color-ring);
+  }
+
+  /* 線だけでは細くてつかみにくいので、見た目を変えずに、つかめる範囲を前後に広げる */
+  [data-scope="splitter"][data-part="resize-trigger"]::after {
+    --_grab: calc(var(--ui-spacing) * -1);
+
+    content: "";
+    position: absolute;
+    inset: 0 var(--_grab);
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-orientation="vertical"])::after {
+    inset: var(--_grab) 0;
+  }
+  @media (pointer: coarse) {
+    [data-scope="splitter"][data-part="resize-trigger"]::after {
+      --_grab: calc(var(--ui-spacing) * -3);
+    }
+  }
+
+  /* ---- つまみ ------------------------------------------------------------ */
+  [data-scope="splitter"][data-part="resize-trigger-indicator"] {
+    position: absolute;
+    border-radius: calc(var(--ui-spacing) / 2);
+    background-color: var(--ui-color-fg-muted);
+    transition: opacity var(--ui-duration-fast) var(--ui-ease);
+  }
+  [data-scope="splitter"][data-part="resize-trigger-indicator"]:where(
+      [data-orientation="horizontal"]
+    ) {
+    width: var(--ui-spacing);
+    height: calc(var(--ui-spacing) * 6);
+  }
+  [data-scope="splitter"][data-part="resize-trigger-indicator"]:where(
+      [data-orientation="vertical"]
+    ) {
+    width: calc(var(--ui-spacing) * 6);
+    height: var(--ui-spacing);
+  }
+  [data-scope="splitter"][data-part="resize-trigger-indicator"]:where([data-disabled]) {
+    display: none;
+  }
+  /* タッチでは乗せられないので、いつも表示する */
+  @media (hover: hover) {
+    [data-scope="splitter"][data-part="resize-trigger-indicator"]:where(
+        :not([data-dragging], :hover > *)
+      ) {
+      opacity: 0;
+    }
+  }
+
+  /* ハイコントラスト表示では背景色がなくなるので、システムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="splitter"]:is(
+      [data-part="resize-trigger"],
+      [data-part="resize-trigger-indicator"]
+    ) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    [data-scope="splitter"][data-part="resize-trigger"]:where([data-dragging], :focus-visible) {
+      background-color: Highlight;
+    }
+  }
+}

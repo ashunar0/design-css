@@ -421,6 +421,47 @@ const [id, setId] = useState<string | null>(null);
 </Command.Root>
 ```
 
+## 領域の大きさの保存と非表示
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+大きさを保存する場合は、`onResizeEnd` で受け取る。ドラッグ中に何度も呼ばれる `onResize` ではなく、離したときに呼ばれる `onResizeEnd` を使う。
+
+```tsx
+// サーバーで Cookie を読み、defaultSize に渡す
+<Splitter.Root
+  panels={panels}
+  defaultSize={savedSize ?? [30, 70]}
+  onResizeEnd={({ size }) => {
+    document.cookie = `split=${JSON.stringify(size)}; path=/; max-age=31536000`;
+  }}
+>
+```
+
+- サーバーで描画する場合は、Cookie に保存する。`localStorage` はサーバーで読めないので、画面の表示後に境界が動く
+- `defaultSize` は、すべての領域の割合を数値で指定する。`"240px"` のような指定では、画面の表示後に境界が 1px 未満動くことがある
+
+領域を隠す場合は、`collapsible` を付け、`size` で大きさを渡す。大きさが 0 の領域は、中の入力欄やリンクに移動できない。境界で Enter を押しても、隠したり戻したりできる。
+
+```tsx
+const [size, setSize] = useState([30, 70]);
+const isOpen = size[0] !== 0;
+
+<Button onClick={() => setSize(isOpen ? [0, 100] : [30, 70])}>
+  {isOpen ? "一覧を非表示" : "一覧を表示"}
+</Button>
+<Splitter.Root
+  panels={[{ id: "list", minSize: 20, collapsible: true }, { id: "detail" }]}
+  size={size}
+  onResize={(details) => setSize(details.size)}
+>
+```
+
+- `ResizeTrigger` の `aria-label` は、読み上げられる名前。省略すると「幅を調整」か「高さを調整」になる
+- 矢印キーで 1%、Shift と一緒なら 10% 動く。`keyboardResizeBy` で変えられる
+- ドラッグ中のマウスカーソルは、Zag.js が `<style>` を追加して変える。CSP で `<style>` を制限している場合は、`nonce` を渡す
+- スマートフォンの幅では、左右に分けると狭い。縦に並べるか、片方だけを表示する
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
