@@ -163,11 +163,11 @@
     height: var(--ui-spacing);
     border-inline-start: var(--ui-border-width) solid var(--ui-input-border);
   }
-  /* 両端の文字が、線の外にはみ出さないようにする */
+  /* 両端の文字が、線の外にはみ出さないようにする。基準が目盛りの枠線の内側なので、その分を戻す */
   [data-scope="slider"][data-part="mark-label"] {
     position: absolute;
     top: calc(var(--ui-spacing) * 1.5);
-    left: calc((var(--_slider-position) - 0.5) * var(--_slider-thumb));
+    left: calc((var(--_slider-position) - 0.5) * var(--_slider-thumb) - var(--ui-border-width));
     white-space: nowrap;
     transform: translateX(calc(var(--_slider-position) * 100% * -1));
   }
