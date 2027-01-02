@@ -1,10 +1,12 @@
 // signal で開閉や名前を変えても、コンポーネントを描き直さない。最前面への表示は happy-dom で再現できない
 import "@design-css/styles/dialog.css";
+import "@design-css/styles/drawer.css";
 import "@design-css/styles/popover.css";
 import "@design-css/styles/toast.css";
 import "@design-css/styles/tooltip.css";
 import { mount } from "#lib";
 import { Dialog } from "#ui/dialog";
+import { Drawer } from "#ui/drawer";
 import { Popover } from "#ui/popover";
 import { Toaster, toaster } from "#ui/toast";
 import { Tooltip } from "#ui/tooltip";
@@ -20,16 +22,19 @@ function control() {
 }
 const opened = () => document.querySelectorAll("dialog:is([open], :popover-open)").length;
 
-test("Dialog の開閉", async () => {
+test.each([
+  ["Dialog", Dialog],
+  ["Drawer", Drawer],
+])("%s の開閉", async (_, Part) => {
   const [open, props] = control();
   mount(() => (
-    <Dialog.Root {...props}>
-      <Dialog.Trigger>編集</Dialog.Trigger>
-      <Dialog.Content>
-        <Dialog.Title>編集</Dialog.Title>
-        <Dialog.CloseButton />
-      </Dialog.Content>
-    </Dialog.Root>
+    <Part.Root {...props}>
+      <Part.Trigger>編集</Part.Trigger>
+      <Part.Content>
+        <Part.Title>編集</Part.Title>
+        <Part.CloseButton />
+      </Part.Content>
+    </Part.Root>
   ));
   await change(() => (open.value = true), opened, 1);
   await change(() => userEvent.keyboard("{Escape}"), opened, 0);

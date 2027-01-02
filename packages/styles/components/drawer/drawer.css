@@ -1,0 +1,153 @@
+/* Drawer — content（<dialog>） / layer / title / description / body / footer / trigger / close-trigger /
+            close-button（右上の ×）
+
+   data-placement  （content）right（標準） / left / bottom
+   面、文字、背面、見出しなど、Dialog と共通のものは dialog-base.css。余白と見出しの変数も Dialog のものを使う */
+
+@layer ui.components {
+  [data-scope="drawer"][data-part="content"] {
+    /* 画面の端に接する辺は、iPhone のノッチやホームバーの分だけ余白を足す */
+    --_dialog-top: calc(var(--ui-dialog-padding) + env(safe-area-inset-top, 0px));
+    --_dialog-right: calc(var(--ui-dialog-padding) + env(safe-area-inset-right, 0px));
+    --_dialog-bottom: calc(var(--ui-dialog-padding) + env(safe-area-inset-bottom, 0px));
+    /* 閉じているときの位置。画面の外に隠れる */
+    --_drawer-closed: translateX(100%);
+
+    inset: 0 0 0 auto;
+    width: var(--ui-drawer-width);
+    /* 狭い画面でも背面を残し、押して閉じられるようにする */
+    max-width: calc(100% - var(--ui-spacing) * 14);
+    height: auto;
+    max-height: none;
+    margin: 0;
+    border-width: 0 0 0 var(--ui-border-width);
+    overscroll-behavior: contain;
+
+    /* display と overlay は dialog-base.css の ::backdrop と同じ */
+    transform: var(--_drawer-closed);
+    transition:
+      transform var(--ui-duration-fast) var(--ui-ease),
+      display var(--ui-duration-fast) allow-discrete,
+      overlay var(--ui-duration-fast) allow-discrete;
+  }
+  [data-scope="drawer"][data-part="content"]:where([data-placement="left"]) {
+    --_dialog-right: var(--ui-dialog-padding);
+    --_dialog-left: calc(var(--ui-dialog-padding) + env(safe-area-inset-left, 0px));
+    --_drawer-closed: translateX(calc(100% * -1));
+
+    inset: 0 auto 0 0;
+    border-width: 0 var(--ui-border-width) 0 0;
+  }
+  [data-scope="drawer"][data-part="content"]:where([data-placement="bottom"]) {
+    --_dialog-top: var(--ui-dialog-padding);
+    --_dialog-left: calc(var(--ui-dialog-padding) + env(safe-area-inset-left, 0px));
+    --_drawer-closed: translateY(100%);
+
+    inset: auto 0 0;
+    width: auto;
+    max-width: none;
+    max-height: calc(100% - var(--ui-spacing) * 14);
+    /* className で幅を狭くしたときに、中央に置く */
+    margin-inline: auto;
+    border-width: var(--ui-border-width) 0 0;
+    border-radius: var(--ui-radius-lg) var(--ui-radius-lg) 0 0;
+  }
+
+  [data-scope="drawer"][data-part="content"]:where([open]) {
+    transform: none;
+    transition-duration: var(--ui-duration-md);
+  }
+  /* 開くアニメーションの始点 */
+  @starting-style {
+    [data-scope="drawer"][data-part="content"]:where([open]) {
+      transform: var(--_drawer-closed);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="drawer"][data-part="content"] {
+      transition: none;
+    }
+  }
+
+  /* ---- 本文 ----------------------------------------------------------------
+     Body があるときは、見出しと Footer を残し、Body の中だけをスクロールさせる。
+     間にフォームを 1 つ挟んでもよい。Body がないときは、content 全体がスクロールする */
+  [data-scope="drawer"][data-part="content"]:where(
+      :has(> [data-scope="drawer"][data-part="body"], > * > [data-scope="drawer"][data-part="body"])
+    ) {
+    display: flex;
+    flex-direction: column;
+  }
+  [data-scope="drawer"][data-part="content"] > :has(> [data-scope="drawer"][data-part="body"]) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  [data-scope="drawer"][data-part="body"] {
+    /* 中の position: absolute（VisuallyHidden など）の基準にする */
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    /* 左右の端まで広げ、スクロールバーを画面の端に表示する。上下の余白の半分は、
+       フォーカスの輪が切れないように内側に置く */
+    margin: calc(var(--ui-spacing) * 2) calc(var(--_dialog-right) * -1) 0
+      calc(var(--_dialog-left) * -1);
+    padding: calc(var(--ui-spacing) * 2) var(--_dialog-right) calc(var(--ui-spacing) * 2)
+      var(--_dialog-left);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  /* 端まで広がっているので、輪は内側に描く */
+  [data-scope="drawer"][data-part="body"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
+  :where([data-scope="drawer"][data-part="body"]) + [data-scope="drawer"][data-part="footer"] {
+    margin-top: calc(var(--ui-spacing) * 4);
+  }
+
+  /* 見出しがないときは上の端まで、Footer がないときは下の端まで広げる。
+     後ろに置いた Dialog などは、閉じていても開いていても場所を取らないので、数えない */
+  :where([data-scope="drawer"][data-part="layer"]) + [data-scope="drawer"][data-part="body"] {
+    margin-top: calc(var(--_dialog-top) * -1);
+    padding-top: var(--_dialog-top);
+  }
+  :where(
+      [data-scope="drawer"][data-part="content"],
+      [data-scope="drawer"][data-part="content"] > :not(:has(~ :not(dialog)))
+    )
+    > [data-scope="drawer"][data-part="body"]:where(:not(:has(~ :not(dialog)))) {
+    margin-bottom: calc(var(--_dialog-bottom) * -1);
+    padding-bottom: var(--_dialog-bottom);
+  }
+  /* 見出しがなく × だけのときは、× の下から始める */
+  :where([data-scope="drawer"][data-part="close-button"])
+    + [data-scope="drawer"][data-part="body"] {
+    margin-top: var(--ui-icon-button-size-sm);
+  }
+  /* × は、下を通る本文より手前に置く */
+  [data-scope="drawer"][data-part="close-button"] {
+    z-index: 1;
+  }
+
+  /* スマートフォンを横に向けたときなど、高さが足りない画面では、本文が見えなくなるので、全体をスクロールさせる */
+  @media (height < 30rem) {
+    [data-scope="drawer"][data-part="content"] > :has(> [data-scope="drawer"][data-part="body"]) {
+      flex: none;
+    }
+    [data-scope="drawer"][data-part="body"] {
+      flex: none;
+      overflow: visible;
+    }
+  }
+
+  /* 中に置いた Sidebar は、自分の余白を持つ。二重にならないように、文字の左端を見出しとそろえる */
+  [data-scope="drawer"]:is([data-part="content"], [data-part="body"])
+    > [data-scope="sidebar"][data-part="content"] {
+    margin-inline: max(var(--ui-dialog-padding) * -1, var(--ui-spacing) * -4);
+  }
+  [data-scope="drawer"][data-part="body"] > [data-scope="sidebar"][data-part="content"] {
+    padding-block: 0;
+  }
+}

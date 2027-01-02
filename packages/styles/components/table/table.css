@@ -128,7 +128,7 @@
      同じときだけ固定する。違う数だと、固定した列の端とそろわない。
      下を通る列が透けないように、ページの背景の上に行の色を重ねて塗る */
   [data-scope="table"][data-part="root"]:where([data-pinned]) {
-    /* ページの背景。Dialog と Popover の中と outline では、面の色 */
+    /* ページの背景。Dialog・Drawer・Popover の中と outline では、面の色 */
     --_table-pin-bg: var(--ui-color-bg);
 
     /* 固定した列と見出しの重なりの順を、この中だけのものにする */
@@ -136,7 +136,8 @@
   }
   [data-scope="table"][data-part="root"]:where([data-pinned]):where(
       [data-emphasis="outline"],
-      :is([data-scope="dialog"], [data-scope="popover"])[data-part="content"] *
+      :is([data-scope="dialog"], [data-scope="drawer"], [data-scope="popover"])[data-part="content"]
+        *
     ) {
     --_table-pin-bg: var(--ui-color-surface);
   }

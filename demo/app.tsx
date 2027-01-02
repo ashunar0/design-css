@@ -58,6 +58,7 @@ import { ComboboxSection } from "./sections/combobox";
 import { DatePickerSection } from "./sections/date-picker";
 import { NumberInputSection } from "./sections/number-input";
 import { DialogFormSection } from "./sections/dialog-form";
+import { DrawerSection } from "./sections/drawer";
 import { FileUploadSection } from "./sections/file-upload";
 import { FocusInvalidSection } from "./sections/focus-invalid";
 import { RadioGroupSection } from "./sections/radio-group";
@@ -1171,6 +1172,7 @@ export function App({
             <AlertSection />
             <DialogSection />
             <DialogFormSection />
+            <DrawerSection />
             <PopoverSection />
             <TooltipSection />
             <ToastSection />

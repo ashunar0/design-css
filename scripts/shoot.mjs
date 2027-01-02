@@ -251,6 +251,22 @@ async function shootParts(job) {
     await dialog.waitFor({ state: "detached" });
     await settle(page);
   }
+  for (const title of [
+    "請求書の概要",
+    "目次を開く",
+    "並び順を変更",
+    "変更履歴を表示",
+    "経費を登録",
+    "個人情報の取り扱いを表示",
+  ]) {
+    const drawer = page.locator('dialog[open][data-scope="drawer"]');
+    await button(title).click();
+    await drawer.waitFor();
+    await capture(`Drawer.${title}`);
+    await page.keyboard.press("Escape");
+    await drawer.waitFor({ state: "detached" });
+    await settle(page);
+  }
   // Toast は 5 秒表示されるので、最後に撮って、消えるのを待たずにページを閉じる
   // 390px では Toast が次のボタンを隠すので、マウスを使わずに続けて押す
   await page.mouse.move(0, 0);

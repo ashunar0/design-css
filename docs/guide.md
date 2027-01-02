@@ -24,7 +24,7 @@ CSS は次の順に書く。
 
 ## 注意点
 
-- Dialog は、書いた場所に描画する。`<form>` の中に置くと、Dialog の中の入力欄で Enter を押したときに、外側のフォームが送信される。Dialog は `<form>` の外に置く
+- Dialog と Drawer は、書いた場所に描画する。`<form>` の中に置くと、Dialog や Drawer の中の入力欄で Enter を押したときに、外側のフォームが送信される。`<form>` の外に置く
 - Dialog の幅は、`Dialog.Content` の `className` で変える（`max-w-96` など）
 - Breadcrumbs の中に TanStack Router の `Link` を置く場合は、`activeOptions={{ exact: true }}` を指定する。指定しないと、上の階層のリンクにも `aria-current="page"` が付き、読み上げで現在のページと区別できない
 - Popover の余白と最大の幅は、`Popover.Content` の `className` で変える（`p-2`、`max-w-96` など）。標準は 16px と 20rem
@@ -32,14 +32,14 @@ CSS は次の順に書く。
 - ほかのライブラリが描画する入力欄には、`data-scope="input" data-part="root"` を付けると、Input と同じ見た目になる。大きさやエラーの指定は、[`@design-css/react` の README](../packages/react/README.md#ほかのライブラリの入力欄)を参照
 - Dialog の中でも使うフォームでは、ボタンを `Dialog.Footer` ではなく `Actions` に置ける。見た目は同じ
 - 下部にメニューを固定する画面では、`:root` に `--ui-toast-offset-bottom` を書き、Toast の下端からの距離を変える。標準は `1rem`
-- ページの上端や右端に固定した要素は、Dialog を開いたときにスクロールバーの幅だけずれることがある（Windows など）。防ぐには `html { scrollbar-gutter: stable }` を書く。スクロールしない画面にも、スクロールバーの幅の余白が付く
+- ページの上端や右端に固定した要素は、Dialog や Drawer を開いたときにスクロールバーの幅だけずれることがある（Windows など）。防ぐには `html { scrollbar-gutter: stable }` を書く。スクロールしない画面にも、スクロールバーの幅の余白が付く
 - `page.css` を読み込まない場合は、`html { -webkit-text-size-adjust: 100% }` を書く。書かないと、iPhone を横に向けたときに、一部の文字だけが大きくなることがある。Tailwind の preflight を使っていれば、書かなくてよい
 - `Field.ErrorText` は、`{error && <Field.ErrorText>…}` のように条件を付けず、いつも置く。エラーがない間は表示しない
 - `<form action>` の送信が成功したあとに、NumberInput・DatePicker・Combobox・Select・FileUpload を空に戻す場合は、フォームの `key` を変える
 - リセットボタンを置くフォームで、Checkbox・Switch・RadioGroup の値を使う側が持つ場合は、値も戻す。戻さないと、表示は変わらない。短い書き方の Select で、`clearable` を付けずに未選択から始める場合も同じ。`<form action>` を使わないフォームでは `onReset`、使うフォームではリセットボタンの `onClick` で戻す。`<form action>` では、送信が終わるたびに `onReset` も呼ばれるため
 - Combobox の `open` を使う側が持つ場合は、`onOpenChange` を受け取ったら、すぐに `open` に反映する。通信のあとなど、遅らせて `false` にすると、外側の入力欄をクリックして離れたときに、フォーカスが元の欄に戻る（Tab で離れたときは戻らない）。通信の結果は、`open` とは別の状態で持つ
 - `Icon` は `className` を受け取らない。中に置く svg に書く
-- jsdom を使うテストでは、コンポーネントを表示することはできるが、Dialog・Popover・Tooltip・Menu・Select・Combobox・DatePicker は開けない。`showModal`・`showPopover`・`ResizeObserver` がないため。開く操作のテストは、ブラウザで行う
+- jsdom を使うテストでは、コンポーネントを表示することはできるが、Dialog・Drawer・Popover・Tooltip・Menu・Select・Combobox・DatePicker は開けない。`showModal`・`showPopover`・`ResizeObserver` がないため。開く操作のテストは、ブラウザで行う
 
 ## Hono 版で並べる同じコンポーネントの `key`
 
@@ -210,6 +210,19 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - 送信するファイル名は変えない。Mac で付けた名前は、濁点が分かれた文字のことがある。サーバーで検索や比較に使う場合は、`name.normalize("NFC")` でそろえる
 - フォルダのドロップには対応していない。中のファイルは追加されない
 
+## Drawer のスクロールと幅
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+- `Drawer.Body` は、`Drawer.Content` の直下か、直下に置いた 1 つの要素（`<form>` など）の直下に置く。それより深い場所に置くと、`Drawer.Body` の中だけではなく、全体がスクロールする
+- `Drawer.Body` を使わない場合は、見出しと `Drawer.Footer` も一緒にスクロールする
+- 高さが 480px 未満の画面では、`Drawer.Body` を使っていても、全体がスクロールする
+- 左右の Drawer では、`Drawer.Body` の中身が短くても、`Drawer.Footer` は画面の下端に表示される
+- `placement="bottom"` は画面の幅いっぱいに表示する。PC で幅を狭くする場合は、`Drawer.Content` の `className` に `max-w-lg` などを指定する。中央に表示される
+- 画面の端に接する辺には、iPhone のノッチやホームバーの分の余白を足す。使うには、ページの `<meta name="viewport">` に `viewport-fit=cover` を指定する
+- 中に置いた `Sidebar.Content` は、項目の文字の左端が見出しとそろう。余白を書く必要はない
+- 余白、見出しの大きさ、説明の色は、Dialog の変数（`--ui-dialog-padding`・`--ui-dialog-title-size`・`--ui-dialog-description-fg`）で決まる
+
 ## 下線だけの入力欄
 
 `Input`・`Field.Input`・`PasswordInput` に `flushed` を指定すると、枠と背景がなくなり、下線だけになる。
@@ -255,7 +268,7 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - 固定した列が、表の見えている幅の半分を超える場合は固定しない。残りの列がほとんど見えなくなるため。幅が広がると固定する
 - キーボードでフォーカスしたコンポーネントが固定した列の下に隠れる場合は、見える位置までスクロールする
 - 合計の行のように `colSpan` を使う場合は、固定する列の数と同じ数にする。2 列を固定するなら `<Table.Cell colSpan={2}>合計</Table.Cell>` と書き、残りは別のセルにする。数が違うセルは固定しない
-- 固定した列には、下を通る列が透けないように背景を塗る。`plain` ではページの背景の色、`outline` と、Dialog・Popover の中では面の色になる。ほかの色の上に `plain` の表を置く場合は、`outline` を使う
+- 固定した列には、下を通る列が透けないように背景を塗る。`plain` ではページの背景の色、`outline` と、Dialog・Drawer・Popover の中では面の色になる。ほかの色の上に `plain` の表を置く場合は、`outline` を使う
 
 ## 入力エラーのある欄へのフォーカスの移動
 
@@ -297,9 +310,9 @@ const { handleSubmit } = useForm({ shouldFocusError: false });
 Select・Menu・Combobox の候補の一覧と、DatePicker のカレンダーは、`body` の直下に移さず、書いた場所に描く。開いている間だけ、ブラウザの popover の機能（`popover="manual"`）で最前面に表示する。処理は `packages/core/src/top-layer/` と `packages/react/src/components/top-layer/` にある。
 
 - `data-theme` やデザインの変数を一部の要素に書いた場合も、その中の候補の一覧に反映される。使う側の指定は不要
-- 親の `overflow: hidden` で切れない。Dialog の中では、Dialog の上に表示される
+- 親の `overflow: hidden` で切れない。Dialog と Drawer の中では、その上に表示される
 - 文字の大きさや太さなどは、周りの指定を継承しない
-- Dialog は、背面を押したときに、中で popover が開いているかを調べる（`:popover-open`）。開いていれば Dialog を閉じない。コンポーネントの種類は見ないので、あとからコンポーネントを足しても同じ動作になる。Tooltip と Toast のように、外側のクリックで閉じるものではない場合は、`data-top-layer="passive"` を付けて対象から外す
+- Dialog と Drawer は、背面を押したときに、中で popover が開いているかを調べる（`:popover-open`）。開いていれば閉じない。コンポーネントの種類は見ないので、あとからコンポーネントを足しても同じ動作になる。Tooltip と Toast のように、外側のクリックで閉じるものではない場合は、`data-top-layer="passive"` を付けて対象から外す
 - Popover も、同じ印を見て、中の一覧だけを閉じる。一覧を開いている間は、透明な面を画面全体に敷く。このため、1 回目のクリックでは、外側のボタンやリンクは反応しない
 
 書いた場所に描くため、次の点に注意する。

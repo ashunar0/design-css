@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、39 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、40 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -89,7 +89,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
-| 前面に表示 | `Dialog`、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
+| 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Icon` |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`VisuallyHidden` |
@@ -132,7 +132,7 @@ export function App() {
 
 ### Dialog のフォーカスと中身の扱い
 
-`Dialog.Root` に指定する。
+`Dialog.Root` に指定する。`Drawer.Root` も同じ。
 
 | 名前 | 標準 | 内容 |
 |---|---|---|
@@ -169,6 +169,53 @@ export function Offices() {
 ```
 
 見出しのように、標準ではフォーカスできない要素を渡す場合は、`tabIndex={-1}` を付ける。
+
+### Drawer
+
+画面の端から開くパネル。スマートフォンの目次や、一覧を見ながらの入力に使う。要素の名前と props は `Dialog` と同じ。違いは次の 2 つ。
+
+- `Drawer.Root` の `placement` で、開く位置を `"right"`（標準）・`"left"`・`"bottom"` から指定する。左右は画面の高さいっぱい、下は中身の高さに合わせて表示する
+- `Drawer.Body` を使うと、見出しと `Drawer.Footer` を残して、`Drawer.Body` の中だけがスクロールする
+
+```tsx
+// src/contents-drawer.tsx
+import { Button, Drawer, Sidebar } from "@design-css/react";
+
+type Props = { pages: { href: string; title: string }[]; current: string };
+
+export function ContentsDrawer({ pages, current }: Props) {
+  return (
+    <Drawer.Root placement="left">
+      <Drawer.Trigger asChild>
+        <Button emphasis="outline">目次</Button>
+      </Drawer.Trigger>
+      <Drawer.Content>
+        <Drawer.CloseButton />
+        <Drawer.Title>目次</Drawer.Title>
+        <Drawer.Body>
+          <Sidebar.Content aria-label="目次">
+            <Sidebar.Group>
+              {pages.map(({ href, title }) => (
+                <Sidebar.MenuItem key={href}>
+                  <Drawer.CloseTrigger asChild>
+                    <Sidebar.MenuButton href={href} current={href === current}>
+                      {title}
+                    </Sidebar.MenuButton>
+                  </Drawer.CloseTrigger>
+                </Sidebar.MenuItem>
+              ))}
+            </Sidebar.Group>
+          </Sidebar.Content>
+        </Drawer.Body>
+      </Drawer.Content>
+    </Drawer.Root>
+  );
+}
+```
+
+- リンクを `Drawer.CloseTrigger asChild` で囲むと、押したときに閉じる
+- 左右の幅は `--ui-drawer-width`（標準は `24rem`）で決まる。1 つだけ変える場合は、`Drawer.Content` の `className` で指定する。狭い画面では、背面が 56px 見える幅に縮む
+- フォームにする場合は、`Drawer.Body` と `Drawer.Footer` を 1 つの `<form>` で囲む
 
 ### 複数のボタンでの Popover の共用
 
@@ -296,11 +343,11 @@ export function MessageList({ messages, canLoad, loadNext }: Props) {
 
 ## 注意点
 
-- Dialog は `<form>` の外に置く。中に置くと、Dialog の中の入力欄で Enter を押したときに、外側のフォームが送信される
+- Dialog と Drawer は `<form>` の外に置く。中に置くと、Dialog や Drawer の中の入力欄で Enter を押したときに、外側のフォームが送信される
 - `Field.ErrorText` は、`{error && <Field.ErrorText>…}` のように条件を付けず、常に置く。エラーがない間は表示されない。エラーと同時に追加すると、Safari で読み上げられない
 - リセットボタンのあるフォームで、`Checkbox`・`Switch`・`RadioGroup` の値をアプリの状態で持つ場合は、リセットするときに状態も戻す。戻さないと、表示が変わらない
 - `Breadcrumbs` の中に TanStack Router の `Link` を置く場合は、`activeOptions={{ exact: true }}` を指定する。指定しないと、上の階層のリンクも現在のページとして読み上げられる
-- jsdom では、Dialog や Select などを開く操作のテストはできない。`showModal` や `showPopover` がないため、ブラウザでテストする
+- jsdom では、Dialog・Drawer・Select などを開く操作のテストはできない。`showModal` や `showPopover` がないため、ブラウザでテストする
 - 中で Zag.js 1.49.2 を使っている。アプリでも Zag.js を使う場合は、同じバージョンにそろえる。違うと 2 つ入り、重なった一覧を Esc で閉じる順番などが正しく動かないおそれがある
 
 ## ライセンス

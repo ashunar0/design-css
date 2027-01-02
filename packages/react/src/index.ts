@@ -11,6 +11,7 @@ export * from "./components/combobox";
 export * from "./components/date-picker";
 export * from "./components/description-list";
 export * from "./components/dialog";
+export * from "./components/drawer";
 export * from "./components/field";
 export * from "./components/file-upload";
 export * from "./components/icon";

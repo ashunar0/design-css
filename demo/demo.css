@@ -135,6 +135,10 @@ html {
 .dialog-body {
   margin: 1rem 0 0;
 }
+.drawer-text {
+  margin: 0;
+  padding: 0.5rem 0;
+}
 /* 表を横にスクロールさせる */
 .narrow-table {
   width: 24rem;

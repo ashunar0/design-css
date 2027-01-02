@@ -1,0 +1,131 @@
+/* dialog-base — Dialog と Drawer に共通の見た目
+
+   位置、大きさ、開閉の動きは dialog.css と drawer.css に書く。
+   背面は content の ::backdrop。状態は open 属性と :modal で見る */
+
+@layer ui.shared {
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"] {
+    /* 内側の余白。Drawer は、画面の端に接する辺で値を変える */
+    --_dialog-top: var(--ui-dialog-padding);
+    --_dialog-right: var(--ui-dialog-padding);
+    --_dialog-bottom: var(--ui-dialog-padding);
+    --_dialog-left: var(--ui-dialog-padding);
+
+    position: fixed;
+    z-index: 50;
+    padding: var(--_dialog-top) var(--_dialog-right) var(--_dialog-bottom) var(--_dialog-left);
+    overflow: auto;
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    background-color: var(--ui-color-surface);
+    box-shadow: var(--ui-shadow-floating);
+    outline: none;
+
+    /* 書いた場所に描画されるので、周りの文字の指定を継承しないようにする */
+    font-family: var(--ui-font-sans);
+    font-feature-settings: var(--ui-font-feature);
+    font-size: var(--ui-text-body);
+    font-weight: var(--ui-font-normal);
+    line-height: var(--ui-leading-body);
+    letter-spacing: var(--ui-tracking);
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    color: var(--ui-color-fg);
+  }
+  /* className の flex などで、閉じているのに表示されないようにする */
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]:where(:not([open])) {
+    display: none !important;
+    pointer-events: none;
+  }
+
+  /* display と overlay の指定で、閉じるアニメーションの間も表示を残す。
+     Firefox と Safari では残らず、すぐに消える。content の指定は dialog.css と drawer.css にある */
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]::backdrop {
+    background-color: var(--ui-color-overlay);
+    opacity: 0;
+    transition:
+      opacity var(--ui-duration-fast) var(--ui-ease),
+      display var(--ui-duration-fast) allow-discrete,
+      overlay var(--ui-duration-fast) allow-discrete;
+  }
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]:where([open])::backdrop {
+    opacity: 1;
+    transition-duration: var(--ui-duration-md);
+  }
+  /* 開くアニメーションの始点 */
+  @starting-style {
+    :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]:where([open])::backdrop {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]::backdrop {
+      transition: none;
+    }
+  }
+
+  /* モーダルを開いている間、背面をスクロールさせない。幅は dialog-behavior.ts が入れる */
+  :root:has(:is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]:modal) {
+    overflow: hidden;
+    padding-right: var(--ui-dialog-scrollbar-width, 0);
+  }
+
+  /* Toast を置く入れ物。大きさ 0 の固定の枠にして、className の gap などで余白ができないようにする */
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="layer"] {
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  /* 見た目は持たないが、キーボードで選択したときの枠だけは、ほかの部品とそろえる */
+  :is([data-scope="dialog"], [data-scope="drawer"]):is(
+      [data-part="trigger"],
+      [data-part="close-trigger"]
+    ):where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="title"] {
+    margin: 0;
+    font-size: var(--ui-dialog-title-size);
+    line-height: var(--ui-leading-heading);
+    font-weight: var(--ui-font-semibold);
+    color: var(--ui-color-fg);
+  }
+
+  /* 右上の ×。中身は ghost の Button。見出しの 1 行目の中央に置く */
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="close-button"] {
+    position: absolute;
+    top: calc(
+      var(--_dialog-top) +
+        (var(--ui-dialog-title-size) * var(--ui-leading-heading) - var(--ui-icon-button-size-sm)) /
+        2
+    );
+    right: var(--_dialog-right);
+  }
+  /* 見出しを × の手前で折り返す */
+  :where(
+      [data-part="content"]:has(
+        > :is([data-scope="dialog"], [data-scope="drawer"])[data-part="close-button"]
+      )
+    )
+    :is([data-scope="dialog"], [data-scope="drawer"])[data-part="title"] {
+    padding-inline-end: calc(var(--ui-icon-button-size-sm) + var(--ui-spacing) * 2);
+  }
+
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="description"] {
+    margin: calc(var(--ui-spacing) * 2) 0 0;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-dialog-description-fg);
+  }
+  /* 収まらないときは、右に寄せたまま折り返す。主なボタンを最後に置くと、下の行に残る */
+  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="footer"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: calc(var(--ui-spacing) * 2);
+    margin-top: calc(var(--ui-spacing) * 6);
+  }
+}

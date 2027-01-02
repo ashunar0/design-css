@@ -165,8 +165,9 @@
     --ui-checked-border: var(--ui-checked-bg); /* 選択中の枠線 */
     --ui-check-bg-hover: var(--ui-color-surface); /* 未選択のホバーの背景 */
 
-    /* Dialog */
-    --ui-dialog-width: 28rem; /* 最大の幅 */
+    /* Dialog・Drawer */
+    --ui-dialog-width: 28rem; /* Dialog の最大の幅 */
+    --ui-drawer-width: 24rem; /* 左右から開く Drawer の幅。狭い画面では、背面が見える幅に縮む */
     --ui-dialog-padding: 1.5rem; /* 内側の余白 */
     --ui-dialog-title-size: var(--ui-text-base); /* タイトルの文字の大きさ */
     --ui-dialog-description-fg: var(--ui-color-fg-soft); /* 説明の文字 */

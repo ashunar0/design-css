@@ -1,7 +1,7 @@
 /** @jsxImportSource hono/jsx */
 // Hono 版の部品の型の確認。pnpm typecheck で確かめる
 import { signal } from "hono/jsx/signal";
-import { Button, Dialog, Input, Popover, Table, Tooltip } from "@design-css/hono";
+import { Button, Dialog, Drawer, Input, Popover, Table, Tooltip } from "@design-css/hono";
 
 const on = signal(false);
 const log = (event: FocusEvent) => console.log(event.relatedTarget);
@@ -40,6 +40,7 @@ export const refused = [
 /** signal をそのまま渡せる props */
 export const signals = [
   <Dialog.Root open={on} />,
+  <Drawer.Root open={on} placement="bottom" />,
   <Popover.Root open={on} anchor={signal<HTMLElement | null>(null)} />,
   <Tooltip.Root open={on} disabled={on} />,
   <Table.Row selected={on} />,
@@ -52,6 +53,10 @@ export const values = [
   <Dialog.Root modal={on} />,
   // @ts-expect-error
   <Dialog.Root unmountOnExit={on} />,
+  // @ts-expect-error
+  <Drawer.Root placement="top" />,
+  // @ts-expect-error 確認の画面には Dialog を使う
+  <Drawer.Root role="alertdialog" />,
   // @ts-expect-error
   <Tooltip.Root openDelay={signal(0)} />,
   // @ts-expect-error

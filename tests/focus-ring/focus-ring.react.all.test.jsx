@@ -4,6 +4,7 @@ import {
   Combobox,
   createListCollection,
   Dialog,
+  Drawer,
   Menu,
   Popover,
   toaster,
@@ -27,6 +28,13 @@ const Triggers = () => (
         <Dialog.CloseTrigger>閉じる</Dialog.CloseTrigger>
       </Dialog.Content>
     </Dialog.Root>
+    <Drawer.Root>
+      <Drawer.Trigger>Drawer を開く</Drawer.Trigger>
+      <Drawer.Content>
+        <Drawer.Title>題名</Drawer.Title>
+        <Drawer.CloseTrigger>閉じる</Drawer.CloseTrigger>
+      </Drawer.Content>
+    </Drawer.Root>
     <Popover.Root>
       <Popover.Trigger>Popover を開く</Popover.Trigger>
       <Popover.Content>
