@@ -530,6 +530,44 @@ function PageNode({ node, indexPath }: { node: Page; indexPath: number[] }) {
 - 文字を入力すると、その文字で始まる項目に移る。日本語の名前には、キーボードの文字と一致しないので移れない
 - 一覧の高さを決める場合は、`TreeView.Root` を囲む要素ではなく、`TreeView.Tree` に `style` で指定する
 
+## 左のメニューの開閉
+
+`AppShell.Root` に `sidebarDrawer` を指定したときの、細かい動作を説明する。書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+- メニューは、幅が 48rem 未満の画面で隠れる。サーバーで描画した HTML のままで、画面の幅に合わせて表示される
+- 中のリンクを押すと閉じる。新しいタブで開く操作では閉じない。リンク以外の項目で閉じる場合は、`AppShell.SidebarCloseTrigger` に `asChild` で渡す
+- 開いた状態で画面が広くなると、自動で閉じ、横に並ぶ表示に戻る
+- 開いたときの幅は、`AppShell.Sidebar` の幅と同じ。`className` で変更できる
+- 読み上げの名前は「メニュー」。変更する場合は、`AppShell.Sidebar` に `aria-label` を指定する
+- 開閉の状態をアプリで持つ場合は、`sidebarOpen` と `onSidebarOpenChange` を指定する
+
+広い画面でもメニューを隠せるようにする場合は、アプリで状態を持ち、48rem 以上の画面だけに `display: none` を指定する。中の状態は残る。次の例は Tailwind CSS の書き方で、`md` が 48rem にあたる。
+
+```tsx
+const [isCollapsed, setIsCollapsed] = useState(false);
+
+<AppShell.Root sidebarDrawer>
+  <AppShell.Sidebar className={isCollapsed ? "md:hidden" : undefined}>…</AppShell.Sidebar>
+  <AppShell.Main>
+    <AppShell.Header>
+      <AppShell.SidebarTrigger asChild>
+        <IconButton label="メニューを開く">{menuIcon}</IconButton>
+      </AppShell.SidebarTrigger>
+      <IconButton
+        className="max-md:hidden"
+        label="メニューの表示"
+        aria-expanded={!isCollapsed}
+        onClick={() => setIsCollapsed(!isCollapsed)}
+      >
+        {menuIcon}
+      </IconButton>
+    </AppShell.Header>
+  </AppShell.Main>
+</AppShell.Root>;
+```
+
+`hidden` 属性は使わない。狭い画面で、メニューを開いても表示されなくなる。
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

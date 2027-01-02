@@ -1,4 +1,5 @@
 // react と hono だけが使う。使う側には公開しない。予告なく変える
+export * from "./app-shell/sidebar-drawer";
 export * from "./command/command-behavior";
 export * from "./date-picker/parse-date";
 export * from "./dialog/dialog-behavior";

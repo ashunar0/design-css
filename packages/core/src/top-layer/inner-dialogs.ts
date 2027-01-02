@@ -7,8 +7,9 @@ export function closeInnerDialogs(element: HTMLElement) {
   for (const dialog of [...inner].reverse()) dialog.close();
 }
 
+// AppShell の左の欄は、閉じていても広い画面では表示されるので、数えない。
 // :popover-open を知らないブラウザで例外にならないように、:is() の中に書く
-const CLOSED = ":is(dialog, [popover]):not(:is([open], :popover-open))";
+const CLOSED = ':is(dialog, [popover]):not(:is([open], :popover-open), [data-scope="app-shell"])';
 
 /**
  * 閉じた面の中にあれば、その面が開いたときに 1 回だけ callback を呼ぶ。返り値は、待つのをやめる関数。

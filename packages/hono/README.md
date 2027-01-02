@@ -116,7 +116,7 @@ export function Confirm() {
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`HoverCard`（[リンク先の情報の表示](#リンク先の情報の表示)）、`Menu`（[右クリックのメニュー](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#右クリックのメニュー)）、`Command`（[コマンドパレット](#コマンドパレット)）、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`TreeView`（[階層の表示](#階層の表示)）、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
-| レイアウト・補助 | `AppShell`、`Splitter`（[領域の分割](#領域の分割)）、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |
+| レイアウト・補助 | `AppShell`（[画面全体の枠](#画面全体の枠)）、`Splitter`（[領域の分割](#領域の分割)）、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |
 
 `Dialog`・`Field`・`Select` のように複数の要素からなるものは、`Dialog.Root`・`Dialog.Content` のような形で組み合わせる。指定できる props は、型定義で確認できる。
 
@@ -624,6 +624,58 @@ export function CommandPalette() {
 ```
 
 検索の対象を増やす方法、サーバーでの検索、項目をリンクにする書き方は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#コマンドパレットの検索と項目)にある。
+
+### 画面全体の枠
+
+`AppShell` は、左のメニュー、本文、右の欄を横に並べ、それぞれの `AppShell.Body` の中だけをスクロールする。
+
+`sidebarDrawer` を指定すると、幅が 48rem 未満の画面ではメニューを隠し、ボタンを押したときに左から開く。指定しない場合は、狭い画面でも横に並べる。
+
+```tsx
+// src/app-layout.tsx
+import type { Child } from "hono/jsx";
+import { AppShell, Icon, IconButton, Sidebar } from "@design-css/hono";
+
+export function AppLayout({ children }: { children: Child }) {
+  return (
+    <AppShell.Root sidebarDrawer>
+      <AppShell.Sidebar>
+        <AppShell.Header>サンプル商事</AppShell.Header>
+        <AppShell.Body>
+          <Sidebar.Content>
+            <Sidebar.Group>
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton href="/invoices">
+                  <Sidebar.MenuLabel>請求書</Sidebar.MenuLabel>
+                </Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+            </Sidebar.Group>
+          </Sidebar.Content>
+        </AppShell.Body>
+      </AppShell.Sidebar>
+      <AppShell.Main>
+        <AppShell.Header>
+          <AppShell.SidebarTrigger asChild>
+            <IconButton label="メニューを開く">
+              <Icon>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </Icon>
+            </IconButton>
+          </AppShell.SidebarTrigger>
+        </AppShell.Header>
+        <AppShell.Body>{children}</AppShell.Body>
+      </AppShell.Main>
+    </AppShell.Root>
+  );
+}
+```
+
+- メニューは 1 か所に書く。画面の幅が変わっても、開いているグループやスクロールの位置が残る
+- 中のリンクを押すと閉じる。リンク以外で閉じる場合は、`AppShell.SidebarCloseTrigger` を使う
+
+開閉の状態の指定と、広い画面でメニューを隠す書き方は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#左のメニューの開閉)にある。
 
 ### 領域の分割
 

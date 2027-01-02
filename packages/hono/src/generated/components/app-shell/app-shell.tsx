@@ -1,17 +1,46 @@
 /** @jsxImportSource hono/jsx */
 // packages/react/src/components/app-shell/app-shell.tsx から作ったファイル。直接編集しない（pnpm build:hono）
 import type { ComponentProps } from "../../../jsx";
+import type { MaybeSignal } from "../../../lib/state";
+import {
+  Sidebar,
+  SidebarCloseTrigger,
+  SidebarDrawerProvider,
+  SidebarTrigger,
+} from "./sidebar-drawer";
 
 // 見た目は app-shell.css が data-* 属性に当てる。ここは属性を出すだけ
 
-/** 画面全体の枠。Sidebar・Main・Panel を横に並べ、それぞれの Body を中でスクロールさせる */
-function Root(props: ComponentProps<"div">) {
-  return <div {...props} data-scope="app-shell" data-part="root" />;
-}
+type RootProps = ComponentProps<"div"> & {
+  /**
+   * 幅が 48rem 未満の画面では Sidebar を隠し、SidebarTrigger を押したときに左から開く。
+   * 省略すると、狭い画面でも Sidebar を横に並べる
+   */
+  sidebarDrawer?: boolean;
+  /** sidebarDrawer を指定したときの、開閉の状態。広い画面では常に閉じる */
+  sidebarOpen?: MaybeSignal<boolean | undefined>;
+  onSidebarOpenChange?: (details: { open: boolean }) => void;
+};
 
-/** 左の欄。省略できる */
-function Sidebar(props: ComponentProps<"aside">) {
-  return <aside {...props} data-scope="app-shell" data-part="sidebar" />;
+/** 画面全体の枠。Sidebar・Main・Panel を横に並べ、それぞれの Body を中でスクロールさせる */
+function Root({
+  sidebarDrawer = false,
+  sidebarOpen,
+  onSidebarOpenChange,
+  children,
+  ...props
+}: RootProps) {
+  return (
+    <div {...props} data-scope="app-shell" data-part="root">
+      {sidebarDrawer ? (
+        <SidebarDrawerProvider open={sidebarOpen} onOpenChange={onSidebarOpenChange}>
+          {children}
+        </SidebarDrawerProvider>
+      ) : (
+        children
+      )}
+    </div>
+  );
 }
 
 function Main(props: ComponentProps<"main">) {
@@ -33,4 +62,13 @@ function Body(props: ComponentProps<"div">) {
   return <div {...props} data-scope="app-shell" data-part="body" />;
 }
 
-export const AppShell = { Root, Sidebar, Main, Panel, Header, Body };
+export const AppShell = {
+  Root,
+  Sidebar,
+  SidebarTrigger,
+  SidebarCloseTrigger,
+  Main,
+  Panel,
+  Header,
+  Body,
+};
