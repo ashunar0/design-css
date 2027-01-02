@@ -579,7 +579,7 @@ const [isCollapsed, setIsCollapsed] = useState(false);
 - `placement="bottom"` は画面の幅いっぱいに表示する。PC で幅を狭くする場合は、`Drawer.Content` の `className` に `max-w-lg` などを指定する。中央に表示される
 - 画面の端に接する辺には、iPhone のノッチやホームバーの分の余白を足す。使うには、ページの `<meta name="viewport">` に `viewport-fit=cover` を指定する
 - 中に置いた `Sidebar.Content` は、項目の文字の左端が見出しとそろう。余白を書く必要はない
-- 余白は Dialog と同じ 24px。見出しの大きさと説明の色も、Dialog と同じ変数（`--ui-dialog-title-size`・`--ui-dialog-description-fg`）で決まる
+- 余白は Dialog と同じ 24px。`Dialog.Content` や `Drawer.Content` の余白を `p-4` などで変えても、× の位置は変わらない。見出しの大きさと説明の色も、Dialog と同じ変数（`--ui-dialog-title-size`・`--ui-dialog-description-fg`）で決まる
 
 ## 下線だけの入力欄
 

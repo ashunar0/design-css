@@ -217,8 +217,8 @@
 |---|---|---|
 | プライマリーカラー | `--ui-color-primary-*`。主なボタンのほか、選択中の Checkbox・Radio・Switch や、Progress・Slider にも使う | shadcn/ui・Mantine・daisyUI と同じ。場所ごとに変数を分けると、色を変えるときに何か所も書くことになる |
 | 面の上に引くプライマリーカラーの線 | `-solid` ではなく `-text` を使う（Timeline、Steps） | 塗りの色が明るいデザインでは、`-solid` の線が面の上で見えない |
-| 入力欄の枠の色 | `--ui-color-input`。標準は `--ui-color-border` と同じ薄い色 | 薄くするデザインも、濃くするデザインもある。shadcn/ui も `--input` として分けている |
-| 入れ子の角丸 | 内側 = 外側の角丸 − 枠線 − 余白。`--ui-radius-sm` より小さくしない。Tabs、SegmentGroup、候補の一覧の項目に使う | 内側の角が外側に沿う。余白の広い Card や Dialog の中は、差が目立たないので対象にしない |
+| 入力欄の枠の色 | `--ui-color-input`。標準は `--ui-color-border` と同じ薄い色 | 薄くするデザインも、濃くするデザインもある。shadcn/ui も `--input` として分けている。hisui の薄い枠は、背景とのコントラスト比が WCAG の目安の 3 に届かない（ライトで 1.26）が、見た目を優先した |
+| 入れ子の角丸 | 内側 = 外側の角丸 − 枠線 − 余白。`--ui-radius-sm` より小さくしない。Tabs、SegmentGroup、候補の一覧の項目に使う | 内側の角が外側に沿う。余白の広い Card や Dialog の中は、差が目立たないので対象にしない。DatePicker の日、ToggleGroup、Sidebar、TreeView も、角丸の中に沿う形ではないので対象にしない |
 | コンポーネントだけの値を変数にする条件 | 複数の場所で使うか、上書きするとホバーなどの状態の見た目も変わるもの。Dialog や Tooltip の幅のように、`className` で変えられるものは変数にしない | 変数が増えると、決めることも増える |
 
 ## コンポーネントごとの CSS
