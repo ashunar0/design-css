@@ -32,6 +32,7 @@ export * from "./generated/components/password-input";
 export * from "./generated/components/popover";
 export * from "./generated/components/progress";
 export * from "./generated/components/radio-group";
+export * from "./generated/components/segment-group";
 export * from "./generated/components/select";
 export * from "./generated/components/separator";
 export * from "./generated/components/sidebar";

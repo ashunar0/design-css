@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、48 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、49 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -88,7 +88,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 | 用途 | コンポーネント |
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Actions`（ボタンを並べる行） |
-| 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
+| 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
@@ -269,6 +269,37 @@ export function Help() {
 | `disabled` | `false` | すべての項目を開閉できないようにする。1 つだけの場合は `Accordion.Item` に指定する |
 
 閉じている内容も、ページ内検索の対象になる。見つかると自動で開く。詳しくは[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#開閉する表示)にある。
+
+### 表示の切り替え
+
+`SegmentGroup` は、項目を横に並べて 1 つを選択する。一覧とカードの切り替えや、短い選択肢が 2〜5 個の入力欄に使う。
+
+```tsx
+// src/view-switch.tsx
+import { useState } from "react";
+import { SegmentGroup } from "@design-css/react";
+
+const views = [
+  { label: "一覧", value: "list" },
+  { label: "カード", value: "card" },
+];
+
+export function ViewSwitch() {
+  const [view, setView] = useState("list");
+  return (
+    <SegmentGroup
+      aria-label="表示"
+      items={views}
+      value={view}
+      onChange={(event) => setView(event.target.value)}
+    />
+  );
+}
+```
+
+props は `RadioGroup` と同じ（`orientation` と、項目の `description` はない）。`name` を指定すると、フォームで選択中の `value` を送信する。`size` は `xs`・`sm`・`md`（標準）・`lg` で、高さが同じ大きさの `Input` や `Button` とそろう。
+
+`RadioGroup`・`Tabs`・`ToggleGroup` との使い分けは、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#選択する部品の使い分け)にある。
 
 ### 通知
 

@@ -269,6 +269,20 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - `Collapsible.Trigger` と `Accordion.ItemTrigger` は `<summary>` で、ボタンには変えられない。離れた場所のボタンで開閉する場合は、`open` を指定する
 - 閉じている間も、中身は描画されている。入力した値は残る
 
+## 選択する部品の使い分け
+
+| 部品 | 選択できる数 | フォームでの送信 | 使う場面 |
+|---|---|---|---|
+| `SegmentGroup` | 必ず 1 つ | できる | 短い選択肢が 2〜5 個。一覧とカードの切り替え、端数処理など |
+| `RadioGroup` | 必ず 1 つ | できる | 選択肢の文字が長い場合や、補足文を付ける場合 |
+| `Select` | 1 つか複数 | できる | 選択肢が 6 個以上の場合や、置く場所が狭い場合 |
+| `Checkbox.Group` | 複数 | できる | フォームで複数を選択する場合 |
+| `ToggleGroup` | 0 個か 1 つ。`multiple` で複数 | できない | 押すとすぐに反映される操作。一覧の絞り込み、文字の書式など |
+| `Tabs` | 必ず 1 つ | できない | 選択に合わせて、すぐ下の内容を入れ替える場合 |
+
+- 同じデータの並べ方だけを変える場合は `SegmentGroup`、タブごとに違う内容を表示する場合は `Tabs` を使う。`Tabs` は、読み上げソフトに「タブ」と「タブの内容」の対応が伝わる
+- `ToggleGroup` は、選択中の項目をもう一度押すと外れる。必ず 1 つを選択する場合は `SegmentGroup` を使う
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
