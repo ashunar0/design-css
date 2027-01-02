@@ -69,6 +69,7 @@
     [data-scope="table"],
     [data-scope="tabs"],
     [data-scope="tag"],
+    [data-scope="tags-input"],
     [data-scope="textarea"]
   ) {
     &:where(:not(& *)) {

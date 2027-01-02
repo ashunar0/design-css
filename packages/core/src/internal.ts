@@ -18,6 +18,7 @@ export * from "./popup/hover-behavior";
 export * from "./popup/popup-behavior";
 export * from "./slider/slider-behavior";
 export * from "./tabs/tabs-behavior";
+export * from "./tags-input/tags";
 export * from "./time-input/parse-time";
 export * from "./toast/toast-behavior";
 export * from "./top-layer/escape-watch";

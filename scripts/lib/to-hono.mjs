@@ -22,6 +22,7 @@ const EFFECTS = new Set(["useEffect", "useSyncExternalStore"]);
 const TYPES = new Set([
   "ChangeEvent",
   "ComponentProps",
+  "CompositionEvent",
   "DragEvent",
   "FocusEvent",
   "KeyboardEvent",
@@ -72,6 +73,7 @@ const KEEP_ATTRIBUTES = new Set([
   "onKeyDown",
   "onLoad",
   "onMouseDown",
+  "onPaste",
   "onPointerDown",
   "onPointerEnter",
   "onPointerLeave",

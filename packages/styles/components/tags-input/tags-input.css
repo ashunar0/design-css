@@ -1,0 +1,63 @@
+/* TagsInput — control（枠） / input。タグは Tag（tag.css）
+
+   control の枠と大きさ、状態は input.css が当てる。1 行のときの高さは、Input と同じ */
+
+@layer ui.components {
+  [data-scope="tags-input"][data-part="control"] {
+    --_tags-input-tag-height: calc(var(--ui-spacing) * 6);
+    --_tags-input-inner-height: calc(var(--_input-height) - var(--ui-border-width) * 2);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-spacing);
+    height: auto;
+    min-height: var(--_input-height);
+    padding-block: max(
+      0px,
+      calc((var(--_tags-input-inner-height) - var(--_tags-input-tag-height)) / 2)
+    );
+    cursor: text;
+  }
+  [data-scope="tags-input"][data-part="control"]:where(:has(> [data-scope="tag"])) {
+    padding-inline: calc(var(--ui-spacing) * 2);
+  }
+  [data-scope="tags-input"][data-part="control"]:where([data-disabled]) {
+    cursor: not-allowed;
+  }
+
+  [data-scope="tags-input"][data-part="input"] {
+    appearance: none;
+    flex: 1 1 0;
+    min-width: calc(var(--ui-spacing) * 6);
+    max-width: 100%;
+    height: var(--_tags-input-tag-height);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    cursor: inherit;
+  }
+  /* 最後のタグと同じ行に置き、入力すると広がる。入らなければ次の行に移る */
+  :where([data-scope="tags-input"][data-part="control"]:has(> [data-scope="tag"]))
+    > [data-scope="tags-input"][data-part="input"] {
+    field-sizing: content;
+    flex-basis: auto;
+    padding-inline: var(--ui-spacing);
+  }
+  [data-scope="tags-input"][data-part="input"]:where(:disabled) {
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+  }
+  [data-scope="tags-input"][data-part="input"]::placeholder {
+    color: var(--ui-placeholder);
+    opacity: 1;
+  }
+  [data-scope="tags-input"][data-part="input"]:where(:disabled)::placeholder {
+    color: inherit;
+  }
+}

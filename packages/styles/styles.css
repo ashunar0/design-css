@@ -49,6 +49,7 @@
 @import "./components/options.css";
 @import "./components/select/select.css";
 @import "./components/combobox/combobox.css";
+@import "./components/tags-input/tags-input.css";
 @import "./components/date-picker/date-picker.css";
 @import "./components/menu/menu.css";
 @import "./components/tabs/tabs.css";

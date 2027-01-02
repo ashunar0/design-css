@@ -10,6 +10,7 @@ export type ReactElement = Runtime.Element;
 
 // E は、変換のときに event.currentTarget の型として使う
 export type ChangeEvent<_E = Element> = globalThis.Event;
+export type CompositionEvent<_E = Element> = globalThis.CompositionEvent;
 export type FocusEvent<_E = Element> = globalThis.FocusEvent;
 export type DragEvent<_E = Element> = globalThis.DragEvent;
 export type KeyboardEvent<_E = Element> = globalThis.KeyboardEvent;

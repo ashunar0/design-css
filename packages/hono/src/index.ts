@@ -46,6 +46,7 @@ export * from "./generated/components/switch";
 export * from "./generated/components/table";
 export * from "./generated/components/tabs";
 export * from "./generated/components/tag";
+export * from "./generated/components/tags-input";
 export * from "./generated/components/textarea";
 export * from "./generated/components/time-input";
 export * from "./generated/components/timeline";

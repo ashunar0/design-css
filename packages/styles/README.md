@@ -111,7 +111,7 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 - `Breadcrumbs`: `data-scope` は `breadcrumb`、ファイル名は `breadcrumbs.css`
 - `IconButton`: `data-scope` は `button`、ファイル名は `icon-button.css`
 
-`accordion`、`actions`、`affix`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`clipboard`、`collapsible`、`combobox`、`date-picker`、`description-list`、`dialog`、`drawer`、`empty`、`field`、`fieldset`、`file-upload`、`heading`、`icon`、`icon-button`、`input`、`kbd`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`popover`、`progress`、`radio-group`、`segment-group`、`select`、`separator`、`sidebar`、`skeleton`、`slider`、`spinner`、`steps`、`switch`、`table`、`tabs`、`tag`、`textarea`、`time-input`、`timeline`、`toast`、`toggle`、`toggle-group`、`tooltip`、`visually-hidden`
+`accordion`、`actions`、`affix`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`clipboard`、`collapsible`、`combobox`、`date-picker`、`description-list`、`dialog`、`drawer`、`empty`、`field`、`fieldset`、`file-upload`、`heading`、`icon`、`icon-button`、`input`、`kbd`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`popover`、`progress`、`radio-group`、`segment-group`、`select`、`separator`、`sidebar`、`skeleton`、`slider`、`spinner`、`steps`、`switch`、`table`、`tabs`、`tag`、`tags-input`、`textarea`、`time-input`、`timeline`、`toast`、`toggle`、`toggle-group`、`tooltip`、`visually-hidden`
 
 ## 対応ブラウザ
 

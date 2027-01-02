@@ -1,6 +1,6 @@
 # @design-css/hono
 
-`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、55 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、56 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。状態は `hono/jsx/signal` の signal で扱う。React で使う場合は `@design-css/react` をインストールする。
 
@@ -112,7 +112,7 @@ export function Confirm() {
 | 用途 | コンポーネント |
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
-| 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Slider`（[おおよその値の選択](#おおよその値の選択)）、`Select`、`Combobox`、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
+| 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Slider`（[おおよその値の選択](#おおよその値の選択)）、`Select`、`Combobox`、`TagsInput`（[自由に入力するタグ](#自由に入力するタグ)）、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
@@ -506,6 +506,33 @@ export function PriceRange({ onSearch }: { onSearch: (range: number[]) => void }
 | `name` | なし | フォームで送信する名前。範囲は、同じ名前で下限と上限を順に送信する |
 
 正確な数字が必要な場合は `NumberInput` を使う。
+
+### 自由に入力するタグ
+
+`TagsInput` は、入力した文字を Enter でタグにする。候補から選択する場合は `Combobox` を使う。
+
+```tsx
+// src/keywords.tsx
+import { useState } from "hono/jsx";
+import { Field, TagsInput } from "@design-css/hono";
+
+export function Keywords() {
+  const [keywords, setKeywords] = useState(["請求書"]);
+  return (
+    <Field.Root>
+      <Field.Label>キーワード</Field.Label>
+      <TagsInput
+        name="keywords"
+        max={10}
+        value={keywords}
+        onValueChange={(details) => setKeywords(details.value)}
+      />
+    </Field.Root>
+  );
+}
+```
+
+`name` を指定すると、タグの数だけ同じ名前で送信する。`max` は追加できる数。追加と削除の詳しい動作は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#タグの入力)にある。
 
 ### 通知
 
