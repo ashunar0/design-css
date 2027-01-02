@@ -243,7 +243,7 @@ function Message({ shown, children }: { shown: () => boolean; children: ReactNod
 }
 
 /** 項目が 1 つもないときだけ表示する */
-function Empty({ children = "該当する項目がありません" }: { children?: ReactNode }) {
+function Empty({ children = "該当する候補がありません" }: { children?: ReactNode }) {
   const { isEmpty, isLoading } = useCommand();
   return <Message shown={() => isEmpty() && !isLoading()}>{children}</Message>;
 }

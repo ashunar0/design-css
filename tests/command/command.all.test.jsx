@@ -89,14 +89,14 @@ test("サーバーの検索では、届くまで読み込み中と表示し、�
   mount(Server);
   const status = () =>
     [...document.querySelectorAll('[data-part="message"]')].map((e) => e.textContent).join("");
-  await expect.poll(status).toBe("該当する項目がありません");
+  await expect.poll(status).toBe("該当する候補がありません");
   await input.fill("青葉");
   await expect.poll(status).toBe("読み込み中");
   await page.getByRole("button", { name: "結果を届ける" }).click();
   await expect.poll(active).toBe("青葉商事 1");
   expect(status()).toBe("");
   await page.getByRole("button", { name: "結果なしを届ける" }).click();
-  await expect.poll(status).toBe("該当する項目がありません");
+  await expect.poll(status).toBe("該当する候補がありません");
   expect(active()).toBe(null);
   await page.getByRole("button", { name: "結果を届ける" }).click();
   await expect.poll(active).toBe("青葉商事 1");

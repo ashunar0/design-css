@@ -30,7 +30,7 @@ export type CommandProps<T extends CommandItem = CommandItem> = Omit<
   /** サーバーで検索する場合は false にし、onInputValueChange を受け取って items を変える */
   filter?: boolean;
   placeholder?: string;
-  /** 該当する項目がないときの文 */
+  /** 該当する候補がないときの文 */
   emptyText?: string;
   /** 項目の中身を変える場合に使う */
   children?: (item: NoInfer<T>) => ReactNode;
