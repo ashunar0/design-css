@@ -1,6 +1,6 @@
 # CSS の変数と @layer の整理（議論用）
 
-2027-01-02 時点の main（4f455f1）を調べた結果と、決めたい論点。CSS はまだ変更していない。決まった内容は [decisions.md](decisions.md) に移し、このファイルは削除する。
+2027-01-02 時点の main（fa602d2、61 コンポーネント）を調べた結果と、決めたい論点。CSS はまだ変更していない。決まった内容は [decisions.md](decisions.md) に移し、このファイルは削除する。
 
 「レイヤー」には 2 つの意味があるので、分けて書く。
 
@@ -13,7 +13,10 @@
 
 角丸の中に角丸がぴったり入る場所では、中の角丸を「外の角丸 − padding」で計算する。枠線があれば、その太さも引く。`--ui-radius-sm` より小さくはしない。
 
-- 対象は、Tabs（`subtle`）のタブと、Select・Combobox・Menu の項目。Card や Dialog のように padding が広い場所は対象にしない
+- 対象は、Tabs（`subtle`）のタブ、SegmentGroup の項目、Select・Combobox・Menu・Command の項目。Card や Dialog のように padding が広い場所は対象にしない
+- 候補の一覧の項目の角丸は `options.css` の 1 か所にあるが、外の角丸は置く場所で変わる。Command を Dialog の直下に置くと、外は `--ui-radius-lg` になる。外側が内部用の変数で角丸を渡し、項目がそれを使って計算する
+- 対象にしないもの: DatePicker の日（専用の `--ui-date-radius` がある）、ToggleGroup（枠線を共有し、中の角丸が 0）、Sidebar（外に角丸がない）、TreeView（自分では外枠を持たない）
+- 未確認: 入力欄の中の小さいボタン（PasswordInput の表示の切り替えなど）。変更するときに見て決める
 - `design.css` の変数は増やさない
 - 理由: Apple の [ConcentricRectangle](https://developer.apple.com/documentation/swiftui/concentricrectangle.md) と同じ考え方。`sm`・`md`・`lg` から選ぶ今の方法では、3 つの値が離れたデザインで角がずれる（確認用の paws-and-paths は、Tabs の外が 24px、中が 8px）
 - 見た目の変化: Tabs の中の角丸が、雛形は 6px から 8px、hisui は 6px から 4px、paws-and-paths は 8px から 20px になる。メニューの項目は、今あるデザインでは変わらない
@@ -79,10 +82,10 @@ design-css の中の順番に問題は見つからなかった。問題がある
 
 | 変数 | 名前やコメントの範囲 | ほかに使っている場所 |
 |---|---|---|
-| `--ui-checked-bg` | Checkbox・Radio・Switch | Progress、DatePicker、Steps、Timeline、Tabs の線 |
-| `--ui-input-border` | 入力欄の枠 | Tag、Steps の線、FileUpload |
+| `--ui-checked-bg` | Checkbox・Radio・Switch | Progress、DatePicker、Steps、Timeline、Slider、Toggle、Tabs の線 |
+| `--ui-input-border` | 入力欄の枠 | Tag、Steps の線、FileUpload、PinInput、Slider |
 | `--ui-button-bg` | 標準のボタン | Pagination の現在のページ |
-| `--ui-item-indicator` | 候補の一覧のチェック | Sidebar の現在のページ |
+| `--ui-item-indicator` | 候補の一覧のチェック | Sidebar の現在のページ、TreeView |
 
 「主な操作の色」「選択中の色」という意味の変数がないので、コンポーネントの名前が代わりをしている。hisui は、主な色を黒にするだけで 5 つの変数を書いている（`--ui-button-bg`・`-bg-hover`・`-fg` と、`--ui-checked-bg`・`-fg`）。
 
@@ -167,7 +170,7 @@ B の変更は、hisui と kohaku の `styles.css` を `@import "./design.css" l
 |---|---|---|
 | A. 今のまま、コメントだけを修正する | 変更が要らない | 全体の密度を 1 か所で変えられない |
 | **B. ボタン・入力欄・Dialog の標準値を `--ui-spacing` の倍数にする（おすすめ）** | コメントのとおりになる。標準の見た目は変わらない | `--ui-spacing` を変えたアプリだけ、見た目が変わる |
-| C. 余白を `xs` から `xl` までの変数にする | 値をデザインごとに選べる | 137 か所以上の置き換えが必要 |
+| C. 余白を `xs` から `xl` までの変数にする | 値をデザインごとに選べる | 199 か所以上の置き換えが必要 |
 
 5 つのデザインはどれも `--ui-spacing` を変えていないので、急がない。
 
@@ -190,8 +193,6 @@ B の変更は、hisui と kohaku の `styles.css` を `@import "./design.css" l
 
 「依存の向き」と、`decisions.md` の「見た目の種類を増やす基準」は、変える必要がない。
 
-## 追加中の 21 コンポーネントへの影響
+## 追加した 21 コンポーネントの結果
 
-- **専用の変数は、論点 1 が決まるまで足さない。** 意味の色と共通の大きさだけで書き、足したくなったものは一覧に残す。あとから足しても、使う側は壊れない
-- 選択中や進み具合の色は、これまでと同じ `--ui-checked-*` を使う。論点 2 で名前が増えても、標準値の参照先が変わるだけで済む
-- 余白は `--ui-spacing` の倍数で書く。論点 5 がどの案になっても、大きな書き直しは要らない（C の場合だけ置き換えが必要）
+論点 1 が決まるまで専用の変数を足さずに進め、**1 つも足さずに 21 個を作れた**。変数の数は 172 のまま変わっていない。論点 1 の案 B の条件で、足りなくなりにくいことの裏付けになる。ただし、hisui や kohaku のデザインで見た目を合わせる作業は、まだしていない。
