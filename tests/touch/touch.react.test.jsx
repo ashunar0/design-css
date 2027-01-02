@@ -10,9 +10,9 @@ import { Inputs, Targets } from "./scenes";
 test("タッチ端末でなければ、入力欄と Select の文字を大きくしない", () => {
   applyDesign(hisui);
   mount(Inputs);
-  // 7 種類の、xs・sm・md。lg はもともと 16px
-  expect(fields()).toHaveLength(28);
-  expect(smallFields()).toHaveLength(21);
+  // 10 種類の、xs・sm・md。lg と、文字の見えない PinInput は、もともと 16px
+  expect(fields()).toHaveLength(40);
+  expect(smallFields()).toHaveLength(27);
 });
 
 /** 中心から縦と横に 1px ずつずらして、押せる長さを測る。24px を超える分は測らない */
@@ -36,10 +36,10 @@ test.each([
   applyDesign(design);
   mount(Targets);
   const targets = all(
-    'main :is(button, a[href], [type="checkbox"], [data-part="item-control"])[data-scope]',
+    'main :is(button, a[href], summary, [type="checkbox"], [data-part="item-control"])[data-scope]',
   ).filter((target) => target.checkVisibility({ visibilityProperty: true }) && !target.disabled);
   // 見本に並べたものが、すべて対象になっている。IconButton と FileUpload のボタンは button に含まれる
-  expect([...new Set(targets.map(({ dataset }) => dataset.scope))]).toHaveLength(14);
+  expect([...new Set(targets.map(({ dataset }) => dataset.scope))]).toHaveLength(19);
   // 位置の端数の分だけ、短くなることがある
   const narrow = targets.filter((target) => pressableSize(target) < 23);
   expect(narrow.map((target) => [nameOf(target), pressableSize(target)])).toEqual([]);

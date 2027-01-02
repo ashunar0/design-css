@@ -5,6 +5,7 @@ import { read, useAttribute, useComputed, type MaybeSignal } from "../../lib/sta
 import { useTextareaProps, useTextValue } from "../../lib/use-text-value";
 import {
   FieldContext,
+  FieldsetDisabledContext,
   useFieldControlProps,
   useFieldReadOnly,
 } from "../field-context/field-context";
@@ -38,7 +39,8 @@ function Root({
   const controlId = id ?? generatedId;
   const helperTextId = `${controlId}-helper-text`;
   const errorTextId = `${controlId}-error-text`;
-  const disabled = useComputed(() => read(disabledProp));
+  const fieldsetDisabled = useContext(FieldsetDisabledContext);
+  const disabled = useComputed(() => fieldsetDisabled?.() || read(disabledProp));
   const invalid = useComputed(() => read(invalidProp));
   const required = useComputed(() => read(requiredProp));
   const readOnly = useComputed(() => read(readOnlyProp));

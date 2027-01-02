@@ -1,0 +1,68 @@
+/* Empty — root / icon / title / description / actions
+
+   data-emphasis  outline（標準。点線の枠と背景） / plain（枠も背景もない） */
+
+@layer ui.components {
+  [data-scope="empty"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-spacing) * 3);
+    min-width: 0;
+    padding: calc(var(--ui-spacing) * 12) calc(var(--ui-spacing) * 6);
+    border: var(--ui-border-width) dashed var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  [data-scope="empty"][data-part="root"]:where([data-emphasis="plain"]) {
+    border: 0;
+    background-color: transparent;
+  }
+
+  [data-scope="empty"][data-part="icon"] {
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-xl);
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--ui-spacing) * 12);
+    height: calc(var(--ui-spacing) * 12);
+    border-radius: 100%;
+    background-color: var(--ui-color-surface-sunken);
+    color: var(--ui-color-fg-muted);
+  }
+  /* Icon で包んでいない svg も、同じ大きさにする */
+  [data-scope="empty"][data-part="icon"] > svg {
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+  }
+
+  [data-scope="empty"][data-part="title"] {
+    margin: 0;
+    font-size: var(--ui-text-base);
+    line-height: var(--ui-leading-heading);
+    font-weight: var(--ui-font-semibold);
+    color: var(--ui-color-fg);
+  }
+  [data-scope="empty"][data-part="description"] {
+    max-width: calc(var(--ui-spacing) * 96);
+    margin: 0;
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg-muted);
+  }
+  /* 収まらないときは折り返す。Actions と違い、中央に寄せる */
+  [data-scope="empty"][data-part="actions"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-spacing) * 2);
+    margin-top: calc(var(--ui-spacing) * 2);
+  }
+}

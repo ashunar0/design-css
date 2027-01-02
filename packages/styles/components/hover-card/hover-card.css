@@ -1,0 +1,27 @@
+/* HoverCard — content（<div popover>） / trigger
+
+   表示する位置、開閉、文字の指定の初期化は popup.css。面の見た目は Popover と同じ */
+
+@layer ui.components {
+  [data-scope="hover-card"][data-part="content"] {
+    --_popup-width: var(--ui-popover-width);
+
+    /* 標準の anchors-visible だと、基準がスクロールで隠れたときに、フォーカスが中にあっても見えなくなる */
+    position-visibility: always;
+    padding: calc(var(--ui-spacing) * 4);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+    box-shadow: var(--ui-shadow-floating);
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-font-normal);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg);
+  }
+
+  /* 見た目は持たないが、キーボードで選択したときの枠だけは、ほかの部品とそろえる */
+  [data-scope="hover-card"][data-part="trigger"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+}

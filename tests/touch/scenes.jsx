@@ -1,7 +1,9 @@
 // 入力欄と、押すコンポーネントを並べた見本。React 版と Hono 版の両方で使う
+import { Accordion } from "#ui/accordion";
 import { Breadcrumbs } from "#ui/breadcrumbs";
 import { Button } from "#ui/button";
 import { Checkbox } from "#ui/checkbox";
+import { Collapsible } from "#ui/collapsible";
 import { Combobox } from "#ui/combobox";
 import { DatePicker } from "#ui/date-picker";
 import { FileUpload } from "#ui/file-upload";
@@ -13,12 +15,19 @@ import { Pagination } from "#ui/pagination";
 import { PasswordInput } from "#ui/password-input";
 import { RadioGroup } from "#ui/radio-group";
 import { createListCollection, Select } from "#ui/select";
+import { SegmentGroup } from "#ui/segment-group";
 import { Sidebar } from "#ui/sidebar";
 import { Switch } from "#ui/switch";
 import { Table } from "#ui/table";
 import { Tabs } from "#ui/tabs";
 import { Tag } from "#ui/tag";
 import { Textarea } from "#ui/textarea";
+import { TagsInput } from "#ui/tags-input";
+import { PinInput } from "#ui/pin-input";
+import { Slider } from "#ui/slider";
+import { TimeInput } from "#ui/time-input";
+import { Toggle } from "#ui/toggle";
+import { ToggleGroup } from "#ui/toggle-group";
 
 const DateField = (props) => (
   <DatePicker.Root {...props}>
@@ -61,6 +70,9 @@ export const Inputs = () => (
         <Textarea aria-label="備考" size={size} />
         <NumberInput aria-label="金額" size={size} />
         <PasswordInput aria-label="パスワード" size={size} />
+        <TimeInput aria-label="時刻" size={size} />
+        <TagsInput aria-label="キーワード" size={size} />
+        <PinInput aria-label="認証コード" size={size} />
         <DateField size={size} />
         <Department size={size} />
         <Select aria-label="区分" items={["経費"]} defaultValue="経費" size={size} />
@@ -105,6 +117,22 @@ export const Targets = () => (
     </div>
     <Switch>通知する</Switch>
     <RadioGroup label="支払方法" items={["振込", "カード"].map((v) => ({ value: v, label: v }))} />
+    <SegmentGroup
+      aria-label="表示"
+      size="xs"
+      items={["日", "週"].map((v) => ({ value: v, label: v }))}
+    />
+    <div>
+      <Toggle size="xs">自分</Toggle>
+    </div>
+    <ToggleGroup.Root aria-label="操作" size="xs">
+      <ToggleGroup.Item value="a">左</ToggleGroup.Item>
+      <ToggleGroup.Item value="b" label="検索">
+        <Icon>
+          <svg viewBox="0 0 24 24" />
+        </Icon>
+      </ToggleGroup.Item>
+    </ToggleGroup.Root>
     <div>
       <Tag.Root>
         経理部
@@ -126,6 +154,14 @@ export const Targets = () => (
         <Tabs.Trigger value="b">集計</Tabs.Trigger>
       </Tabs.List>
     </Tabs.Root>
+    <Collapsible.Root>
+      <Collapsible.Trigger>詳細条件</Collapsible.Trigger>
+    </Collapsible.Root>
+    <Accordion.Root>
+      <Accordion.Item value="a">
+        <Accordion.ItemTrigger>締め日はいつですか</Accordion.ItemTrigger>
+      </Accordion.Item>
+    </Accordion.Root>
     <Breadcrumbs>
       <Breadcrumbs.Item href="#a">ホーム</Breadcrumbs.Item>
       <Breadcrumbs.Item current>経費</Breadcrumbs.Item>
@@ -155,6 +191,8 @@ export const Targets = () => (
         </Table.Row>
       </Table.Body>
     </Table.Root>
+    <Slider aria-label="音量" />
+    <TagsInput aria-label="キーワード" size="xs" defaultValue={["経費"]} />
     <FileUpload aria-label="領収書" acceptedFiles={files} />
   </main>
 );

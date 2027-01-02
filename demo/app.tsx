@@ -48,6 +48,27 @@ import { ShortFormSection } from "./sections/short-form";
 import { AvatarSection } from "./sections/avatar";
 import { CardSection } from "./sections/card";
 import { HeadingSection } from "./sections/heading";
+import { SkeletonSection } from "./sections/skeleton";
+import { SeparatorSection } from "./sections/separator";
+import { KbdSection } from "./sections/kbd";
+import { EmptySection } from "./sections/empty";
+import { ClipboardSection } from "./sections/clipboard";
+import { CollapsibleSection } from "./sections/collapsible";
+import { AccordionSection } from "./sections/accordion";
+import { SegmentGroupSection } from "./sections/segment-group";
+import { ToggleSection } from "./sections/toggle";
+import { ToggleGroupSection } from "./sections/toggle-group";
+import { FieldsetSection } from "./sections/fieldset";
+import { AffixSection } from "./sections/affix";
+import { TimeInputSection } from "./sections/time-input";
+import { SliderSection } from "./sections/slider";
+import { TagsInputSection } from "./sections/tags-input";
+import { PinInputSection } from "./sections/pin-input";
+import { ContextMenuSection } from "./sections/context-menu";
+import { HoverCardSection } from "./sections/hover-card";
+import { CommandSection } from "./sections/command";
+import { SplitterSection } from "./sections/splitter";
+import { TreeViewSection } from "./sections/tree-view";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1167,6 +1188,27 @@ export function App({
             <AvatarSection />
             <HeadingSection />
             <CardSection />
+            <SkeletonSection />
+            <SeparatorSection />
+            <KbdSection />
+            <EmptySection />
+            <ClipboardSection />
+            <CollapsibleSection />
+            <AccordionSection />
+            <SegmentGroupSection />
+            <ToggleSection />
+            <ToggleGroupSection />
+            <FieldsetSection />
+            <AffixSection />
+            <TimeInputSection />
+            <SliderSection />
+            <TagsInputSection />
+            <PinInputSection />
+            <HoverCardSection />
+            <ContextMenuSection />
+            <CommandSection />
+            <SplitterSection />
+            <TreeViewSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

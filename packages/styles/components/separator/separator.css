@@ -1,0 +1,25 @@
+/* Separator — <div data-scope="separator" data-part="root">
+
+   data-orientation  horizontal（標準） / vertical
+
+   線は枠線で描く。背景で描くと、ハイコントラスト表示で消える。太さ、色、描き方は menu.css の separator と同じ */
+
+@layer ui.components {
+  [data-scope="separator"][data-part="root"] {
+    flex-shrink: 0;
+    width: 100%;
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: var(--ui-border-width) solid var(--ui-color-border-muted);
+  }
+  /* 横に並べた要素の高さまで伸ばす。align-items: center の中でも伸びる */
+  [data-scope="separator"][data-part="root"]:where([data-orientation="vertical"]) {
+    align-self: stretch;
+    width: 0;
+    height: auto;
+    min-height: 1em;
+    border-top: 0;
+    border-inline-start: var(--ui-border-width) solid var(--ui-color-border-muted);
+  }
+}

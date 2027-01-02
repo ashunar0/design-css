@@ -1,0 +1,59 @@
+/* Accordion — root / item（<details>） / item-trigger（<summary>） / item-content
+
+   開閉の動き、矢印、無効の見た目は disclosure.css */
+
+@layer ui.components {
+  [data-scope="accordion"][data-part="root"] {
+    min-width: 0;
+    /* 角に合わせて、中の背景を切り取る。hidden と違い、スクロールする範囲を作らない */
+    overflow: clip;
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+  }
+  [data-scope="accordion"][data-part="item"] + [data-scope="accordion"][data-part="item"] {
+    border-top: var(--ui-border-width) solid var(--ui-color-border-muted);
+  }
+
+  [data-scope="accordion"][data-part="item-trigger"] {
+    justify-content: space-between;
+    padding: calc(var(--ui-spacing) * 3) calc(var(--ui-spacing) * 4);
+    transition: background-color var(--ui-duration-fast) var(--ui-ease);
+  }
+  @media (hover: hover) {
+    [data-scope="accordion"][data-part="item-trigger"]:where(:hover) {
+      background-color: var(--ui-color-hover);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="accordion"][data-part="item-trigger"]:where(:active) {
+      background-color: var(--ui-color-hover);
+    }
+  }
+  /* 端の行は、root の角に合わせる。四角のままだと、フォーカスの輪の角が切り取られる */
+  [data-scope="accordion"][data-part="item"]:where(:first-child)
+    > [data-scope="accordion"][data-part="item-trigger"] {
+    --_inner-radius: calc(var(--ui-radius-md) - var(--ui-border-width));
+
+    border-start-start-radius: var(--_inner-radius);
+    border-start-end-radius: var(--_inner-radius);
+  }
+  [data-scope="accordion"][data-part="item"]:where(:last-child:not([open]))
+    > [data-scope="accordion"][data-part="item-trigger"] {
+    --_inner-radius: calc(var(--ui-radius-md) - var(--ui-border-width));
+
+    border-end-start-radius: var(--_inner-radius);
+    border-end-end-radius: var(--_inner-radius);
+  }
+  /* 外側は切り取られるので、輪を内側に描く */
+  [data-scope="accordion"][data-part="item-trigger"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
+
+  [data-scope="accordion"][data-part="item-content"] {
+    padding: var(--ui-spacing) calc(var(--ui-spacing) * 4) calc(var(--ui-spacing) * 4);
+    font-size: var(--ui-text-sm);
+    color: var(--ui-color-fg-soft);
+  }
+}

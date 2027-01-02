@@ -1,0 +1,49 @@
+/* Affix — root / addon（前後に置くもの） / control（入力欄を囲む）
+
+   data-size  md（標準） / xs / sm / lg。addon の文字とアイコンの大きさを、入力欄にそろえる
+
+   addon は、入力欄の枠の外に並べる。枠の中に入れるのは、NumberInput の unit と Input の icon だけ */
+
+@layer ui.components {
+  [data-scope="affix"][data-part="root"] {
+    --_affix-font-size: var(--ui-text-sm);
+
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 2);
+    width: 100%;
+    min-width: 0;
+  }
+  [data-scope="affix"][data-part="root"]:where([data-size="xs"]) {
+    --_affix-font-size: var(--ui-text-xs);
+  }
+  [data-scope="affix"][data-part="root"]:where([data-size="lg"]) {
+    --_affix-font-size: var(--ui-text-base);
+  }
+
+  [data-scope="affix"][data-part="control"] {
+    flex: 1 1 0;
+    /* 前後の文字が長いときは、文字を折り返して、入力欄の幅を残す */
+    /* check-css: allow 狭い場所では、行の半分までにする。デザインの値ではない */
+    min-width: min(50%, calc(var(--ui-spacing) * 32));
+  }
+  [data-scope="affix"][data-part="addon"] {
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-md);
+
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    font-size: var(--_affix-font-size);
+    line-height: var(--ui-leading-ui);
+    overflow-wrap: anywhere;
+    color: var(--ui-color-fg-muted);
+  }
+  /* 入力欄と一緒に大きくする（input.css） */
+  @media (pointer: coarse) {
+    [data-scope="affix"][data-part="addon"] {
+      /* check-css: allow Safari が拡大するかどうかの境目。デザインの値ではない */
+      font-size: max(var(--_affix-font-size), 16px);
+    }
+  }
+}

@@ -22,6 +22,7 @@ const EFFECTS = new Set(["useEffect", "useSyncExternalStore"]);
 const TYPES = new Set([
   "ChangeEvent",
   "ComponentProps",
+  "CompositionEvent",
   "DragEvent",
   "FocusEvent",
   "KeyboardEvent",
@@ -72,9 +73,11 @@ const KEEP_ATTRIBUTES = new Set([
   "onKeyDown",
   "onLoad",
   "onMouseDown",
+  "onPaste",
   "onPointerDown",
   "onPointerEnter",
   "onPointerLeave",
+  "onPointerMove",
   "onScroll",
   "onToggle",
 ]);
@@ -225,6 +228,8 @@ export function toHono(source, file, { types, state, effects, resolve }) {
     // Hono のブラウザ側は、false を渡すと属性を付けず、スペルチェックが有効になる。文字列は Hono の型が受けない
     if (name === "spellCheck" && node.value?.expression?.value === false)
       return replace(node, '{...({ spellcheck: "false" } as object)}');
+    // React だけの指定。Hono は、サーバーの HTML との違いを警告しない
+    if (name === "suppressHydrationWarning") return replace(node, "");
     if (/[A-Z]/.test(name) && name !== "readOnly") {
       if (ATTRIBUTES[name]) replace(node.name, ATTRIBUTES[name]);
       else if (FOCUS_ATTRIBUTES[name]) {

@@ -56,7 +56,7 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 - コンポーネントの CSS は、どの順番で書いても、重複して読み込んでも、見た目は変わらない
 - `base.css` がないと、大きさや枠がなくなり、画面の上端に「@design-css/styles/base.css が読み込まれていません」と表示される
 - ページごとに分ける場合は、`import "@design-css/styles/button.css"` のように JavaScript からも読み込める。Vite では、共通の CSS が重複するので、1 つの CSS ファイルに `@import` を並べるほうが小さくなる
-- 10 個使う場合で、gzip 後の大きさは 17 KB から 10 KB ほどになる。大半のコンポーネントを使う場合は、小さくならないので `styles.css` を使う
+- 10 個使う場合で、gzip 後の大きさは 22 KB から 10 KB ほどになる。大半のコンポーネントを使う場合は、小さくならないので `styles.css` を使う
 
 ## design.css の書き方
 
@@ -111,7 +111,7 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 - `Breadcrumbs`: `data-scope` は `breadcrumb`、ファイル名は `breadcrumbs.css`
 - `IconButton`: `data-scope` は `button`、ファイル名は `icon-button.css`
 
-`actions`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`combobox`、`date-picker`、`description-list`、`dialog`、`drawer`、`field`、`file-upload`、`heading`、`icon`、`icon-button`、`input`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`popover`、`progress`、`radio-group`、`select`、`sidebar`、`spinner`、`steps`、`switch`、`table`、`tabs`、`tag`、`textarea`、`timeline`、`toast`、`tooltip`、`visually-hidden`
+`accordion`、`actions`、`affix`、`alert`、`app-shell`、`avatar`、`badge`、`breadcrumbs`、`button`、`card`、`checkbox`、`clipboard`、`collapsible`、`combobox`、`command`、`date-picker`、`description-list`、`dialog`、`drawer`、`empty`、`field`、`fieldset`、`file-upload`、`heading`、`hover-card`、`icon`、`icon-button`、`input`、`kbd`、`link`、`menu`、`number-input`、`pagination`、`password-input`、`pin-input`、`popover`、`progress`、`radio-group`、`segment-group`、`select`、`separator`、`sidebar`、`skeleton`、`slider`、`spinner`、`splitter`、`steps`、`switch`、`table`、`tabs`、`tag`、`tags-input`、`textarea`、`time-input`、`timeline`、`toast`、`toggle`、`toggle-group`、`tooltip`、`tree-view`、`visually-hidden`
 
 ## 対応ブラウザ
 

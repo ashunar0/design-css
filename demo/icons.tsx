@@ -28,3 +28,5 @@ export const search = svg(
     <path d="m21 21-4.3-4.3" />
   </>,
 );
+export const menu = svg(<path d="M4 6h16M4 12h16M4 18h16" />);
+export const close = svg(<path d="M18 6 6 18M6 6l12 12" />);

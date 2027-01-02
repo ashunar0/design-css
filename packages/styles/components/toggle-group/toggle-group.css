@@ -1,0 +1,43 @@
+/* ToggleGroup — root（<div role="group">） / item（<button aria-pressed>）
+
+   item の見た目は toggle.css が当てる。ここは、つなげて並べることだけ。
+   1 行に収まらなければ折り返す */
+
+@layer ui.components {
+  [data-scope="toggle-group"][data-part="root"] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: fit-content;
+    max-width: 100%;
+    /* 項目の枠線を 1 本に重ねた分 */
+    padding: var(--ui-border-width) 0 0 var(--ui-border-width);
+    /* 重なりの順番を、ページのほかの要素と比べさせない */
+    isolation: isolate;
+  }
+  [data-scope="toggle-group"][data-part="item"] {
+    margin: calc(var(--ui-border-width) * -1) 0 0 calc(var(--ui-border-width) * -1);
+    border-radius: 0;
+  }
+  [data-scope="toggle-group"][data-part="item"]:where(:first-child) {
+    border-start-start-radius: var(--ui-button-radius);
+    border-end-start-radius: var(--ui-button-radius);
+  }
+  [data-scope="toggle-group"][data-part="item"]:where(:last-child) {
+    border-start-end-radius: var(--ui-button-radius);
+    border-end-end-radius: var(--ui-button-radius);
+  }
+
+  /* 枠線とフォーカスの輪が、隣の項目に隠れないようにする */
+  [data-scope="toggle-group"][data-part="item"]:where([aria-pressed="true"]) {
+    z-index: 1;
+  }
+  [data-scope="toggle-group"][data-part="item"]:where(:focus-visible) {
+    z-index: 2;
+  }
+  /* オンの項目が続くときの境目 */
+  [data-scope="toggle-group"][data-part="item"]:where(
+      [aria-pressed="true"] + [aria-pressed="true"]
+    ) {
+    border-inline-start-color: var(--ui-color-surface);
+  }
+}

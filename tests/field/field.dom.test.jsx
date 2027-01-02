@@ -36,8 +36,13 @@ function read(name) {
     items: isGroup(name) ? textOf(control.querySelector("input"), "aria-describedby") : [],
   };
 }
-/** 渡さない状態。必須は 1 つの欄のもので、FileUpload には読み取り専用がない */
-const ignored = { CheckboxGroup: "required", FileUpload: "readOnly" };
+/** 渡さない状態。必須は 1 つの欄のもので、FileUpload には読み取り専用がない。Slider には、必ず値がある */
+const ignored = {
+  CheckboxGroup: "required",
+  FileUpload: "readOnly",
+  Slider: "required",
+  SliderRange: "required",
+};
 
 test.each(Object.keys(controls))("%s に、Field の名前・説明・状態が渡る", async (name) => {
   mount(() => <Changing Control={controls[name]} />);

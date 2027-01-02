@@ -2,13 +2,23 @@
 import "../../designs/hisui.css";
 import "@design-css/styles/breadcrumbs.css";
 import "@design-css/styles/progress.css";
+import "@design-css/styles/segment-group.css";
+import "@design-css/styles/pin-input.css";
+import "@design-css/styles/slider.css";
 import "@design-css/styles/steps.css";
 import "@design-css/styles/timeline.css";
+import "@design-css/styles/toggle.css";
+import "@design-css/styles/toggle-group.css";
 import { mount } from "#lib";
 import { Breadcrumbs } from "#ui/breadcrumbs";
+import { PinInput } from "#ui/pin-input";
 import { Progress } from "#ui/progress";
+import { SegmentGroup } from "#ui/segment-group";
+import { Slider } from "#ui/slider";
 import { Steps } from "#ui/steps";
 import { Timeline } from "#ui/timeline";
+import { Toggle } from "#ui/toggle";
+import { ToggleGroup } from "#ui/toggle-group";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { emulateMedia } from "../lib/device.js";
@@ -54,4 +64,49 @@ test("ハイコントラスト表示でも、矢印・線・進んだ分・今�
     完了した段階の印: text,
     今の段階: highlight,
   });
+});
+
+test("ハイコントラスト表示でも、選択中の項目とオンのボタンがわかる", async () => {
+  await emulateMedia({ "forced-colors": "active" });
+  const root = mount(() => (
+    <div>
+      <i style={{ backgroundColor: "Highlight" }} />
+      <SegmentGroup
+        label="表示"
+        items={["一覧", "カード"].map((value) => ({ label: value, value }))}
+        defaultValue="一覧"
+      />
+      <Toggle defaultPressed>自分の申請</Toggle>
+      <ToggleGroup.Root defaultValue={["a"]}>
+        <ToggleGroup.Item value="a">左</ToggleGroup.Item>
+        <ToggleGroup.Item value="b">右</ToggleGroup.Item>
+      </ToggleGroup.Root>
+    </div>
+  ));
+  const highlight = getComputedStyle(root.querySelector("i")).backgroundColor;
+  const filled = () =>
+    [...root.querySelectorAll('[data-part="item"], button')]
+      .filter((e) => getComputedStyle(e).backgroundColor === highlight)
+      .map((e) => e.textContent);
+  await expect.poll(filled).toEqual(["一覧", "自分の申請", "左"]);
+});
+
+test("ハイコントラスト表示でも、Slider の選択した範囲と、PinInput の入力中のマスがわかる", async () => {
+  await emulateMedia({ "forced-colors": "active" });
+  const root = mount(() => (
+    <div>
+      <i style={{ backgroundColor: "Highlight" }} />
+      <Slider aria-label="音量" defaultValue={[40]} />
+      <PinInput aria-label="認証コード" defaultValue="12" />
+    </div>
+  ));
+  const style = (selector, pseudo) => getComputedStyle(root.querySelector(selector), pseudo);
+  const control = '[data-scope="slider"][data-part="control"]';
+  expect(style(control, "::after").backgroundColor).toBe(style("i").backgroundColor);
+  expect(style(control, "::before").outlineStyle).toBe("solid");
+  // 透明な入力欄に、システムの文字色が付くと、マスの文字と二重に見える
+  const input = root.querySelector('[data-scope="pin-input"] input');
+  expect(getComputedStyle(input).color).toBe("rgba(0, 0, 0, 0)");
+  input.focus();
+  await expect.poll(() => style("[data-active]").outlineStyle).toBe("solid");
 });

@@ -1,4 +1,4 @@
-/* dialog-base — Dialog と Drawer に共通の見た目
+/* dialog-base — Dialog と Drawer に共通の見た目。背面は、AppShell の左の欄を開いたときにも使う
 
    位置、大きさ、開閉の動きは dialog.css と drawer.css に書く。
    背面は content の ::backdrop。状態は open 属性と :modal で見る */
@@ -40,7 +40,11 @@
 
   /* display と overlay の指定で、閉じるアニメーションの間も表示を残す。
      Firefox と Safari では残らず、すぐに消える。content の指定は dialog.css と drawer.css にある */
-  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]::backdrop {
+  :is(
+    [data-scope="dialog"][data-part="content"],
+    [data-scope="drawer"][data-part="content"],
+    [data-scope="app-shell"][data-part="sidebar-content"]
+  )::backdrop {
     background-color: var(--ui-color-overlay);
     opacity: 0;
     transition:
@@ -48,30 +52,48 @@
       display var(--ui-duration-fast) allow-discrete,
       overlay var(--ui-duration-fast) allow-discrete;
   }
-  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]:where([open])::backdrop {
+  :is(
+      [data-scope="dialog"][data-part="content"],
+      [data-scope="drawer"][data-part="content"],
+      [data-scope="app-shell"][data-part="sidebar-content"]
+    ):where([open])::backdrop {
     opacity: 1;
     transition-duration: var(--ui-duration-md);
   }
   /* 開くアニメーションの始点 */
   @starting-style {
-    :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]:where([open])::backdrop {
+    :is(
+        [data-scope="dialog"][data-part="content"],
+        [data-scope="drawer"][data-part="content"],
+        [data-scope="app-shell"][data-part="sidebar-content"]
+      ):where([open])::backdrop {
       opacity: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    :is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]::backdrop {
+    :is(
+      [data-scope="dialog"][data-part="content"],
+      [data-scope="drawer"][data-part="content"],
+      [data-scope="app-shell"][data-part="sidebar-content"]
+    )::backdrop {
       transition: none;
     }
   }
 
   /* モーダルを開いている間、背面をスクロールさせない。幅は dialog-behavior.ts が入れる */
-  :root:has(:is([data-scope="dialog"], [data-scope="drawer"])[data-part="content"]:modal) {
+  :root:has(
+    :is(
+      [data-scope="dialog"][data-part="content"],
+      [data-scope="drawer"][data-part="content"],
+      [data-scope="app-shell"][data-part="sidebar-content"]
+    ):modal
+  ) {
     overflow: hidden;
     padding-right: var(--ui-dialog-scrollbar-width, 0);
   }
 
   /* Toast を置く入れ物。大きさ 0 の固定の枠にして、className の gap などで余白ができないようにする */
-  :is([data-scope="dialog"], [data-scope="drawer"])[data-part="layer"] {
+  :is([data-scope="dialog"], [data-scope="drawer"], [data-scope="app-shell"])[data-part="layer"] {
     position: fixed;
     top: 0;
     left: 0;

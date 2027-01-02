@@ -1,0 +1,6 @@
+/* packages/styles/styles.css とコンポーネントから作ったファイル。直接編集しない（pnpm build:entries） */
+@layer properties, theme, base, ui, components, utilities;
+@layer ui.defaults, ui.base, ui.shared, ui.components, ui.design;
+
+@import "../missing-base.css";
+@import "../components/affix/affix.css";

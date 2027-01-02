@@ -1,4 +1,9 @@
 /* AppShell — root > sidebar / main / panel。それぞれの中に header / body
+   sidebarDrawer を指定すると、sidebar の中に sidebar-content（<dialog>）が入る
+
+   背面と、Toast を置く入れ物は dialog-base.css
+
+   data-narrow-only  （sidebar-trigger / sidebar-close-trigger）狭い画面だけに表示する
 
    画面の高さに固定し、body がそれぞれの中でスクロールする。header の高さは共通なので、下の線がそろう。
    body は余白を持たない。一覧を端まで表示する画面と、余白を空ける画面の両方があるため */
@@ -76,6 +81,89 @@
       width: auto;
       border-inline-start: 0;
     }
+  }
+
+  /* ---- sidebarDrawer -------------------------------------------------------
+     広い画面では、閉じた <dialog> を普通の欄として表示する。幅と背景は sidebar の値を継承するので、
+     className で sidebar の幅を変えると、開いたときの幅も変わる。
+     48rem は sidebar-drawer.ts と同じ幅 */
+  [data-scope="app-shell"][data-part="sidebar-content"] {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    width: inherit;
+    /* 背面を残し、押して閉じられるようにする */
+    max-width: calc(100% - var(--ui-spacing) * 14);
+    height: auto;
+    max-height: none;
+    margin: 0;
+    /* iPhone のノッチやホームバーを避ける */
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0 solid var(--ui-color-border);
+    border-right-width: var(--ui-border-width);
+    background-color: inherit;
+    box-shadow: var(--ui-shadow-floating);
+    outline: none;
+    color: inherit;
+    transition:
+      transform var(--ui-duration-md) var(--ui-ease),
+      visibility var(--ui-duration-md),
+      overlay var(--ui-duration-md) allow-discrete;
+  }
+  @media (width >= 48rem) {
+    [data-scope="app-shell"][data-part="sidebar-content"]:where(:not([open])) {
+      position: static;
+      flex: 1;
+      width: auto;
+      max-width: none;
+      min-height: 0;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      box-shadow: none;
+      transition: none;
+    }
+    [data-scope="app-shell"][data-part="root"] :where([data-narrow-only]) {
+      display: none !important;
+    }
+  }
+  @media (width < 48rem) {
+    /* 列を作らない。幅は、中の sidebar-content が継承する */
+    [data-scope="app-shell"][data-part="sidebar"]:where(
+        :has(> [data-scope="app-shell"][data-part="sidebar-content"])
+      ) {
+      position: absolute;
+      border: 0;
+    }
+    /* display: none で隠すと、中のスクロールの位置が失われる */
+    [data-scope="app-shell"][data-part="sidebar-content"]:where(:not([open])) {
+      visibility: hidden;
+      transform: translateX(calc(100% * -1));
+      box-shadow: none;
+      transition-duration: var(--ui-duration-fast);
+    }
+    /* 中で Dialog を開いたまま画面が狭くなったときに、Dialog を隠さない。
+       隠すと、何も見えないのにページ全体を操作できなくなる */
+    [data-scope="app-shell"][data-part="sidebar-content"]:where(:not([open])) :modal {
+      visibility: visible;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="app-shell"][data-part="sidebar-content"] {
+      transition: none;
+    }
+  }
+  [data-scope="app-shell"]:is(
+      [data-part="sidebar-trigger"],
+      [data-part="sidebar-close-trigger"]
+    ):where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
   }
 
   /* 高さを固定したままだと、画面に見えている分しか印刷されない */

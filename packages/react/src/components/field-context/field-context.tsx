@@ -29,6 +29,16 @@ export type FieldContextValue = {
 
 export const FieldContext = createContext<FieldContextValue | null>(null);
 
+/** Fieldset が無効か。中の部品は、自分や Field の値に関係なく無効になる */
+export const FieldsetDisabledContext = createContext<(() => Flag) | null>(null);
+
+/** 直接渡した disabled を、Field の値より優先して読む。Fieldset が無効なら、どちらも見ない */
+export function useFieldDisabled(disabled: MaybeSignal<Flag>): () => Flag {
+  const field = useContext(FieldContext);
+  const fieldset = useContext(FieldsetDisabledContext);
+  return useComputed(() => fieldset?.() || (read(disabled) ?? field?.disabled()));
+}
+
 /** Field の値で補う props */
 type ControlProps = {
   id?: string | undefined;
@@ -43,13 +53,15 @@ type ControlProps = {
 
 /**
  * 素の input / textarea / select に渡す props を作る。
- * 部品に直接渡した値を Field の値より優先する。Field の外では何も変えない
+ * 部品に直接渡した値を Field の値より優先する。Field と Fieldset の外では何も変えない
  */
 export function useFieldControlProps<P extends ControlProps>(
   props: P,
 ): Omit<P, keyof ControlProps> & ControlProps {
   const field = useContext(FieldContext);
-  if (!field) return props;
+  const isInFieldset = useContext(FieldsetDisabledContext) !== null;
+  const disabled = useFieldDisabled(props.disabled);
+  if (!field) return isInFieldset ? { ...props, disabled: useAttribute(disabled) } : props;
   // id を直接渡すと Label の for と合わなくなるので、名前だけは aria-labelledby で結び付ける
   const labelledBy =
     props.id && field.controlId && props.id !== field.controlId
@@ -60,7 +72,7 @@ export function useFieldControlProps<P extends ControlProps>(
   return {
     ...props,
     id: props.id ?? field.controlId,
-    disabled: useAttribute(() => read(props.disabled) ?? field.disabled()),
+    disabled: useAttribute(disabled),
     required: useAttribute(() => read(props.required) ?? field.required()),
     invalid: useAttribute(
       () =>
@@ -97,10 +109,12 @@ export function useArkFieldProps<P extends ArkRootProps>(
   controlKey: "trigger" | "input",
 ): P {
   const field = useContext(FieldContext);
-  if (!field) return props;
+  const isInFieldset = useContext(FieldsetDisabledContext) !== null;
+  const disabled = useFieldDisabled(props.disabled);
+  if (!field) return isInFieldset ? { ...props, disabled: useAttribute(disabled) } : props;
   return {
     ...props,
-    disabled: useAttribute(() => read(props.disabled) ?? field.disabled()),
+    disabled: useAttribute(disabled),
     invalid: useAttribute(() => read(props.invalid) ?? field.invalid()),
     required: useAttribute(() => read(props.required) ?? field.required()),
     readOnly: useAttribute(() => read(props.readOnly) ?? field.readOnly()),

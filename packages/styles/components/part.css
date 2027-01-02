@@ -29,17 +29,21 @@
 
   /* 一番外側の部品で文字組みを決める。ページの body の指定に頼らない。文字色はページから継承する。
      文字を持つ部品を作ったら、一覧に data-scope を足す。足さないもの:
-     - Icon、Link、Spinner、VisuallyHidden: 文の中に置くか、文字を持たない
-     - Actions: 中身の文字は、Button などの部品が決める
+     - Icon、Kbd、Link、Separator、Skeleton、Spinner、VisuallyHidden: 文の中に置くか、文字を持たない
+     - Actions、Clipboard: 中身の文字は、Button などの部品が決める
      - Menu、Toast: content などの CSS に直接書く。Select の content も同じ
      - Dialog、Drawer: dialog-base.css に書く
-     - Popover、Tooltip: popup.css に書く */
+     - HoverCard、Popover、Tooltip: popup.css に書く */
   :where(
+    [data-scope="accordion"],
+    [data-scope="affix"],
     [data-scope="alert"],
     [data-scope="app-shell"],
     [data-scope="avatar"],
     [data-scope="badge"],
     [data-scope="breadcrumb"],
+    [data-scope="collapsible"],
+    [data-scope="command"],
     [data-scope="description-list"],
     [data-scope="timeline"],
     [data-scope="button"],
@@ -47,7 +51,13 @@
     [data-scope="checkbox"],
     [data-scope="combobox"],
     [data-scope="date-picker"],
+    [data-scope="empty"],
+    [data-scope="fieldset"],
+    [data-scope="pin-input"],
     [data-scope="radio-group"],
+    [data-scope="segment-group"],
+    [data-scope="slider"],
+    [data-scope="splitter"],
     [data-scope="switch"],
     [data-scope="field"],
     [data-scope="file-upload"],
@@ -62,6 +72,7 @@
     [data-scope="table"],
     [data-scope="tabs"],
     [data-scope="tag"],
+    [data-scope="tags-input"],
     [data-scope="textarea"]
   ) {
     &:where(:not(& *)) {

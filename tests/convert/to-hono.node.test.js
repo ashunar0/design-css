@@ -43,6 +43,7 @@ describe("名前", () => {
     ["属性", '<p className="a" tabIndex={0} />', '<p class="a" tabindex={0} />'],
     ["広げて渡す属性", "<p {...{ tabIndex: 0 }} />", "<p {...{ tabindex: 0 }} />"],
     ["読み取り専用", "<input readOnly={props.readOnly} />", "<input readonly={props.readonly} />"],
+    ["React だけの指定", "<p suppressHydrationWarning />", "<p  />"],
   ])("%s", (_, before, after) => {
     expect(element(before)).toBe(after);
   });

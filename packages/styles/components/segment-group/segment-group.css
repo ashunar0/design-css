@@ -1,0 +1,195 @@
+/* SegmentGroup — root / label / control（項目を並べる面） / item（<label>） / item-control（<input type="radio">） / item-text
+
+   data-size  control に付ける。md（標準） / xs / sm / lg。control の高さは、同じ大きさの Button・Input とそろう
+
+   状態は標準の疑似クラスと aria で見る
+     :checked / :disabled / :focus-visible / root の [aria-invalid="true"]
+
+   選択中の面は control の ::before で描き、選択中の item に anchor positioning で重ねる。
+   未対応のブラウザでは、選択中の item に直接付ける。色は、subtle の Tabs と同じ */
+
+@layer ui.components {
+  [data-scope="segment-group"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 2);
+    /* 入らないときに、親ではなく control をスクロールさせる */
+    min-width: 0;
+  }
+  /* Field のラベルと同じ見た目 */
+  [data-scope="segment-group"][data-part="label"] {
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    color: var(--ui-color-fg);
+  }
+
+  [data-scope="segment-group"][data-part="control"] {
+    --_segment-height: var(--ui-control-height-md);
+    --_segment-inset: var(--ui-spacing);
+    --_segment-padding-x: calc(var(--ui-spacing) * 3);
+    --_segment-font-size: var(--ui-text-sm);
+
+    /* 同じページのほかの SegmentGroup と混ざらないよう、名前の範囲を control の中に限る */
+    anchor-scope: --_segment-selected;
+    position: relative;
+    /* item の z-index を、ページの固定ヘッダーなどと比べさせない */
+    isolation: isolate;
+    display: flex;
+    gap: calc(var(--ui-spacing) / 2);
+    width: fit-content;
+    max-width: 100%;
+    height: var(--_segment-height);
+    padding: var(--_segment-inset);
+    /* 収まらないときは横にスクロールする */
+    overflow: auto hidden;
+    scrollbar-width: none;
+    border-radius: var(--ui-radius-lg);
+    background-color: var(--ui-color-surface-sunken);
+  }
+  [data-scope="segment-group"][data-part="control"]:where([data-size="xs"]) {
+    --_segment-height: var(--ui-control-height-xs);
+    --_segment-inset: calc(var(--ui-spacing) / 2);
+    --_segment-padding-x: calc(var(--ui-spacing) * 2);
+    --_segment-font-size: var(--ui-text-xs);
+  }
+  [data-scope="segment-group"][data-part="control"]:where([data-size="sm"]) {
+    --_segment-height: var(--ui-control-height-sm);
+    --_segment-inset: calc(var(--ui-spacing) / 2);
+  }
+  [data-scope="segment-group"][data-part="control"]:where([data-size="lg"]) {
+    --_segment-height: var(--ui-control-height-lg);
+    --_segment-padding-x: calc(var(--ui-spacing) * 4);
+    --_segment-font-size: var(--ui-text-base);
+  }
+
+  /* 選択中の項目に重なる面 */
+  [data-scope="segment-group"][data-part="control"]::before {
+    content: "";
+    position: absolute;
+    top: anchor(--_segment-selected top);
+    left: anchor(--_segment-selected left);
+    width: anchor-size(--_segment-selected width);
+    height: anchor-size(--_segment-selected height);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-tab-selected-bg);
+    box-shadow: var(--ui-shadow-thumb);
+    transition-property: left, top, width, height;
+    transition-duration: var(--ui-duration-md);
+    transition-timing-function: var(--ui-ease);
+  }
+  [data-scope="segment-group"][data-part="control"]:where(:not(:has(:checked)))::before {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="segment-group"][data-part="control"]::before {
+      transition: none;
+    }
+  }
+
+  [data-scope="segment-group"][data-part="item"] {
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-md);
+
+    /* 選択中の面より手前に置く */
+    position: relative;
+    z-index: 1;
+    /* control の幅を広げたときは、項目も広げる */
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--_segment-padding-x);
+    border-radius: var(--ui-radius-md);
+    font-size: var(--_segment-font-size);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    white-space: nowrap;
+    color: var(--ui-color-fg-muted);
+    cursor: pointer;
+    transition-property: color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+  [data-scope="segment-group"][data-part="item-text"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 1.5);
+  }
+  /* 見えないまま項目の全体に重ね、フォーカスの輪だけを描く */
+  [data-scope="segment-group"][data-part="item-control"] {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border-radius: inherit;
+    cursor: inherit;
+  }
+
+  /* ---- state ------------------------------------------------------------- */
+  @media (hover: hover) {
+    [data-scope="segment-group"][data-part="item"]:where(:hover) {
+      color: var(--ui-color-fg-soft);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="segment-group"][data-part="item"]:where(:active) {
+      color: var(--ui-color-fg-soft);
+    }
+  }
+  [data-scope="segment-group"][data-part="item"]:where(:has(> :checked)) {
+    anchor-name: --_segment-selected;
+    color: var(--ui-tab-selected-fg);
+  }
+  [data-scope="segment-group"][data-part="item"]:where(:has(> :disabled)) {
+    color: var(--ui-color-fg-muted);
+    cursor: not-allowed;
+    opacity: var(--ui-disabled-opacity);
+  }
+  [data-scope="segment-group"][data-part="control"]:where([aria-invalid="true"] > *) {
+    outline: var(--ui-border-width) solid var(--ui-color-invalid);
+  }
+  /* control はスクロールするので、輪が外側で切れないよう内側に描く */
+  [data-scope="segment-group"][data-part="item-control"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
+
+  /* ---- anchor positioning に未対応のブラウザ ------------------------------- */
+  @supports not (anchor-scope: --_segment-selected) {
+    [data-scope="segment-group"][data-part="control"]::before {
+      display: none;
+    }
+    [data-scope="segment-group"][data-part="item"]:where(:has(> :checked)) {
+      background-color: var(--ui-tab-selected-bg);
+      box-shadow: var(--ui-shadow-thumb);
+    }
+  }
+
+  /* ハイコントラスト表示では背景色がなくなって選択中の項目がわからないので、システムの選択色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="segment-group"][data-part="control"] {
+      outline: var(--ui-border-width) solid;
+    }
+    /* エラーを枠の色で示せないので、太くする */
+    [data-scope="segment-group"][data-part="control"]:where([aria-invalid="true"] > *) {
+      outline-width: calc(var(--ui-border-width) * 2);
+    }
+    [data-scope="segment-group"][data-part="item"]:where(:has(> :checked)) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="segment-group"][data-part="item-control"]:where(:checked:focus-visible) {
+      outline-color: HighlightText;
+    }
+    [data-scope="segment-group"][data-part="item"]:where(:has(> :disabled)) {
+      color: GrayText;
+      opacity: 1;
+    }
+    [data-scope="segment-group"][data-part="item"]:where(:has(> :disabled:checked)) {
+      background-color: GrayText;
+      color: Canvas;
+    }
+  }
+}

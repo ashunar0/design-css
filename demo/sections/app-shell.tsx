@@ -9,7 +9,7 @@ import {
   Sidebar,
   VisuallyHidden,
 } from "@design-css/react";
-import { check, search } from "../icons";
+import { check, close, menu, search } from "../icons";
 
 const channels = [
   { name: "全体連絡", unread: true, mentions: 3 },
@@ -18,7 +18,8 @@ const channels = [
 ];
 
 /** 画面全体に使う部品なので、確認画面では高さと最小の幅を決めて表示する */
-function Sample({ size }: { size?: "sm" }) {
+function Sample({ size, drawer = false }: { size?: "sm"; drawer?: boolean }) {
+  const name = drawer ? "開閉" : (size ?? "md");
   const [current, setCurrent] = useState("ホーム");
   const [panel, setPanel] = useState(false);
   // ルーターの Link と同じように、aria-current は子の要素が付ける
@@ -32,14 +33,26 @@ function Sample({ size }: { size?: "sm" }) {
   });
   return (
     <AppShell.Root
-      style={{ height: "24rem", minWidth: "44rem", border: "1px solid var(--ui-color-border)" }}
+      sidebarDrawer={drawer}
+      style={{
+        height: "24rem",
+        minWidth: drawer ? undefined : "44rem",
+        border: "1px solid var(--ui-color-border)",
+      }}
     >
       <AppShell.Sidebar>
         <AppShell.Header>
-          <strong>サンプル商事</strong>
+          <strong style={{ flex: 1 }}>サンプル商事</strong>
+          {drawer && (
+            <AppShell.SidebarCloseTrigger asChild>
+              <IconButton label="メニューを閉じる" size="sm">
+                <Icon>{close}</Icon>
+              </IconButton>
+            </AppShell.SidebarCloseTrigger>
+          )}
         </AppShell.Header>
         <AppShell.Body>
-          <Sidebar.Content size={size} aria-label={`メニュー（${size ?? "md"}）`}>
+          <Sidebar.Content size={size} aria-label={`メニュー（${name}）`}>
             <Sidebar.Group>
               {["ホーム", "検索"].map((name) => (
                 <Sidebar.MenuItem key={name}>
@@ -75,6 +88,13 @@ function Sample({ size }: { size?: "sm" }) {
       </AppShell.Sidebar>
       <AppShell.Main>
         <AppShell.Header>
+          {drawer && (
+            <AppShell.SidebarTrigger asChild>
+              <IconButton label="メニューを開く" size="sm">
+                <Icon>{menu}</Icon>
+              </IconButton>
+            </AppShell.SidebarTrigger>
+          )}
           <strong style={{ flex: 1 }}>{current}</strong>
           <Button
             size="sm"
@@ -85,7 +105,7 @@ function Sample({ size }: { size?: "sm" }) {
             スレッド
           </Button>
         </AppShell.Header>
-        <AppShell.Body role="log" aria-label={`メッセージ（${size ?? "md"}）`} tabIndex={0}>
+        <AppShell.Body role="log" aria-label={`メッセージ（${name}）`} tabIndex={0}>
           {Array.from({ length: 20 }, (_, index) => (
             <p key={index} style={{ margin: 0, padding: "0.5rem 1rem" }}>
               <VisuallyHidden>送信者: 佐藤</VisuallyHidden>
@@ -125,6 +145,7 @@ export function AppShellSection() {
         <div style={{ overflowX: "auto" }}>
           <Sample size="sm" />
         </div>
+        <Sample drawer />
       </div>
     </section>
   );

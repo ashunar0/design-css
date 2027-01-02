@@ -1,0 +1,125 @@
+/* Command — root / control / input / list / item / item-text / item-group / item-group-label / message
+
+   項目の見た目は options.css が当てる
+     item  data-highlighted（操作の対象になっている項目） / data-disabled
+   枠は自分で持つ。Dialog と Popover の直下に置くと、枠と余白をなくして端まで広げる */
+
+@layer ui.components {
+  [data-scope="command"][data-part="root"] {
+    --_item-padding-x: calc(var(--ui-spacing) * 2);
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-md);
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg-soft);
+  }
+
+  /* ---- 検索 -------------------------------------------------------------- */
+  [data-scope="command"][data-part="control"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 2);
+    /* 文字の左端を、項目とそろえる */
+    padding-inline: calc(var(--ui-spacing) + var(--_item-padding-x));
+    border-bottom: var(--ui-border-width) solid var(--ui-color-border);
+    color: var(--ui-color-fg-muted);
+  }
+  /* Lucide の Search と同じ形。読み込み中は Spinner に替わる */
+  [data-scope="command"][data-part="control"]:where(:not(:has(> [data-scope="spinner"])))::before {
+    content: "";
+    flex-shrink: 0;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  /* フォーカスは常にこの欄にあるので、枠は付けない。操作の対象は、項目の背景で示す */
+  [data-scope="command"][data-part="input"] {
+    flex: 1;
+    min-width: 0;
+    height: calc(var(--ui-spacing) * 12);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-size: var(--ui-text-body);
+    line-height: inherit;
+    color: var(--ui-color-fg);
+  }
+  /* iPhone の Safari は、文字が 16px 未満の入力欄にフォーカスすると、画面を拡大したまま戻さない */
+  @media (pointer: coarse) {
+    [data-scope="command"][data-part="input"] {
+      /* check-css: allow Safari が拡大するかどうかの境目。デザインの値ではない */
+      font-size: max(var(--ui-text-body), 16px);
+    }
+  }
+  [data-scope="command"][data-part="input"]::placeholder {
+    color: var(--ui-color-fg-muted);
+    opacity: 1;
+  }
+
+  /* ---- 一覧 -------------------------------------------------------------- */
+  [data-scope="command"][data-part="list"] {
+    /* check-css: allow 画面のキーボードを表示した高さでも収める */
+    max-height: min(var(--ui-spacing) * 80, 50dvh);
+    padding: var(--ui-spacing);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* キーで移動したときに、上下の端に余白を残す */
+    scroll-padding-block: var(--ui-spacing);
+  }
+  /* 読み上げソフトなどで一覧に移ったとき。端まで広がっているので、輪は内側に描く */
+  [data-scope="command"][data-part="list"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: calc(var(--ui-ring-width) * -1);
+  }
+  /* リンクにした項目 */
+  [data-scope="command"][data-part="item"]:where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+  [data-scope="command"][data-part="item-group"]:where(* + *) {
+    margin-top: var(--ui-spacing);
+  }
+
+  [data-scope="command"][data-part="message"] {
+    padding: calc(var(--ui-spacing) * 8) calc(var(--ui-spacing) * 4);
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: var(--ui-color-fg-muted);
+  }
+  [data-scope="command"][data-part="message"]:where(:empty) {
+    padding: 0;
+  }
+
+  /* ---- 置く場所 ---------------------------------------------------------- */
+  :is([data-scope="dialog"], [data-scope="popover"])[data-part="content"]:where(
+      :has(> [data-scope="command"])
+    )
+    > [data-scope="command"][data-part="root"] {
+    border: 0;
+    border-radius: 0;
+  }
+  :is([data-scope="dialog"], [data-scope="popover"])[data-part="content"]:has(
+      > [data-scope="command"]
+    ) {
+    padding: 0;
+    overflow: hidden;
+  }
+  /* 絞り込むと高さが変わるので、中央ではなく上の位置を固定する */
+  [data-scope="dialog"][data-part="content"]:has(> [data-scope="command"]) {
+    /* check-css: allow 画面の高さ */
+    margin-top: 12dvh;
+  }
+}

@@ -229,6 +229,345 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 
 - 長い英単語や URL は、途中で折り返す。`page.css` を読み込んでいなくても同じ
 
+## 区切り線
+
+`Separator` は横の線を引く。`orientation="vertical"` では縦の線になり、横に並べた要素（`display: flex` の中）の間に置く。
+
+- 前後の余白はない。並べる側の `gap` などで指定する
+- 標準では読み上げない。見出しがなく、線だけで内容が分かれる場合は、`decorative={false}` を指定する
+- Menu の中では `Menu.Separator` を使う
+
+## キーボードのキーの表示
+
+`Kbd` は、文、Button、Menu の項目、Tooltip の中に置ける。置いた場所の行の高さは変わらない。組み合わせは、キーごとに `Kbd` を分けて並べる。
+
+```tsx
+<Menu.Item value="search">
+  検索 <Kbd>⌘</Kbd> <Kbd>K</Kbd>
+</Menu.Item>
+```
+
+- Menu の項目の中では、右端に寄る
+- キーを押したときの処理は含まない。`useHotkey` を使う
+- Button や Menu の項目の中では、キーも名前の一部として読み上げられる。読み上げない場合は `aria-hidden="true"` を指定し、ボタンの `aria-keyshortcuts` でキーを伝える
+
+## 開閉する表示
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+- ページ内検索で閉じた内容が見つかった場合と、閉じた内容の中の要素へリンクで移動した場合は、ブラウザが自動で開く。このときも `onOpenChange`・`onValueChange` が呼ばれる
+- `open` や `value` を渡し、`onOpenChange` や `onValueChange` で値を変えなければ、開閉しない
+- `Accordion` で `multiple` を指定しない場合は、`value` に 2 つ以上渡しても、先頭の項目だけが開く
+- 見出しとして扱う場合は、中に見出しを置く。文字の大きさと太さは変わらない
+
+```tsx
+<Accordion.ItemTrigger>
+  <h3>締め日はいつですか</h3>
+</Accordion.ItemTrigger>
+```
+
+- `Collapsible.Trigger` と `Accordion.ItemTrigger` は `<summary>` で、ボタンには変えられない。離れた場所のボタンで開閉する場合は、`open` を指定する
+- 閉じている間も、中身は描画されている。入力した値は残る
+
+## 選択する部品の使い分け
+
+| 部品 | 選択できる数 | フォームでの送信 | 使う場面 |
+|---|---|---|---|
+| `SegmentGroup` | 必ず 1 つ | できる | 短い選択肢が 2〜5 個。一覧とカードの切り替え、端数処理など |
+| `RadioGroup` | 必ず 1 つ | できる | 選択肢の文字が長い場合や、補足文を付ける場合 |
+| `Select` | 1 つか複数 | できる | 選択肢が 6 個以上の場合や、置く場所が狭い場合 |
+| `Checkbox.Group` | 複数 | できる | フォームで複数を選択する場合 |
+| `ToggleGroup` | 0 個か 1 つ。`multiple` で複数 | できない | 押すとすぐに反映される操作。一覧の絞り込み、文字の書式など |
+| `Tabs` | 必ず 1 つ | できない | 選択に合わせて、すぐ下の内容を入れ替える場合 |
+
+- 同じデータの並べ方だけを変える場合は `SegmentGroup`、タブごとに違う内容を表示する場合は `Tabs` を使う。`Tabs` は、読み上げソフトに「タブ」と「タブの内容」の対応が伝わる
+- `ToggleGroup` は、選択中の項目をもう一度押すと外れる。必ず 1 つを選択する場合は `SegmentGroup` を使う
+
+## 時刻の入力
+
+`TimeInput` の値は `"09:30"` の形の文字列で、未入力は `""`。
+
+| 入力 | 扱い |
+|---|---|
+| `9:30`、`0930`、`930`、`9時30分`、`9時半` | `"09:30"` になる。全角でもよい |
+| `9`、`9時` | `"09:00"` になる |
+| `午後3時`、`3:00 PM` | `"15:00"` になる |
+| `09:30:00` | 秒が `00` の場合だけ、`"09:30"` になる |
+| `24:00`、`9:60`、`12345` | 時刻として扱わず、元の値に戻す |
+| `min`・`max` の外の時刻 | 値として渡し、エラーにする |
+
+- `onValueChange` は、欄を離れるか Enter を押したときに呼ぶ。入力の途中では呼ばない
+- Enter は、1 回目で時刻を確定し、2 回目でフォームを送信する
+- 30 分ごとのように、決まった時刻から選択する場合は `Select` を使う
+
+日時を一緒に入力する場合は、`Fieldset` の中に `DatePicker` と `TimeInput` を並べる。
+
+```tsx
+<Fieldset.Root>
+  <Fieldset.Legend>公開日時</Fieldset.Legend>
+  <Field.Root>
+    <Field.Label>日付</Field.Label>
+    <DatePicker.Root value={date} onValueChange={(details) => setDate(details.value)}>
+      {/* 中は「日付の入力」と同じ */}
+    </DatePicker.Root>
+  </Field.Root>
+  <Field.Root>
+    <Field.Label>時刻</Field.Label>
+    <TimeInput value={time} onValueChange={(details) => setTime(details.value)} />
+  </Field.Root>
+</Fieldset.Root>
+```
+
+両方を入力した場合だけ、`${date[0]}T${time}` で `"2026-12-28T09:30"` になる。タイムゾーンは含まれないので、サーバーに送る前に `+09:00` などを付ける。
+
+## タグの入力
+
+`TagsInput` の値は、文字列の配列。
+
+| 操作 | 動作 |
+|---|---|
+| Enter、入力欄を離れる | 入力中の文字をタグにする。文字がない場合の Enter は、フォームを送信する |
+| `,`、`、` の入力 | その前までの文字をタグにする |
+| 改行・タブ・カンマ・読点を含む文字の貼り付け | 分割して、それぞれをタグにする。表計算ソフトの列も貼り付けられる |
+| 何も入力していない状態の Backspace | 最後のタグを外す。押し続けて文字を消した場合は外さない |
+| すでにあるタグの入力 | 追加しない |
+| `max` を超える入力 | 入力欄に残してエラーにする。フォームは送信できない |
+
+- 日本語入力の変換を確定する Enter では、タグを追加しない
+- 前後の空白は除く。全角と半角、大文字と小文字は、別のタグとして扱う
+- 形式の確認（メールアドレスなど）はしない。`onValueChange` で確認し、`invalid` と `Field.ErrorText` で伝える
+
+## Tooltip・Popover・HoverCard の使い分け
+
+| 部品 | 表示する操作 | 中のリンクやボタン | 使う場面 |
+|---|---|---|---|
+| `Tooltip` | マウスを乗せる、フォーカス | 置けない | アイコンだけのボタンの名前や、短い補足 |
+| `HoverCard` | マウスを乗せる、フォーカス | 置ける | リンク先の情報。担当者、取引先、申請の概要など |
+| `Popover` | ボタンを押す | 置ける | 入力欄のある表示や、必須の情報。タッチでも表示する場合 |
+
+- `Tooltip` と `HoverCard` は、タッチでは表示されない。`HoverCard` には、リンク先の画面でも確認できる情報だけを置く
+- `HoverCard.Content` は `HoverCard.Trigger` のすぐ後ろに置く。間にほかのリンクを置くと、Tab で中に移る前に、そのリンクに移る
+- `HoverCard.Content` は `<div>` なので、`<p>` の中には置けない。文の途中に置く場合は、段落を `<div>` にする
+- `HoverCard` の中に入力欄を置かない。マウスが離れると閉じる
+
+## 右クリックのメニュー
+
+`Menu.Trigger` の代わりに `Menu.ContextTrigger` を置くと、囲んだ範囲を右クリックした位置に開く。中の項目の書き方は、ボタンから開く `Menu` と同じ。
+
+```tsx
+const [id, setId] = useState<string | null>(null);
+
+<Menu.Root aria-label="請求書の操作" onTriggerValueChange={({ value }) => setId(value)}>
+  <Table.Root>
+    <Table.Body>
+      {invoices.map((invoice) => (
+        <Menu.ContextTrigger key={invoice.id} value={invoice.id} asChild>
+          <Table.Row>…</Table.Row>
+        </Menu.ContextTrigger>
+      ))}
+    </Table.Body>
+  </Table.Root>
+  <Menu.Content>
+    <Menu.Item value="copy" onSelect={() => copy(id)}>複製</Menu.Item>
+    <Menu.Item value="delete" tone="danger" onSelect={() => remove(id)}>削除</Menu.Item>
+  </Menu.Content>
+</Menu.Root>;
+```
+
+- **右クリックできることは画面からわからない。** 同じ操作を「…」のボタンなどからもできるようにする。項目を 1 つのコンポーネントにまとめ、`Menu.Trigger` を置いた別の `Menu.Root` でも使う
+- 1 つの `Menu.Root` には、`Menu.Trigger` と `Menu.ContextTrigger` のどちらかだけを置く。両方を置くと、ボタンから開いたときの位置が決まらない
+- 範囲が 1 つなら、`value` は不要
+- タッチでは、約 0.7 秒の長押しで開く。Android では、ブラウザの長押しと同じ時間で開く
+- キーボードでは、範囲の中のリンクやボタンにフォーカスがあるときに、Shift+F10 かメニューキーで開く
+- 入力欄の上では開かず、ブラウザのメニューを表示する。リンクの上では開くので、「新しいタブで開く」などのブラウザの項目は使えなくなる
+- `aria-label` は、メニューの名前として読み上げられる
+
+## コマンドパレットの検索と項目
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+- `keywords` を指定すると、よみがななど、画面に表示しない文字でも検索できる。大文字と小文字、全角と半角、ひらがなとカタカナは区別しない
+- `keys` は表示だけで、キーを押しても実行しない。キーで実行する処理は `useHotkey` で登録する
+- `Dialog.Root` に `unmountOnExit` を付けると、開き直したときに、前に入力した文字が消える
+- 項目の中身を変える場合は、子に関数を渡す。`<Command items={items}>{(item) => …}</Command>`
+
+サーバーで検索する場合は、`filter={false}` を付け、`onInputValueChange` で `items` を変える。`loading` を付けている間は、読み込み中と表示する。
+
+```tsx
+<Command
+  items={results}
+  filter={false}
+  loading={isLoading}
+  onInputValueChange={({ inputValue }) => search(inputValue)}
+  onSelect={({ value }) => open(value)}
+/>
+```
+
+項目をリンクにする場合は、`Command.Root` から組み立てる。絞り込みも自分で行う。子には `<a>` かルーターの `Link` を渡す。このライブラリの `Link` を渡すと、文中のリンクの見た目になる。
+
+```tsx
+<Command.Root inputValue={query} onInputValueChange={({ inputValue }) => setQuery(inputValue)}>
+  <Command.Input placeholder="ページを検索" />
+  <Command.List>
+    {pages
+      .filter((page) => page.title.includes(query))
+      .map((page) => (
+        <Command.Item key={page.url} value={page.url} asChild>
+          <a href={page.url}>{page.title}</a>
+        </Command.Item>
+      ))}
+  </Command.List>
+  <Command.Empty />
+</Command.Root>
+```
+
+## 領域の大きさの保存と非表示
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+大きさを保存する場合は、`onResizeEnd` で受け取る。ドラッグ中に何度も呼ばれる `onResize` ではなく、離したときに呼ばれる `onResizeEnd` を使う。
+
+```tsx
+// サーバーで Cookie を読み、defaultSize に渡す
+<Splitter.Root
+  panels={panels}
+  defaultSize={savedSize ?? [30, 70]}
+  onResizeEnd={({ size }) => {
+    document.cookie = `split=${JSON.stringify(size)}; path=/; max-age=31536000`;
+  }}
+>
+```
+
+- サーバーで描画する場合は、Cookie に保存する。`localStorage` はサーバーで読めないので、画面の表示後に境界が動く
+- `defaultSize` は、すべての領域の割合を数値で指定する。`"240px"` のような指定では、画面の表示後に境界が 1px 未満動くことがある
+
+領域を隠す場合は、`collapsible` を付け、`size` で大きさを渡す。大きさが 0 の領域は、中の入力欄やリンクに移動できない。境界で Enter を押しても、隠したり戻したりできる。
+
+```tsx
+const [size, setSize] = useState([30, 70]);
+const isOpen = size[0] !== 0;
+
+<Button onClick={() => setSize(isOpen ? [0, 100] : [30, 70])}>
+  {isOpen ? "一覧を非表示" : "一覧を表示"}
+</Button>
+<Splitter.Root
+  panels={[{ id: "list", minSize: 20, collapsible: true }, { id: "detail" }]}
+  size={size}
+  onResize={(details) => setSize(details.size)}
+>
+```
+
+- `ResizeTrigger` の `aria-label` は、読み上げられる名前。省略すると「幅を調整」か「高さを調整」になる
+- 矢印キーで 1%、Shift と一緒なら 10% 動く。`keyboardResizeBy` で変えられる
+- ドラッグ中のマウスカーソルは、Zag.js が `<style>` を追加して変える。CSP で `<style>` を制限している場合は、`nonce` を渡す
+- スマートフォンの幅では、左右に分けると狭い。縦に並べるか、片方だけを表示する
+
+## 階層の表示の読み込みと組み立て
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+子を後から読み込む場合は、`children` に空の配列を渡し、`loadChildren` を指定する。開いたときに 1 回だけ呼ばれ、読み込みが終わると開く。失敗すると閉じたままになり、もう一度開くと呼び直す。
+
+```tsx
+<TreeView
+  items={[{ label: "営業部", value: "sales", children: [] }]}
+  aria-label="部署"
+  loadChildren={(item, { signal }) => fetchTeams(item.value, signal)}
+  onLoadChildrenError={() => toaster.create({ title: "読み込めませんでした", type: "error" })}
+/>
+```
+
+項目をリンクにする場合や、名前を変更できるようにする場合は、`TreeView.Root` から組み立てる。階層をたどるコンポーネントを 1 つ書き、自分自身を呼び出す。
+
+```tsx
+type Page = { id: string; title: string; children?: Page[] };
+
+const collection = createTreeCollection<Page>({
+  nodeToValue: (page) => page.id,
+  nodeToString: (page) => page.title,
+  rootNode: { id: "", title: "", children: pages },
+});
+
+function PageNode({ node, indexPath }: { node: Page; indexPath: number[] }) {
+  return (
+    <TreeView.NodeProvider node={node} indexPath={indexPath}>
+      {node.children ? (
+        <TreeView.Branch>
+          <TreeView.BranchControl>
+            <TreeView.BranchIndicator />
+            <TreeView.BranchText>{node.title}</TreeView.BranchText>
+          </TreeView.BranchControl>
+          <TreeView.BranchContent>
+            <TreeView.BranchIndentGuide />
+            {node.children.map((child, index) => (
+              <PageNode key={child.id} node={child} indexPath={[...indexPath, index]} />
+            ))}
+          </TreeView.BranchContent>
+        </TreeView.Branch>
+      ) : (
+        <TreeView.Item asChild>
+          <a href={`/pages/${node.id}`}>
+            <TreeView.ItemText>{node.title}</TreeView.ItemText>
+          </a>
+        </TreeView.Item>
+      )}
+    </TreeView.NodeProvider>
+  );
+}
+
+<TreeView.Root collection={collection}>
+  <TreeView.Tree aria-label="ページ">
+    {pages.map((page, index) => (
+      <PageNode key={page.id} node={page} indexPath={[index]} />
+    ))}
+  </TreeView.Tree>
+</TreeView.Root>;
+```
+
+- 名前を変更できるようにする場合は、`Item` と `BranchControl` の中に `TreeView.NodeRenameInput` を置き、`Root` に `canRename` と `onRenameComplete` を渡す。F2 で変更を始め、Enter で確定し、Esc でキャンセルする
+- F2 は画面からわからず、タッチでは押せない。`TreeView.Context` の `startRenaming` を、メニューなどからも呼べるようにする
+- 行を押すと、選択と同時に開閉する。選択だけにする場合は、`expandOnClick={false}` を指定する。開閉は → と ← でできる
+- 文字を入力すると、その文字で始まる項目に移る。日本語の名前には、キーボードの文字と一致しないので移れない
+- 一覧の高さを決める場合は、`TreeView.Root` を囲む要素ではなく、`TreeView.Tree` に `style` で指定する
+
+## 左のメニューの開閉
+
+`AppShell.Root` に `sidebarDrawer` を指定したときの、細かい動作を説明する。書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+- メニューは、幅が 48rem 未満の画面で隠れる。サーバーで描画した HTML のままで、画面の幅に合わせて表示される
+- 中のリンクを押すと閉じる。新しいタブで開く操作では閉じない。リンク以外の項目で閉じる場合は、`AppShell.SidebarCloseTrigger` に `asChild` で渡す
+- 開いた状態で画面が広くなると、自動で閉じ、横に並ぶ表示に戻る
+- 開いたときの幅は、`AppShell.Sidebar` の幅と同じ。`className` で変更できる
+- 読み上げの名前は「メニュー」。変更する場合は、`AppShell.Sidebar` に `aria-label` を指定する
+- 開閉の状態をアプリで持つ場合は、`sidebarOpen` と `onSidebarOpenChange` を指定する
+
+広い画面でもメニューを隠せるようにする場合は、アプリで状態を持ち、48rem 以上の画面だけに `display: none` を指定する。中の状態は残る。次の例は Tailwind CSS の書き方で、`md` が 48rem にあたる。
+
+```tsx
+const [isCollapsed, setIsCollapsed] = useState(false);
+
+<AppShell.Root sidebarDrawer>
+  <AppShell.Sidebar className={isCollapsed ? "md:hidden" : undefined}>…</AppShell.Sidebar>
+  <AppShell.Main>
+    <AppShell.Header>
+      <AppShell.SidebarTrigger asChild>
+        <IconButton label="メニューを開く">{menuIcon}</IconButton>
+      </AppShell.SidebarTrigger>
+      <IconButton
+        className="max-md:hidden"
+        label="メニューの表示"
+        aria-expanded={!isCollapsed}
+        onClick={() => setIsCollapsed(!isCollapsed)}
+      >
+        {menuIcon}
+      </IconButton>
+    </AppShell.Header>
+  </AppShell.Main>
+</AppShell.Root>;
+```
+
+`hidden` 属性は使わない。狭い画面で、メニューを開いても表示されなくなる。
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
