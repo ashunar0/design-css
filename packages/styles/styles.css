@@ -22,6 +22,7 @@
 @import "./components/heading/heading.css";
 @import "./components/avatar/avatar.css";
 @import "./components/card/card.css";
+@import "./components/empty/empty.css";
 @import "./components/separator/separator.css";
 @import "./components/app-shell/app-shell.css";
 @import "./components/sidebar/sidebar.css";

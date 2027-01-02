@@ -13,6 +13,7 @@ export * from "./generated/components/date-picker";
 export * from "./generated/components/description-list";
 export * from "./generated/components/dialog";
 export * from "./generated/components/drawer";
+export * from "./generated/components/empty";
 export * from "./generated/components/field";
 export * from "./generated/components/file-upload";
 export * from "./generated/components/heading";

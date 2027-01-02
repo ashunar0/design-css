@@ -1,6 +1,6 @@
 # @design-css/hono
 
-`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、44 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、45 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。状態は `hono/jsx/signal` の signal で扱う。React で使う場合は `@design-css/react` をインストールする。
 
@@ -114,7 +114,7 @@ export function Confirm() {
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
-| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
+| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`Separator`（区切り線）、`VisuallyHidden` |
 
@@ -186,6 +186,31 @@ export function MemberCard({ name }: { name: string | undefined }) {
 ```
 
 `Skeleton` は読み上げない。読み込み中であることは、囲む要素の `aria-busy` や、`Spinner` で伝える。
+
+### データがないときの表示
+
+検索の結果や一覧が 0 件のときに、`Empty` で理由と次の操作を表示する。
+
+```tsx
+// src/no-invoices.tsx
+import { Button, Empty } from "@design-css/hono";
+
+export function NoInvoices({ onClear }: { onClear: () => void }) {
+  return (
+    <Empty.Root>
+      <Empty.Title>該当する請求書がありません</Empty.Title>
+      <Empty.Description>検索条件を変更してください。</Empty.Description>
+      <Empty.Actions>
+        <Button onClick={onClear}>条件をクリア</Button>
+      </Empty.Actions>
+    </Empty.Root>
+  );
+}
+```
+
+- `Empty.Icon` を `Empty.Title` の前に置くと、丸い面の中にアイコンを表示する。どのパーツも省略できる
+- Card や Dialog の中など、すでに枠がある場所では、`Empty.Root` に `emphasis="plain"` を指定すると、枠と背景がなくなる
+- 見出しは `h3`。レベルを変える場合は、`Empty.Title` に `asChild` を指定する
 
 ### 通知
 
