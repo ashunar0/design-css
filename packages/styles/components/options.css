@@ -185,14 +185,15 @@
       [data-scope="menu"],
       [data-scope="command"]
     ):is([data-part="item"], [data-part="trigger-item"]) {
+      &:where([data-disabled]) {
+        color: GrayText;
+        opacity: 1;
+      }
+      /* 無効な項目にカーソルがあることもあるので、無効の色より後に書く */
       &:where([data-highlighted]) {
         forced-color-adjust: none;
         background-color: Highlight;
         color: HighlightText;
-      }
-      &:where([data-disabled]) {
-        color: GrayText;
-        opacity: 1;
       }
     }
     :is(
@@ -215,15 +216,15 @@
         [data-scope="select"],
         [data-scope="combobox"],
         [data-scope="menu"]
-      )[data-part="item-indicator"]:where([data-highlighted] > :empty)::before {
-      background-color: HighlightText;
+      )[data-part="item-indicator"]:where([data-disabled] > :empty)::before {
+      background-color: GrayText;
     }
     :is(
         [data-scope="select"],
         [data-scope="combobox"],
         [data-scope="menu"]
-      )[data-part="item-indicator"]:where([data-disabled] > :empty)::before {
-      background-color: GrayText;
+      )[data-part="item-indicator"]:where([data-highlighted] > :empty)::before {
+      background-color: HighlightText;
     }
   }
 }

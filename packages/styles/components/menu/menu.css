@@ -73,6 +73,9 @@
   }
 
   @media (forced-colors: active) {
+    [data-scope="menu"][data-part="item"]:where([data-tone="danger"][data-disabled]) {
+      color: GrayText;
+    }
     [data-scope="menu"][data-part="item"]:where([data-tone="danger"][data-highlighted]) {
       color: HighlightText;
     }
@@ -81,11 +84,11 @@
       forced-color-adjust: none;
       background-color: CanvasText;
     }
-    [data-scope="menu"][data-part="trigger-item"]:where([data-highlighted])::after {
-      background-color: HighlightText;
-    }
     [data-scope="menu"][data-part="trigger-item"]:where([data-disabled])::after {
       background-color: GrayText;
+    }
+    [data-scope="menu"][data-part="trigger-item"]:where([data-highlighted])::after {
+      background-color: HighlightText;
     }
   }
 }
