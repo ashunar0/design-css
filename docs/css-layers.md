@@ -55,6 +55,20 @@
 - 確認済み（Chromium。`utilities` レイヤーに置いたクラスで、開いた状態の幅を計測）: Dialog・Popover・HoverCard・Tooltip は `max-w-*`、Drawer・Toast は `w-*` で広げられる。狭くするのは、どれも `max-w-*` でできる
 - 注意: Dialog・Drawer の余白を `p-*` で変えると、× の位置と、Drawer の中の打ち消しの余白は 24px のまま変わらない
 
+### `design.css` とコンポーネントの CSS の分担（2027-01-02）
+
+`design.css` には値を、各コンポーネントの CSS には値の使い方を書く。デザインの違いは、この 2 つで完結させることを目標にする。
+
+- kohaku は、元の見た目と細部まで同じでなくてよい。hisui と kohaku の `adjustments.css` は、なくす方向で整理する
+- 光るボタンやすりガラスのカードのような演出は、仕組みにしない。必要なデザインだけが、普通の CSS を書く
+
+### 見た目の種類（2027-01-02）
+
+Tabs・Alert・Table の種類は、コンポーネントごとに `emphasis` で指定する。`design.css` から標準の種類を切り替える `--ui-tabs-emphasis`・`--ui-alert-emphasis`・`--ui-table-emphasis` は削除する。
+
+- 理由: 種類は値ではなく形の選択で、コンポーネントの担当。切り替えているデザインは kohaku だけ
+- `decisions.md` の、変数の値で種類を切り替える決定を変更することになる
+
 ## shadcn/ui との違い
 
 「意味で名付けた色の変数を書き換えると、全体の見た目が変わる」という部分は同じ。違うのは、変数にしている範囲。
