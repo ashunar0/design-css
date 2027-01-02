@@ -51,9 +51,11 @@ test("範囲の外の時刻は残して、送信できないようにする。�
   expect(field.element().validationMessage).toBe("18:00 以前の時刻を入力してください。");
   await page.getByRole("button", { name: "送信" }).click();
   expect(sent()).toBe("");
-  await page.getByRole("button", { name: "リセット" }).click();
+  // Firefox では、欄を離れるまで、エラーの吹き出しがボタンに重なる。マウスを使わずに押す
+  const press = (name) => page.getByRole("button", { name }).element().click();
+  press("リセット");
   await expect.element(field).toHaveValue("10:00");
   await expect.poll(() => field.element().validationMessage).toBe("");
-  await page.getByRole("button", { name: "送信" }).click();
+  press("送信");
   await expect.poll(sent).toBe("start=10:00");
 });
