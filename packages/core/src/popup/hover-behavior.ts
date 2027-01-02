@@ -37,6 +37,8 @@ export function createHoverBehavior() {
   // 待っている間に描き直されるので、引数で受け取らず、update で最新のものに替える
   let config: HoverConfig | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  /** マウスが動くのを待つのをやめる */
+  let stopWaiting: (() => void) | undefined;
 
   // 待っている開閉は取り消す。同じ値を頼むと、取り消すだけになる
   const request = (open: boolean, delay = 0) => {
@@ -48,6 +50,35 @@ export function createHoverBehavior() {
     else config.setOpen(open);
   };
   const close = () => request(false);
+
+  // ほかのものを表示中なら、待たずに切り替える。待っている間にキーボードを使い始めたら、表示しない
+  const openByPointer = () => {
+    clearTimeout(timer);
+    if (!config || config.open) return;
+    timer = setTimeout(
+      () => {
+        if (!usingKeyboard) config?.setOpen(true);
+      },
+      closeShown ? 0 : config.openDelay,
+    );
+  };
+  // キーボードで移ってページがスクロールすると、動かしていないマウスの下に来た要素にも enter が届く。
+  // そこで表示すると、フォーカスしているものの説明が消えるので、マウスが動くまで待つ
+  const waitForMove = (enter: PointerEvent) => {
+    stopWaiting?.();
+    const onMove = (event: PointerEvent) => {
+      // 動いていなくても move が届くブラウザがある
+      if (event.screenX === enter.screenX && event.screenY === enter.screenY) return;
+      stopWaiting?.();
+      usingKeyboard = false;
+      openByPointer();
+    };
+    window.addEventListener("pointermove", onMove, true);
+    stopWaiting = () => {
+      window.removeEventListener("pointermove", onMove, true);
+      stopWaiting = undefined;
+    };
+  };
 
   // 外側の Dialog や Popover も一緒に閉じる。フォーカスで表示されただけのもののために、Esc を 2 回押させない
   const onEscape = (event: KeyboardEvent) => {
@@ -78,6 +109,7 @@ export function createHoverBehavior() {
     /** 外されるときに呼ぶ */
     dispose() {
       clearTimeout(timer);
+      stopWaiting?.();
       unwatch();
       config = null;
     },
@@ -86,14 +118,18 @@ export function createHoverBehavior() {
     // 出た内容の上にマウスを移せるようにするため（WCAG 1.4.13）。タッチでは表示しない
     onPointerEnter(event: PointerEvent) {
       if (!config || ignores(event) || event.pointerType === "touch") return;
-      // ほかのものを表示中なら、待たずに切り替える
-      request(true, closeShown ? 0 : config.openDelay);
+      if (usingKeyboard && !config.open) waitForMove(event);
+      else openByPointer();
     },
     onPointerLeave(event: PointerEvent) {
+      stopWaiting?.();
       if (config && event.pointerType !== "touch") request(false, config.closeDelay);
     },
     // onClick は、キーボードで押したとき
-    onPointerDown: close,
+    onPointerDown() {
+      stopWaiting?.();
+      close();
+    },
     onClick: close,
     onFocus(event: FocusEvent) {
       if (!ignores(event) && usingKeyboard) request(true);
