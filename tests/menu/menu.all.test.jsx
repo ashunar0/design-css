@@ -41,7 +41,9 @@ test("入れ子を → で開き、← で戻る。選択すると、すべて�
   expect(state()).toEqual([2, ["共有", "メール"]]);
   await userEvent.keyboard("{ArrowLeft}");
   await expect.poll(state).toEqual([1, ["共有"]]);
-  await expect.poll(current).toBe("共有");
+  // 閉じた直後は、フォーカスがまだ親のメニューに戻っていない。その間に押したキーは無視される
+  await expect.element(page.getByRole("menu")).toHaveFocus();
+  expect(current()).toBe("共有");
   await userEvent.keyboard("{ArrowRight}");
   await expect.poll(current).toBe("メール");
   await userEvent.keyboard("{Enter}");
