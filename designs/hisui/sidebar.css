@@ -1,8 +1,11 @@
 /* hisui の sidebar。標準と違うところだけを書く */
 
 @layer ui.design {
-  /* 現在のページは、背景だけで示す */
-  [data-scope="sidebar"][data-part="menu-button"][aria-current="page"] {
-    color: inherit;
+  /* ハイコントラスト表示では、コンポーネントの色をそのまま使う */
+  @media not (forced-colors: active) {
+    /* 現在のページは、背景だけで示す */
+    [data-scope="sidebar"][data-part="menu-button"][aria-current="page"] {
+      color: inherit;
+    }
   }
 }

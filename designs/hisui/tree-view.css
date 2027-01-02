@@ -1,8 +1,11 @@
 /* hisui の tree-view。標準と違うところだけを書く */
 
 @layer ui.design {
-  /* 選択中の項目は、背景だけで示す */
-  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"])[data-selected] {
-    color: inherit;
+  /* ハイコントラスト表示では、コンポーネントの色をそのまま使う */
+  @media not (forced-colors: active) {
+    /* 選択中の項目は、背景だけで示す */
+    [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"])[data-selected] {
+      color: inherit;
+    }
   }
 }
