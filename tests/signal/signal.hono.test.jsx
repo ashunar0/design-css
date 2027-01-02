@@ -1,10 +1,14 @@
 // signal で開閉や名前を変えても、コンポーネントを描き直さない。最前面への表示は happy-dom で再現できない
+import "@design-css/styles/accordion.css";
+import "@design-css/styles/collapsible.css";
 import "@design-css/styles/dialog.css";
 import "@design-css/styles/drawer.css";
 import "@design-css/styles/popover.css";
 import "@design-css/styles/toast.css";
 import "@design-css/styles/tooltip.css";
 import { mount } from "#lib";
+import { Accordion } from "#ui/accordion";
+import { Collapsible } from "#ui/collapsible";
 import { Dialog } from "#ui/dialog";
 import { Drawer } from "#ui/drawer";
 import { Popover } from "#ui/popover";
@@ -103,4 +107,41 @@ test("Toaster の名前", async () => {
   // 名前の付いたボタンだけを描き直す。通知は描き直さない
   closeLabel.value = "消す";
   await expect.poll(names).toEqual(["お知らせ", "消す"]);
+});
+
+test("Collapsible の開閉と disabled", async () => {
+  const [open, props] = control();
+  const disabled = signal(false);
+  mount(() => (
+    <Collapsible.Root {...props} disabled={disabled}>
+      <Collapsible.Trigger>詳細条件</Collapsible.Trigger>
+      <Collapsible.Content>中身</Collapsible.Content>
+    </Collapsible.Root>
+  ));
+  const isOpen = () => document.querySelector("details").open;
+  const isDisabled = () => document.querySelector("summary").getAttribute("aria-disabled");
+  await expect.poll(isOpen).toBe(false);
+  await change(() => (open.value = true), isOpen, true);
+  await change(() => page.getByText("詳細条件").click(), isOpen, false);
+  expect(open.value).toBe(false);
+  await change(() => (disabled.value = true), isDisabled, "true");
+});
+
+test("Accordion の value", async () => {
+  const value = signal(["A"]);
+  mount(() => (
+    <Accordion.Root value={value} onValueChange={(details) => (value.value = details.value)}>
+      {["A", "B"].map((name) => (
+        <Accordion.Item key={name} value={name}>
+          <Accordion.ItemTrigger>見出し {name}</Accordion.ItemTrigger>
+          <Accordion.ItemContent>中身 {name}</Accordion.ItemContent>
+        </Accordion.Item>
+      ))}
+    </Accordion.Root>
+  ));
+  const state = () => [...document.querySelectorAll("details")].map((e) => e.open);
+  await expect.poll(state).toEqual([true, false]);
+  await change(() => (value.value = ["B"]), state, [false, true]);
+  await change(() => page.getByText("見出し A").click(), state, [true, false]);
+  expect(value.value).toEqual(["A"]);
 });

@@ -1,4 +1,5 @@
 // Hono JSX 用のコンポーネント。ここに並べたものを、React 版から作る
+export * from "./generated/components/accordion";
 export * from "./generated/components/actions";
 export * from "./generated/components/alert";
 export * from "./generated/components/app-shell";
@@ -9,6 +10,7 @@ export * from "./generated/components/button";
 export * from "./generated/components/card";
 export * from "./generated/components/checkbox";
 export * from "./generated/components/clipboard";
+export * from "./generated/components/collapsible";
 export * from "./generated/components/combobox";
 export * from "./generated/components/date-picker";
 export * from "./generated/components/description-list";

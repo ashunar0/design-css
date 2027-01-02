@@ -1,0 +1,153 @@
+/* disclosure — 開閉する箱（<details>）と、押して開閉する行（<summary>）。Collapsible と Accordion で同じ見た目
+
+   箱は collapsible の root と accordion の item、行は collapsible の trigger と accordion の item-trigger。
+   状態は、箱の open 属性と、行の aria-disabled="true" で見る。中身（::details-content）は content の外側の枠 */
+
+@layer ui.shared {
+  :is([data-scope="collapsible"][data-part="root"], [data-scope="accordion"][data-part="item"]) {
+    /* 中身の高さまで動かす。対応していないブラウザでは、すぐに開閉する */
+    interpolate-size: allow-keywords;
+
+    min-width: 0;
+  }
+  :is(
+    [data-scope="collapsible"][data-part="root"],
+    [data-scope="accordion"][data-part="item"]
+  ):where(:has(> [aria-disabled="true"])) {
+    cursor: not-allowed;
+  }
+  :is(
+    [data-scope="collapsible"][data-part="root"],
+    [data-scope="accordion"][data-part="item"]
+  )::details-content {
+    height: 0;
+    overflow: clip;
+    transition-property: height, content-visibility;
+    transition-duration: var(--ui-duration-md);
+    transition-timing-function: var(--ui-ease);
+    /* height は含めない。含めると、対応していないブラウザで、半分の時間が過ぎるまで開閉しない */
+    transition-behavior: normal, allow-discrete;
+  }
+  /* 開き終わったら切り取らない。中の入力欄のフォーカスの輪が、左右の端で欠けるのを防ぐ */
+  :is(
+      [data-scope="collapsible"][data-part="root"],
+      [data-scope="accordion"][data-part="item"]
+    ):where([open])::details-content {
+    height: auto;
+    overflow: visible;
+    transition-property: height, content-visibility, overflow;
+    transition-duration: var(--ui-duration-md), var(--ui-duration-md), 0s;
+    transition-delay: 0s, 0s, var(--ui-duration-md);
+    transition-behavior: normal, allow-discrete, allow-discrete;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(
+      [data-scope="collapsible"][data-part="root"],
+      [data-scope="accordion"][data-part="item"]
+    )::details-content {
+      transition: none;
+    }
+  }
+
+  :is(
+    [data-scope="collapsible"][data-part="content"],
+    [data-scope="accordion"][data-part="item-content"]
+  ) {
+    /* 中に置いた要素の動きを変えない */
+    interpolate-size: numeric-only;
+
+    min-width: 0;
+    cursor: auto;
+  }
+
+  :is(
+    [data-scope="collapsible"][data-part="trigger"],
+    [data-scope="accordion"][data-part="item-trigger"]
+  ) {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 2);
+    list-style: none;
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-font-medium);
+    line-height: var(--ui-leading-ui);
+    color: var(--ui-color-fg);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  :is(
+    [data-scope="collapsible"][data-part="trigger"],
+    [data-scope="accordion"][data-part="item-trigger"]
+  )::-webkit-details-marker {
+    display: none;
+  }
+  /* 中に置いた見出しは、レベルだけを伝える。見た目は変えない */
+  :is(
+      [data-scope="collapsible"][data-part="trigger"],
+      [data-scope="accordion"][data-part="item-trigger"]
+    )
+    > :where(h1, h2, h3, h4, h5, h6) {
+    min-width: 0;
+    margin: 0;
+    font: inherit;
+  }
+  /* Lucide の ChevronDown と同じ形 */
+  :is(
+    [data-scope="collapsible"][data-part="trigger"],
+    [data-scope="accordion"][data-part="item-trigger"]
+  )::after {
+    content: "";
+    flex-shrink: 0;
+    width: var(--ui-icon-size-md);
+    height: var(--ui-icon-size-md);
+    background-color: var(--ui-color-fg-muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: rotate var(--ui-duration-md) var(--ui-ease);
+  }
+  :where(
+      [data-scope="collapsible"][data-part="root"][open],
+      [data-scope="accordion"][data-part="item"][open]
+    )
+    > :is(
+      [data-scope="collapsible"][data-part="trigger"],
+      [data-scope="accordion"][data-part="item-trigger"]
+    )::after {
+    rotate: 180deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(
+      [data-scope="collapsible"][data-part="trigger"],
+      [data-scope="accordion"][data-part="item-trigger"]
+    )::after {
+      transition: none;
+    }
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  /* JavaScript が動かないページでも、押して開けないようにする。カーソルは箱に表示する */
+  :is(
+    [data-scope="collapsible"][data-part="trigger"],
+    [data-scope="accordion"][data-part="item-trigger"]
+  ):where([aria-disabled="true"]) {
+    pointer-events: none;
+    opacity: var(--ui-disabled-opacity);
+  }
+
+  @media (forced-colors: active) {
+    :is(
+      [data-scope="collapsible"][data-part="trigger"],
+      [data-scope="accordion"][data-part="item-trigger"]
+    )::after {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    :is(
+      [data-scope="collapsible"][data-part="trigger"],
+      [data-scope="accordion"][data-part="item-trigger"]
+    ):where([aria-disabled="true"]) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

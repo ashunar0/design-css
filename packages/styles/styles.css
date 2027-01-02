@@ -46,6 +46,9 @@
 @import "./components/date-picker/date-picker.css";
 @import "./components/menu/menu.css";
 @import "./components/tabs/tabs.css";
+@import "./components/disclosure/disclosure.css";
+@import "./components/collapsible/collapsible.css";
+@import "./components/accordion/accordion.css";
 @import "./components/alert/alert.css";
 @import "./components/badge/badge.css";
 @import "./components/tag/tag.css";

@@ -1,3 +1,4 @@
+export * from "./components/accordion";
 export * from "./components/actions";
 export * from "./components/alert";
 export * from "./components/app-shell";
@@ -8,6 +9,7 @@ export * from "./components/button";
 export * from "./components/card";
 export * from "./components/checkbox";
 export * from "./components/clipboard";
+export * from "./components/collapsible";
 export * from "./components/combobox";
 export * from "./components/date-picker";
 export * from "./components/description-list";

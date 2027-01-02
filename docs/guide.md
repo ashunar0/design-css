@@ -251,6 +251,24 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - キーを押したときの処理は含まない。`useHotkey` を使う
 - Button や Menu の項目の中では、キーも名前の一部として読み上げられる。読み上げない場合は `aria-hidden="true"` を指定し、ボタンの `aria-keyshortcuts` でキーを伝える
 
+## 開閉する表示
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+- ページ内検索で閉じた内容が見つかった場合と、閉じた内容の中の要素へリンクで移動した場合は、ブラウザが自動で開く。このときも `onOpenChange`・`onValueChange` が呼ばれる
+- `open` や `value` を渡し、`onOpenChange` や `onValueChange` で値を変えなければ、開閉しない
+- `Accordion` で `multiple` を指定しない場合は、`value` に 2 つ以上渡しても、先頭の項目だけが開く
+- 見出しとして扱う場合は、中に見出しを置く。文字の大きさと太さは変わらない
+
+```tsx
+<Accordion.ItemTrigger>
+  <h3>締め日はいつですか</h3>
+</Accordion.ItemTrigger>
+```
+
+- `Collapsible.Trigger` と `Accordion.ItemTrigger` は `<summary>` で、ボタンには変えられない。離れた場所のボタンで開閉する場合は、`open` を指定する
+- 閉じている間も、中身は描画されている。入力した値は残る
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

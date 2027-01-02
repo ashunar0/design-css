@@ -9,6 +9,7 @@ export * from "./file-upload/file-upload-behavior";
 export * from "./lib/compose-refs";
 export * from "./lib/held-key";
 export * from "./lib/last-press";
+export * from "./lib/nested-control";
 export * from "./lib/split-props";
 export * from "./number-input/parse-number";
 export * from "./pagination/get-pages";

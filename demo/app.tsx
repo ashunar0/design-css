@@ -53,6 +53,8 @@ import { SeparatorSection } from "./sections/separator";
 import { KbdSection } from "./sections/kbd";
 import { EmptySection } from "./sections/empty";
 import { ClipboardSection } from "./sections/clipboard";
+import { CollapsibleSection } from "./sections/collapsible";
+import { AccordionSection } from "./sections/accordion";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1177,6 +1179,8 @@ export function App({
             <KbdSection />
             <EmptySection />
             <ClipboardSection />
+            <CollapsibleSection />
+            <AccordionSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

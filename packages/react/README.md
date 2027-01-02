@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、46 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、48 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -92,7 +92,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
-| レイアウト・補助 | `AppShell`、`Separator`（区切り線）、`VisuallyHidden` |
+| レイアウト・補助 | `AppShell`、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |
 
 `Dialog`・`Field`・`Select` のように複数の要素からなるものは、`Dialog.Root`・`Dialog.Content` のような形で組み合わせる。指定できる props は、型定義で確認できる。
 
@@ -220,6 +220,55 @@ export function InviteLink({ url }: { url: string }) {
 - ほかの props は `Button` と同じ。文字を渡さない場合は `IconButton` になる
 - サーバーから取得した文字列をコピーする場合や、結果を通知で表示する場合は、[`useCopy`](#関数) を使う
 - `https` でも `localhost` でもないページでは、ブラウザの制限でコピーできない
+
+### 開閉する表示
+
+1 か所だけを開閉する場合は `Collapsible`、見出しと中身の組を並べる場合は `Accordion` を使う。
+
+```tsx
+// src/help.tsx
+import { Accordion, Collapsible } from "@design-css/react";
+
+export function Help() {
+  return (
+    <>
+      <Accordion.Root defaultValue={["deadline"]}>
+        <Accordion.Item value="deadline">
+          <Accordion.ItemTrigger>締め日はいつですか</Accordion.ItemTrigger>
+          <Accordion.ItemContent>毎月 25 日です。</Accordion.ItemContent>
+        </Accordion.Item>
+        <Accordion.Item value="cancel">
+          <Accordion.ItemTrigger>申請を取り消せますか</Accordion.ItemTrigger>
+          <Accordion.ItemContent>承認の前であれば取り消せます。</Accordion.ItemContent>
+        </Accordion.Item>
+      </Accordion.Root>
+      <Collapsible.Root>
+        <Collapsible.Trigger>変更履歴</Collapsible.Trigger>
+        <Collapsible.Content>変更はありません。</Collapsible.Content>
+      </Collapsible.Root>
+    </>
+  );
+}
+```
+
+`Collapsible.Root`
+
+| 名前 | 標準 | 内容 |
+|---|---|---|
+| `open`・`defaultOpen` | `false` | 開いているか |
+| `onOpenChange` | なし | 開閉したときに、`{ open }` を受け取る |
+| `disabled` | `false` | 開閉できないようにする |
+
+`Accordion.Root`
+
+| 名前 | 標準 | 内容 |
+|---|---|---|
+| `value`・`defaultValue` | `[]` | 開いている項目の `value` の配列。1 つだけ開く場合も配列で渡す |
+| `onValueChange` | なし | 開閉したときに、`{ value }` を受け取る |
+| `multiple` | `false` | 複数の項目を同時に開けるようにする。標準では、ほかの項目を開くと閉じる |
+| `disabled` | `false` | すべての項目を開閉できないようにする。1 つだけの場合は `Accordion.Item` に指定する |
+
+閉じている内容も、ページ内検索の対象になる。見つかると自動で開く。詳しくは[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#開閉する表示)にある。
 
 ### 通知
 

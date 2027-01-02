@@ -35,11 +35,13 @@
      - Dialog、Drawer: dialog-base.css に書く
      - Popover、Tooltip: popup.css に書く */
   :where(
+    [data-scope="accordion"],
     [data-scope="alert"],
     [data-scope="app-shell"],
     [data-scope="avatar"],
     [data-scope="badge"],
     [data-scope="breadcrumb"],
+    [data-scope="collapsible"],
     [data-scope="description-list"],
     [data-scope="timeline"],
     [data-scope="button"],

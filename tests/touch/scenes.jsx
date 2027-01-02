@@ -1,7 +1,9 @@
 // 入力欄と、押すコンポーネントを並べた見本。React 版と Hono 版の両方で使う
+import { Accordion } from "#ui/accordion";
 import { Breadcrumbs } from "#ui/breadcrumbs";
 import { Button } from "#ui/button";
 import { Checkbox } from "#ui/checkbox";
+import { Collapsible } from "#ui/collapsible";
 import { Combobox } from "#ui/combobox";
 import { DatePicker } from "#ui/date-picker";
 import { FileUpload } from "#ui/file-upload";
@@ -126,6 +128,14 @@ export const Targets = () => (
         <Tabs.Trigger value="b">集計</Tabs.Trigger>
       </Tabs.List>
     </Tabs.Root>
+    <Collapsible.Root>
+      <Collapsible.Trigger>詳細条件</Collapsible.Trigger>
+    </Collapsible.Root>
+    <Accordion.Root>
+      <Accordion.Item value="a">
+        <Accordion.ItemTrigger>締め日はいつですか</Accordion.ItemTrigger>
+      </Accordion.Item>
+    </Accordion.Root>
     <Breadcrumbs>
       <Breadcrumbs.Item href="#a">ホーム</Breadcrumbs.Item>
       <Breadcrumbs.Item current>経費</Breadcrumbs.Item>

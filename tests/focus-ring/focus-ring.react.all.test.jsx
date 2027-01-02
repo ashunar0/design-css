@@ -62,7 +62,7 @@ function visit(root, seen = new Set()) {
   for (const element of root.querySelectorAll("[data-scope]")) {
     const name = `${element.dataset.scope} の ${element.dataset.part}`;
     if (seen.has(name)) continue;
-    if (!element.matches("a, button, input, textarea, select, [tabindex]")) continue;
+    if (!element.matches("a, button, input, textarea, select, summary, [tabindex]")) continue;
     element.focus();
     if (document.activeElement !== element || !element.matches(":focus-visible")) continue;
     seen.add(name);
@@ -118,6 +118,8 @@ test("フォーカスの枠が、ブラウザの標準のままのコンポー�
   expect(inToast).toEqual({ seen: ["button の root"], defaults: [] });
 
   const { seen, defaults } = visitAll();
+  expect(seen).toContain("collapsible の trigger");
+  expect(seen).toContain("accordion の item-trigger");
   expect(seen.length).toBeGreaterThan(30);
   expect(defaults).toEqual([]);
 });

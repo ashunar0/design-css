@@ -1,0 +1,31 @@
+/* Collapsible — root（<details>） / trigger（<summary>） / content
+
+   開閉の動き、矢印、無効の見た目は disclosure.css */
+
+@layer ui.components {
+  [data-scope="collapsible"][data-part="trigger"] {
+    width: fit-content;
+    max-width: 100%;
+    padding-block: var(--ui-spacing);
+    border-radius: var(--ui-radius-sm);
+  }
+  @media (hover: hover) {
+    [data-scope="collapsible"][data-part="trigger"]:where(:hover) {
+      color: var(--ui-color-fg-soft);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="collapsible"][data-part="trigger"]:where(:active) {
+      color: var(--ui-color-fg-soft);
+    }
+  }
+  [data-scope="collapsible"][data-part="trigger"]:where(:focus-visible) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  /* 行との間。margin にすると、開閉の途中の高さに含まれない */
+  [data-scope="collapsible"][data-part="content"] {
+    padding-block-start: calc(var(--ui-spacing) * 2);
+  }
+}
