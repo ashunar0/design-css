@@ -1,11 +1,22 @@
 # CSS の変数と @layer の整理（議論用）
 
-2027-01-02 時点の main（4f455f1）を調べた結果と、決めたい論点。まだ何も決まっておらず、CSS は変更していない。決まった内容は [decisions.md](decisions.md) に移し、このファイルは削除する。
+2027-01-02 時点の main（4f455f1）を調べた結果と、決めたい論点。CSS はまだ変更していない。決まった内容は [decisions.md](decisions.md) に移し、このファイルは削除する。
 
 「レイヤー」には 2 つの意味があるので、分けて書く。
 
 - **変数の階層**: どの変数が、どの変数を参照するか
 - **`@layer`**: 同じプロパティを複数の CSS が指定したときに、どれを優先するか
+
+## 決まったこと
+
+### 入れ子の角丸（2027-01-02）
+
+角丸の中に角丸がぴったり入る場所では、中の角丸を「外の角丸 − padding」で計算する。枠線があれば、その太さも引く。`--ui-radius-sm` より小さくはしない。
+
+- 対象は、Tabs（`subtle`）のタブと、Select・Combobox・Menu の項目。Card や Dialog のように padding が広い場所は対象にしない
+- `design.css` の変数は増やさない
+- 理由: Apple の [ConcentricRectangle](https://developer.apple.com/documentation/swiftui/concentricrectangle.md) と同じ考え方。`sm`・`md`・`lg` から選ぶ今の方法では、3 つの値が離れたデザインで角がずれる（確認用の paws-and-paths は、Tabs の外が 24px、中が 8px）
+- 見た目の変化: Tabs の中の角丸が、雛形は 6px から 8px、hisui は 6px から 4px、paws-and-paths は 8px から 20px になる。メニューの項目は、今あるデザインでは変わらない
 
 ## shadcn/ui との違い
 
