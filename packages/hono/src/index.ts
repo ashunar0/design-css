@@ -29,6 +29,7 @@ export * from "./generated/components/progress";
 export * from "./generated/components/radio-group";
 export * from "./generated/components/select";
 export * from "./generated/components/sidebar";
+export * from "./generated/components/skeleton";
 export * from "./generated/components/spinner";
 export * from "./generated/components/steps";
 export * from "./generated/components/switch";

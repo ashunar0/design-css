@@ -1,0 +1,56 @@
+/* Skeleton — <span data-scope="skeleton" data-part="root">
+
+   data-text  文字の代わり。高さは周りの文字の 1 行分で、その中央に、文字の大きさの帯を描く（::before）。
+              見出しや表のセルの中に置けば、読み込みが終わっても高さが変わらない
+
+   大きさと形は、使う側が className か style で決める */
+
+@layer ui.components {
+  [data-scope="skeleton"][data-part="root"] {
+    display: block;
+    flex-shrink: 0;
+    max-width: 100%;
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface-sunken);
+    animation: ui-skeleton-fade var(--ui-spinner-duration) var(--ui-ease) infinite alternate;
+  }
+
+  [data-scope="skeleton"][data-part="root"]:where([data-text]) {
+    display: flex;
+    align-items: center;
+    /* check-css: allow 周りの文字の 1 行分の高さで、デザインの値ではない */
+    height: 1lh;
+    border-radius: var(--ui-radius-sm);
+    background-color: transparent;
+  }
+  [data-scope="skeleton"][data-part="root"]:where([data-text])::before {
+    content: "";
+    width: 100%;
+    height: 1em;
+    border-radius: inherit;
+    background-color: var(--ui-color-surface-sunken);
+  }
+
+  @keyframes ui-skeleton-fade {
+    to {
+      /* check-css: allow 動きの途中の値で、デザインの値ではない */
+      opacity: 0.5;
+    }
+  }
+
+  /* 止めても、灰色の面の並びで読み込み中だとわかる。画面に広く並ぶので、濃さも変えない */
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="skeleton"][data-part="root"] {
+      animation: none;
+    }
+  }
+
+  /* ハイコントラスト表示では背景色がなくなるので、システムの色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="skeleton"][data-part="root"]:where(:not([data-text])),
+    [data-scope="skeleton"][data-part="root"]:where([data-text])::before {
+      forced-color-adjust: none;
+      background-color: GrayText;
+    }
+  }
+}

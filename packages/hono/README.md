@@ -1,6 +1,6 @@
 # @design-css/hono
 
-`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、41 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、42 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。状態は `hono/jsx/signal` の signal で扱う。React で使う場合は `@design-css/react` をインストールする。
 
@@ -114,7 +114,7 @@ export function Confirm() {
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
-| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Icon` |
+| 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon` |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`VisuallyHidden` |
 
@@ -160,6 +160,32 @@ export function ExpensesPage() {
 - 大きさを変えずにレベルを変える場合は、`asChild` を指定し、`h1` から `h6` までの要素を子に渡す
 - 前後の余白はない。置く場所に合わせて、使う側で指定する
 - `Card`・`Dialog`・`Drawer`・`Popover`・`Alert` の中では、`Card.Title` など、それぞれの `Title` を使う
+
+### 読み込み中の仮の表示
+
+`Skeleton` は、読み込みが終わるまで内容の代わりに置く灰色の面。大きさと形は、`className` か `style` で指定する。
+
+`text` を付けると、高さが周りの文字の 1 行分になる。見出しや表のセルの中に置けば、読み込みが終わっても高さが変わらない。
+
+```tsx
+// src/member-card.tsx
+import { Avatar, Card, Skeleton } from "@design-css/hono";
+
+export function MemberCard({ name }: { name: string | undefined }) {
+  return (
+    <Card.Root aria-busy={name === undefined ? "true" : undefined}>
+      {name === undefined ? (
+        <Skeleton style={{ width: "2.5rem", height: "2.5rem", borderRadius: "50%" }} />
+      ) : (
+        <Avatar name={name} />
+      )}
+      <Card.Title>{name ?? <Skeleton text style={{ width: "8rem" }} />}</Card.Title>
+    </Card.Root>
+  );
+}
+```
+
+`Skeleton` は読み上げない。読み込み中であることは、囲む要素の `aria-busy` や、`Spinner` で伝える。
 
 ### 通知
 

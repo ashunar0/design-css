@@ -48,6 +48,7 @@ import { ShortFormSection } from "./sections/short-form";
 import { AvatarSection } from "./sections/avatar";
 import { CardSection } from "./sections/card";
 import { HeadingSection } from "./sections/heading";
+import { SkeletonSection } from "./sections/skeleton";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1167,6 +1168,7 @@ export function App({
             <AvatarSection />
             <HeadingSection />
             <CardSection />
+            <SkeletonSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />
