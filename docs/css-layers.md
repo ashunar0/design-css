@@ -59,14 +59,16 @@
 
 `design.css` には値を、各コンポーネントの CSS には値の使い方を書く。デザインの違いは、この 2 つで完結させることを目標にする。
 
-- kohaku は、元の見た目と細部まで同じでなくてよい。hisui と kohaku の `adjustments.css` は、なくす方向で整理する
+- kohaku は、元の見た目と細部まで同じでなくてよい。hisui と kohaku の `adjustments.css` は、なくす方向で整理する。まとめて変更する前に、なくした状態の kohaku の画面をあさひに見せる
 - 光るボタンやすりガラスのカードのような演出は、仕組みにしない。必要なデザインだけが、普通の CSS を書く
 
-### 見た目の種類（2027-01-02）
+### 見た目の種類（案。あさひに確認中）
 
 Tabs・Alert・Table の種類は、コンポーネントごとに `emphasis` で指定する。`design.css` から標準の種類を切り替える `--ui-tabs-emphasis`・`--ui-alert-emphasis`・`--ui-table-emphasis` は削除する。
 
-- 理由: 種類は値ではなく形の選択で、コンポーネントの担当。切り替えているデザインは kohaku だけ
+- 理由: 種類は値ではなく形の選択で、コンポーネントの担当
+- 影響: 標準の種類を変数で切り替えているのは、kohaku と、twitter・slack・web-app-starter の `design.css`。3 つのアプリの画面で `emphasis` を省略しているのは Alert だけで、twitter が 6、slack が 1、web-app-starter が 3 の計 10 か所。Tabs と Table は使っていない。今の見た目を保つなら、この 10 か所に `emphasis="outline"` を書く
+- kohaku は、examples の Tabs 6・Alert 12・Table 9 か所で省略している。kohaku を使っているアプリは未調査
 - `decisions.md` の、変数の値で種類を切り替える決定を変更することになる
 
 ## shadcn/ui との違い
