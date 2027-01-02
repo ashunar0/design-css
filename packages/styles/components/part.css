@@ -36,6 +36,7 @@
      - Popover、Tooltip: popup.css に書く */
   :where(
     [data-scope="accordion"],
+    [data-scope="affix"],
     [data-scope="alert"],
     [data-scope="app-shell"],
     [data-scope="avatar"],

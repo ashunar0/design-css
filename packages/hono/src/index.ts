@@ -1,6 +1,7 @@
 // Hono JSX 用のコンポーネント。ここに並べたものを、React 版から作る
 export * from "./generated/components/accordion";
 export * from "./generated/components/actions";
+export * from "./generated/components/affix";
 export * from "./generated/components/alert";
 export * from "./generated/components/app-shell";
 export * from "./generated/components/avatar";

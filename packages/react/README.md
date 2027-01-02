@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、53 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、54 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -88,7 +88,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 | 用途 | コンポーネント |
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
-| 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Select`、`Combobox`、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
+| 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Select`、`Combobox`、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
@@ -387,6 +387,33 @@ export function BillingAddress({ isSameAsCompany }: { isSameAsCompany: boolean }
 `disabled` を指定すると、中の入力欄とボタンがすべて無効になり、値を送信しない。中の入力欄に `disabled={false}` を指定しても、無効のままになる。
 
 見出しの横の印、補足文、エラー文は、`Field` と同じ名前のパーツ（`RequiredIndicator`・`HelperText`・`ErrorText`）で表示する。`invalid` と `required` は表示だけを変え、中の入力欄には渡さない。
+
+### 入力欄の前後の文字やボタン
+
+`Affix` は、入力欄の枠の外に、単位・アイコン・ボタンを並べる。どの入力欄とも組み合わせられる。
+
+```tsx
+// src/closing-day.tsx
+import { Affix, Field, NumberInput } from "@design-css/react";
+
+export const ClosingDay = () => (
+  <Field.Root>
+    <Field.Label>締め日</Field.Label>
+    <Affix before="毎月" after="日">
+      <NumberInput name="closingDay" min={1} max={31} />
+    </Affix>
+  </Field.Root>
+);
+```
+
+| 名前 | 内容 |
+|---|---|
+| `before`・`after` | 入力欄の前と後ろに置くもの。文字は、読み上げで入力欄の説明になる |
+| `size` | 文字の大きさ。中の入力欄の `size` と同じ値を指定する |
+
+`Input` と `Textarea` は、`Field` の中と同じく `Field.Input` と `Field.Textarea` を使う。単体の `Input` と `Textarea` には、前後の文字の説明が付かない。`Field` を `disabled` にしても、前後に置いたボタンは無効にならないので、ボタンにも `disabled` を指定する。
+
+アイコンだけを置いた場合は読み上げないので、意味は `Field.Label` にも書く。金額のように、数字の後ろに単位を 1 つ付けるだけなら、`NumberInput` の `unit` を使う。
 
 ### 時刻の入力
 

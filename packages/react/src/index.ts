@@ -1,5 +1,6 @@
 export * from "./components/accordion";
 export * from "./components/actions";
+export * from "./components/affix";
 export * from "./components/alert";
 export * from "./components/app-shell";
 export * from "./components/avatar";
