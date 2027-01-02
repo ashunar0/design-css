@@ -3,7 +3,7 @@ import "@design-css/styles/splitter.css";
 import "@design-css/styles/dialog.css";
 import { mount } from "#lib";
 import { expect, test } from "vitest";
-import { commands, page, userEvent } from "vitest/browser";
+import { commands, page, server, userEvent } from "vitest/browser";
 import {
   Basic,
   Collapsible,
@@ -53,15 +53,40 @@ test("無効のときは、フォーカスも移動もできない", async () =>
   expect(element.getAttribute("aria-disabled")).toBe("true");
 });
 
+/**
+ * 本物のマウスで動かす。Firefox では、同時に動いているほかのテストのマウスの操作が混ざり、途中で離したことに
+ * なるので、イベントを直接送る
+ */
+async function drag(from, to, y) {
+  if (server.browser !== "firefox") {
+    const targetPosition = { x: to, y };
+    await userEvent.dragAndDrop(handle(), document.body, {
+      targetPosition,
+      force: true,
+      steps: 10,
+    });
+    return;
+  }
+  const send = async (type, clientX, buttons) => {
+    const init = { clientX, clientY: y, buttons, bubbles: true, cancelable: true };
+    const target = document.elementFromPoint(clientX, y);
+    target.dispatchEvent(
+      new PointerEvent(type, { ...init, pointerType: "mouse", isPrimary: true }),
+    );
+    await new Promise(requestAnimationFrame);
+  };
+  await send("pointermove", from, 0);
+  await send("pointerdown", from, 1);
+  for (let step = 1; step <= 10; step++)
+    await send("pointermove", from + ((to - from) * step) / 10, 1);
+  await send("pointerup", to, 0);
+}
+
 test("ドラッグで大きさが変わり、iframe の上を通っても止まらず、文字を選択しない。離すと onResizeEnd が呼ばれる", async () => {
   mount(Saved);
   await expect.poll(() => panel("a").getBoundingClientRect().width).toBeCloseTo(160, 0);
   const box = panel("a").getBoundingClientRect();
-  await userEvent.dragAndDrop(handle(), document.body, {
-    targetPosition: { x: box.left + 240, y: box.top + 20 },
-    force: true,
-    steps: 10,
-  });
+  await drag(box.left + 160, box.left + 240, box.top + 20);
   await expect.poll(() => document.querySelector("output").textContent).toBe("60+40");
   expect(panel("a").getBoundingClientRect().width).toBeCloseTo(240, -1);
   expect(getSelection().toString()).toBe("");
