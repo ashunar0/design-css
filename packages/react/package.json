@@ -1,6 +1,6 @@
 {
   "name": "@design-css/react",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "design.css を 1 枚書くと、デザインが反映される React のコンポーネント",
   "keywords": [
     "accessibility",

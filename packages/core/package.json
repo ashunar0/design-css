@@ -1,6 +1,6 @@
 {
   "name": "@design-css/core",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "design-css の、React にも Hono にも依存しない処理",
   "keywords": [
     "accessibility",
