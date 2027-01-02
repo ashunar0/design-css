@@ -89,7 +89,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`PinInput`（[認証コードの入力](#認証コードの入力)）、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Slider`（[おおよその値の選択](#おおよその値の選択)）、`Select`、`Combobox`、`TagsInput`（[自由に入力するタグ](#自由に入力するタグ)）、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
-| 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`HoverCard`（[リンク先の情報の表示](#リンク先の情報の表示)）、`Menu`、`Toaster`（[通知](#通知)） |
+| 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`HoverCard`（[リンク先の情報の表示](#リンク先の情報の表示)）、`Menu`（[右クリックのメニュー](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#右クリックのメニュー)）、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |

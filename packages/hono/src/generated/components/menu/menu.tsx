@@ -3,9 +3,9 @@
 import * as menu from "@zag-js/menu";
 import { createContext, useContext, useId, useLayoutEffect, useRef } from "hono/jsx";
 import { useEffect } from "../../../lib/effects";
-import type { ReactNode } from "../../../jsx";
+import type { MouseEvent, ReactNode } from "../../../jsx";
 import { createPortal } from "hono/jsx/dom";
-import { splitProps } from "@design-css/core/internal";
+import { rememberOpener, splitProps, takeOpener } from "@design-css/core/internal";
 import {
   read,
   readProps,
@@ -63,7 +63,9 @@ function Root({
   children,
   ...props
 }: MachineProps<menu.Props> & PresenceProps & { children?: ReactNode }) {
-  const parent = useContext(RootContext);
+  const outer = useContext(RootContext);
+  // 右クリックの範囲（ContextTrigger）の中に置いた別のメニューは、入れ子にしない
+  const parent = useContext(ParentPositionerContext) === undefined ? null : outer;
   const machine = useMachine(menu.machine, connect, () => props);
   const api = () => machine().api;
   const service = () => machine().service;
@@ -98,6 +100,38 @@ function Trigger({ value, ...props }: PartProps<"button"> & menu.TriggerProps) {
   );
 }
 
+/** 文字を入力する要素。ブラウザのメニューで貼り付けなどができるように、開かない */
+const EDITABLE = "input, textarea, select, [contenteditable]:not([contenteditable=false])";
+
+/**
+ * 右クリックでメニューを開く範囲。Trigger の代わりに置く。タッチでは長押し、キーボードでは Shift+F10 などで開く。
+ * 表の行のように範囲が複数ある場合は、value で区別し、Menu.Root の onTriggerValueChange で受け取る
+ */
+function ContextTrigger({ value, ...props }: PartProps<"div"> & menu.TriggerProps) {
+  const { api } = useRoot();
+  const zag = () => {
+    // 文字の選択を止める指定。マウスでは選択できるように、menu.css でタッチのときだけ指定する
+    const { style: _, onContextMenu, ...rest } = api().getContextTriggerProps({ value });
+    return {
+      ...rest,
+      onContextMenu(event: MouseEvent<HTMLElement>) {
+        // 中に別の範囲があれば、そちらだけを開く
+        if (event.defaultPrevented) return;
+        if (event.target instanceof Element && event.target.closest(EDITABLE)) return;
+        // 閉じたときに戻る要素。Safari は、右クリックしたボタンやリンクにフォーカスを置かない
+        const opener = takeOpener();
+        const content = document.getElementById(api().getContentProps().id);
+        // 項目から開いた Dialog を閉じたときは、menu が隠れているので、ここで覚えたものに戻る
+        if (opener && content && !content.contains(opener)) rememberOpener(content, opener);
+        onContextMenu(event);
+        // ボタンの下に開くときの間隔を空けずに、左上をマウスの位置に合わせる
+        api().reposition({ gutter: 0, arrowPadding: 0 });
+      },
+    };
+  };
+  return <Part as="div" zag={() => zag()} {...props} data-scope="menu" data-part="context-trigger" />;
+}
+
 /** メニューの面。書いた場所に置いたまま、開いている間だけ最前面に表示する */
 function Content(props: PartProps<"div">): ReactNode {
   const { api, presence } = useRoot();
@@ -106,6 +140,13 @@ function Content(props: PartProps<"div">): ReactNode {
   const { element, ref, popover } = useTopLayer(() => api().open, {
     focus: true,
   });
+  const contentProps = () => {
+    const zag = api().getContentProps();
+    // 右クリックの範囲は名前にならない。範囲の中の文字が、すべて読み上げられてしまう
+    return zag["aria-labelledby"]?.includes(":ctx-trigger")
+      ? { ...zag, "aria-labelledby": undefined }
+      : zag;
+  };
   if (!isMounted()) return null;
   const positioner = (
     <Part
@@ -119,7 +160,7 @@ function Content(props: PartProps<"div">): ReactNode {
       <ParentPositionerContext.Provider value={element}>
         <Part
           as="div"
-          zag={() => ({ ...api().getContentProps(), hidden: hidden() })}
+          zag={() => ({ ...contentProps(), hidden: hidden() })}
           {...props}
           data-scope="menu"
           data-part="content"
@@ -320,6 +361,7 @@ function Separator(props: PartProps<"hr">) {
 export const Menu = {
   Root,
   Trigger,
+  ContextTrigger,
   Content,
   Item,
   TriggerItem,

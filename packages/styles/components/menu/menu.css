@@ -1,4 +1,4 @@
-/* Menu — trigger / positioner / content / item / trigger-item / item-text / item-indicator /
+/* Menu — trigger / context-trigger / positioner / content / item / trigger-item / item-text / item-indicator /
           item-group / item-group-label / separator
 
    候補の一覧の見た目は options.css が当てる
@@ -13,6 +13,14 @@
   [data-scope="menu"][data-part="trigger"]:where(:focus-visible) {
     outline: var(--ui-ring-width) solid var(--ui-color-ring);
     outline-offset: var(--ui-ring-offset);
+  }
+
+  /* 長押しで開くときに、文字の選択と、iPhone のリンクのプレビューを止める。マウスでは文字を選択できる */
+  @media (pointer: coarse) {
+    [data-scope="menu"][data-part="context-trigger"] {
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
   }
 
   /* 削除など、危険な操作。文字だけを赤くする */

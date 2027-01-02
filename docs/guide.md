@@ -350,6 +350,38 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - `HoverCard.Content` は `<div>` なので、`<p>` の中には置けない。文の途中に置く場合は、段落を `<div>` にする
 - `HoverCard` の中に入力欄を置かない。マウスが離れると閉じる
 
+## 右クリックのメニュー
+
+`Menu.Trigger` の代わりに `Menu.ContextTrigger` を置くと、囲んだ範囲を右クリックした位置に開く。中の項目の書き方は、ボタンから開く `Menu` と同じ。
+
+```tsx
+const [id, setId] = useState<string | null>(null);
+
+<Menu.Root aria-label="請求書の操作" onTriggerValueChange={({ value }) => setId(value)}>
+  <Table.Root>
+    <Table.Body>
+      {invoices.map((invoice) => (
+        <Menu.ContextTrigger key={invoice.id} value={invoice.id} asChild>
+          <Table.Row>…</Table.Row>
+        </Menu.ContextTrigger>
+      ))}
+    </Table.Body>
+  </Table.Root>
+  <Menu.Content>
+    <Menu.Item value="copy" onSelect={() => copy(id)}>複製</Menu.Item>
+    <Menu.Item value="delete" tone="danger" onSelect={() => remove(id)}>削除</Menu.Item>
+  </Menu.Content>
+</Menu.Root>;
+```
+
+- **右クリックできることは画面からわからない。** 同じ操作を「…」のボタンなどからもできるようにする。項目を 1 つのコンポーネントにまとめ、`Menu.Trigger` を置いた別の `Menu.Root` でも使う
+- 1 つの `Menu.Root` には、`Menu.Trigger` と `Menu.ContextTrigger` のどちらかだけを置く。両方を置くと、ボタンから開いたときの位置が決まらない
+- 範囲が 1 つなら、`value` は不要
+- タッチでは、約 0.7 秒の長押しで開く。Android では、ブラウザの長押しと同じ時間で開く
+- キーボードでは、範囲の中のリンクやボタンにフォーカスがあるときに、Shift+F10 かメニューキーで開く
+- 入力欄の上では開かず、ブラウザのメニューを表示する。リンクの上では開くので、「新しいタブで開く」などのブラウザの項目は使えなくなる
+- `aria-label` は、メニューの名前として読み上げられる
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

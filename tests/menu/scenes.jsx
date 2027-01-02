@@ -1,5 +1,6 @@
 // Menu の見本。React 版と Hono 版の両方で使う
 import { useState } from "#jsx";
+import { Dialog } from "#ui/dialog";
 import { Menu } from "#ui/menu";
 
 const Item = ({ children, ...props }) => (
@@ -66,6 +67,91 @@ export function Options() {
         </Menu.Content>
       </Menu.Root>
       <output>{count}</output>
+    </main>
+  );
+}
+
+/** 右クリックで開く。行ごとに同じメニューを使う */
+export function Context() {
+  const [ran, setRan] = useState("");
+  const [row, setRow] = useState("");
+  return (
+    <main style={{ height: "24rem" }}>
+      <button>前のボタン</button>
+      <Menu.Root onTriggerValueChange={({ value }) => setRow(value)}>
+        <ul>
+          {["請求書", "見積書"].map((name) => (
+            <Menu.ContextTrigger key={name} value={name} asChild>
+              <li style={{ padding: "1rem" }}>
+                <a href="#row">{name}</a> <input aria-label={`${name}のメモ`} />
+              </li>
+            </Menu.ContextTrigger>
+          ))}
+        </ul>
+        <Menu.Content>
+          <Item value="edit" onSelect={() => setRan("編集")}>
+            編集
+          </Item>
+          <Menu.Root>
+            <Menu.TriggerItem>
+              <Menu.ItemText>共有</Menu.ItemText>
+            </Menu.TriggerItem>
+            <Menu.Content>
+              <Item value="mail" onSelect={() => setRan("メール")}>
+                メール
+              </Item>
+            </Menu.Content>
+          </Menu.Root>
+        </Menu.Content>
+      </Menu.Root>
+      <output>{ran && `${row}を${ran}`}</output>
+    </main>
+  );
+}
+
+/** 範囲の中に、別の範囲がある */
+export const NestedContext = () => (
+  <main>
+    <Menu.Root aria-label="ページの操作">
+      <Menu.ContextTrigger>
+        <p>ページ</p>
+        <Menu.Root>
+          <Menu.ContextTrigger>
+            <p>カード</p>
+          </Menu.ContextTrigger>
+          <Menu.Content aria-label="カードの操作">
+            <Item value="open">開く</Item>
+          </Menu.Content>
+        </Menu.Root>
+      </Menu.ContextTrigger>
+      <Menu.Content>
+        <Item value="reload">再読み込み</Item>
+      </Menu.Content>
+    </Menu.Root>
+  </main>
+);
+
+/** 項目から Dialog を開く */
+export function ContextDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <main>
+      <Menu.Root>
+        <Menu.ContextTrigger>
+          <button>請求書</button>
+        </Menu.ContextTrigger>
+        <Menu.Content>
+          <Item value="delete" tone="danger" onSelect={() => setOpen(true)}>
+            削除
+          </Item>
+        </Menu.Content>
+      </Menu.Root>
+      <Dialog.Root open={open} onOpenChange={(details) => setOpen(details.open)}>
+        <Dialog.Content>
+          <Dialog.Title>削除しますか</Dialog.Title>
+          <Dialog.CloseTrigger>キャンセル</Dialog.CloseTrigger>
+        </Dialog.Content>
+      </Dialog.Root>
     </main>
   );
 }
