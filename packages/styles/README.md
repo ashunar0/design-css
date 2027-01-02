@@ -130,6 +130,7 @@ npm install @design-css/hono @design-css/styles    # Hono JSX
 
 - コンポーネントの標準の CSS より優先され、`className` に書いた Tailwind CSS のクラスはさらに優先される
 - セレクタには `data-scope`・`data-part`・`data-variant` などの属性を使う
+- 選択中の項目や処理中のボタンなどの色を上書きする場合は、`@media not (forced-colors: active) { … }` で囲む。囲まないと、ハイコントラスト表示で文字が読めなくなることがある
 - `--_` で始まる変数は内部用で、予告なく変わる。`--ui-dialog-scrollbar-width`・`--ui-table-viewport-width`・`--ui-table-pin-2`・`--ui-table-pin-3` も、コンポーネントが値を入れる内部用なので、書き換えない
 
 ## コンポーネント

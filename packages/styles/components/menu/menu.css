@@ -76,8 +76,16 @@
     [data-scope="menu"][data-part="item"]:where([data-tone="danger"][data-highlighted]) {
       color: HighlightText;
     }
+    /* 矢印。currentColor は、システムの色に置き換わる前の色になるので、文字と同じ色を状態ごとに指定する */
     [data-scope="menu"][data-part="trigger-item"]::after {
       forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    [data-scope="menu"][data-part="trigger-item"]:where([data-highlighted])::after {
+      background-color: HighlightText;
+    }
+    [data-scope="menu"][data-part="trigger-item"]:where([data-disabled])::after {
+      background-color: GrayText;
     }
   }
 }

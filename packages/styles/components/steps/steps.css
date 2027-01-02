@@ -153,6 +153,7 @@
       > *
       > [data-scope="steps"][data-part="indicator"] {
       forced-color-adjust: none;
+      border-color: Highlight;
       background-color: Highlight;
       color: HighlightText;
     }

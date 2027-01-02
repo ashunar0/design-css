@@ -207,8 +207,23 @@
         [data-scope="combobox"],
         [data-scope="menu"]
       )[data-part="item-indicator"]:where(:empty)::before {
+      /* currentColor は、システムの色に置き換わる前の色になるので、項目の文字と同じ色を状態ごとに指定する */
       forced-color-adjust: none;
-      background-color: currentColor;
+      background-color: CanvasText;
+    }
+    :is(
+        [data-scope="select"],
+        [data-scope="combobox"],
+        [data-scope="menu"]
+      )[data-part="item-indicator"]:where([data-highlighted] > :empty)::before {
+      background-color: HighlightText;
+    }
+    :is(
+        [data-scope="select"],
+        [data-scope="combobox"],
+        [data-scope="menu"]
+      )[data-part="item-indicator"]:where([data-disabled] > :empty)::before {
+      background-color: GrayText;
     }
   }
 }

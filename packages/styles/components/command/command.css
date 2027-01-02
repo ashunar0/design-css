@@ -86,10 +86,14 @@
     outline: var(--ui-ring-width) solid var(--ui-color-ring);
     outline-offset: calc(var(--ui-ring-width) * -1);
   }
-  /* リンクにした項目 */
+  /* リンクにした項目。ハイコントラスト表示では、options.css が指定したシステムの色を使う */
   [data-scope="command"][data-part="item"]:where(a) {
-    color: inherit;
     text-decoration: none;
+  }
+  @media not (forced-colors: active) {
+    [data-scope="command"][data-part="item"]:where(a) {
+      color: inherit;
+    }
   }
   [data-scope="command"][data-part="item-group"]:where(* + *) {
     margin-top: var(--ui-spacing);
