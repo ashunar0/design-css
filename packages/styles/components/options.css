@@ -1,7 +1,7 @@
 /* 候補の一覧 — positioner / content / item / trigger-item / item-text / item-indicator /
               item-group / item-group-label
 
-   Select・Combobox・Menu で同じ見た目なので、ここで一緒に当てる。DatePicker のカレンダーは、positioner と content だけ。
+   Select・Combobox・Menu で同じ見た目なので、ここで一緒に当てる。Command は項目と見出しだけ、DatePicker のカレンダーは、positioner と content だけ。
    部品ごとの違いは、それぞれの CSS に書く。
    状態は Zag.js が付ける属性で見る
      item     data-highlighted（操作の対象になっている項目） / data-disabled
@@ -93,10 +93,12 @@
   }
 
   /* ---- item -------------------------------------------------------------- */
-  :is([data-scope="select"], [data-scope="combobox"], [data-scope="menu"]):is(
-    [data-part="item"],
-    [data-part="trigger-item"]
-  ) {
+  :is(
+    [data-scope="select"],
+    [data-scope="combobox"],
+    [data-scope="menu"],
+    [data-scope="command"]
+  ):is([data-part="item"], [data-part="trigger-item"]) {
     position: relative;
     display: flex;
     align-items: center;
@@ -118,7 +120,12 @@
       opacity: var(--ui-disabled-opacity);
     }
   }
-  :is([data-scope="select"], [data-scope="combobox"], [data-scope="menu"])[data-part="item-text"] {
+  :is(
+    [data-scope="select"],
+    [data-scope="combobox"],
+    [data-scope="menu"],
+    [data-scope="command"]
+  )[data-part="item-text"] {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -156,7 +163,8 @@
   :is(
     [data-scope="select"],
     [data-scope="combobox"],
-    [data-scope="menu"]
+    [data-scope="menu"],
+    [data-scope="command"]
   )[data-part="item-group-label"] {
     padding: calc(var(--ui-spacing) * 1.5) var(--_item-padding-x) var(--ui-spacing);
     font-size: var(--ui-text-xs);
@@ -166,10 +174,12 @@
 
   /* ハイコントラスト表示では背景色がなくなるので、システムの選択色で塗る */
   @media (forced-colors: active) {
-    :is([data-scope="select"], [data-scope="combobox"], [data-scope="menu"]):is(
-      [data-part="item"],
-      [data-part="trigger-item"]
-    ) {
+    :is(
+      [data-scope="select"],
+      [data-scope="combobox"],
+      [data-scope="menu"],
+      [data-scope="command"]
+    ):is([data-part="item"], [data-part="trigger-item"]) {
       &:where([data-highlighted]) {
         forced-color-adjust: none;
         background-color: Highlight;

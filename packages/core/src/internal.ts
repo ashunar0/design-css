@@ -1,4 +1,5 @@
 // react と hono だけが使う。使う側には公開しない。予告なく変える
+export * from "./command/command-behavior";
 export * from "./date-picker/parse-date";
 export * from "./dialog/dialog-behavior";
 export * from "./dialog/focus-fallback";
@@ -7,6 +8,7 @@ export * from "./field-context/join-ids";
 export * from "./field-context/read-only";
 export * from "./file-upload/file-upload-behavior";
 export * from "./lib/compose-refs";
+export * from "./lib/contains-text";
 export * from "./lib/custom-validity";
 export * from "./lib/held-key";
 export * from "./lib/last-press";

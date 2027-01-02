@@ -77,6 +77,7 @@ const KEEP_ATTRIBUTES = new Set([
   "onPointerDown",
   "onPointerEnter",
   "onPointerLeave",
+  "onPointerMove",
   "onScroll",
   "onToggle",
 ]);

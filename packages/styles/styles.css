@@ -53,6 +53,7 @@
 @import "./components/tags-input/tags-input.css";
 @import "./components/date-picker/date-picker.css";
 @import "./components/menu/menu.css";
+@import "./components/command/command.css";
 @import "./components/tabs/tabs.css";
 @import "./components/disclosure/disclosure.css";
 @import "./components/collapsible/collapsible.css";

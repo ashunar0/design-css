@@ -382,6 +382,45 @@ const [id, setId] = useState<string | null>(null);
 - 入力欄の上では開かず、ブラウザのメニューを表示する。リンクの上では開くので、「新しいタブで開く」などのブラウザの項目は使えなくなる
 - `aria-label` は、メニューの名前として読み上げられる
 
+## コマンドパレットの検索と項目
+
+書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。
+
+- `keywords` を指定すると、よみがななど、画面に表示しない文字でも検索できる。大文字と小文字、全角と半角、ひらがなとカタカナは区別しない
+- `keys` は表示だけで、キーを押しても実行しない。キーで実行する処理は `useHotkey` で登録する
+- `Dialog.Root` に `unmountOnExit` を付けると、開き直したときに、前に入力した文字が消える
+- 項目の中身を変える場合は、子に関数を渡す。`<Command items={items}>{(item) => …}</Command>`
+
+サーバーで検索する場合は、`filter={false}` を付け、`onInputValueChange` で `items` を変える。`loading` を付けている間は、読み込み中と表示する。
+
+```tsx
+<Command
+  items={results}
+  filter={false}
+  loading={isLoading}
+  onInputValueChange={({ inputValue }) => search(inputValue)}
+  onSelect={({ value }) => open(value)}
+/>
+```
+
+項目をリンクにする場合は、`Command.Root` から組み立てる。絞り込みも自分で行う。子には `<a>` かルーターの `Link` を渡す。このライブラリの `Link` を渡すと、文中のリンクの見た目になる。
+
+```tsx
+<Command.Root inputValue={query} onInputValueChange={({ inputValue }) => setQuery(inputValue)}>
+  <Command.Input placeholder="ページを検索" />
+  <Command.List>
+    {pages
+      .filter((page) => page.title.includes(query))
+      .map((page) => (
+        <Command.Item key={page.url} value={page.url} asChild>
+          <a href={page.url}>{page.title}</a>
+        </Command.Item>
+      ))}
+  </Command.List>
+  <Command.Empty />
+</Command.Root>
+```
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

@@ -13,6 +13,7 @@ export * from "./generated/components/checkbox";
 export * from "./generated/components/clipboard";
 export * from "./generated/components/collapsible";
 export * from "./generated/components/combobox";
+export * from "./generated/components/command";
 export * from "./generated/components/date-picker";
 export * from "./generated/components/description-list";
 export * from "./generated/components/dialog";

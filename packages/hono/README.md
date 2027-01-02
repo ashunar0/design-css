@@ -1,6 +1,6 @@
 # @design-css/hono
 
-`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、58 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、59 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。状態は `hono/jsx/signal` の signal で扱う。React で使う場合は `@design-css/react` をインストールする。
 
@@ -113,7 +113,7 @@ export function Confirm() {
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`PinInput`（[認証コードの入力](#認証コードの入力)）、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Slider`（[おおよその値の選択](#おおよその値の選択)）、`Select`、`Combobox`、`TagsInput`（[自由に入力するタグ](#自由に入力するタグ)）、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
-| 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`HoverCard`（[リンク先の情報の表示](#リンク先の情報の表示)）、`Menu`（[右クリックのメニュー](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#右クリックのメニュー)）、`Toaster`（[通知](#通知)） |
+| 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`HoverCard`（[リンク先の情報の表示](#リンク先の情報の表示)）、`Menu`（[右クリックのメニュー](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#右クリックのメニュー)）、`Command`（[コマンドパレット](#コマンドパレット)）、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |
@@ -586,6 +586,44 @@ export function MemberLink({ member }: { member: Member }) {
 ```
 
 **タッチでは表示されない。** リンク先の画面でも確認できる情報だけを置く。`Tooltip`・`Popover` との使い分けは、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#tooltippopoverhovercard-の使い分け)にある。
+
+### コマンドパレット
+
+`Command` は、操作やページを検索して実行する一覧。`Dialog` の中に置き、`useHotkey` でキーから開く。
+
+```tsx
+// src/command-palette.tsx
+import { useState } from "hono/jsx";
+import { Command, Dialog } from "@design-css/hono";
+import { useHotkey } from "@design-css/hono/functions";
+
+const items = [
+  { label: "経費を申請", value: "/expenses/new", group: "操作", keys: ["⌘", "N"] },
+  { label: "申請一覧", value: "/expenses", group: "ページ" },
+  { label: "取引先", value: "/clients", group: "ページ" },
+];
+
+export function CommandPalette() {
+  const [open, setOpen] = useState(false);
+  useHotkey("mod+k", () => setOpen(true));
+  return (
+    <Dialog.Root open={open} onOpenChange={(details) => setOpen(details.open)} unmountOnExit>
+      <Dialog.Content aria-label="コマンド">
+        <Command
+          items={items}
+          placeholder="操作やページを検索"
+          onSelect={({ value }) => {
+            setOpen(false);
+            location.href = value;
+          }}
+        />
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+検索の対象を増やす方法、サーバーでの検索、項目をリンクにする書き方は、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#コマンドパレットの検索と項目)にある。
 
 ### 通知
 

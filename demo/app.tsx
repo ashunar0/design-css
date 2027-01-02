@@ -66,6 +66,7 @@ import { TagsInputSection } from "./sections/tags-input";
 import { PinInputSection } from "./sections/pin-input";
 import { ContextMenuSection } from "./sections/context-menu";
 import { HoverCardSection } from "./sections/hover-card";
+import { CommandSection } from "./sections/command";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1203,6 +1204,7 @@ export function App({
             <PinInputSection />
             <HoverCardSection />
             <ContextMenuSection />
+            <CommandSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

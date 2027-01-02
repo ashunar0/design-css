@@ -24,8 +24,11 @@
     color: var(--ui-color-fg-soft);
   }
 
-  /* Menu の項目では、右端に寄せる。2 つ以上のキーは、1 つ目だけを寄せて続けて並べる */
-  [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"])
+  /* Menu と Command の項目では、右端に寄せる。2 つ以上のキーは、1 つ目だけを寄せて続けて並べる */
+  :is([data-scope="menu"], [data-scope="command"]):is(
+      [data-part="item"],
+      [data-part="trigger-item"]
+    )
     > [data-scope="kbd"]:where(:not([data-scope="kbd"] + *)) {
     margin-inline-start: auto;
   }
