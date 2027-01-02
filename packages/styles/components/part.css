@@ -33,7 +33,7 @@
      - Actions、Clipboard: 中身の文字は、Button などの部品が決める
      - Menu、Toast: content などの CSS に直接書く。Select の content も同じ
      - Dialog、Drawer: dialog-base.css に書く
-     - Popover、Tooltip: popup.css に書く */
+     - HoverCard、Popover、Tooltip: popup.css に書く */
   :where(
     [data-scope="accordion"],
     [data-scope="affix"],

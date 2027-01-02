@@ -22,6 +22,7 @@ export * from "./generated/components/field";
 export * from "./generated/components/fieldset";
 export * from "./generated/components/file-upload";
 export * from "./generated/components/heading";
+export * from "./generated/components/hover-card";
 export * from "./generated/components/icon";
 export * from "./generated/components/icon-button";
 export * from "./generated/components/input";

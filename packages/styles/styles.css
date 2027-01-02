@@ -71,4 +71,5 @@
 @import "./components/popup/popup.css";
 @import "./components/popover/popover.css";
 @import "./components/tooltip/tooltip.css";
+@import "./components/hover-card/hover-card.css";
 @import "./components/toast/toast.css";

@@ -16,6 +16,7 @@ export * from "./number-input/parse-number";
 export * from "./pagination/get-pages";
 export * from "./pin-input/pin-input-behavior";
 export * from "./popup/hover-behavior";
+export * from "./popup/hover-card-behavior";
 export * from "./popup/popup-behavior";
 export * from "./slider/slider-behavior";
 export * from "./tabs/tabs-behavior";

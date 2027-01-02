@@ -64,6 +64,7 @@ import { TimeInputSection } from "./sections/time-input";
 import { SliderSection } from "./sections/slider";
 import { TagsInputSection } from "./sections/tags-input";
 import { PinInputSection } from "./sections/pin-input";
+import { HoverCardSection } from "./sections/hover-card";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1199,6 +1200,7 @@ export function App({
             <SliderSection />
             <TagsInputSection />
             <PinInputSection />
+            <HoverCardSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

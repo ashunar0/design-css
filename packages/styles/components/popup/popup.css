@@ -1,10 +1,14 @@
-/* popup — 基準の要素の近くに表示する部品（Popover と Tooltip）の content
+/* popup — 基準の要素の近くに表示する部品（Popover・Tooltip・HoverCard）の content
 
    data-placement : top / bottom（標準） / left / right。-start と -end を付けると、基準の端にそろえる
-   開閉は :popover-open で見る。面の見た目は popover.css と tooltip.css に書く */
+   開閉は :popover-open で見る。面の見た目は popover.css、tooltip.css、hover-card.css に書く */
 
 @layer ui.shared {
-  :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"] {
+  :is(
+    [data-scope="popover"],
+    [data-scope="tooltip"],
+    [data-scope="hover-card"]
+  )[data-part="content"] {
     --_popup-gutter: calc(var(--ui-spacing) * 2);
     /* 部品ごとの最大の幅 */
     --_popup-width: 100%;
@@ -48,20 +52,30 @@
     transition-timing-function: var(--ui-ease);
   }
   @starting-style {
-    :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"]:where(:popover-open) {
+    :is(
+        [data-scope="popover"],
+        [data-scope="tooltip"],
+        [data-scope="hover-card"]
+      )[data-part="content"]:where(:popover-open) {
       opacity: 0;
       transform: translateY(calc(var(--ui-spacing) * -0.5));
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"] {
+    :is(
+      [data-scope="popover"],
+      [data-scope="tooltip"],
+      [data-scope="hover-card"]
+    )[data-part="content"] {
       transition: none;
     }
   }
   /* className の flex などで、閉じているのに表示されないようにする */
-  :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"]:where(
-      :not(:popover-open)
-    ) {
+  :is(
+      [data-scope="popover"],
+      [data-scope="tooltip"],
+      [data-scope="hover-card"]
+    )[data-part="content"]:where(:not(:popover-open)) {
     display: none !important;
   }
 
@@ -80,7 +94,11 @@
   }
 
   /* ---- placement --------------------------------------------------------- */
-  :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"] {
+  :is(
+    [data-scope="popover"],
+    [data-scope="tooltip"],
+    [data-scope="hover-card"]
+  )[data-part="content"] {
     &:where([data-placement^="top"]) {
       position-area: block-start;
     }
@@ -134,7 +152,11 @@
 
   /* 位置の指定に対応していないブラウザ（Safari 25 以前など）では、画面の下の中央に表示する */
   @supports not (position-area: block-end) {
-    :is([data-scope="popover"], [data-scope="tooltip"])[data-part="content"] {
+    :is(
+      [data-scope="popover"],
+      [data-scope="tooltip"],
+      [data-scope="hover-card"]
+    )[data-part="content"] {
       inset: auto 0 0;
       margin: var(--_popup-gutter) auto;
     }

@@ -21,6 +21,7 @@ export * from "./components/field";
 export * from "./components/fieldset";
 export * from "./components/file-upload";
 export * from "./components/heading";
+export * from "./components/hover-card";
 export * from "./components/icon";
 export * from "./components/icon-button";
 export * from "./components/input";

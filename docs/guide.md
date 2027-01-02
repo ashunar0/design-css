@@ -337,6 +337,19 @@ Select・Combobox・Alert・RadioGroup・Checkbox・Switch・Progress・Steps・
 - 前後の空白は除く。全角と半角、大文字と小文字は、別のタグとして扱う
 - 形式の確認（メールアドレスなど）はしない。`onValueChange` で確認し、`invalid` と `Field.ErrorText` で伝える
 
+## Tooltip・Popover・HoverCard の使い分け
+
+| 部品 | 表示する操作 | 中のリンクやボタン | 使う場面 |
+|---|---|---|---|
+| `Tooltip` | マウスを乗せる、フォーカス | 置けない | アイコンだけのボタンの名前や、短い補足 |
+| `HoverCard` | マウスを乗せる、フォーカス | 置ける | リンク先の情報。担当者、取引先、申請の概要など |
+| `Popover` | ボタンを押す | 置ける | 入力欄のある表示や、必須の情報。タッチでも表示する場合 |
+
+- `Tooltip` と `HoverCard` は、タッチでは表示されない。`HoverCard` には、リンク先の画面でも確認できる情報だけを置く
+- `HoverCard.Content` は `HoverCard.Trigger` のすぐ後ろに置く。間にほかのリンクを置くと、Tab で中に移る前に、そのリンクに移る
+- `HoverCard.Content` は `<div>` なので、`<p>` の中には置けない。文の途中に置く場合は、段落を `<div>` にする
+- `HoverCard` の中に入力欄を置かない。マウスが離れると閉じる
+
 ## Drawer のスクロールと幅
 
 書き方の例は、`@design-css/react` と `@design-css/hono` の README にある。

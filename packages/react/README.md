@@ -1,6 +1,6 @@
 # @design-css/react
 
-`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、57 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される React のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、58 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。Hono JSX で使う場合は `@design-css/hono` をインストールする。
 
@@ -89,7 +89,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 |---|---|
 | ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Fieldset`（[複数の入力欄の見出し](#複数の入力欄の見出し)）、`Input`、`Textarea`、`Affix`（[入力欄の前後の文字やボタン](#入力欄の前後の文字やボタン)）、`PasswordInput`、`PinInput`（[認証コードの入力](#認証コードの入力)）、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Slider`（[おおよその値の選択](#おおよその値の選択)）、`Select`、`Combobox`、`TagsInput`（[自由に入力するタグ](#自由に入力するタグ)）、`DatePicker`、`TimeInput`（[時刻の入力](#時刻の入力)）、`FileUpload` |
-| 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
+| 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`HoverCard`（[リンク先の情報の表示](#リンク先の情報の表示)）、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
 | ナビゲーション | `Tabs`、`Breadcrumbs`、`Pagination`、`Steps`、`Sidebar` |
 | レイアウト・補助 | `AppShell`、`Collapsible`・`Accordion`（[開閉する表示](#開閉する表示)）、`Separator`（区切り線）、`VisuallyHidden` |
@@ -535,6 +535,33 @@ export const VerificationCode = ({ onVerify }: { onVerify: (code: string) => voi
 | `mask` | `false` | 入力した文字を ● で表示する |
 
 全角の数字は半角にし、受け付けない文字は無視する。貼り付けと、SMS の自動入力に対応する。自動入力が不要な場合は、`autoComplete="off"` を指定する。
+
+### リンク先の情報の表示
+
+`HoverCard` は、リンクにマウスを乗せるか、キーボードでフォーカスすると、詳しい情報を表示する。中にリンクやボタンも置ける。
+
+```tsx
+// src/member-link.tsx
+import { Avatar, HoverCard, Link } from "@design-css/react";
+
+type Member = { name: string; team: string; url: string };
+
+export function MemberLink({ member }: { member: Member }) {
+  return (
+    <HoverCard.Root positioning={{ placement: "bottom-start" }}>
+      <HoverCard.Trigger asChild>
+        <Link href={member.url}>{member.name}</Link>
+      </HoverCard.Trigger>
+      <HoverCard.Content>
+        <Avatar name={member.name} />
+        <p>{member.team}</p>
+      </HoverCard.Content>
+    </HoverCard.Root>
+  );
+}
+```
+
+**タッチでは表示されない。** リンク先の画面でも確認できる情報だけを置く。`Tooltip`・`Popover` との使い分けは、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#tooltippopoverhovercard-の使い分け)にある。
 
 ### 通知
 
