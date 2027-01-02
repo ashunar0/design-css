@@ -20,6 +20,9 @@ import { IconButton } from "#ui/icon-button";
 import { Input } from "#ui/input";
 import { Link } from "#ui/link";
 import { Menu } from "#ui/menu";
+import { PinInput } from "#ui/pin-input";
+import { Slider } from "#ui/slider";
+import { TagsInput } from "#ui/tags-input";
 import { TimeInput } from "#ui/time-input";
 import { NumberInput } from "#ui/number-input";
 import { Pagination } from "#ui/pagination";
@@ -125,6 +128,9 @@ const scenes = {
       </Menu.Content>
     </Menu.Root>
   ),
+  PinInput: () => <PinInput aria-label="認証コード" defaultValue="12" />,
+  Slider: () => <Slider aria-label="音量" defaultValue={[20, 80]} />,
+  TagsInput: () => <TagsInput aria-label="キーワード" defaultValue={["経費"]} />,
   TimeInput: () => <TimeInput aria-label="時刻" defaultValue="09:30" />,
   NumberInput: () => <NumberInput aria-label="金額" defaultValue="1" />,
   Pagination: () => <Pagination.Root aria-label="ページ" count={50} />,

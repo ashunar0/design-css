@@ -7,9 +7,12 @@ import { Field } from "#ui/field";
 import { FileUpload } from "#ui/file-upload";
 import { NumberInput } from "#ui/number-input";
 import { PasswordInput } from "#ui/password-input";
+import { PinInput } from "#ui/pin-input";
 import { RadioGroup } from "#ui/radio-group";
 import { Select } from "#ui/select";
+import { Slider } from "#ui/slider";
 import { Switch } from "#ui/switch";
+import { TagsInput } from "#ui/tags-input";
 import { TimeInput } from "#ui/time-input";
 import { readOnly } from "./form";
 
@@ -20,6 +23,10 @@ export const controls = {
   PasswordInput: () => <PasswordInput />,
   NumberInput: () => <NumberInput unit="円" />,
   TimeInput: () => <TimeInput />,
+  PinInput: () => <PinInput />,
+  TagsInput: () => <TagsInput />,
+  Slider: () => <Slider />,
+  SliderRange: () => <Slider defaultValue={[20, 80]} />,
   Checkbox: () => <Checkbox>同意する</Checkbox>,
   Switch: () => <Switch>受け取る</Switch>,
   CheckboxGroup: () => (

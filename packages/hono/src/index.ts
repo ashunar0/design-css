@@ -31,6 +31,7 @@ export * from "./generated/components/menu";
 export * from "./generated/components/number-input";
 export * from "./generated/components/pagination";
 export * from "./generated/components/password-input";
+export * from "./generated/components/pin-input";
 export * from "./generated/components/popover";
 export * from "./generated/components/progress";
 export * from "./generated/components/radio-group";

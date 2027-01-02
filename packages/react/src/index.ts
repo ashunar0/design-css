@@ -30,6 +30,7 @@ export * from "./components/menu";
 export * from "./components/number-input";
 export * from "./components/pagination";
 export * from "./components/password-input";
+export * from "./components/pin-input";
 export * from "./components/popover";
 export * from "./components/progress";
 export * from "./components/radio-group";

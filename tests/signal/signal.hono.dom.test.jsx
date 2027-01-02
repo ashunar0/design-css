@@ -5,13 +5,18 @@ import { Alert } from "#ui/alert";
 import { Avatar } from "#ui/avatar";
 import { Badge } from "#ui/badge";
 import { Button } from "#ui/button";
+import { Fieldset } from "#ui/fieldset";
 import { FileUpload } from "#ui/file-upload";
 import { Menu } from "#ui/menu";
 import { Pagination } from "#ui/pagination";
+import { PinInput } from "#ui/pin-input";
 import { Progress } from "#ui/progress";
 import { SegmentGroup } from "#ui/segment-group";
 import { Sidebar } from "#ui/sidebar";
+import { Slider } from "#ui/slider";
 import { Steps } from "#ui/steps";
+import { TagsInput } from "#ui/tags-input";
+import { TimeInput } from "#ui/time-input";
 import { Timeline } from "#ui/timeline";
 import { Toggle } from "#ui/toggle";
 import { ToggleGroup } from "#ui/toggle-group";
@@ -121,6 +126,50 @@ test("Toggle と ToggleGroup の、オンかどうかと disabled", async () => 
   await change(() => (pressed.value = true), state, ["true false", "false false", "true false"]);
   await change(() => all("button")[1].click(), state, ["true false", "true false", "false false"]);
   await change(() => (disabled.value = true), state, ["true true", "true true", "false true"]);
+});
+
+test("Slider・TimeInput・PinInput の値と、Fieldset の disabled", async () => {
+  const [range, time, pin, disabled] = [
+    signal([20, 80]),
+    signal("09:30"),
+    signal("12"),
+    signal(false),
+  ];
+  mount(() => (
+    <Fieldset.Root disabled={disabled}>
+      <Slider aria-label="範囲" value={range} onValueChange={() => {}} />
+      <TimeInput aria-label="時刻" value={time} />
+      <PinInput aria-label="認証コード" length={3} value={pin} />
+    </Fieldset.Root>
+  ));
+  const state = () => [
+    ...all("input").map((e) => e.value),
+    all('[data-part="cell"]').map((e) => e.textContent),
+    document.querySelector("fieldset").disabled,
+    document.querySelector('[data-scope="time-input"]').hasAttribute("data-disabled"),
+  ];
+  await expect.poll(state).toEqual(["20", "80", "09:30", "12", ["1", "2", ""], false, false]);
+  const next = ["30", "80", "10:00", "345", ["3", "4", "5"]];
+  const update = () => {
+    range.value = [30, 80];
+    time.value = "10:00";
+    pin.value = "345";
+  };
+  await change(update, state, [...next, false, false]);
+  await change(() => (disabled.value = true), state, [...next, true, true]);
+});
+
+test("TagsInput の value", async () => {
+  const value = signal(["経費"]);
+  mount(() => <TagsInput aria-label="キーワード" value={value} />);
+  const state = () => all('[data-scope="tag"][data-part="root"]').map((e) => e.textContent);
+  await expect.poll(state).toEqual(["経費"]);
+  await change(
+    () => (value.value = ["経費", "請求書"]),
+    state,
+    ["経費", "請求書"],
+    ["Root", "Remove"],
+  );
 });
 
 test("Avatar の src", async () => {

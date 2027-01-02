@@ -41,6 +41,7 @@
 @import "./components/affix/affix.css";
 @import "./components/number-input/number-input.css";
 @import "./components/time-input/time-input.css";
+@import "./components/pin-input/pin-input.css";
 @import "./components/password-input/password-input.css";
 @import "./components/textarea/textarea.css";
 @import "./components/field/field.css";

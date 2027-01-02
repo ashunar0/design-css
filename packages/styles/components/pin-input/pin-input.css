@@ -1,0 +1,144 @@
+/* PinInput — control / input（透明な <input>） / cells / cell（1 桁分のマス）
+
+   input は 1 つだけで、透明にして control 全体に重ねる。文字は cell に描く
+   data-size     md（標準） / xs / sm / lg。マスの高さが、同じ大きさの Input とそろう
+   data-active   選択範囲に入っているマス。input にフォーカスがある間だけ、輪を描く
+   data-filled   文字のあるマス */
+
+@layer ui.components {
+  [data-scope="pin-input"][data-part="control"] {
+    --_pin-input-size: var(--ui-control-height-md);
+    --_pin-input-font-size: var(--ui-text-base);
+    --_pin-input-ring: var(--ui-color-ring);
+
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+  [data-scope="pin-input"][data-part="control"]:where([data-size="xs"]) {
+    --_pin-input-size: var(--ui-control-height-xs);
+    --_pin-input-font-size: var(--ui-text-xs);
+  }
+  [data-scope="pin-input"][data-part="control"]:where([data-size="sm"]) {
+    --_pin-input-size: var(--ui-control-height-sm);
+    --_pin-input-font-size: var(--ui-text-sm);
+  }
+  [data-scope="pin-input"][data-part="control"]:where([data-size="lg"]) {
+    --_pin-input-size: var(--ui-control-height-lg);
+  }
+  [data-scope="pin-input"][data-part="control"]:where([data-invalid]) {
+    --_pin-input-ring: var(--ui-color-invalid);
+  }
+
+  [data-scope="pin-input"][data-part="input"] {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    /* check-css: allow 16px 未満だと、iPhone の Safari が画面を拡大する。文字は見えない */
+    font-size: 16px;
+    color: transparent;
+    caret-color: transparent;
+    /* ハイコントラスト表示でも、透明のままにする */
+    forced-color-adjust: none;
+    cursor: text;
+  }
+  [data-scope="pin-input"][data-part="input"]::selection {
+    background-color: transparent;
+    color: transparent;
+  }
+  /* 自動入力の背景色と文字色は上書きできないので、変わるのを遅らせて見えないようにする */
+  [data-scope="pin-input"][data-part="input"]:where(:autofill) {
+    -webkit-text-fill-color: transparent;
+    /* check-css: allow 変化を見せないための値で、デザインの値ではない */
+    transition: background-color 99999s;
+  }
+  [data-scope="pin-input"][data-part="input"]:where(:disabled) {
+    cursor: not-allowed;
+  }
+
+  [data-scope="pin-input"][data-part="cells"] {
+    display: flex;
+    gap: calc(var(--ui-spacing) * 2);
+  }
+  /* 桁が多くて入らないときは、幅だけを縮める */
+  [data-scope="pin-input"][data-part="cell"] {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--_pin-input-size);
+    min-width: 0;
+    height: var(--_pin-input-size);
+    border: var(--ui-border-width) solid var(--ui-input-border);
+    border-radius: var(--ui-input-radius);
+    background-color: var(--ui-input-bg);
+    font-size: var(--_pin-input-font-size);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--ui-color-fg);
+  }
+
+  /* ---- state ------------------------------------------------------------- */
+  :where([data-scope="pin-input"][data-part="control"][data-invalid])
+    [data-scope="pin-input"][data-part="cell"] {
+    border-color: var(--ui-color-invalid);
+  }
+  :where([data-scope="pin-input"][data-part="input"][readonly]:not(:disabled) + *)
+    > [data-scope="pin-input"][data-part="cell"] {
+    border-style: dashed;
+  }
+  :where([data-scope="pin-input"][data-part="input"]:disabled + *)
+    > [data-scope="pin-input"][data-part="cell"] {
+    background-color: var(--ui-input-disabled-bg);
+    color: var(--ui-input-disabled-fg);
+    opacity: var(--ui-input-disabled-opacity);
+  }
+  :where([data-scope="pin-input"][data-part="input"]:focus + *)
+    > [data-scope="pin-input"][data-part="cell"]:where([data-active]) {
+    outline: var(--ui-input-ring-width) solid var(--_pin-input-ring);
+    outline-offset: var(--ui-input-ring-offset);
+  }
+  /* 空のマスに表示するカーソル */
+  :where([data-scope="pin-input"][data-part="input"]:focus:not([readonly]) + *)
+    > [data-scope="pin-input"][data-part="cell"]:where([data-active]:not([data-filled]))::before {
+    content: "";
+    height: 1em;
+    border-inline-start: var(--ui-border-width) solid;
+    animation: ui-pin-input-caret var(--ui-spinner-duration) var(--ui-ease) infinite;
+  }
+  @keyframes ui-pin-input-caret {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    51%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-scope="pin-input"][data-part="input"]:focus + *)
+      > [data-scope="pin-input"][data-part="cell"]:where([data-active])::before {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-scope="pin-input"][data-part="input"]:disabled + *)
+      > [data-scope="pin-input"][data-part="cell"] {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

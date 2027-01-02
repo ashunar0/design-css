@@ -14,6 +14,7 @@ export * from "./lib/nested-control";
 export * from "./lib/split-props";
 export * from "./number-input/parse-number";
 export * from "./pagination/get-pages";
+export * from "./pin-input/pin-input-behavior";
 export * from "./popup/hover-behavior";
 export * from "./popup/popup-behavior";
 export * from "./slider/slider-behavior";

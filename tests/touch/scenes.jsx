@@ -22,6 +22,9 @@ import { Table } from "#ui/table";
 import { Tabs } from "#ui/tabs";
 import { Tag } from "#ui/tag";
 import { Textarea } from "#ui/textarea";
+import { TagsInput } from "#ui/tags-input";
+import { PinInput } from "#ui/pin-input";
+import { Slider } from "#ui/slider";
 import { TimeInput } from "#ui/time-input";
 import { Toggle } from "#ui/toggle";
 import { ToggleGroup } from "#ui/toggle-group";
@@ -68,6 +71,8 @@ export const Inputs = () => (
         <NumberInput aria-label="金額" size={size} />
         <PasswordInput aria-label="パスワード" size={size} />
         <TimeInput aria-label="時刻" size={size} />
+        <TagsInput aria-label="キーワード" size={size} />
+        <PinInput aria-label="認証コード" size={size} />
         <DateField size={size} />
         <Department size={size} />
         <Select aria-label="区分" items={["経費"]} defaultValue="経費" size={size} />
@@ -186,6 +191,8 @@ export const Targets = () => (
         </Table.Row>
       </Table.Body>
     </Table.Root>
+    <Slider aria-label="音量" />
+    <TagsInput aria-label="キーワード" size="xs" defaultValue={["経費"]} />
     <FileUpload aria-label="領収書" acceptedFiles={files} />
   </main>
 );
