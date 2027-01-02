@@ -56,6 +56,8 @@ import { ClipboardSection } from "./sections/clipboard";
 import { CollapsibleSection } from "./sections/collapsible";
 import { AccordionSection } from "./sections/accordion";
 import { SegmentGroupSection } from "./sections/segment-group";
+import { ToggleSection } from "./sections/toggle";
+import { ToggleGroupSection } from "./sections/toggle-group";
 import { IconButtonSection } from "./sections/icon-button";
 import { LinkSection } from "./sections/link";
 import { PasswordInputSection } from "./sections/password-input";
@@ -1183,6 +1185,8 @@ export function App({
             <CollapsibleSection />
             <AccordionSection />
             <SegmentGroupSection />
+            <ToggleSection />
+            <ToggleGroupSection />
             <AppShellSection />
             <FormResetSection />
             <ShortFormSection />

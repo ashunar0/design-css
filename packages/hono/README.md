@@ -1,6 +1,6 @@
 # @design-css/hono
 
-`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、49 個のコンポーネントの見た目が決まる。
+`design.css` を 1 枚書くと、デザインが反映される Hono JSX のコンポーネント。色・書体・角丸・影などの値を CSS 変数で書くだけで、51 個のコンポーネントの見た目が決まる。
 
 キーボード操作、フォーカスの管理、読み上げソフトへの対応は、コンポーネントに含まれている。状態は `hono/jsx/signal` の signal で扱う。React で使う場合は `@design-css/react` をインストールする。
 
@@ -111,7 +111,7 @@ export function Confirm() {
 
 | 用途 | コンポーネント |
 |---|---|
-| ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Actions`（ボタンを並べる行） |
+| ボタン・リンク | `Button`、`IconButton`、`Link`、`Clipboard`（[コピーボタン](#コピーボタン)）、`Toggle`・`ToggleGroup`（[オンとオフを切り替えるボタン](#オンとオフを切り替えるボタン)）、`Actions`（ボタンを並べる行） |
 | 入力 | `Field`（ラベル・補足文・エラー文）、`Input`、`Textarea`、`PasswordInput`、`NumberInput`、`Checkbox`、`RadioGroup`、`SegmentGroup`（[表示の切り替え](#表示の切り替え)）、`Switch`、`Select`、`Combobox`、`DatePicker`、`FileUpload` |
 | 前面に表示 | `Dialog`、`Drawer`（[画面の端から開くパネル](#drawer)）、`Popover`、`Tooltip`、`Menu`、`Toaster`（[通知](#通知)） |
 | 情報の表示 | `Heading`（[見出し](#見出し)）、`Table`、`Card`、`Badge`、`Tag`、`Avatar`、`DescriptionList`、`Timeline`、`Alert`、`Empty`（[データがないときの表示](#データがないときの表示)）、`Progress`、`Spinner`、`Skeleton`（[読み込み中の仮の表示](#読み込み中の仮の表示)）、`Icon`、`Kbd`（キーボードのキー） |
@@ -324,6 +324,64 @@ export function ViewSwitch() {
 props は `RadioGroup` と同じ（`orientation` と、項目の `description` はない）。`name` を指定すると、フォームで選択中の `value` を送信する。`size` は `xs`・`sm`・`md`（標準）・`lg` で、高さが同じ大きさの `Input` や `Button` とそろう。
 
 `RadioGroup`・`Tabs`・`ToggleGroup` との使い分けは、[使い方の詳細](https://github.com/ashunar0/design-css/blob/main/docs/guide.md#選択する部品の使い分け)にある。
+
+### オンとオフを切り替えるボタン
+
+`Toggle` は、押すたびにオンとオフが切り替わるボタン。一覧の絞り込みや、文字の書式などに使う。
+
+```tsx
+// src/own-filter.tsx
+import { useState } from "hono/jsx";
+import { Toggle } from "@design-css/hono";
+
+export function OwnFilter() {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <Toggle pressed={pressed} onPressedChange={(details) => setPressed(details.pressed)}>
+      自分の申請
+    </Toggle>
+  );
+}
+```
+
+| 名前 | 標準 | 内容 |
+|---|---|---|
+| `pressed`・`defaultPressed` | `false` | オンかどうか |
+| `onPressedChange` | なし | 切り替えたときに、`{ pressed }` を受け取る |
+| `label` | なし | アイコンだけを置く場合の名前。正方形のボタンになる |
+| `size` | `md` | `xs`・`sm`・`md`・`lg` |
+
+複数を並べる場合は `ToggleGroup` を使う。標準では 1 つだけがオンになり、もう一度押すとオフになる。
+
+```tsx
+// src/status-filter.tsx
+import { ToggleGroup } from "@design-css/hono";
+
+export function StatusFilter({ onChange }: { onChange: (statuses: string[]) => void }) {
+  return (
+    <ToggleGroup.Root
+      aria-label="状態"
+      multiple
+      onValueChange={(details) => onChange(details.value)}
+    >
+      <ToggleGroup.Item value="waiting">承認待ち</ToggleGroup.Item>
+      <ToggleGroup.Item value="returned">差し戻し</ToggleGroup.Item>
+    </ToggleGroup.Root>
+  );
+}
+```
+
+`ToggleGroup.Root`
+
+| 名前 | 標準 | 内容 |
+|---|---|---|
+| `value`・`defaultValue` | `[]` | オンの項目の `value` の配列。1 つだけの場合も配列で渡す |
+| `onValueChange` | なし | 切り替えたときに、`{ value }` を受け取る |
+| `multiple` | `false` | 複数の項目を同時にオンにできるようにする |
+| `disabled` | `false` | すべての項目を押せなくする。1 つだけの場合は `ToggleGroup.Item` に指定する |
+| `size` | `md` | `xs`・`sm`・`md`・`lg` |
+
+オンになったことは、色と読み上げで伝わる。オンとオフで、ボタンの文字を変えない。フォームで値を送信する場合は、`Switch` か `Checkbox` を使う。
 
 ### 通知
 

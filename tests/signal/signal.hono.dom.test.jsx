@@ -9,9 +9,12 @@ import { FileUpload } from "#ui/file-upload";
 import { Menu } from "#ui/menu";
 import { Pagination } from "#ui/pagination";
 import { Progress } from "#ui/progress";
+import { SegmentGroup } from "#ui/segment-group";
 import { Sidebar } from "#ui/sidebar";
 import { Steps } from "#ui/steps";
 import { Timeline } from "#ui/timeline";
+import { Toggle } from "#ui/toggle";
+import { ToggleGroup } from "#ui/toggle-group";
 import { signal } from "hono/jsx/signal";
 import { expect, onTestFinished, test, vi } from "vitest";
 import { change } from "./change";
@@ -72,6 +75,52 @@ test("Progress の value", async () => {
   await expect.poll(state).toEqual(["30", "loading", "30%"]);
   await change(() => (value.value = 100), state, ["100", "complete", "100%"]);
   await change(() => (value.value = null), state, [null, "indeterminate", ""]);
+});
+
+test("SegmentGroup の value と disabled", async () => {
+  const [value, disabled] = [signal("a"), signal(false)];
+  const items = [
+    { label: "一覧", value: "a" },
+    { label: "カード", value: "b" },
+  ];
+  mount(() => <SegmentGroup label="表示" items={items} value={value} disabled={disabled} />);
+  const state = () => all("input").map((e) => [e.checked, e.disabled]);
+  await expect.poll(state).toEqual([
+    [true, false],
+    [false, false],
+  ]);
+  await change(() => (value.value = "b"), state, [
+    [false, false],
+    [true, false],
+  ]);
+  await change(() => (disabled.value = true), state, [
+    [false, true],
+    [true, true],
+  ]);
+});
+
+test("Toggle と ToggleGroup の、オンかどうかと disabled", async () => {
+  const [pressed, value, disabled] = [signal(false), signal(["b"]), signal(false)];
+  mount(() => (
+    <div>
+      <Toggle pressed={pressed} disabled={disabled}>
+        自分
+      </Toggle>
+      <ToggleGroup.Root
+        value={value}
+        disabled={disabled}
+        onValueChange={(details) => (value.value = details.value)}
+      >
+        <ToggleGroup.Item value="a">左</ToggleGroup.Item>
+        <ToggleGroup.Item value="b">右</ToggleGroup.Item>
+      </ToggleGroup.Root>
+    </div>
+  ));
+  const state = () => all("button").map((e) => `${e.getAttribute("aria-pressed")} ${e.disabled}`);
+  await expect.poll(state).toEqual(["false false", "false false", "true false"]);
+  await change(() => (pressed.value = true), state, ["true false", "false false", "true false"]);
+  await change(() => all("button")[1].click(), state, ["true false", "true false", "false false"]);
+  await change(() => (disabled.value = true), state, ["true true", "true true", "false true"]);
 });
 
 test("Avatar の src", async () => {

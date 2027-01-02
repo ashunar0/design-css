@@ -15,12 +15,15 @@ import { Pagination } from "#ui/pagination";
 import { PasswordInput } from "#ui/password-input";
 import { RadioGroup } from "#ui/radio-group";
 import { createListCollection, Select } from "#ui/select";
+import { SegmentGroup } from "#ui/segment-group";
 import { Sidebar } from "#ui/sidebar";
 import { Switch } from "#ui/switch";
 import { Table } from "#ui/table";
 import { Tabs } from "#ui/tabs";
 import { Tag } from "#ui/tag";
 import { Textarea } from "#ui/textarea";
+import { Toggle } from "#ui/toggle";
+import { ToggleGroup } from "#ui/toggle-group";
 
 const DateField = (props) => (
   <DatePicker.Root {...props}>
@@ -107,6 +110,22 @@ export const Targets = () => (
     </div>
     <Switch>通知する</Switch>
     <RadioGroup label="支払方法" items={["振込", "カード"].map((v) => ({ value: v, label: v }))} />
+    <SegmentGroup
+      aria-label="表示"
+      size="xs"
+      items={["日", "週"].map((v) => ({ value: v, label: v }))}
+    />
+    <div>
+      <Toggle size="xs">自分</Toggle>
+    </div>
+    <ToggleGroup.Root aria-label="操作" size="xs">
+      <ToggleGroup.Item value="a">左</ToggleGroup.Item>
+      <ToggleGroup.Item value="b" label="検索">
+        <Icon>
+          <svg viewBox="0 0 24 24" />
+        </Icon>
+      </ToggleGroup.Item>
+    </ToggleGroup.Root>
     <div>
       <Tag.Root>
         経理部

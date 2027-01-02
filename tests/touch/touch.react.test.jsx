@@ -39,7 +39,7 @@ test.each([
     'main :is(button, a[href], summary, [type="checkbox"], [data-part="item-control"])[data-scope]',
   ).filter((target) => target.checkVisibility({ visibilityProperty: true }) && !target.disabled);
   // 見本に並べたものが、すべて対象になっている。IconButton と FileUpload のボタンは button に含まれる
-  expect([...new Set(targets.map(({ dataset }) => dataset.scope))]).toHaveLength(16);
+  expect([...new Set(targets.map(({ dataset }) => dataset.scope))]).toHaveLength(19);
   // 位置の端数の分だけ、短くなることがある
   const narrow = targets.filter((target) => pressableSize(target) < 23);
   expect(narrow.map((target) => [nameOf(target), pressableSize(target)])).toEqual([]);

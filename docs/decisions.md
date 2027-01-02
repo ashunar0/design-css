@@ -124,6 +124,12 @@
 | SegmentGroup の選択中の色 | `subtle` の Tabs と同じ変数（`--ui-tab-selected-bg` など）を使う。`--ui-checked-bg` は使わない | 沈んだ面の上に白い面を重ねる形が Tabs と同じ。塗りにすると、隣に置いた標準の Button と見分けられない |
 | SegmentGroup の選択中の面 | CSS で必ず描く。面のためのパーツは作らない | 書き忘れると、どれが選択中かわからない |
 | SegmentGroup に項目が入らない場合 | 横にスクロールする。折り返さない | 高さが決まっていて、ほかの入力欄と同じ行に置くため。項目が多い場合は RadioGroup か Select を使う |
+| Toggle の見た目 | オフの間は `outline` の Button と同じ。オンの間は、Checkbox と同じ `--ui-checked-*` で塗る | 変数を足さずに、どのデザインでもオンとオフを見分けられる |
+| Toggle のフォームでの送信 | 対応しない | フォームの値は Switch と Checkbox で送信できる。同じ役割のものを 2 つ作らない |
+| アイコンだけの Toggle | `label` を指定すると正方形になる。大きさは IconButton と同じ | 名前の付け忘れを防ぐ。ツールバーで IconButton と並べられる |
+| SegmentGroup と ToggleGroup | 統合しない。必ず 1 つを選択するものを SegmentGroup、何も選択しない状態があるものを ToggleGroup にする | 読み上げも操作も違う。SegmentGroup は radio で矢印キーで移り、フォームで送信できる。ToggleGroup はボタンの集まりで、もう一度押すと外れる |
+| ToggleGroup で選択できる数 | 標準は 1 つだけ。`multiple` で複数にする。`value` は、どちらも配列にする | Accordion・Select と同じ |
+| ToggleGroup のキーボード操作 | Tab で 1 つずつ移り、Enter か Space で切り替える。矢印キーでは移らない | 普通のボタンと同じ操作で使える |
 | Card の余白 | 外側に 24px。区画の間は 16px | 見出しやボタンを省いても、外側の余白が変わらない |
 | Progress の数字 | ラベルと一緒に棒の上に並べる。ラベルがなければ、棒の右に置く | 表の中でも 1 行に収まり、棒の位置と長さがそろう |
 | 終わりがわからない処理の Progress | 短い帯を動かし続ける。動きを減らす設定では、位置を変えずに濃さだけを変える | 止めると、処理中だとわからなくなる |

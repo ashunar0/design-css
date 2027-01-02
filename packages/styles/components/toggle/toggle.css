@@ -1,0 +1,133 @@
+/* Toggle — <button data-scope="toggle" data-part="root" aria-pressed>
+
+   ToggleGroup の項目も同じ見た目なので、ここで一緒に当てる
+
+   data-size  md（標準） / xs / sm / lg
+   data-icon  アイコンだけの正方形のボタン
+
+   状態は標準の属性で見る: [aria-pressed="true"] / :disabled / :focus-visible
+   オフの間は、emphasis="outline" の Button と同じ見た目 */
+
+@layer ui.shared {
+  :is([data-scope="toggle"][data-part="root"], [data-scope="toggle-group"][data-part="item"]) {
+    --_toggle-height: var(--ui-control-height-md);
+    --_toggle-padding-x: calc(var(--ui-spacing) * 3);
+    --_toggle-font-size: var(--ui-text-sm);
+    /* 中に置いた Icon の大きさ（icon.css が読む） */
+    --_icon-size: var(--ui-icon-size-md);
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-spacing) * 2);
+    /* 短い文字は折り返さない。1 行に収まらない長い文字だけ、中で折り返す */
+    max-width: 100%;
+    min-height: var(--_toggle-height);
+    margin: 0;
+    padding: calc(var(--ui-spacing) / 2) var(--_toggle-padding-x);
+    border: var(--ui-border-width) solid var(--ui-button-outline-border, var(--ui-color-border));
+    border-radius: var(--ui-button-radius);
+    background-color: var(--ui-button-outline-bg);
+    font-size: var(--_toggle-font-size);
+    line-height: var(--ui-leading-ui);
+    font-weight: var(--ui-font-medium);
+    overflow-wrap: anywhere;
+    color: var(--ui-color-fg);
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+
+    /* ---- size ------------------------------------------------------------ */
+    &:where([data-size="xs"]) {
+      --_toggle-height: var(--ui-control-height-xs);
+      --_toggle-padding-x: calc(var(--ui-spacing) * 2);
+      --_toggle-font-size: var(--ui-text-xs);
+      --_icon-size: var(--ui-icon-size-sm);
+    }
+    &:where([data-size="sm"]) {
+      --_toggle-height: var(--ui-control-height-sm);
+      --_toggle-padding-x: calc(var(--ui-spacing) * 2.5);
+    }
+    &:where([data-size="lg"]) {
+      --_toggle-height: var(--ui-control-height-lg);
+      --_toggle-padding-x: calc(var(--ui-spacing) * 4);
+      --_toggle-font-size: var(--ui-text-base);
+    }
+
+    /* アイコンだけのボタン。大きさは IconButton にそろえる */
+    &:where([data-icon]) {
+      --_toggle-height: var(--ui-icon-button-size-md);
+      --_toggle-padding-x: 0px;
+      --_icon-size: var(--ui-icon-button-icon-size-md);
+
+      min-width: var(--_toggle-height);
+    }
+    &:where([data-icon][data-size="xs"]) {
+      --_toggle-height: var(--ui-icon-button-size-xs);
+      --_icon-size: var(--ui-icon-button-icon-size-xs);
+    }
+    &:where([data-icon][data-size="sm"]) {
+      --_toggle-height: var(--ui-icon-button-size-sm);
+      --_icon-size: var(--ui-icon-button-icon-size-sm);
+    }
+    &:where([data-icon][data-size="lg"]) {
+      --_toggle-height: var(--ui-icon-button-size-lg);
+      --_icon-size: var(--ui-icon-button-icon-size-lg);
+    }
+
+    /* ---- state ----------------------------------------------------------- */
+    &:where([aria-pressed="true"]) {
+      border-color: var(--ui-checked-border);
+      background-color: var(--ui-checked-bg);
+      color: var(--ui-checked-fg);
+    }
+    &:where(:focus-visible) {
+      outline: var(--ui-ring-width) solid var(--ui-color-ring);
+      outline-offset: var(--ui-ring-offset);
+    }
+    &:where(:disabled) {
+      cursor: not-allowed;
+      opacity: var(--ui-disabled-opacity);
+    }
+  }
+
+  @media (hover: hover) {
+    :is(
+      [data-scope="toggle"][data-part="root"],
+      [data-scope="toggle-group"][data-part="item"]
+    ):where(:hover:not([aria-pressed="true"], :disabled)) {
+      background-color: var(--ui-button-tint-hover, var(--ui-color-hover));
+    }
+  }
+  @media (hover: none) {
+    :is(
+      [data-scope="toggle"][data-part="root"],
+      [data-scope="toggle-group"][data-part="item"]
+    ):where(:active:not([aria-pressed="true"], :disabled)) {
+      background-color: var(--ui-button-tint-hover, var(--ui-color-hover));
+    }
+  }
+
+  /* ハイコントラスト表示では背景色がなくなってオンかどうかがわからないので、システムの選択色で塗る */
+  @media (forced-colors: active) {
+    :is([data-scope="toggle"][data-part="root"], [data-scope="toggle-group"][data-part="item"]) {
+      &:where([aria-pressed="true"]) {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background-color: Highlight;
+        color: HighlightText;
+      }
+      &:where(:disabled) {
+        border-color: GrayText;
+        color: GrayText;
+        opacity: 1;
+      }
+      &:where(:disabled[aria-pressed="true"]) {
+        background-color: GrayText;
+        color: Canvas;
+      }
+    }
+  }
+}
